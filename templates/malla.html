@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+    <meta charset="UTF-8">
+    <title>Malla Interactiva: {{ carrera }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/malla.css') }}">
+    <script type="module" src="{{ url_for('static', filename='js/malla.js') }}" defer></script>
+</head>
+<body>
+    <h1 style="text-align: center;">Malla Interactiva de {{ carrera }}</h1>
+
+    <div class="malla-container">
+        <!-- Fila de encabezados -->
+        <div class="malla-header" style="--num-cols: {{ ramos | length }}">
+            {% for sem, _ in ramos %}
+                <div class="semestre-header">{{ sem | a_romano }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Grid de ramos -->
+        <div class="malla-grid" style="--num-cols: {{ ramos | length }}">
+            {% for sem, ramosSem in ramos %}
+                {% for ramo in ramosSem %}
+                    <div class="ramo-bloque"
+                         data-semestre="{{ sem }}"
+                         data-nombre="{{ ramo.nombre }}"
+                         data-codigo="{{ ramo.codigo }}"
+                         data-creditos="{{ ramo.creditos }}"
+                         data-requisitos="{{ ramo.requisitos | tojson }}">
+                        <div class="codigo">{{ ramo.codigo }}</div>
+                        <div class="nombre">{{ ramo.nombre }}</div>
+                        <div class="creditos">{{ ramo.creditos }} créditos</div>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class = "botones">
+        <button id="toggle-ramo-info"> Mostrar información de los ramos</button>
+        <!-- Aquí planeo agregar un botón que al seleccionarlo, permite ver la información de los ramos al clickarlos en la malla -->
+        <button id = "toggle-generar-por-semestre"> > </button>
+        <!-- Aquí planeo agregar un botón que al seleccionarlo, muestra un recuadro para agregar los ramos que se apreten de la malla a un esquema de los ramos que se darán por semestre -->
+        <!-- Quiero que se muestre al iniciarlo, pero se puede cerrar o abrir con este botón-->
+    </div>
+
+    <div class = "generador-malla">
+        <h2>Generador de Malla</h2>
+        <p id = "semestre-actual">Seleccione los ramos del semestre 1:</p> <!--- Aquí se debe indicar el semestre actual que se está revisando -->
+        <div class = "semestre-ramos">
+            <!-- Aquí se mostrarán los ramos seleccionados para el semestre actual -->
+            <!-- Se debe poder agregar ramos a este semestre y eliminar los que ya no se quieran -->
+        </div>
+        <button id = "siguiente-semestre">Siguiente Semestre</button>
+        <button id = "anterior-semestre">Anterior Semestre</button>
+        <button id = "seleccionar-semestre">Seleccionar Semestre</button> <!-- Aquí se debería poder ver todos los semestres que hasta el momento se tenga agregado -->
+    </div>
+</body>
+</html>

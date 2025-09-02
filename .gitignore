@@ -1,0 +1,7 @@
+datos.txt
+utils/__pycache__/
+database/__pycache__/
+__pycache__/
+database/create_user.sql
+.venv/
+venv/

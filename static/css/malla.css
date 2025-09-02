@@ -1,0 +1,101 @@
+body, h1, h2, h3 {
+    font-family: apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+/* Contenedor principal */
+.malla-container {
+    margin: 20px auto;
+    width: 95%;
+    overflow-x: auto;
+}
+
+/* Encabezados de semestre (I, II, III...) */
+.malla-header {
+    display: grid;
+    grid-template-columns: repeat(var(--num-cols), minmax(120px, 1fr));
+    gap: 12px;
+    color: white;
+    background-color: #2b3d63;
+    text-align: center;
+    padding: 0 20px 10px;
+    min-width: calc(120px * var(--num-cols));
+    position: relative;
+}
+
+/* Grid de ramos */
+.malla-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--num-cols), minmax(120px, 1fr));
+    gap: 12px;
+    padding: 0 20px 20px;
+    min-width: calc(120px * var(--num-cols));
+    position: relative;
+}
+
+/* Cada bloque de ramo */
+.ramo-bloque {
+    position: relative;
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 30px 10px 25px;
+    font-size: 13px;
+    height: 110px;
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: all 0.2s ease;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: auto;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Código (arriba izquierda) */
+.ramo-bloque .codigo {
+    position: absolute;
+    top: 6px;
+    left: 10px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #555;
+}
+
+/* Nombre del ramo centrado */
+.ramo-bloque .nombre {
+    font-weight: bold;
+    color: #222;
+    margin: auto;
+    max-width: 90%;
+    word-wrap: break-word;
+}
+
+/* Créditos (abajo derecha) */
+.ramo-bloque .creditos {
+    position: absolute;
+    bottom: 6px;
+    right: 10px;
+    font-size: 11px;
+    color: #777;
+}
+
+/* Estilo visual que se implementará más adelante */
+/* Este será para los ramos que aun no se pueden elegir (aparecerán oscurecidos y no deberá dejar seleccionarlos)*/
+.ramo-bloque.bloqueado {
+    opacity: 0.6;
+    border-style: dashed;
+}
+
+.ramo-bloque.disponible {
+    border-color: #58b36e;
+}
+
+.ramo-bloque.seleccionado {
+    border-color: #007bff;
+}
+
+.ramo-bloque.requerido {
+    border-color: #ff9800;
+}

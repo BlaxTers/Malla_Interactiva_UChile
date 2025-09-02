@@ -1,0 +1,52 @@
+import { estadoGlobal, guardarRamosSeleccionados, guardarRamosEnGenerador } from './estado.js';
+
+// Crea un ramo en el generador
+export const crearRamoGenerador = (nombre, codigo, onEliminar) => {
+    const contenedor = document.createElement("div");
+    contenedor.classList.add("ramo-en-generador-contenido");
+
+    const ramo = document.createElement("div");
+    ramo.classList.add("ramo-en-generador");
+    ramo.dataset.nombre = nombre;
+    ramo.dataset.codigo = codigo;
+    ramo.textContent = nombre;
+
+    const eliminarBtn = document.createElement("button");
+    eliminarBtn.textContent = "X";
+    eliminarBtn.classList.add("eliminar-ramo");
+    eliminarBtn.addEventListener("click", onEliminar);
+
+    contenedor.append(ramo, eliminarBtn);
+    return contenedor;
+};
+
+export const cargarUnRamoEnGenerador = (nombre, codigo, semestre) => {
+    let semestreDiv = document.querySelector(`.s-${semestre}`);
+    if (!semestreDiv) {
+        semestreDiv = document.createElement("div");
+        semestreDiv.classList.add("ramos-en-generador", `s-${semestre}`);
+        document.querySelector(".semestre-ramos").appendChild(semestreDiv);
+    }
+
+    const ramoContenido = crearRamoGenerador(nombre, codigo, () => {
+        const ramoMalla = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
+        if (ramoMalla) ramoMalla.classList.remove("seleccionado");
+
+        estadoGlobal.ramosSeleccionados = estadoGlobal.ramosSeleccionados.filter(r => r.codigo !== codigo);
+        estadoGlobal.ramosEnGenerador = estadoGlobal.ramosEnGenerador.filter(r => r.codigo !== codigo);
+        guardarRamosSeleccionados();
+        guardarRamosEnGenerador();
+        ramoContenido.remove();
+    });
+
+    semestreDiv.appendChild(ramoContenido);
+};
+
+// Carga los ramos en el generador
+export const cargarRamosEnGenerador = () => {
+    const semestreRamos = document.querySelector(".semestre-ramos");
+    semestreRamos.innerHTML = '';
+    estadoGlobal.ramosEnGenerador
+        .filter(r => r.semestre == estadoGlobal.semestreActual)
+        .forEach(r => cargarUnRamoEnGenerador(r.nombre, r.codigo, r.semestre));
+};
