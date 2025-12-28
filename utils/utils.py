@@ -3,7 +3,7 @@ from database.db import get_ramos_de_carrera_de_db
 from utils.carreras import Carreras, RamosYElectivos
 from collections import defaultdict
 
-# Agrupa y ordena los ramos por una clave específica y luego por un código específico dentro de cada grupo.
+# Agrupa y ordena los ramos por una clave específica (se ocupará 'semestre' como clave) y luego por un código específico dentro de cada grupo.
 def agrupar_y_ordenar(items: list[dict], clave: str) -> list[tuple]:
     """
     Agrupa una lista de diccionarios por una clave específica, y luego los ordena por un código específico dentro de cada grupo.
@@ -19,7 +19,7 @@ def agrupar_y_ordenar(items: list[dict], clave: str) -> list[tuple]:
             key = int(key)
         grupos[key].append(item)
     # Devolver lista de tuplas (clave, lista_de_ramos) ordenadas
-    return sorted(grupos.items(), key=lambda kv: kv[0])
+    return sorted(grupos.items(), key=lambda kv: kv[0]) # Se está ordenando según el código del curso
 
 # Obtiene los ramos de una carrera específica, ya sea desde los archivos locales o desde la base de datos.
 def get_ramos_de_carrera(codigo_carrera: str, selector: int = 0) -> list:
