@@ -1,4 +1,4 @@
-from utils.requisitos import parsear_seguro
+from utils.requisitos import cumple_requisito, parsear_seguro
 
 
 class Ramo:
@@ -6,21 +6,15 @@ class Ramo:
         self.codigo = codigo
         self.nombre = nombre
         self.creditos = creditos
-        self.requisitos_texto = requisitos
+        self.requisitos = requisitos
 
         # flags derivados
         self.requiere_autor = "AUTOR" in requisitos
 
-
-    def requisitos(self):
-        if self._requisitos is None:
-            self._requisitos = parsear_seguro(self.requisitos_texto)
-        return self._requisitos
-
     def puede_ser_tomado_por(self, alumno):
-        if not self.requisitos_texto:
+        if not self.requisitos:
             return True
-        return cumple_requisito(self.requisitos(), alumno.estado())
+        return cumple_requisito(self.requisitos, alumno.estado())
     
 class Alumno:
     def __init__(self, ramos_aprobados, autor=False):

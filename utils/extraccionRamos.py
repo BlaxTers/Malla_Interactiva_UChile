@@ -67,8 +67,7 @@ def extraer_ramos_desde_url(url):
         url_programa = pdf_link_tag['href'] if pdf_link_tag else ""
 
         # Requisitos
-        requisitos_dd = obtener_dd_por_dt(ficha, "Requisitos")
-        requisitos = parsear_seguro(requisitos_dd)
+        requisitos = obtener_dd_por_dt(ficha, "Requisitos")
 
         if codigo and nombre and creditos:
             ramo = {
