@@ -26,7 +26,7 @@
                          data-nombre="{{ ramo.nombre }}"
                          data-codigo="{{ ramo.codigo }}"
                          data-creditos="{{ ramo.creditos }}"
-                         data-requisitos="{{ ramo.requisitos | tojson }}">
+                         data-requisitos="{{ ramo.requisitos if ramo.requisitos else '' }}">
                         <div class="codigo">{{ ramo.codigo }}</div>
                         <div class="nombre">{{ ramo.nombre }}</div>
                         <div class="creditos">{{ ramo.creditos }} créditos</div>

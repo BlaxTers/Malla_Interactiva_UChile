@@ -24,6 +24,8 @@ ramo = {'codigo': ..., 'nombre': ..., 'creditos': ..., 'url_programa': ..., 'sem
 
 Si se usara alguna BD, se debe documentar y conectar db.py al esquema y cambiar el selector en get_ramos_de_carrera en 1.
 
+Además, planeo usar POO para poder modelar los ramos y el estado actual de la selección, además de facilitar las interacciones entre ellos
+
 ## La lógica en requisitos
 
 

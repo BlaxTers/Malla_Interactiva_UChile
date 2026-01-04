@@ -1,5 +1,6 @@
 import { estadoGlobal } from './estado.js';
 import { cargarRamosEnGenerador } from './generador.js';
+import { actualizarEstadosRamos } from './seleccion.js';
 
 // Función para englobar la lógica de posicionamiento de ramos por semestre
 export const actualizarTextoSemestre = () => {
@@ -16,6 +17,7 @@ export const siguienteSemestre = () => {
     estadoGlobal.semestreActual++;
     actualizarTextoSemestre();
     cargarRamosEnGenerador();
+    actualizarEstadosRamos();
 };
 
 export const anteriorSemestre = () => {
@@ -26,4 +28,5 @@ export const anteriorSemestre = () => {
     estadoGlobal.semestreActual--;
     actualizarTextoSemestre();
     cargarRamosEnGenerador();
+    actualizarEstadosRamos();
 };

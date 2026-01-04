@@ -17,13 +17,11 @@ class Ramo:
         return cumple_requisito(self.requisitos, alumno.estado())
     
 class Alumno:
-    def __init__(self, ramos_aprobados, autor=False):
+    def __init__(self, ramos_aprobados):
         self.ramos_aprobados = ramos_aprobados
-        self.autor = autor
 
     def estado(self):
         return {
             "ramos_aprobados": {r.codigo for r in self.ramos_aprobados},
-            "creditos": sum(r.creditos for r in self.ramos_aprobados),
-            "autor": self.autor
+            "creditos": sum(r.creditos for r in self.ramos_aprobados)
         }
