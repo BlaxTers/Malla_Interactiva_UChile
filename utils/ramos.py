@@ -34,7 +34,7 @@ RamosDIE = [
     {'codigo': 'EL3201', 'nombre': 'Laboratorio de Ingeniería Eléctrica', 'creditos': 6, 'url_programa': 'https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=84765', 'semestre': '6', 'requisitos': '(EL3101/EL3001),(EL3103/EL3002)'},
     {'codigo': 'EL4115', 'nombre': 'Práctica Profesional I', 'creditos': 7, 'url_programa': '', 'semestre': '7', 'requisitos': '(EL3101,EL3102,EL3105)/AUTOR'},
     {'codigo': 'EL4203', 'nombre': 'Programación Avanzada', 'creditos': 6, 'url_programa': 'https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=116558', 'semestre': '8', 'requisitos': 'EL3102,EL4114'},
-    {'codigo': 'EL4204', 'nombre': 'Formulación y Evaluación de Proyectos', 'creditos': 6, 'url_programa': 'https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=115630', 'semestre': '9', 'requisitos': '(EL4203/EL4204)/(EL4102/EL4103/EL4105/EL4106/EL4107/EL4108)'},
+    {'codigo': 'EL4204', 'nombre': 'Formulación y Evaluación de Proyectos', 'creditos': 6, 'url_programa': 'https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=115630', 'semestre': '8', 'requisitos': 'EL4115'},
     {'codigo': 'EL4113', 'nombre': 'Fundamentos de Control de Sistemas', 'creditos': 6, 'url_programa': '', 'semestre': '7', 'requisitos': '(EL3203/EL3005),(EL3204/EL4003)'},
     {'codigo': 'EL4112', 'nombre': 'Principios de Comunicaciones', 'creditos': 6, 'url_programa': 'https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=89198', 'semestre': '7', 'requisitos': '(EL3203/EL4003),EL3104'},
     {'codigo': 'EL5115', 'nombre': 'Práctica Profesional II', 'creditos': 14, 'url_programa': 'https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=124578', 'semestre': '9', 'requisitos': 'EL4204,EL4111,EL4112,EL4113'},
