@@ -5,11 +5,15 @@ from selenium.webdriver.firefox.options import Options
 from bs4 import BeautifulSoup
 from requisitos import parsear_seguro
 import time
+import requests
+import json
 
 URL_CARRERAS = {
     "DIE": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=15",
     "DCC": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=41"
 }
+
+CATALOGO_BASE_URL = "https://ucampus.uchile.cl/m/fcfm_catalogo/"
 
 def extraer_ramos_desde_url(url):
     """
@@ -30,8 +34,8 @@ def extraer_ramos_desde_url(url):
     driver = webdriver.Firefox(service=FirefoxService(), options=options)
     driver.get(url)
 
-    # Esperar un momento a que cargue el HTML (puedes ajustar el tiempo si es lento)
-    time.sleep(2)
+    # Esperar un momento a que cargue el HTML
+    time.sleep(1)
 
     # Obtener el HTML de la página ya cargada
     html = driver.page_source
@@ -75,12 +79,137 @@ def extraer_ramos_desde_url(url):
                 "nombre": nombre,
                 "creditos": creditos,
                 "url_programa": url_programa,
-                "semestre": input(f"Ingrese el semestre del ramo {nombre} (1-11): "),  # Solicitar al usuario el semestre
+                "semestre": input(f"Ingrese el semestre del ramo {nombre} (1-11): "),  # Solicitar al usuario el semestre (no puedo extraerlo directamente xF)
                 "requisitos": requisitos
             }
             ramos.append(ramo)
 
     return ramos
+
+
+def _obtener_opciones_select(soup, select_id):
+    select = soup.find("select", id=select_id)
+    if not select:
+        return []
+    opciones = []
+    for opt in select.find_all("option"):
+        value = opt.get("value")
+        label = opt.get_text(strip=True)
+        if value:
+            opciones.append({"value": value, "label": label})
+    return opciones
+
+
+def _parsear_semestre_label(label):
+    # Ejemplos: "2025 Primavera", "2024 Otoño", "2023 Verano"
+    partes = label.split()
+    if not partes:
+        return None, None
+    try:
+        year = int(partes[0])
+    except ValueError:
+        return None, None
+    estacion = "".join(partes[1:]) if len(partes) > 1 else ""
+    return year, estacion
+
+
+def _parsear_ramo_div(ramo_div, meta):
+    objeto = ramo_div.find("div", class_="objeto")
+    if not objeto:
+        return None
+
+    codigo = objeto.get("id", "").strip()
+    nombre_raw = objeto.get_text(strip=True)
+    nombre = nombre_raw
+    # Muchas veces el texto viene como "Nombre del ramo CC1234"; quitamos el código al final
+    if codigo and nombre_raw.endswith(codigo):
+        nombre = nombre_raw[:-len(codigo)].rstrip(" -:·")
+
+    acordeon = ramo_div.find("div", class_="accordion")
+    info = {"Programa": "", "Créditos": "", "Requisitos": "", "Equivalencias": ""}
+    if acordeon:
+        for dt in acordeon.find_all("dt"):
+            titulo = dt.get_text(strip=True)
+            dd = dt.find_next_sibling("dd")
+            if not dd:
+                continue
+            valor = dd.get_text(" ", strip=True)
+            if titulo == "Programa":
+                link = dd.find("a")
+                info["Programa"] = link.get("href") if link else valor
+            elif titulo == "Créditos":
+                info["Créditos"] = valor
+            elif titulo == "Requisitos":
+                info["Requisitos"] = "" if valor.lower() == "no tiene" else valor
+            elif titulo == "Equivalencias":
+                info["Equivalencias"] = valor
+
+    try:
+        creditos = int(info["Créditos"].split()[0]) if info["Créditos"] else 0
+    except ValueError:
+        creditos = 0
+
+    return {
+        "codigo": codigo,
+        "nombre": nombre,
+        "creditos": creditos,
+        "url_programa": info["Programa"],
+        "requisitos": info["Requisitos"],
+        "equivalencias": info["Equivalencias"],
+        "estacion": meta.get("estacion"),
+        "anio": meta.get("anio"),
+        "semestre_valor": meta.get("semestre_valor"),
+        "departamento": meta.get("departamento")
+    }
+
+
+def _fetch_catalogo_page(semestre_value, depto_value):
+    params = {"semestre": semestre_value, "depto": depto_value, "force": 0}
+    resp = requests.get(CATALOGO_BASE_URL, params=params, timeout=20)
+    resp.raise_for_status()
+    return BeautifulSoup(resp.text, "html.parser")
+
+
+def extraer_catalogo_ultimos_semestres(desde_anio=2023):
+    """
+    Recorre todos los departamentos y semestres desde `desde_anio` hasta el actual,
+    extrayendo los ramos visibles en el catálogo de UCampus.
+
+    Retorna: lista de dicts con
+        codigo, nombre, creditos, url_programa, requisitos, equivalencias, estacion, anio, semestre_valor, departamento
+    """
+    primera = _fetch_catalogo_page("20252", "5")  # sem/depto iniciales sólo para leer opciones
+    semestres = _obtener_opciones_select(primera, "semestre")
+    deptos = _obtener_opciones_select(primera, "depto")
+
+    # Filtrar semestres por año
+    semestres_filtrados = []
+    for s in semestres:
+        anio, estacion = _parsear_semestre_label(s["label"])
+        if anio and anio >= desde_anio:
+            semestres_filtrados.append({**s, "anio": anio, "estacion": estacion})
+
+    resultados = []
+
+    for sem in semestres_filtrados:
+        for depto in deptos:
+            soup = _fetch_catalogo_page(sem["value"], depto["value"])
+            for ramo_div in soup.find_all("div", class_="ramo"):
+                ramo = _parsear_ramo_div(ramo_div, {
+                    "estacion": sem.get("estacion"),
+                    "anio": sem.get("anio"),
+                    "semestre_valor": sem.get("value"),
+                    "departamento": depto.get("label")
+                })
+                if ramo:
+                    resultados.append(ramo)
+
+    return resultados
+
+
+def guardar_ramos_json(ramos, ruta):
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(ramos, f, ensure_ascii=False, indent=2)
 
 def obtener_dd_por_dt(ficha, titulo):
     """Busca el <dd> correspondiente a un <dt> específico dentro de una ficha"""
@@ -109,7 +238,7 @@ def extraer_electivos_desde_url(url):
     driver = webdriver.Firefox(service=FirefoxService(), options=options)
     driver.get(url)
 
-    # Esperar un momento a que cargue el HTML (puedes ajustar el tiempo si es lento)
+    # Esperar un momento a que cargue el HTML
     time.sleep(2)
 
     # Obtener el HTML de la página ya cargada
@@ -148,9 +277,11 @@ def extraer_electivos_desde_url(url):
 
     return electivos
 
-ramos = extraer_ramos_desde_url(URL_CARRERAS["DIE"])
-for ramo in ramos:
-    print(ramo)
+if __name__ == "__main__":
+    # Ejemplo: extraer todo el catalogo desde 2023 y guardarlo
+    ramos_catalogo = extraer_catalogo_ultimos_semestres(desde_anio=2023)
+    guardar_ramos_json(ramos_catalogo, "catalogo_ramos.json")
+    print(f"Guardados {len(ramos_catalogo)} ramos en catalogo_ramos.json")
 
 
 
