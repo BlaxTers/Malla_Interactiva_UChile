@@ -211,6 +211,28 @@ def guardar_ramos_json(ramos, ruta):
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(ramos, f, ensure_ascii=False, indent=2)
 
+def sintetizar_ramos_json(ramos):
+    hash = {}
+    sintetizado = []
+    for ramo in ramos:
+        if ramo.get("codigo", "") not in hash:
+            hash[ramo.get("codigo", "")] = [ramo]
+        else:
+            hash[ramo.get("codigo", "")].append(ramo)
+    for codigo in hash:
+        primero = hash[codigo][0]
+        sintetizado.append({
+            "codigo": primero.get("codigo", ""),
+            "nombre": primero.get("nombre", ""),
+            "creditos": primero.get("creditos", 0),
+            "url_programa": primero.get("url_programa", ""),
+            "requisitos": primero.get("requisitos", ""),
+            "equivalencias": primero.get("equivalencias", ""),
+            "semestres": list(set([f"{r.get('estacion', '')}" for r in hash[codigo]])),
+            "ultimo_anio": max([r.get("anio", 0) for r in hash[codigo]])
+        })
+    return sintetizado
+
 def obtener_dd_por_dt(ficha, titulo):
     """Busca el <dd> correspondiente a un <dt> específico dentro de una ficha"""
     for col in ficha.select("dl.prop div.col"):
@@ -277,11 +299,26 @@ def extraer_electivos_desde_url(url):
 
     return electivos
 
+
+'''
 if __name__ == "__main__":
     # Ejemplo: extraer todo el catalogo desde 2023 y guardarlo
     ramos_catalogo = extraer_catalogo_ultimos_semestres(desde_anio=2023)
     guardar_ramos_json(ramos_catalogo, "catalogo_ramos.json")
     print(f"Guardados {len(ramos_catalogo)} ramos en catalogo_ramos.json")
+'''
+
+if __name__ == "__main__":
+    # Cargar el catálogo
+    with open("catalogo_ramos.json", "r", encoding="utf-8") as f:
+        ramos_catalogo = json.load(f)
+    
+    # Sintetizar
+    ramos_sintetizados = sintetizar_ramos_json(ramos_catalogo)
+    
+    # Guardar
+    guardar_ramos_json(ramos_sintetizados, "catalogo_ramos_sintetizado.json")
+    print(f"Guardados {len(ramos_sintetizados)} ramos sintetizados")
 
 
 
