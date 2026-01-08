@@ -17,7 +17,7 @@ En la portada eliges una carrera. La app te muestra su malla como un grid; haces
     - botones.js: Cambia el semestre actual, actualiza el texto y recarga el generador.
     - Tu progreso: Se guarda en localStorage del navegador (ramos seleccionados y los del generador), para que al volver no pierdas lo armado.
 ## Extracción y BD (opcional):
-- extraccionRamos.py: Scraper con Firefox/Selenium + BeautifulSoup para sacar ramos desde UCampus (pide manualmente el semestre de cada ramo). El ramo queda como un diccionario con el siguiente formato:
+- extraccion_ramos.py: Scraper con Firefox/Selenium + BeautifulSoup para sacar ramos desde UCampus (pide manualmente el semestre de cada ramo). El ramo queda como un diccionario con el siguiente formato:
 ```python
 ramo = {'codigo': ..., 'nombre': ..., 'creditos': ..., 'url_programa': ..., 'semestre': ..., 'requisitos': ...}
 ```
@@ -46,5 +46,9 @@ flask run
 - Debo cambiar los alert en los botones sig. semestre y ant. semestre
 - Debo hacer que al poner el cursor encima de un ramo se muestre los ramos que pide para darlo
 - Necesito también funciones para el botón para ver la info de los ramos (al clickarlo, permite clickear en los ramos para ver su info y al clickear de nuevo se selecciona como se hace normalmente)
+
+
+- Obtener los ramos de cada carrera cruzando datos entre los ramos que hay en catalogo_ramos_sintetizado.json y los que aparecen en ramos.py
+- Recordar que los ramos que todos los ramos que son equivalentes, deben aparecer como ya tomados (aprobados) en la malla interactiva
 
 # ERRRORES A CORREGIR

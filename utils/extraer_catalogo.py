@@ -1,0 +1,181 @@
+"""
+Script para extraer y sintetizar el catálogo completo de ramos desde UCampus.
+Genera carreras/catalogo_ramos_sintetizado.json
+"""
+
+from bs4 import BeautifulSoup
+import json
+import os
+import requests
+
+CATALOGO_BASE_URL = "https://ucampus.uchile.cl/m/fcfm_catalogo/"
+
+
+def _obtener_opciones_select(soup, select_id):
+    select = soup.find("select", id=select_id)
+    if not select:
+        return []
+    opciones = []
+    for opt in select.find_all("option"):
+        value = opt.get("value")
+        label = opt.get_text(strip=True)
+        if value:
+            opciones.append({"value": value, "label": label})
+    return opciones
+
+
+def _parsear_semestre_label(label):
+    # Ejemplos: "2025 Primavera", "2024 Otoño", "2023 Verano"
+    partes = label.split()
+    if not partes:
+        return None, None
+    try:
+        year = int(partes[0])
+    except ValueError:
+        return None, None
+    estacion = "".join(partes[1:]) if len(partes) > 1 else ""
+    return year, estacion
+
+
+def _parsear_ramo_div(ramo_div, meta):
+    objeto = ramo_div.find("div", class_="objeto")
+    if not objeto:
+        return None
+
+    codigo = objeto.get("id", "").strip()
+    nombre_raw = objeto.get_text(strip=True)
+    nombre = nombre_raw
+    # Muchas veces el texto viene como "Nombre del ramo CC1234"; quitamos el código al final
+    if codigo and nombre_raw.endswith(codigo):
+        nombre = nombre_raw[:-len(codigo)].rstrip(" -:·")
+
+    acordeon = ramo_div.find("div", class_="accordion")
+    info = {"Programa": "", "Créditos": "", "Requisitos": "", "Equivalencias": ""}
+    if acordeon:
+        for dt in acordeon.find_all("dt"):
+            titulo = dt.get_text(strip=True)
+            dd = dt.find_next_sibling("dd")
+            if not dd:
+                continue
+            valor = dd.get_text(" ", strip=True)
+            if titulo == "Programa":
+                link = dd.find("a")
+                info["Programa"] = link.get("href") if link else valor
+            elif titulo == "Créditos":
+                info["Créditos"] = valor
+            elif titulo == "Requisitos":
+                info["Requisitos"] = "" if valor.lower() == "no tiene" else valor
+            elif titulo == "Equivalencias":
+                info["Equivalencias"] = valor
+
+    try:
+        creditos = int(info["Créditos"].split()[0]) if info["Créditos"] else 0
+    except ValueError:
+        creditos = 0
+
+    return {
+        "codigo": codigo,
+        "nombre": nombre,
+        "creditos": creditos,
+        "url_programa": info["Programa"],
+        "requisitos": info["Requisitos"],
+        "equivalencias": info["Equivalencias"],
+        "estacion": meta.get("estacion"),
+        "anio": meta.get("anio"),
+        "semestre_valor": meta.get("semestre_valor"),
+        "departamento": meta.get("departamento")
+    }
+
+
+def _fetch_catalogo_page(semestre_value, depto_value):
+    params = {"semestre": semestre_value, "depto": depto_value, "force": 0}
+    resp = requests.get(CATALOGO_BASE_URL, params=params, timeout=20)
+    resp.raise_for_status()
+    return BeautifulSoup(resp.text, "html.parser")
+
+
+def extraer_catalogo_ultimos_semestres(desde_anio=2023):
+    """
+    Recorre todos los departamentos y semestres desde `desde_anio` hasta el actual,
+    extrayendo los ramos visibles en el catálogo de UCampus.
+
+    Retorna: lista de dicts con
+        codigo, nombre, creditos, url_programa, requisitos, equivalencias, estacion, anio, semestre_valor, departamento
+    """
+    primera = _fetch_catalogo_page("20252", "5")  # sem/depto iniciales sólo para leer opciones
+    semestres = _obtener_opciones_select(primera, "semestre")
+    deptos = _obtener_opciones_select(primera, "depto")
+
+    # Filtrar semestres por año
+    semestres_filtrados = []
+    for s in semestres:
+        anio, estacion = _parsear_semestre_label(s["label"])
+        if anio and anio >= desde_anio:
+            semestres_filtrados.append({**s, "anio": anio, "estacion": estacion})
+
+    resultados = []
+
+    for sem in semestres_filtrados:
+        for depto in deptos:
+            soup = _fetch_catalogo_page(sem["value"], depto["value"])
+            for ramo_div in soup.find_all("div", class_="ramo"):
+                ramo = _parsear_ramo_div(ramo_div, {
+                    "estacion": sem.get("estacion"),
+                    "anio": sem.get("anio"),
+                    "semestre_valor": sem.get("value"),
+                    "departamento": depto.get("label")
+                })
+                if ramo:
+                    resultados.append(ramo)
+
+    return resultados
+
+
+def sintetizar_ramos_json(ramos):
+    """
+    Sintetiza una lista de ramos deduplicando por código y manteniendo la información más completa.
+    
+    Retorna: lista de ramos sintetizados
+    """
+    hash = {}
+    sintetizado = []
+    for ramo in ramos:
+        if ramo.get("codigo", "") not in hash:
+            hash[ramo.get("codigo", "")] = [ramo]
+        else:
+            hash[ramo.get("codigo", "")].append(ramo)
+    
+    for codigo in hash:
+        primero = hash[codigo][0]
+        sintetizado.append({
+            "codigo": primero.get("codigo", ""),
+            "nombre": primero.get("nombre", ""),
+            "creditos": primero.get("creditos", 0),
+            "url_programa": primero.get("url_programa", ""),
+            "requisitos": primero.get("requisitos", ""),
+            "equivalencias": primero.get("equivalencias", ""),
+            "estaciones": list(set([f"{r.get('estacion', '')}" for r in hash[codigo]])),
+            "ultimo_anio": max([r.get("anio", 0) for r in hash[codigo]])
+        })
+    return sintetizado
+
+
+def guardar_ramos_json(ramos, ruta):
+    """Guarda ramos en formato JSON."""
+    os.makedirs(os.path.dirname(ruta) or ".", exist_ok=True)
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(ramos, f, ensure_ascii=False, indent=2)
+
+
+if __name__ == "__main__":
+    print("Extrayendo catálogo completo...")
+    ramos_catalogo = extraer_catalogo_ultimos_semestres(desde_anio=2023)
+    print(f"Extrayendo {len(ramos_catalogo)} ramos")
+    
+    print("\nSintetizando catálogo...")
+    ramos_sintetizados = sintetizar_ramos_json(ramos_catalogo)
+    
+    # Guardar en formato de diccionario con código como clave
+    ramos_dict = {ramo["codigo"]: ramo for ramo in ramos_sintetizados}
+    guardar_ramos_json(ramos_dict, "data/catalogo.json")
+    print(f"Guardados {len(ramos_dict)} ramos sintetizados en data/catalogo.json")
