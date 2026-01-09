@@ -3,15 +3,52 @@ from database import db
 from werkzeug.utils import secure_filename
 from markupsafe import escape
 from utils.carreras import Carreras
-from utils.utils import get_ramos_de_carrera, agrupar_y_ordenar
 from utils.requisitos import cumple_requisito
+import json
 import os
+
 UPLOAD_FOLDER = 'static/uploads'
 
 app = Flask(__name__)
 
-app.secret_key = "your_secret_key" # Debo definir una clave aquí para?
+app.secret_key = "key" # Debo definir una clave aquí para?
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+
+# --- Cargar datos en memoria al iniciar ---
+catalogo = {}
+ramos_carreras = {}
+electivos_carreras = {}
+config_electivos_carreras = {}
+
+def cargar_datos():
+    """Carga catálogo, ramos, electivos y config desde JSON."""
+    global catalogo, ramos_carreras, electivos_carreras, config_electivos_carreras
+    
+    with open("data/catalogo.json", "r", encoding="utf-8") as f:
+        catalogo = json.load(f)
+    
+    for carrera in Carreras:
+        codigo = carrera["codigo"].lower()
+        
+        # Ramos obligatorios
+        ruta_ramos = f"data/carreras/{codigo}/ramos.json"
+        if os.path.exists(ruta_ramos):
+            with open(ruta_ramos, "r", encoding="utf-8") as f:
+                ramos_carreras[codigo] = json.load(f)
+        
+        # Bloques de electivos (para el modal)
+        ruta_electivos = f"data/carreras/{codigo}/electivos.json"
+        if os.path.exists(ruta_electivos):
+            with open(ruta_electivos, "r", encoding="utf-8") as f:
+                electivos_carreras[codigo] = json.load(f)
+        
+        # Configuración de plantillas (para mostrar en malla)
+        ruta_config = f"data/carreras/{codigo}/config_electivos.json"
+        if os.path.exists(ruta_config):
+            with open(ruta_config, "r", encoding="utf-8") as f:
+                config_electivos_carreras[codigo] = json.load(f)
+
+cargar_datos()
 
 # --- Routes ---
 @app.route("/")
@@ -21,23 +58,90 @@ def portada():
 
 @app.route("/malla")
 def malla():
-    malla = request.args.get("carrera", type=str)
-    if not malla:
-        return render_template("index.html", error = "Debe ser una carrera válida"), 400
-    carrera_encontrada = next((c for c in Carreras if c["codigo"] == malla), None) # Next devuelve el primer elemento del iterador que hace el for, si no encuentra nada devuelve None
+    malla_codigo = request.args.get("carrera", type=str)
+    if not malla_codigo:
+        return render_template("index.html", error="Debe ser una carrera válida"), 400
+    
+    carrera_encontrada = next((c for c in Carreras if c["codigo"] == malla_codigo), None)
     if not carrera_encontrada:
         return render_template("index.html", error="Carrera no encontrada"), 404
+    
     try:
-        ramos = get_ramos_de_carrera(malla, 0) # Aquí se obtiene la lista de ramos de la carrera seleccionada (0 si extrae de los archivos locales, 1 si extrae de la base de datos)
-        if not ramos:
+        codigo = malla_codigo.lower()
+        
+        # Obtener ramos obligatorios
+        ramos_dict = ramos_carreras.get(codigo, {})
+        if not ramos_dict:
             return render_template("index.html", error="No se encontraron ramos para la carrera seleccionada."), 404
-        ramos = agrupar_y_ordenar(ramos, "semestre") # Agrupa y ordena los ramos por semestre
-        return render_template("malla.html", ramos=ramos, carrera=carrera_encontrada["nombre"])
+        
+        ramos_lista = list(ramos_dict.values())
+        
+        # Obtener plantillas de electivos (con semestre recomendado)
+        config_electivos = config_electivos_carreras.get(codigo, {})
+        plantillas = []
+        for plantilla_id, info in config_electivos.items():
+            if not plantilla_id.startswith("_"):  # Ignorar validaciones especiales
+                plantillas.append({
+                    "codigo": plantilla_id,  # Para que lo reconozca como ramo
+                    "nombre": info["nombre"],
+                    "creditos": info["creditos"],
+                    "semestre": str(info["semestre"]),
+                    "bloque_id": info["bloque_id"],
+                    "es_electivo": True  # Flag para distinguir en template
+                })
+        
+        # Combinar ramos obligatorios + plantillas de electivos
+        todos_ramos = ramos_lista + plantillas
+        
+        from utils.utils import agrupar_y_ordenar
+        ramos_agrupados = agrupar_y_ordenar(todos_ramos, "semestre")
+        
+        return render_template("malla.html", ramos=ramos_agrupados, carrera=carrera_encontrada["nombre"])
+    
     except Exception as e:
-        # Esto es un error real de servidor
         return render_template("error.html", error=f"Error interno del servidor: {e}"), 500
 
 # --- API Routes ---
+@app.route("/api/electivos/<carrera>/<bloque_id>/ramos-validos")
+def get_ramos_validos(carrera, bloque_id):
+    """
+    Obtiene los ramos válidos de un bloque de electivos con info completa del catálogo.
+    Usada cuando el usuario clickea una plantilla de electivo para ver qué ramos puede elegir.
+    """
+    try:
+        codigo = carrera.lower()
+        electivos = electivos_carreras.get(codigo, {})
+        
+        if bloque_id not in electivos:
+            return jsonify({"error": "Bloque no encontrado"}), 404
+        
+        bloque = electivos[bloque_id]
+        
+        # Obtener info completa de cada ramo válido
+        ramos = []
+        for ramo_info in bloque.get("ramos_validos", []):
+            cod = ramo_info["codigo"]
+            if cod in catalogo:
+                # Combinar info del catálogo (requisitos, etc.) con info del bloque
+                ramo_completo = {**ramo_info, **catalogo[cod]}
+                ramos.append(ramo_completo)
+            else:
+                # Si no está en catálogo, usar solo info del bloque
+                ramos.append(ramo_info)
+        
+        return jsonify({
+            "bloque": {
+                "id": bloque_id,
+                "nombre": bloque["nombre"],
+                "creditos": bloque["creditos"]
+            },
+            "ramos": ramos
+        })
+    
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
 @app.route("/api/verificar-requisitos", methods=["POST"])
 def verificar_requisitos():
     """

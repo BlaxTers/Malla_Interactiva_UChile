@@ -26,10 +26,14 @@
                          data-nombre="{{ ramo.nombre }}"
                          data-codigo="{{ ramo.codigo }}"
                          data-creditos="{{ ramo.creditos }}"
-                         data-requisitos="{{ ramo.requisitos if ramo.requisitos else '' }}">
+                         data-requisitos="{{ ramo.requisitos if ramo.requisitos else '' }}"
+                         {% if ramo.es_electivo %}data-es-electivo="true" data-bloque-id="{{ ramo.bloque_id }}"{% endif %}>
                         <div class="codigo">{{ ramo.codigo }}</div>
                         <div class="nombre">{{ ramo.nombre }}</div>
                         <div class="creditos">{{ ramo.creditos }} créditos</div>
+                        {% if ramo.es_electivo %}
+                        <button class="btn-agregar-electivo" title="Elegir electivo">+</button>
+                        {% endif %}
                     </div>
                 {% endfor %}
             {% endfor %}

@@ -1,0 +1,90 @@
+"""
+Script para generar configuración de electivos del die que mapea plantillas a bloques reales.
+Lee los bloques extraídos y crea el archivo de configuración.
+"""
+
+import json
+import os
+
+def generar_config_die():
+    """Genera configuración para DIE basándose en electivos extraídos."""
+    
+    # Leer bloques reales extraídos
+    with open("data/carreras/die/electivos.json", "r", encoding="utf-8") as f:
+        bloques = json.load(f)
+    
+    # Semestres recomendados por plantilla (de ElectivosDIE en ramos.py)
+    semestres = {
+        "FX0001": 2, "FX0002": 4,
+        "FX0003": 6, "FX0004": 6,
+        "EX0001": 7, "EX0002": 8,
+        "NX0001": 8, "LX0001": 8,
+        "EE0001": 9, "EE0002": 9, "EE0003": 9,
+        "EE0004": 10, "EE0005": 10, "EE0006": 10
+    }
+    
+    # Créditos por plantilla: FX tienen 3 créditos, el resto 6
+    creditos_plantilla = {
+        "FX0001": 3, "FX0002": 3, "FX0003": 3, "FX0004": 3,
+        "EX0001": 6, "EX0002": 6,
+        "NX0001": 6, "LX0001": 6,
+        "EE0001": 6, "EE0002": 6, "EE0003": 6,
+        "EE0004": 6, "EE0005": 6, "EE0006": 6
+    }
+    
+    # Mapeo manual: nombre del bloque → plantillas que usan ese bloque
+    mapeo_plantillas = {
+        "Formación Integral (FG/EH/EI/DR/FT)": ["FX0001", "FX0002"],
+        "Formación Integral Licenciatura (FG/EH)": ["FX0003", "FX0004"],
+        "Licenciatura Electivos Eléctrica V5": ["EX0001", "EX0002"],
+        "Núcleo Línea de Especialización Eléctrica V5": ["NX0001"],
+        "Laboratorio de Línea de Especialización Eléctrica V5": ["LX0001"],
+        "Ingeniería Electivos Eléctrica, V5": ["EE0001", "EE0002", "EE0003", "EE0004", "EE0005", "EE0006"]
+    }
+    
+    config = {}
+    bloque_especialidad_id = None
+    bloque_otras_id = None
+    
+    # Buscar bloques y mapear plantillas
+    for bloque_id, bloque in bloques.items():
+        nombre = bloque["nombre"]
+        
+        # Guardar IDs para validaciones especiales
+        if "Ingeniería Electivos Eléctrica" in nombre:
+            bloque_especialidad_id = bloque_id
+        elif "Electivos Otros Departamentos" in nombre:
+            bloque_otras_id = bloque_id
+        
+        # Mapear plantillas que correspondan a este bloque
+        if nombre in mapeo_plantillas:
+            for plantilla_id in mapeo_plantillas[nombre]:
+                config[plantilla_id] = {
+                    "bloque_id": bloque_id,
+                    "nombre": nombre,
+                    "semestre": semestres.get(plantilla_id),
+                    "creditos": creditos_plantilla.get(plantilla_id, 6)
+                }
+    
+    # Configuración opcional para métricas de sub-bloque Otras Especialidades (sin mínimos obligatorios)
+    if bloque_especialidad_id and bloque_otras_id:
+        config["_validaciones_especiales"] = {
+            "electivos_especialidad": {
+                "bloque_principal": bloque_especialidad_id,
+                "bloque_otras": bloque_otras_id,
+                "creditos_totales": 36,
+                "plantillas": ["EE0001", "EE0002", "EE0003", "EE0004", "EE0005", "EE0006"],
+                "nota": "Se reportarán métricas de créditos de Otras Especialidades; no se aplica mínimo obligatorio"
+            }
+        }
+    
+    # Guardar
+    os.makedirs("data/carreras/die", exist_ok=True)
+    with open("data/carreras/die/config_electivos.json", "w", encoding="utf-8") as f:
+        json.dump(config, f, ensure_ascii=False, indent=2)
+    
+    return config
+
+
+if __name__ == "__main__":
+    generar_config_die()
