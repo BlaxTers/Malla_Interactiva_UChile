@@ -13,6 +13,10 @@ export function initElectivos() {
     btn.addEventListener('click', (ev) => {
       ev.stopPropagation();
       const bloqueEl = btn.closest('.ramo-bloque');
+      // Guardar el código original de la plantilla para poder restaurar
+      if (bloqueEl && bloqueEl.dataset.esElectivo === 'true' && !bloqueEl.dataset.codigoPlantilla) {
+        bloqueEl.dataset.codigoPlantilla = bloqueEl.dataset.codigo || '';
+      }
       const bloqueId = bloqueEl.dataset.bloqueId;
       const plantillaNombre = bloqueEl.dataset.plantillaNombre;
       const plantillaCreditos = bloqueEl.dataset.plantillaCreditos;
@@ -127,7 +131,8 @@ function seleccionarRamo(bloqueEl, ramo) {
 function restaurarPlantilla(bloqueEl, plantillaNombre, plantillaCreditos) {
   // Restaurar data-attributes
   bloqueEl.dataset.ramoSeleccionado = '';
-  bloqueEl.dataset.codigo = '';
+  // Volver al código de plantilla para habilitar disponibilidad
+  bloqueEl.dataset.codigo = bloqueEl.dataset.codigoPlantilla || '';
   bloqueEl.dataset.nombre = plantillaNombre;
   bloqueEl.dataset.creditos = plantillaCreditos;
   bloqueEl.dataset.requisitos = '';
@@ -135,6 +140,7 @@ function restaurarPlantilla(bloqueEl, plantillaNombre, plantillaCreditos) {
   bloqueEl.dataset.urlPrograma = '';
 
   // Actualizar vista
+  // No mostrar el código de plantilla
   bloqueEl.querySelector('.codigo').textContent = '';
   bloqueEl.querySelector('.nombre').textContent = plantillaNombre;
   bloqueEl.querySelector('.creditos').textContent = plantillaCreditos + ' créditos';

@@ -121,17 +121,21 @@ export const actualizarEstadosRamos = async () => {
     
     // Marcar ramos disponibles y bloqueados
     disponibles.forEach(codigo => {
-        const ramo = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
-        if (ramo && !ramo.classList.contains("seleccionado") && !ramo.classList.contains("tomado")) {
-            ramo.classList.add("disponible");
-        }
+        const ramos = document.querySelectorAll(`.ramo-bloque[data-codigo="${codigo}"]`);
+        ramos.forEach(ramo => {
+            if (!ramo.classList.contains("seleccionado") && !ramo.classList.contains("tomado")) {
+                ramo.classList.add("disponible");
+            }
+        });
     });
     
     bloqueados.forEach(codigo => {
-        const ramo = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
-        if (ramo && !ramo.classList.contains("seleccionado") && !ramo.classList.contains("tomado")) {
-            ramo.classList.add("bloqueado");
-        }
+        const ramos = document.querySelectorAll(`.ramo-bloque[data-codigo="${codigo}"]`);
+        ramos.forEach(ramo => {
+            if (!ramo.classList.contains("seleccionado") && !ramo.classList.contains("tomado")) {
+                ramo.classList.add("bloqueado");
+            }
+        });
     });
 };
 

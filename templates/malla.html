@@ -36,7 +36,11 @@
                          data-plantilla-creditos="{{ ramo.creditos }}"
                          data-ramo-seleccionado=""
                          {% endif %}>
+                        {% if ramo.es_electivo %}
+                        <div class="codigo"></div>
+                        {% else %}
                         <div class="codigo">{{ ramo.codigo }}</div>
+                        {% endif %}
                         <div class="nombre">{{ ramo.nombre }}</div>
                         <div class="creditos">{{ ramo.creditos }} créditos</div>
                         {% if ramo.es_electivo %}

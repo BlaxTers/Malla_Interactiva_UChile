@@ -81,7 +81,7 @@ def malla():
         for plantilla_id, info in config_electivos.items():
             if not plantilla_id.startswith("_"):  # Ignorar validaciones especiales
                 plantillas.append({
-                    "codigo": "",
+                    "codigo": plantilla_id,  # Usar el código de plantilla como identificador único
                     "nombre": info["nombre"] if not info.get("nombre_alt") else info["nombre_alt"],
                     "creditos": info["creditos"],
                     "semestre": str(info["semestre"]),
