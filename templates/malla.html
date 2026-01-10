@@ -27,12 +27,20 @@
                          data-codigo="{{ ramo.codigo }}"
                          data-creditos="{{ ramo.creditos }}"
                          data-requisitos="{{ ramo.requisitos if ramo.requisitos else '' }}"
-                         {% if ramo.es_electivo %}data-es-electivo="true" data-bloque-id="{{ ramo.bloque_id }}"{% endif %}>
+                         data-equivalencias="{{ ramo.equivalencias if ramo.equivalencias else '' }}"
+                         data-url-programa="{{ ramo.url_programa if ramo.url_programa else '' }}"
+                         {% if ramo.es_electivo %}
+                         data-es-electivo="true"
+                         data-bloque-id="{{ ramo.bloque_id }}"
+                         data-plantilla-nombre="{{ ramo.nombre }}"
+                         data-plantilla-creditos="{{ ramo.creditos }}"
+                         data-ramo-seleccionado=""
+                         {% endif %}>
                         <div class="codigo">{{ ramo.codigo }}</div>
                         <div class="nombre">{{ ramo.nombre }}</div>
                         <div class="creditos">{{ ramo.creditos }} créditos</div>
                         {% if ramo.es_electivo %}
-                        <button class="btn-agregar-electivo" title="Elegir electivo">+</button>
+                        <button class="btn-config-electivo" title="Configurar electivo" aria-label="Configurar electivo">⚙</button>
                         {% endif %}
                     </div>
                 {% endfor %}

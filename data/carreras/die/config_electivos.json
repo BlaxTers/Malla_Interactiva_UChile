@@ -2,84 +2,98 @@
   "EE0001": {
     "bloque_id": "51fbaa9a3b82ad5637c5c9b99aab887a",
     "nombre": "Ingeniería Electivos Eléctrica, V5",
+    "nombre_alt": "Electivo de Especialización",
     "semestre": 9,
     "creditos": 6
   },
   "EE0002": {
     "bloque_id": "51fbaa9a3b82ad5637c5c9b99aab887a",
     "nombre": "Ingeniería Electivos Eléctrica, V5",
+    "nombre_alt": "Electivo de Especialización",
     "semestre": 9,
     "creditos": 6
   },
   "EE0003": {
     "bloque_id": "51fbaa9a3b82ad5637c5c9b99aab887a",
     "nombre": "Ingeniería Electivos Eléctrica, V5",
+    "nombre_alt": "Electivo de Especialización",
     "semestre": 9,
     "creditos": 6
   },
   "EE0004": {
     "bloque_id": "51fbaa9a3b82ad5637c5c9b99aab887a",
     "nombre": "Ingeniería Electivos Eléctrica, V5",
+    "nombre_alt": "Electivo de Especialización",
     "semestre": 10,
     "creditos": 6
   },
   "EE0005": {
     "bloque_id": "51fbaa9a3b82ad5637c5c9b99aab887a",
     "nombre": "Ingeniería Electivos Eléctrica, V5",
+    "nombre_alt": "Electivo de Especialización",
     "semestre": 10,
     "creditos": 6
   },
   "EE0006": {
     "bloque_id": "51fbaa9a3b82ad5637c5c9b99aab887a",
     "nombre": "Ingeniería Electivos Eléctrica, V5",
+    "nombre_alt": "Electivo de Especialización",
     "semestre": 10,
     "creditos": 6
   },
   "EX0001": {
     "bloque_id": "a9521f84538970c977ff8bc5e09fdd26",
     "nombre": "Licenciatura Electivos Eléctrica V5",
+    "nombre_alt": "Electivo de Licenciatura",
     "semestre": 7,
     "creditos": 6
   },
   "EX0002": {
     "bloque_id": "a9521f84538970c977ff8bc5e09fdd26",
     "nombre": "Licenciatura Electivos Eléctrica V5",
+    "nombre_alt": "Electivo de Licenciatura",
     "semestre": 8,
     "creditos": 6
   },
   "FX0003": {
     "bloque_id": "e6d168d5af03dfd21402c7b04eab2ebf",
     "nombre": "Formación Integral Licenciatura (FG/EH)",
+    "nombre_alt": "Formación Integral Licenciatura",
     "semestre": 6,
     "creditos": 3
   },
   "FX0004": {
     "bloque_id": "e6d168d5af03dfd21402c7b04eab2ebf",
     "nombre": "Formación Integral Licenciatura (FG/EH)",
+    "nombre_alt": "Formación Integral Licenciatura",
     "semestre": 6,
     "creditos": 3
   },
   "NX0001": {
     "bloque_id": "9a655ef52da89c8d7ff7579286f95174",
     "nombre": "Núcleo Línea de Especialización Eléctrica V5",
+    "nombre_alt": "Núcleo de Especialización",
     "semestre": 8,
     "creditos": 6
   },
   "LX0001": {
     "bloque_id": "7c10f3c4f8adb100e5df9265349af30b",
     "nombre": "Laboratorio de Línea de Especialización Eléctrica V5",
+    "nombre_alt": "Laboratorio de Especialización",
     "semestre": 8,
     "creditos": 6
   },
   "FX0001": {
     "bloque_id": "49accd70cb61bdce739951bcd1bea145",
     "nombre": "Formación Integral (FG/EH/EI/DR/FT)",
+    "nombre_alt": "Formación Integral",
     "semestre": 2,
     "creditos": 3
   },
   "FX0002": {
     "bloque_id": "49accd70cb61bdce739951bcd1bea145",
     "nombre": "Formación Integral (FG/EH/EI/DR/FT)",
+    "nombre_alt": "Formación Integral",
     "semestre": 4,
     "creditos": 3
   },

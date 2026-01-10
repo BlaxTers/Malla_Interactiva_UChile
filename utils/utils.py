@@ -1,6 +1,6 @@
 # Obtiene los ramos de una carrera específica, ya sea desde la lista de carreras o desde la base de datos (lanza excepciones si no se encuentra la carrera).
 from database.db import get_ramos_de_carrera_de_db
-from utils.carreras import Carreras, RamosYElectivos
+from utils.carreras import Carreras
 from collections import defaultdict
 
 # Agrupa y ordena los ramos por una clave específica (se ocupará 'semestre' como clave) y luego por un código específico dentro de cada grupo.

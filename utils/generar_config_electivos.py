@@ -32,6 +32,24 @@ def generar_config_die():
         "EE0004": 6, "EE0005": 6, "EE0006": 6
     }
     
+    # Nombres alternativos cortos para mostrar en la malla
+    nombres_alternativos = {
+        "FX0001": "Formación Integral",
+        "FX0002": "Formación Integral",
+        "FX0003": "Formación Integral Licenciatura",
+        "FX0004": "Formación Integral Licenciatura",
+        "EX0001": "Electivo de Licenciatura",
+        "EX0002": "Electivo de Licenciatura",
+        "NX0001": "Núcleo de Especialización",
+        "LX0001": "Laboratorio de Especialización",
+        "EE0001": "Electivo de Especialización",
+        "EE0002": "Electivo de Especialización",
+        "EE0003": "Electivo de Especialización",
+        "EE0004": "Electivo de Especialización",
+        "EE0005": "Electivo de Especialización",
+        "EE0006": "Electivo de Especialización"
+    }
+    
     # Mapeo manual: nombre del bloque → plantillas que usan ese bloque
     mapeo_plantillas = {
         "Formación Integral (FG/EH/EI/DR/FT)": ["FX0001", "FX0002"],
@@ -62,6 +80,7 @@ def generar_config_die():
                 config[plantilla_id] = {
                     "bloque_id": bloque_id,
                     "nombre": nombre,
+                    "nombre_alt": nombres_alternativos.get(plantilla_id),
                     "semestre": semestres.get(plantilla_id),
                     "creditos": creditos_plantilla.get(plantilla_id, 6)
                 }
@@ -74,7 +93,7 @@ def generar_config_die():
                 "bloque_otras": bloque_otras_id,
                 "creditos_totales": 36,
                 "plantillas": ["EE0001", "EE0002", "EE0003", "EE0004", "EE0005", "EE0006"],
-                "nota": "Se reportarán métricas de créditos de Otras Especialidades; no se aplica mínimo obligatorio"
+                "nota": "Se reportarán métricas de créditos de Otras Especialidades; no se aplica mínimo obligatorio" # De esto no estoy seguro aún
             }
         }
     

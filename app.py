@@ -1,6 +1,5 @@
 from flask import Flask, request, render_template, redirect, url_for, session, jsonify
 from database import db
-from werkzeug.utils import secure_filename
 from markupsafe import escape
 from utils.carreras import Carreras
 from utils.requisitos import cumple_requisito
@@ -82,11 +81,14 @@ def malla():
         for plantilla_id, info in config_electivos.items():
             if not plantilla_id.startswith("_"):  # Ignorar validaciones especiales
                 plantillas.append({
-                    "codigo": plantilla_id,  # Para que lo reconozca como ramo
-                    "nombre": info["nombre"],
+                    "codigo": "",
+                    "nombre": info["nombre"] if not info.get("nombre_alt") else info["nombre_alt"],
                     "creditos": info["creditos"],
                     "semestre": str(info["semestre"]),
                     "bloque_id": info["bloque_id"],
+                    "requisitos": None,
+                    "equivalencias": None,
+                    "url_programa": None,
                     "es_electivo": True  # Flag para distinguir en template
                 })
         
@@ -99,7 +101,7 @@ def malla():
         return render_template("malla.html", ramos=ramos_agrupados, carrera=carrera_encontrada["nombre"])
     
     except Exception as e:
-        return render_template("error.html", error=f"Error interno del servidor: {e}"), 500
+        return render_template("index.html", error=f"Error interno del servidor: {e}"), 500
 
 # --- API Routes ---
 @app.route("/api/electivos/<carrera>/<bloque_id>/ramos-validos")
@@ -139,7 +141,7 @@ def get_ramos_validos(carrera, bloque_id):
         })
     
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return jsonify({"error": str(e)}), 500 # Mirar este error y si es correcto mandar solo el mensaje
 
 
 @app.route("/api/verificar-requisitos", methods=["POST"])
