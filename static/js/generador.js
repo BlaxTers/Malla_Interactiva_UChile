@@ -42,7 +42,7 @@ export const cargarUnRamoEnGenerador = (nombre, codigo, semestre) => {
         estadoGlobal.ramosSeleccionados = estadoGlobal.ramosSeleccionados.filter(r => r.codigo !== codigo);
         estadoGlobal.ramosEnGenerador = estadoGlobal.ramosEnGenerador.filter(r => r.codigo !== codigo);
         guardarRamosSeleccionados();
-        guardarRamosEnGenerador();
+        guardarRamosEnGenerador(); // Revisar esta dependencia circular media extraña, seguramente con await se soluciona pero quiero evitarlo
         actualizarEstadosRamos();
         ramoContenido.remove();
     });

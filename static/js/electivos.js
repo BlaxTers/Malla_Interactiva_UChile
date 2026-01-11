@@ -1,3 +1,5 @@
+import { estadoGlobal, guardarRamosElectivos } from './estado.js';
+
 export function initElectivos() {
   // Leer código de carrera directo de la URL
   const params = new URLSearchParams(window.location.search);
@@ -13,20 +15,20 @@ export function initElectivos() {
     btn.addEventListener('click', (ev) => {
       ev.stopPropagation();
       const bloqueEl = btn.closest('.ramo-bloque');
-      // Guardar el código original de la plantilla para poder restaurar
-      if (bloqueEl && bloqueEl.dataset.esElectivo === 'true' && !bloqueEl.dataset.codigoPlantilla) {
-        bloqueEl.dataset.codigoPlantilla = bloqueEl.dataset.codigo || '';
-      }
       const bloqueId = bloqueEl.dataset.bloqueId;
       const plantillaNombre = bloqueEl.dataset.plantillaNombre;
       const plantillaCreditos = bloqueEl.dataset.plantillaCreditos;
+      const plantillaCodigo = bloqueEl.dataset.plantillaCodigo;
 
-      abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, parseInt(plantillaCreditos));
+      abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, parseInt(plantillaCreditos), plantillaCodigo);
     });
   });
+
+  // Restaurar electivos guardados al cargar la página
+  restaurarElectivosGuardados();
 }
 
-function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, plantillaCreditos) {
+function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, plantillaCreditos, plantillaCodigo) {
   // Crear modal
   const modal = crearModal(plantillaNombre, plantillaCreditos);
   document.body.appendChild(modal);
@@ -43,7 +45,9 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
       sinSeleccion.className = 'electivo-item sin-seleccion';
       sinSeleccion.innerHTML = '<strong>Sin selección</strong><p>Restaurar a plantilla</p>';
       sinSeleccion.addEventListener('click', () => {
-        restaurarPlantilla(bloqueEl, plantillaNombre, plantillaCreditos);
+        restaurarPlantilla(bloqueEl);
+        actualizarElectivos(plantillaCodigo, null);
+        guardarRamosElectivos();
         cerrarModal(modal);
       });
       listaCont.appendChild(sinSeleccion);
@@ -59,6 +63,8 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
         `;
         item.addEventListener('click', () => {
           seleccionarRamo(bloqueEl, ramo);
+          actualizarElectivos(plantillaCodigo, ramo);
+          guardarRamosElectivos();
           cerrarModal(modal);
         });
         listaCont.appendChild(item);
@@ -107,7 +113,7 @@ function crearModal(plantillaNombre, plantillaCreditos) {
     </div>
   `;
   
-  modal.querySelector('.modal-cerrar').addEventListener('click', () => cerrarModal(modal));
+  modal.querySelector('.modal-cerrar').addEventListener('click', () => cerrarModal());
   
   return modal;
 }
@@ -128,13 +134,13 @@ function seleccionarRamo(bloqueEl, ramo) {
   bloqueEl.querySelector('.creditos').textContent = ramo.creditos + ' créditos';
 }
 
-function restaurarPlantilla(bloqueEl, plantillaNombre, plantillaCreditos) {
+function restaurarPlantilla(bloqueEl) {
   // Restaurar data-attributes
   bloqueEl.dataset.ramoSeleccionado = '';
   // Volver al código de plantilla para habilitar disponibilidad
-  bloqueEl.dataset.codigo = bloqueEl.dataset.codigoPlantilla || '';
-  bloqueEl.dataset.nombre = plantillaNombre;
-  bloqueEl.dataset.creditos = plantillaCreditos;
+  bloqueEl.dataset.codigo = bloqueEl.dataset.plantillaCodigo;
+  bloqueEl.dataset.nombre = bloqueEl.dataset.plantillaNombre;
+  bloqueEl.dataset.creditos = bloqueEl.dataset.plantillaCreditos;
   bloqueEl.dataset.requisitos = '';
   bloqueEl.dataset.equivalencias = '';
   bloqueEl.dataset.urlPrograma = '';
@@ -142,11 +148,69 @@ function restaurarPlantilla(bloqueEl, plantillaNombre, plantillaCreditos) {
   // Actualizar vista
   // No mostrar el código de plantilla
   bloqueEl.querySelector('.codigo').textContent = '';
-  bloqueEl.querySelector('.nombre').textContent = plantillaNombre;
-  bloqueEl.querySelector('.creditos').textContent = plantillaCreditos + ' créditos';
+  bloqueEl.querySelector('.nombre').textContent = bloqueEl.dataset.plantillaNombre;
+  bloqueEl.querySelector('.creditos').textContent = bloqueEl.dataset.plantillaCreditos + ' créditos';
 }
 
-function cerrarModal(modal) {
+function actualizarElectivos(plantillaCodigo, ramo) {
+  const ramosElectivos = estadoGlobal.ramosElectivos;
+  const indice = ramosElectivos.findIndex(r => r.plantilla_codigo === plantillaCodigo);
+
+  if (ramo === null) {
+    // Eliminar selección (restaurar a plantilla)
+    if (indice >= 0) {
+      ramosElectivos.splice(indice, 1);
+    }
+  } else {
+    const datoElectivo = {
+      plantilla_codigo: plantillaCodigo,
+      codigo: ramo.codigo,
+      nombre: ramo.nombre,
+      creditos: ramo.creditos,
+      requisitos: ramo.requisitos || '',
+      equivalencias: ramo.equivalencias || '',
+      url_programa: ramo.url_programa || ''
+    };
+
+    if (indice >= 0) {
+      // Actualizar selección existente
+      ramosElectivos[indice] = datoElectivo;
+    } else {
+      // Agregar nueva selección
+      ramosElectivos.push(datoElectivo);
+    }
+  }
+}
+
+function cerrarModal() {
   const overlay = document.querySelector('.modal-overlay');
   if (overlay) overlay.remove();
+}
+
+function restaurarElectivosGuardados() {
+  // Restaurar electivos desde localStorage al cargar la página
+  const ramosElectivos = estadoGlobal.ramosElectivos || [];
+  
+  ramosElectivos.forEach(electivo => {
+    // Si no hay código, no hay nada que restaurar
+    if (!electivo.codigo) return;
+
+    // Buscar el bloque por código de plantilla
+    const bloqueEl = document.querySelector(`.ramo-bloque[data-plantilla-codigo="${electivo.plantilla_codigo}"]`);
+    if (!bloqueEl) return;
+
+    // Actualizar data-attributes del bloque
+    bloqueEl.dataset.ramoSeleccionado = electivo.codigo;
+    bloqueEl.dataset.codigo = electivo.codigo;
+    bloqueEl.dataset.nombre = electivo.nombre;
+    bloqueEl.dataset.creditos = electivo.creditos;
+    bloqueEl.dataset.requisitos = electivo.requisitos || '';
+    bloqueEl.dataset.equivalencias = electivo.equivalencias || '';
+    bloqueEl.dataset.urlPrograma = electivo.url_programa || '';
+    
+    // Actualizar vista
+    bloqueEl.querySelector('.codigo').textContent = electivo.codigo;
+    bloqueEl.querySelector('.nombre').textContent = electivo.nombre;
+    bloqueEl.querySelector('.creditos').textContent = electivo.creditos + ' créditos';
+  });
 }
