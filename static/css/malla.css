@@ -113,6 +113,24 @@ body, h1, h2, h3 {
     border-color: #ff9800;
     border-width: 2px;
 }
+
+/* Bloques extras para ramos de electivos con múltiples selecciones */
+.ramo-bloque-extra {
+    opacity: 0.85;
+    border-style: dashed;
+    border-color: #9c27b0;
+    background-color: #f3e5f5;
+}
+
+.ramo-bloque-extra .btn-config-electivo {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.ramo-bloque-extra:hover .btn-config-electivo,
+.ramo-bloque-extra .btn-config-electivo:focus {
+    opacity: 1;
+}
 /* Botón de configuración de electivo (engranaje) */
 .btn-config-electivo {
     position: absolute;
@@ -265,4 +283,10 @@ body, h1, h2, h3 {
     color: #999;
     margin-left: 10px;
     font-weight: normal;
+}
+
+/* Ramos seleccionados en el modal */
+.electivo-item.seleccionado {
+    background: #e8f5e9;
+    border-left: 4px solid #4caf50;
 }

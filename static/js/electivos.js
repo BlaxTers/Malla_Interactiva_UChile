@@ -1,4 +1,5 @@
 import { estadoGlobal, guardarRamosElectivos } from './estado.js';
+import { actualizarEstadosRamos } from './seleccion.js';
 
 export function initElectivos() {
   // Leer código de carrera directo de la URL
@@ -46,7 +47,8 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
       sinSeleccion.innerHTML = '<strong>Sin selección</strong><p>Restaurar a plantilla</p>';
       sinSeleccion.addEventListener('click', () => {
         restaurarPlantilla(bloqueEl);
-        actualizarElectivos(plantillaCodigo, null);
+        limpiarBloqueExtras(plantillaCodigo);
+        actualizarElectivos(plantillaCodigo, plantillaCreditos, null);
         guardarRamosElectivos();
         cerrarModal(modal);
       });
@@ -56,17 +58,37 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
       ramos.forEach(ramo => {
         const item = document.createElement('div');
         item.className = 'electivo-item';
+        
+        // Verificar si el ramo ya está seleccionado
+        const ramoSeleccionados = estadoGlobal.ramosElectivos[plantillaCodigo] || [];
+        const yaSeleccionado = ramoSeleccionados.some(r => r.codigo === ramo.codigo);
+        
+        if (yaSeleccionado) {
+          item.classList.add('seleccionado');
+        }
+        
         item.innerHTML = `
           <strong>${ramo.codigo}</strong>
           <p>${ramo.nombre}</p>
           <span class="creditos">${ramo.creditos} cr</span>
         `;
+        
         item.addEventListener('click', () => {
-          seleccionarRamo(bloqueEl, ramo);
-          actualizarElectivos(plantillaCodigo, ramo);
+          const resultado = seleccionarDeseleccionarRamo(bloqueEl, plantillaCodigo, plantillaCreditos, ramo);
           guardarRamosElectivos();
-          cerrarModal(modal);
+          
+          // Solo permitir acción si no hay error
+          if (resultado.error) return;
+
+          // Actualizar aspecto visual del item (toggle inmediato)
+          item.classList.toggle('seleccionado');
+          
+          // Cerrar modal si está completado
+          if (resultado.completado) {
+            cerrarModal(modal);
+          }
         });
+        
         listaCont.appendChild(item);
       });
 
@@ -152,65 +174,194 @@ function restaurarPlantilla(bloqueEl) {
   bloqueEl.querySelector('.creditos').textContent = bloqueEl.dataset.plantillaCreditos + ' créditos';
 }
 
-function actualizarElectivos(plantillaCodigo, ramo) {
+function actualizarElectivos(plantillaCodigo, plantillaCreditos, ramo) {
   const ramosElectivos = estadoGlobal.ramosElectivos;
-  const indice = ramosElectivos.findIndex(r => r.plantilla_codigo === plantillaCodigo);
-
+  
   if (ramo === null) {
-    // Eliminar selección (restaurar a plantilla)
-    if (indice >= 0) {
-      ramosElectivos.splice(indice, 1);
-    }
-  } else {
-    const datoElectivo = {
-      plantilla_codigo: plantillaCodigo,
-      codigo: ramo.codigo,
-      nombre: ramo.nombre,
-      creditos: ramo.creditos,
-      requisitos: ramo.requisitos || '',
-      equivalencias: ramo.equivalencias || '',
-      url_programa: ramo.url_programa || ''
-    };
-
-    if (indice >= 0) {
-      // Actualizar selección existente
-      ramosElectivos[indice] = datoElectivo;
-    } else {
-      // Agregar nueva selección
-      ramosElectivos.push(datoElectivo);
-    }
+    delete ramosElectivos[plantillaCodigo];
+    return { completado: false, creditosFaltantes: plantillaCreditos };
   }
+
+  if (!ramosElectivos[plantillaCodigo]) {
+    ramosElectivos[plantillaCodigo] = [];
+  }
+
+  const listaRamos = ramosElectivos[plantillaCodigo];
+  
+  // Verificar si ya está seleccionado
+  if (listaRamos.some(r => r.codigo === ramo.codigo)) {
+    return { completado: false, creditosFaltantes: 0, duplicado: true };
+  }
+
+  // Agregar ramo
+  const datoElectivo = {
+    codigo: ramo.codigo,
+    nombre: ramo.nombre,
+    creditos: ramo.creditos,
+    requisitos: ramo.requisitos || '',
+    equivalencias: ramo.equivalencias || '',
+    url_programa: ramo.url_programa || ''
+  };
+  listaRamos.push(datoElectivo);
+
+  // Calcular créditos
+  const creditosTotales = listaRamos.reduce((sum, r) => sum + (parseInt(r.creditos) || 0), 0);
+  const creditosFaltantes = plantillaCreditos - creditosTotales;
+
+  return {
+    completado: creditosFaltantes <= 0,
+    creditosFaltantes: Math.max(0, creditosFaltantes),
+    creditosTotales: creditosTotales
+  };
 }
 
 function cerrarModal() {
   const overlay = document.querySelector('.modal-overlay');
   if (overlay) overlay.remove();
+  actualizarEstadosRamos();
+}
+
+function seleccionarDeseleccionarRamo(bloqueEl, plantillaCodigo, plantillaCreditos, ramo) {
+  const ramosElectivos = estadoGlobal.ramosElectivos;
+  const listaRamos = ramosElectivos[plantillaCodigo] || [];
+  const yaSeleccionado = listaRamos.some(r => r.codigo === ramo.codigo);
+  
+  let resultado = {};
+  
+  if (yaSeleccionado) {
+    // Deseleccionar: remover de la lista
+    ramosElectivos[plantillaCodigo] = listaRamos.filter(r => r.codigo !== ramo.codigo);
+    resultado.seleccionado = false;
+    resultado.completado = false;
+    
+    // Si no quedan ramos, restaurar plantilla
+    if (ramosElectivos[plantillaCodigo].length === 0) {
+      delete ramosElectivos[plantillaCodigo];
+      restaurarPlantilla(bloqueEl);
+      limpiarBloqueExtras(plantillaCodigo);
+    } else {
+      // Siempre mostrar el PRIMER ramo de la lista en la plantilla
+      const primerRamo = ramosElectivos[plantillaCodigo][0];
+      seleccionarRamo(bloqueEl, primerRamo);
+      
+      if (ramosElectivos[plantillaCodigo].length === 1) {
+        // Solo queda uno, limpiar extras
+        limpiarBloqueExtras(plantillaCodigo);
+      } else {
+        // Siguen múltiples, actualizar bloques extras
+        crearBloqueExtras(bloqueEl, ramosElectivos[plantillaCodigo]);
+      }
+    }
+  } else {
+    // Verificar si los créditos ya están completos
+    const creditosTotales = listaRamos.reduce((sum, r) => sum + (parseInt(r.creditos) || 0), 0);
+    if (creditosTotales >= plantillaCreditos) {
+      resultado.error = `Los créditos ya están completos (${creditosTotales}/${plantillaCreditos}). Deselecciona un ramo si deseas cambiar.`;
+      resultado.seleccionado = false;
+      return resultado;
+    }
+    
+    // Seleccionar: agregar a la lista
+    resultado = actualizarElectivos(plantillaCodigo, plantillaCreditos, ramo);
+    resultado.seleccionado = true;
+    
+    if (!resultado.duplicado) {
+      // Siempre mostrar el PRIMER ramo en la plantilla
+      const primerRamo = ramosElectivos[plantillaCodigo][0];
+      seleccionarRamo(bloqueEl, primerRamo);
+      
+      // Si hay múltiples ramos, crear bloques extras
+      if (ramosElectivos[plantillaCodigo].length > 1) {
+        crearBloqueExtras(bloqueEl, ramosElectivos[plantillaCodigo]);
+      }
+    }
+  }
+  
+  return resultado;
+}
+
+function crearBloqueExtras(bloqueOriginal, listaRamos) {
+  const semestre = bloqueOriginal.dataset.semestre;
+  const plantillaCodigo = bloqueOriginal.dataset.plantillaCodigo;
+  const carreraCodigo = new URLSearchParams(window.location.search).get('carrera');
+  const bloqueId = bloqueOriginal.dataset.bloqueId;
+  const plantillaNombre = bloqueOriginal.dataset.plantillaNombre;
+  const plantillaCreditos = parseInt(bloqueOriginal.dataset.plantillaCreditos);
+  
+  // Limpiar extras previos
+  limpiarBloqueExtras(plantillaCodigo);
+  // Contar todos los bloques en esta columna (incluye plantilla y otros electivos/extras) para evitar solaparse entre grupos
+  const gridContainer = bloqueOriginal.parentElement;
+  const existentesEnColumna = Array.from(gridContainer.querySelectorAll(`.ramo-bloque[data-semestre="${semestre}"]`)).length;
+  
+  // Crear bloque para cada ramo adicional (a partir del segundo)
+  for (let i = 1; i < listaRamos.length; i++) {
+    const ramo = listaRamos[i];
+    const bloqueExtra = document.createElement('div');
+    bloqueExtra.className = 'ramo-bloque ramo-bloque-extra';
+    bloqueExtra.dataset.semestre = semestre;
+    bloqueExtra.dataset.plantillaCodigo = plantillaCodigo;
+    bloqueExtra.dataset.codigo = ramo.codigo;
+    bloqueExtra.dataset.nombre = ramo.nombre;
+    bloqueExtra.dataset.creditos = ramo.creditos;
+    bloqueExtra.dataset.requisitos = ramo.requisitos || '';
+    bloqueExtra.dataset.equivalencias = ramo.equivalencias || '';
+    bloqueExtra.dataset.urlPrograma = ramo.url_programa || '';
+    
+    bloqueExtra.innerHTML = `
+      <div class="codigo">${ramo.codigo}</div>
+      <div class="nombre">${ramo.nombre}</div>
+      <div class="creditos">${ramo.creditos} créditos</div>
+      <button class="btn-config-electivo" title="Configurar electivo" aria-label="Configurar electivo">⚙</button>
+    `;
+    
+    // Fijar posición en la misma columna y debajo de los existentes
+    bloqueExtra.style.gridColumn = semestre;
+    bloqueExtra.style.gridRow = existentesEnColumna + i; // Primera extra justo debajo del último presente en la columna
+
+    // Agregar listener al botón de configuración del bloque extra
+    const btnConfig = bloqueExtra.querySelector('.btn-config-electivo');
+    btnConfig.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      // Abre el modal usando la plantilla original (bloqueOriginal)
+      abrirModalElectivo(carreraCodigo, bloqueOriginal, bloqueId, plantillaNombre, plantillaCreditos, plantillaCodigo);
+    });
+    
+    // Insertar al final del contenedor; gridRow fuerza ubicación
+    gridContainer.appendChild(bloqueExtra);
+  }
+}
+
+function limpiarBloqueExtras(plantillaCodigo) {
+  document.querySelectorAll(`.ramo-bloque-extra[data-plantilla-codigo="${plantillaCodigo}"]`).forEach(el => el.remove());
 }
 
 function restaurarElectivosGuardados() {
   // Restaurar electivos desde localStorage al cargar la página
-  const ramosElectivos = estadoGlobal.ramosElectivos || [];
-  
-  ramosElectivos.forEach(electivo => {
-    // Si no hay código, no hay nada que restaurar
-    if (!electivo.codigo) return;
+  Object.entries(estadoGlobal.ramosElectivos || {}).forEach(([plantillaCodigo, listaRamos]) => {
+    if (!listaRamos || listaRamos.length === 0) return;
 
-    // Buscar el bloque por código de plantilla
-    const bloqueEl = document.querySelector(`.ramo-bloque[data-plantilla-codigo="${electivo.plantilla_codigo}"]`);
+    const bloqueEl = document.querySelector(`.ramo-bloque[data-plantilla-codigo="${plantillaCodigo}"]`);
     if (!bloqueEl) return;
 
-    // Actualizar data-attributes del bloque
-    bloqueEl.dataset.ramoSeleccionado = electivo.codigo;
-    bloqueEl.dataset.codigo = electivo.codigo;
-    bloqueEl.dataset.nombre = electivo.nombre;
-    bloqueEl.dataset.creditos = electivo.creditos;
-    bloqueEl.dataset.requisitos = electivo.requisitos || '';
-    bloqueEl.dataset.equivalencias = electivo.equivalencias || '';
-    bloqueEl.dataset.urlPrograma = electivo.url_programa || '';
+    const primerRamo = listaRamos[0];
+
+    // Actualizar bloque principal
+    bloqueEl.dataset.ramoSeleccionado = primerRamo.codigo;
+    bloqueEl.dataset.codigo = primerRamo.codigo;
+    bloqueEl.dataset.nombre = primerRamo.nombre;
+    bloqueEl.dataset.creditos = primerRamo.creditos;
+    bloqueEl.dataset.requisitos = primerRamo.requisitos || '';
+    bloqueEl.dataset.equivalencias = primerRamo.equivalencias || '';
+    bloqueEl.dataset.urlPrograma = primerRamo.url_programa || '';
     
-    // Actualizar vista
-    bloqueEl.querySelector('.codigo').textContent = electivo.codigo;
-    bloqueEl.querySelector('.nombre').textContent = electivo.nombre;
-    bloqueEl.querySelector('.creditos').textContent = electivo.creditos + ' créditos';
+    bloqueEl.querySelector('.codigo').textContent = primerRamo.codigo;
+    bloqueEl.querySelector('.nombre').textContent = primerRamo.nombre;
+    bloqueEl.querySelector('.creditos').textContent = primerRamo.creditos + ' créditos';
+    
+    // Si hay múltiples, crear bloques extras
+    if (listaRamos.length > 1) {
+      crearBloqueExtras(bloqueEl, listaRamos);
+    }
   });
 }
