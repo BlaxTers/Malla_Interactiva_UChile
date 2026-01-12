@@ -1,5 +1,5 @@
 import { estadoGlobal, guardarRamosElectivos } from './estado.js';
-import { actualizarEstadosRamos } from './seleccion.js';
+import { actualizarEstadosRamos, agregarListenerAElementoRamo } from './seleccion.js';
 
 export function initElectivos() {
   // Leer código de carrera directo de la URL
@@ -327,6 +327,8 @@ function crearBloqueExtras(bloqueOriginal, listaRamos) {
       abrirModalElectivo(carreraCodigo, bloqueOriginal, bloqueId, plantillaNombre, plantillaCreditos, plantillaCodigo);
     });
     
+    // Adjuntar listeners de selección/generador al nuevo bloque extra
+    agregarListenerAElementoRamo(bloqueExtra);
     // Insertar al final del contenedor; gridRow fuerza ubicación
     gridContainer.appendChild(bloqueExtra);
   }
