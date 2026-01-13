@@ -160,17 +160,21 @@ export const agregarListenerAElementoRamo = (ramo) => {
         const codigo = ramo.dataset.codigo;
         const yaSeleccionado = ramo.classList.contains("seleccionado");
 
+        const ramoEnGenerador = estadoGlobal.ramosEnGenerador.find(r => r.codigo === codigo);
         if (!yaSeleccionado) {
             // Seleccionar el ramo
             if (!estadoGlobal.ramosSeleccionados.some(r => r.codigo === codigo)) {
                 estadoGlobal.ramosSeleccionados.push({ nombre, codigo });
             }
-            if (!estadoGlobal.ramosEnGenerador.some(r => r.codigo === codigo)) {
+            if (!ramoEnGenerador) {
                 estadoGlobal.ramosEnGenerador.push({ nombre, codigo, semestre: estadoGlobal.semestreActual });
             }
+            else if (ramoEnGenerador.semestre > estadoGlobal.semestreActual) {
+                // Actualizar semestre si estaba en un semestre futuro
+                ramoEnGenerador.semestre = estadoGlobal.semestreActual;
+            }
         } else {
-            // Deseleccionar el ramo (solo del semestre actual)
-            const ramoEnGenerador = estadoGlobal.ramosEnGenerador.find(r => r.codigo === codigo);
+            // Deseleccionar el ramo (solo si estamos en el semestre actual)
             if (ramoEnGenerador && ramoEnGenerador.semestre === estadoGlobal.semestreActual) {
                 estadoGlobal.ramosSeleccionados = estadoGlobal.ramosSeleccionados.filter(r => r.codigo !== codigo);
                 estadoGlobal.ramosEnGenerador = estadoGlobal.ramosEnGenerador.filter(r => r.codigo !== codigo);
@@ -195,17 +199,7 @@ export const agregarListenerAElementoRamo = (ramo) => {
             }
         });
 
-        // Crear y mostrar avisos si es necesario
-        if (tieneAUTOR || creditosRequeridos > 0) {
-            let mensaje = "Requisitos especiales: ";
-            const requisitos = [];
-            if (tieneAUTOR) requisitos.push("Requiere AUTOR");
-            if (creditosRequeridos > 0) requisitos.push(`${creditosRequeridos} créditos mínimos`);
-            mensaje += requisitos.join(" y ");
-            
-            // Mostrar en consola por ahora (puedes cambiar a un popup o tooltip después)
-            console.log(`${ramo.dataset.codigo} - ${mensaje}`);
-        }
+        // Aquí tengo que agregar lógica para manejar AUTOR y créditos (debería agregar un indicador visual nomas)
     });
     
     ramo.addEventListener("mouseout", () => {
