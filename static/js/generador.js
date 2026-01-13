@@ -11,13 +11,9 @@ export const crearRamoGenerador = (nombre, codigo, onEliminar) => {
     ramo.dataset.nombre = nombre;
     ramo.dataset.codigo = codigo;
     ramo.textContent = nombre;
+    ramo.addEventListener("click", onEliminar);
 
-    const eliminarBtn = document.createElement("button");
-    eliminarBtn.textContent = "X";
-    eliminarBtn.classList.add("eliminar-ramo");
-    eliminarBtn.addEventListener("click", onEliminar);
-
-    contenedor.append(ramo, eliminarBtn);
+    contenedor.append(ramo);
     return contenedor;
 };
 

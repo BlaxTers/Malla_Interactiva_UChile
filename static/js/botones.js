@@ -99,3 +99,17 @@ export const anteriorSemestre = async () => {
     cargarRamosEnGenerador();
     actualizarEstadosRamos();
 };
+
+// Toggle para mostrar/ocultar el generador
+export const toggleGenerador = () => {
+    const generador = document.querySelector(".generador-malla");
+    const boton = document.querySelector("#toggle-generador");
+    
+    if (generador.classList.contains("oculto")) {
+        generador.classList.remove("oculto");
+        boton.textContent = ">";
+    } else {
+        generador.classList.add("oculto");
+        boton.textContent = "<";
+    }
+};

@@ -179,7 +179,7 @@ function actualizarElectivos(plantillaCodigo, plantillaCreditos, ramo) {
   
   if (ramo === null) {
     delete ramosElectivos[plantillaCodigo];
-    return { completado: false, creditosFaltantes: plantillaCreditos };
+    return { completado: false };
   }
 
   if (!ramosElectivos[plantillaCodigo]) {
@@ -187,11 +187,6 @@ function actualizarElectivos(plantillaCodigo, plantillaCreditos, ramo) {
   }
 
   const listaRamos = ramosElectivos[plantillaCodigo];
-  
-  // Verificar si ya está seleccionado
-  if (listaRamos.some(r => r.codigo === ramo.codigo)) {
-    return { completado: false, creditosFaltantes: 0, duplicado: true };
-  }
 
   // Agregar ramo
   const datoElectivo = {
@@ -202,16 +197,18 @@ function actualizarElectivos(plantillaCodigo, plantillaCreditos, ramo) {
     equivalencias: ramo.equivalencias || '',
     url_programa: ramo.url_programa || ''
   };
+  if (ramo.creditos >= plantillaCreditos) {
+    // Si el ramo cumple o excede los créditos, reemplazar toda la lista
+    ramosElectivos[plantillaCodigo] = [datoElectivo];
+    return { completado: true };
+  }
   listaRamos.push(datoElectivo);
 
   // Calcular créditos
   const creditosTotales = listaRamos.reduce((sum, r) => sum + (parseInt(r.creditos) || 0), 0);
-  const creditosFaltantes = plantillaCreditos - creditosTotales;
 
   return {
-    completado: creditosFaltantes <= 0,
-    creditosFaltantes: Math.max(0, creditosFaltantes),
-    creditosTotales: creditosTotales
+    completado: creditosTotales >= plantillaCreditos
   };
 }
 
@@ -265,15 +262,13 @@ function seleccionarDeseleccionarRamo(bloqueEl, plantillaCodigo, plantillaCredit
     resultado = actualizarElectivos(plantillaCodigo, plantillaCreditos, ramo);
     resultado.seleccionado = true;
     
-    if (!resultado.duplicado) {
-      // Siempre mostrar el PRIMER ramo en la plantilla
-      const primerRamo = ramosElectivos[plantillaCodigo][0];
-      seleccionarRamo(bloqueEl, primerRamo);
-      
-      // Si hay múltiples ramos, crear bloques extras
-      if (ramosElectivos[plantillaCodigo].length > 1) {
-        crearBloqueExtras(bloqueEl, ramosElectivos[plantillaCodigo]);
-      }
+    // Siempre mostrar el PRIMER ramo en la plantilla
+    const primerRamo = ramosElectivos[plantillaCodigo][0];
+    seleccionarRamo(bloqueEl, primerRamo);
+    
+    // Si hay múltiples ramos, crear bloques extras
+    if (ramosElectivos[plantillaCodigo].length > 1) {
+      crearBloqueExtras(bloqueEl, ramosElectivos[plantillaCodigo]);
     }
   }
   
