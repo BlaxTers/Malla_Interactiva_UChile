@@ -71,13 +71,21 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
       });
       listaCont.appendChild(sinSeleccion);
 
-      // Agregar ramos a lista
-      ramos.forEach(ramo => {
+      // Agregar ramos a lista (primero los seleccionados)
+      const ramoSeleccionados = estadoGlobal.ramosElectivos[plantillaCodigo] || [];
+      const ramosOrdenados = [...ramos].sort((a, b) => {
+        const aSeleccionado = ramoSeleccionados.some(r => r.codigo === a.codigo);
+        const bSeleccionado = ramoSeleccionados.some(r => r.codigo === b.codigo);
+        if (aSeleccionado && !bSeleccionado) return -1;
+        if (!aSeleccionado && bSeleccionado) return 1;
+        return 0;
+      });
+      
+      ramosOrdenados.forEach(ramo => {
         const item = document.createElement('div');
         item.className = 'electivo-item';
         
         // Verificar si el ramo ya está seleccionado en ESTA plantilla
-        const ramoSeleccionados = estadoGlobal.ramosElectivos[plantillaCodigo] || [];
         const yaSeleccionado = ramoSeleccionados.some(r => r.codigo === ramo.codigo);
         
         // Verificar si el ramo ya está seleccionado en OTRA plantilla
