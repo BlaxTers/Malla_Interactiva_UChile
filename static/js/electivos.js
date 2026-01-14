@@ -177,6 +177,7 @@ function restaurarPlantilla(bloqueEl) {
 function actualizarElectivos(plantillaCodigo, plantillaCreditos, ramo) {
   const ramosElectivos = estadoGlobal.ramosElectivos;
   
+  // Caso especial: botón "Sin selección" pasa null para limpiar
   if (ramo === null) {
     delete ramosElectivos[plantillaCodigo];
     return { completado: false };
@@ -197,19 +198,29 @@ function actualizarElectivos(plantillaCodigo, plantillaCreditos, ramo) {
     equivalencias: ramo.equivalencias || '',
     url_programa: ramo.url_programa || ''
   };
-  if (ramo.creditos >= plantillaCreditos) {
-    // Si el ramo cumple o excede los créditos, reemplazar toda la lista
-    ramosElectivos[plantillaCodigo] = [datoElectivo];
+
+  const creditosTotales = listaRamos.reduce((acc, x) => acc + x.creditos, 0);
+  if (ramo.creditos + creditosTotales >= plantillaCreditos) {
+    // Ordenar de MAYOR a MENOR para priorizar ramos grandes y descartar pequeños innecesarios
+    const ordenadas = [...listaRamos, datoElectivo].sort((a, b) => b.creditos - a.creditos);
+    let conteo = 0;
+    const listaNueva = [];
+    for (let i = 0; i < ordenadas.length; i++) {
+      conteo += ordenadas[i].creditos;
+      listaNueva.push(ordenadas[i]);
+      if (conteo >= plantillaCreditos) break;
+    }
+    // Filtrar manteniendo orden original + agregar el nuevo si quedó
+    const resultado = listaRamos.filter(r => listaNueva.some(n => n.codigo === r.codigo));
+    if (listaNueva.some(n => n.codigo === datoElectivo.codigo)) {
+      resultado.push(datoElectivo);
+    }
+    ramosElectivos[plantillaCodigo] = resultado;
     return { completado: true };
   }
+  
   listaRamos.push(datoElectivo);
-
-  // Calcular créditos
-  const creditosTotales = listaRamos.reduce((sum, r) => sum + (parseInt(r.creditos) || 0), 0);
-
-  return {
-    completado: creditosTotales >= plantillaCreditos
-  };
+  return { completado: false };
 }
 
 function cerrarModal() {
@@ -217,6 +228,7 @@ function cerrarModal() {
   if (overlay) overlay.remove();
   actualizarEstadosRamos();
 }
+
 
 function seleccionarDeseleccionarRamo(bloqueEl, plantillaCodigo, plantillaCreditos, ramo) {
   const ramosElectivos = estadoGlobal.ramosElectivos;
@@ -265,6 +277,9 @@ function seleccionarDeseleccionarRamo(bloqueEl, plantillaCodigo, plantillaCredit
     // Siempre mostrar el PRIMER ramo en la plantilla
     const primerRamo = ramosElectivos[plantillaCodigo][0];
     seleccionarRamo(bloqueEl, primerRamo);
+    
+    // Limpiar extras previos (pueden haber quedado obsoletos si se eliminaron ramos)
+    limpiarBloqueExtras(plantillaCodigo);
     
     // Si hay múltiples ramos, crear bloques extras
     if (ramosElectivos[plantillaCodigo].length > 1) {
