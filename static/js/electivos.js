@@ -65,7 +65,7 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
         guardarRamosElectivos();
         
         // Sincronizar con generador (eliminar todos los anteriores)
-        sincronizarConGenerador(ramosAnteriores, []);
+        sincronizarConGenerador(ramosAnteriores, [], plantillaCodigo);
         
         cerrarModal(modal);
       });
@@ -264,9 +264,20 @@ function cerrarModal() {
 }
 
 // Sincroniza los cambios de electivos con el generador
-function sincronizarConGenerador(ramosAnteriores, ramosActuales) {
-  const codigosAnteriores = ramosAnteriores.map(r => r.codigo);
+// plantillaCodigo es opcional, se usa para quitar la plantilla del generador cuando se selecciona el primer ramo
+function sincronizarConGenerador(ramosAnteriores, ramosActuales, plantillaCodigo = null) {
   const codigosActuales = ramosActuales.map(r => r.codigo);
+  let huboCambios = false;
+  
+  // Si es la primera selección de un ramo (ramosAnteriores vacío), quitar la plantilla del generador
+  if (plantillaCodigo && ramosAnteriores.length === 0 && ramosActuales.length > 0) {
+    const plantillaEnGenerador = estadoGlobal.ramosEnGenerador.some(r => r.codigo === plantillaCodigo);
+    
+    if (plantillaEnGenerador) {
+      quitarDelGenerador(plantillaCodigo);
+      huboCambios = true;
+    }
+  }
   
   // Encontrar ramos eliminados (estaban antes pero ya no)
   const ramosEliminados = ramosAnteriores.filter(r => !codigosActuales.includes(r.codigo));
@@ -274,25 +285,35 @@ function sincronizarConGenerador(ramosAnteriores, ramosActuales) {
   // Eliminar del generador los ramos que fueron removidos
   ramosEliminados.forEach(ramoEliminado => {
     const enGenerador = estadoGlobal.ramosEnGenerador.some(r => r.codigo === ramoEliminado.codigo);
+    
     if (enGenerador) {
-      // Quitar del generador
-      estadoGlobal.ramosEnGenerador = estadoGlobal.ramosEnGenerador.filter(r => r.codigo !== ramoEliminado.codigo);
-      estadoGlobal.ramosSeleccionados = estadoGlobal.ramosSeleccionados.filter(r => r.codigo !== ramoEliminado.codigo);
-      
-      // Quitar clase seleccionado del DOM si existe
-      const ramoMalla = document.querySelector(`.ramo-bloque[data-codigo="${ramoEliminado.codigo}"]`);
-      if (ramoMalla) ramoMalla.classList.remove('seleccionado');
-      
-      // Quitar del DOM del generador
-      const ramoEnGeneradorDOM = document.querySelector(`.ramo-en-generador[data-codigo="${ramoEliminado.codigo}"]`);
-      if (ramoEnGeneradorDOM) ramoEnGeneradorDOM.closest('.ramo-en-generador-contenido')?.remove();
+      quitarDelGenerador(ramoEliminado.codigo);
+      huboCambios = true;
     }
   });
   
   // Si hubo cambios, guardar
-  if (ramosEliminados.length > 0) {
+  if (huboCambios) {
     guardarRamosSeleccionados();
     guardarRamosEnGenerador();
+  }
+}
+
+// Función auxiliar para quitar un ramo del generador por su código
+function quitarDelGenerador(codigo) {
+  // Quitar del estado
+  estadoGlobal.ramosEnGenerador = estadoGlobal.ramosEnGenerador.filter(r => r.codigo !== codigo);
+  estadoGlobal.ramosSeleccionados = estadoGlobal.ramosSeleccionados.filter(r => r.codigo !== codigo);
+  
+  // Quitar clase seleccionado del DOM de la malla si existe
+  const ramoMalla = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
+  if (ramoMalla) ramoMalla.classList.remove('seleccionado');
+  
+  // Quitar del DOM del generador
+  const ramoEnGeneradorDOM = document.querySelector(`.ramo-en-generador[data-codigo="${codigo}"]`);
+  if (ramoEnGeneradorDOM) {
+    const contenedor = ramoEnGeneradorDOM.closest('.ramo-en-generador-contenido');
+    contenedor?.remove();
   }
 }
 
@@ -369,7 +390,7 @@ function seleccionarDeseleccionarRamo(bloqueEl, plantillaCodigo, plantillaCredit
   }
   
   // Sincronizar cambios con el generador
-  sincronizarConGenerador(ramosAnteriores, ramosElectivos[plantillaCodigo] || []);
+  sincronizarConGenerador(ramosAnteriores, ramosElectivos[plantillaCodigo] || [], plantillaCodigo);
   
   return resultado;
 }
