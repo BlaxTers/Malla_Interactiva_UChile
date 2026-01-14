@@ -1,6 +1,16 @@
 import { estadoGlobal, guardarRamosElectivos, guardarRamosSeleccionados, guardarRamosEnGenerador } from './estado.js';
 import { actualizarEstadosRamos, agregarListenerAElementoRamo } from './seleccion.js';
 
+// Normaliza texto quitando tildes
+function normalizarTexto(texto) {
+  return texto
+    .replace(/[áàäâ]/g, 'a')
+    .replace(/[éèëê]/g, 'e')
+    .replace(/[íìïî]/g, 'i')
+    .replace(/[óòöô]/g, 'o')
+    .replace(/[úùüû]/g, 'u');
+}
+
 export function initElectivos() {
   // Leer código de carrera directo de la URL
   const params = new URLSearchParams(window.location.search);
@@ -111,12 +121,12 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
       // Búsqueda en tiempo real (código Y nombre)
       const inputBusca = modal.querySelector('.electivos-busca');
       inputBusca.addEventListener('input', (e) => {
-        const query = e.target.value.toLowerCase();
+        const query = normalizarTexto(e.target.value.toLowerCase());
         const items = listaCont.querySelectorAll('.electivo-item');
         
         items.forEach(item => {
           const codigo = item.querySelector('strong')?.textContent.toLowerCase() || '';
-          const nombre = item.querySelector('p')?.textContent.toLowerCase() || '';
+          const nombre = normalizarTexto(item.querySelector('p')?.textContent.toLowerCase() || '');
           const match = codigo.includes(query) || nombre.includes(query);
           item.style.display = match ? 'block' : 'none';
         });

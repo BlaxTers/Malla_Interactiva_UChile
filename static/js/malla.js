@@ -1,12 +1,12 @@
 import { posicionarRamosPorSemestre } from './ramosGrid.js';
-import { cargarRamosSeleccionados, agregarListenersDeRamo } from './seleccion.js';
+import { agregarListenersDeRamo, actualizarEstadosRamos } from './seleccion.js';
 import { cargarRamosEnGenerador } from './generador.js';
 import { actualizarTextoSemestre, siguienteSemestre, anteriorSemestre, toggleGenerador } from './botones.js';
 import { initElectivos } from './electivos.js';
 
 document.addEventListener("DOMContentLoaded", () => {
     posicionarRamosPorSemestre();
-    cargarRamosSeleccionados();
+    actualizarEstadosRamos();
     agregarListenersDeRamo();
     cargarRamosEnGenerador();
     actualizarTextoSemestre();

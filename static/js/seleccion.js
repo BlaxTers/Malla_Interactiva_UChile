@@ -139,11 +139,6 @@ export const actualizarEstadosRamos = async () => {
     });
 };
 
-// Función para cargar los ramos seleccionados en el localStorage (compatibilidad)
-export const cargarRamosSeleccionados = () => {
-    actualizarEstadosRamos();
-}
-
 // Función para agregar listeners a los ramos para permitir la selección
 export const agregarListenerAElementoRamo = (ramo) => {
     // Evitar duplicar listeners: marcar si ya se añadió
