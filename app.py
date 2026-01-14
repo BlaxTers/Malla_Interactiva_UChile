@@ -89,6 +89,8 @@ def malla():
                     "requisitos": None,
                     "equivalencias": None,
                     "url_programa": None,
+                    "estaciones": [],  # Las plantillas de electivos no tienen estaciones definidas
+                    "ultimo_anio": None,  # Las plantillas de electivos no tienen último año
                     "es_electivo": True  # Flag para distinguir en template
                 })
         

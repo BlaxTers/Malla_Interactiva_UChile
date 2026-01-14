@@ -1,5 +1,6 @@
 import { estadoGlobal, guardarRamosElectivos, guardarRamosSeleccionados, guardarRamosEnGenerador } from './estado.js';
 import { actualizarEstadosRamos, agregarListenerAElementoRamo } from './seleccion.js';
+import { agregarInfoARamo, actualizarSimbolosDeRamo } from './ramoInfo.js';
 
 // Normaliza texto quitando tildes
 function normalizarTexto(texto) {
@@ -156,7 +157,7 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
 
 function crearModal(plantillaNombre, plantillaCreditos) {
   const modal = document.createElement('div');
-  modal.className = 'modal-overlay';
+  modal.className = 'modal-overlay modal-electivos-overlay';
   modal.innerHTML = `
     <div class="modal-contenido">
       <div class="modal-header">
@@ -183,11 +184,16 @@ function seleccionarRamo(bloqueEl, ramo) {
   bloqueEl.dataset.requisitos = ramo.requisitos || '';
   bloqueEl.dataset.equivalencias = ramo.equivalencias || '';
   bloqueEl.dataset.urlPrograma = ramo.url_programa || '';
+  bloqueEl.dataset.estaciones = ramo.estaciones ? ramo.estaciones.join(',') : '';
+  bloqueEl.dataset.ultimoAnio = ramo.ultimo_anio || '';
 
   // Actualizar vista
   bloqueEl.querySelector('.codigo').textContent = ramo.codigo;
   bloqueEl.querySelector('.nombre').textContent = ramo.nombre;
   bloqueEl.querySelector('.creditos').textContent = ramo.creditos + ' créditos';
+  
+  // Actualizar símbolos indicadores
+  actualizarSimbolosDeRamo(bloqueEl);
 }
 
 function restaurarPlantilla(bloqueEl) {
@@ -200,12 +206,17 @@ function restaurarPlantilla(bloqueEl) {
   bloqueEl.dataset.requisitos = '';
   bloqueEl.dataset.equivalencias = '';
   bloqueEl.dataset.urlPrograma = '';
+  bloqueEl.dataset.estaciones = '';
+  bloqueEl.dataset.ultimoAnio = '';
 
   // Actualizar vista
   // No mostrar el código de plantilla
   bloqueEl.querySelector('.codigo').textContent = '';
   bloqueEl.querySelector('.nombre').textContent = bloqueEl.dataset.plantillaNombre;
   bloqueEl.querySelector('.creditos').textContent = bloqueEl.dataset.plantillaCreditos + ' créditos';
+  
+  // Actualizar símbolos indicadores (los limpia porque ya no hay datos)
+  actualizarSimbolosDeRamo(bloqueEl);
 }
 
 function actualizarElectivos(plantillaCodigo, plantillaCreditos, ramo) {
@@ -230,7 +241,9 @@ function actualizarElectivos(plantillaCodigo, plantillaCreditos, ramo) {
     creditos: ramo.creditos,
     requisitos: ramo.requisitos || '',
     equivalencias: ramo.equivalencias || '',
-    url_programa: ramo.url_programa || ''
+    url_programa: ramo.url_programa || '',
+    estaciones: ramo.estaciones || [],
+    ultimo_anio: ramo.ultimo_anio || null
   };
 
   const creditosTotales = listaRamos.reduce((acc, x) => acc + x.creditos, 0);
@@ -258,7 +271,7 @@ function actualizarElectivos(plantillaCodigo, plantillaCreditos, ramo) {
 }
 
 function cerrarModal() {
-  const overlay = document.querySelector('.modal-overlay');
+  const overlay = document.querySelector('.modal-electivos-overlay');
   if (overlay) overlay.remove();
   actualizarEstadosRamos();
 }
@@ -422,6 +435,8 @@ function crearBloqueExtras(bloqueOriginal, listaRamos) {
     bloqueExtra.dataset.requisitos = ramo.requisitos || '';
     bloqueExtra.dataset.equivalencias = ramo.equivalencias || '';
     bloqueExtra.dataset.urlPrograma = ramo.url_programa || '';
+    bloqueExtra.dataset.estaciones = ramo.estaciones ? ramo.estaciones.join(',') : '';
+    bloqueExtra.dataset.ultimoAnio = ramo.ultimo_anio || '';
     
     bloqueExtra.innerHTML = `
       <div class="codigo">${ramo.codigo}</div>
@@ -444,6 +459,10 @@ function crearBloqueExtras(bloqueOriginal, listaRamos) {
     
     // Adjuntar listeners de selección/generador al nuevo bloque extra
     agregarListenerAElementoRamo(bloqueExtra);
+    
+    // Agregar símbolos y listener de info al nuevo bloque
+    agregarInfoARamo(bloqueExtra);
+    
     // Insertar al final del contenedor; gridRow fuerza ubicación
     gridContainer.appendChild(bloqueExtra);
   }
@@ -471,10 +490,15 @@ function restaurarElectivosGuardados() {
     bloqueEl.dataset.requisitos = primerRamo.requisitos || '';
     bloqueEl.dataset.equivalencias = primerRamo.equivalencias || '';
     bloqueEl.dataset.urlPrograma = primerRamo.url_programa || '';
+    bloqueEl.dataset.estaciones = primerRamo.estaciones ? primerRamo.estaciones.join(',') : '';
+    bloqueEl.dataset.ultimoAnio = primerRamo.ultimo_anio || '';
     
     bloqueEl.querySelector('.codigo').textContent = primerRamo.codigo;
     bloqueEl.querySelector('.nombre').textContent = primerRamo.nombre;
     bloqueEl.querySelector('.creditos').textContent = primerRamo.creditos + ' créditos';
+    
+    // Actualizar símbolos indicadores
+    actualizarSimbolosDeRamo(bloqueEl);
     
     // Si hay múltiples, crear bloques extras
     if (listaRamos.length > 1) {

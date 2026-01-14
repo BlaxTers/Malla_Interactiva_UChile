@@ -464,3 +464,140 @@ body, h1, h2, h3 {
 .generador-malla button:active {
     transform: scale(0.98);
 }
+
+/* ===== SÍMBOLOS INDICADORES EN RAMOS ===== */
+.ramo-simbolos {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+    z-index: 1;
+}
+
+/* Si el ramo es electivo, mover símbolos para no tapar el botón */
+.ramo-bloque[data-es-electivo="true"] .ramo-simbolos {
+    right: 24px;
+}
+
+.simbolo {
+    font-size: 10px;
+    line-height: 1;
+    cursor: help;
+    padding: 2px;
+    border-radius: 3px;
+    min-width: 14px;
+    text-align: center;
+}
+
+.simbolo-especial {
+    font-size: 12px;
+}
+
+.simbolo-estacion {
+    font-weight: bold;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.simbolo-otonio {
+    color: #bf6c00;
+    background-color: #fff3e0;
+}
+
+.simbolo-primavera {
+    color: #388e3c;
+    background-color: #e8f5e9;
+}
+
+.simbolo-verano {
+    color: #0277bd;
+    background-color: #e1f5fe;
+}
+
+/* ===== BOTÓN TOGGLE INFO ACTIVO ===== */
+.botones button.activo {
+    background-color: #2b3d63;
+    color: white;
+    border-color: #1e2d4f;
+}
+
+/* Cursor especial cuando modo info está activo */
+.ramo-bloque.modo-info {
+    cursor: pointer;
+}
+
+.ramo-bloque.modo-info:hover {
+    box-shadow: 0 0 0 2px #2196f3;
+}
+
+/* ===== MODAL DE INFORMACIÓN DEL RAMO ===== */
+.modal-info-overlay {
+    z-index: 1001;
+}
+
+.modal-info-contenido {
+    max-width: 450px;
+}
+
+.modal-info-body {
+    padding: 10px 0;
+}
+
+.info-fila {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 10px;
+}
+
+.info-fila:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #555;
+    min-width: 120px;
+    flex-shrink: 0;
+}
+
+.info-valor {
+    color: #333;
+    word-break: break-word;
+}
+
+.info-link {
+    color: #1976d2;
+    text-decoration: none;
+}
+
+.info-link:hover {
+    text-decoration: underline;
+}
+
+.info-advertencia {
+    margin-left: 8px;
+    cursor: help;
+}
+
+.info-estaciones {
+    padding: 12px 0 0;
+}
+
+.info-estaciones .info-label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.info-estaciones ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.info-estaciones li {
+    padding: 4px 0;
+    color: #555;
+}

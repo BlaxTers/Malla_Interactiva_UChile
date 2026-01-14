@@ -34,6 +34,8 @@
                              data-requisitos="{{ ramo.requisitos if ramo.requisitos else '' }}"
                              data-equivalencias="{{ ramo.equivalencias if ramo.equivalencias else '' }}"
                              data-url-programa="{{ ramo.url_programa if ramo.url_programa else '' }}"
+                             data-estaciones="{{ ramo.estaciones | join(',') if ramo.estaciones else '' }}"
+                             data-ultimo-anio="{{ ramo.ultimo_anio if ramo.ultimo_anio else '' }}"
                              {% if ramo.es_electivo %}
                              data-es-electivo="true"
                              data-bloque-id="{{ ramo.bloque_id }}"

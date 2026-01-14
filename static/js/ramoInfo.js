@@ -1,0 +1,283 @@
+// Módulo para mostrar información detallada de los ramos
+
+let modoInfoActivo = false;
+
+// Inicializa el módulo de información de ramos
+export const initRamoInfo = () => {
+    crearModalInfo();
+    agregarSimbolosARamos();
+    
+    const btnToggleInfo = document.querySelector("#toggle-ramo-info");
+    if (btnToggleInfo) {
+        btnToggleInfo.addEventListener("click", toggleModoInfo);
+    }
+};
+
+// Función exportada para agregar símbolos y listeners a un ramo específico (útil para bloques dinámicos)
+export const agregarInfoARamo = (ramo) => {
+    agregarSimbolosAUnRamo(ramo);
+    
+    // Si el modo info está activo, agregar el listener
+    if (modoInfoActivo) {
+        ramo.classList.add("modo-info");
+        ramo.addEventListener("click", mostrarInfoRamo);
+    }
+};
+
+// Función exportada para actualizar símbolos cuando cambian los datos del ramo
+export const actualizarSimbolosDeRamo = (ramo) => {
+    // Eliminar símbolos anteriores
+    const simbolosAnteriores = ramo.querySelector(".ramo-simbolos");
+    if (simbolosAnteriores) {
+        simbolosAnteriores.remove();
+    }
+    // Agregar nuevos símbolos basados en los datos actuales
+    agregarSimbolosAUnRamo(ramo);
+};
+
+// Función exportada para saber si el modo info está activo (bloquea selección)
+export const isModoInfoActivo = () => modoInfoActivo;
+
+// Alterna el modo de información
+const toggleModoInfo = () => {
+    modoInfoActivo = !modoInfoActivo;
+    const btn = document.querySelector("#toggle-ramo-info");
+    
+    if (modoInfoActivo) {
+        btn.textContent = "Ocultar información de los ramos";
+        btn.classList.add("activo");
+        document.querySelectorAll(".ramo-bloque").forEach(ramo => {
+            ramo.classList.add("modo-info");
+            ramo.addEventListener("click", mostrarInfoRamo);
+        });
+    } else {
+        btn.textContent = "Mostrar información de los ramos";
+        btn.classList.remove("activo");
+        document.querySelectorAll(".ramo-bloque").forEach(ramo => {
+            ramo.classList.remove("modo-info");
+            ramo.removeEventListener("click", mostrarInfoRamo);
+        });
+    }
+};
+
+// Crea el modal para mostrar información del ramo
+const crearModalInfo = () => {
+    const modal = document.createElement("div");
+    modal.id = "modal-info-ramo";
+    modal.className = "modal-overlay modal-info-overlay";
+    modal.style.display = "none";
+    modal.innerHTML = `
+        <div class="modal-contenido modal-info-contenido">
+            <div class="modal-header">
+                <h3 id="modal-info-nombre"></h3>
+                <button class="modal-cerrar" id="cerrar-modal-info">×</button>
+            </div>
+            <div class="modal-info-body">
+                <div class="info-fila">
+                    <span class="info-label">Código:</span>
+                    <span id="modal-info-codigo" class="info-valor"></span>
+                </div>
+                <div class="info-fila">
+                    <span class="info-label">Créditos:</span>
+                    <span id="modal-info-creditos" class="info-valor"></span>
+                </div>
+                <div class="info-fila" id="fila-requisitos">
+                    <span class="info-label">Requisitos:</span>
+                    <span id="modal-info-requisitos" class="info-valor"></span>
+                </div>
+                <div class="info-fila" id="fila-equivalencias">
+                    <span class="info-label">Equivalencias:</span>
+                    <span id="modal-info-equivalencias" class="info-valor"></span>
+                </div>
+                <div class="info-fila" id="fila-programa">
+                    <span class="info-label">Programa:</span>
+                    <a id="modal-info-url" class="info-valor info-link" href="#" target="_blank">Ver programa</a>
+                </div>
+                <div class="info-fila" id="fila-ultimo-anio">
+                    <span class="info-label">Último año dictado:</span>
+                    <span id="modal-info-ultimo-anio" class="info-valor"></span>
+                    <span id="modal-info-advertencia-anio" class="info-advertencia" title="Este ramo no se ha dictado en los últimos 2 años">⚠️</span>
+                </div>
+                <div class="info-estaciones" id="fila-estaciones">
+                    <span class="info-label">Se dicta en:</span>
+                    <ul id="modal-info-estaciones"></ul>
+                </div>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+    
+    // Cerrar modal al hacer clic en X o fuera del contenido
+    document.querySelector("#cerrar-modal-info").addEventListener("click", cerrarModalInfo);
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) cerrarModalInfo();
+    });
+};
+
+// Muestra la información de un ramo en el modal
+const mostrarInfoRamo = (e) => {
+    // Evitar que el evento se propague si se clickea el botón de electivo
+    if (e.target.classList.contains("btn-config-electivo")) return;
+    
+    e.stopPropagation();
+    
+    const ramo = e.currentTarget;
+    const modal = document.querySelector("#modal-info-ramo");
+    
+    // Obtener datos del ramo
+    const nombre = ramo.dataset.nombre || "Sin nombre";
+    const codigo = ramo.dataset.codigo || "";
+    const creditos = ramo.dataset.creditos || "0";
+    const requisitos = ramo.dataset.requisitos || "";
+    const equivalencias = ramo.dataset.equivalencias || "";
+    const urlPrograma = ramo.dataset.urlPrograma || "";
+    const ultimoAnio = parseInt(ramo.dataset.ultimoAnio) || 0;
+    const estaciones = ramo.dataset.estaciones ? ramo.dataset.estaciones.split(",") : [];
+    
+    // Llenar el modal
+    document.querySelector("#modal-info-nombre").textContent = nombre;
+    document.querySelector("#modal-info-codigo").textContent = codigo;
+    document.querySelector("#modal-info-creditos").textContent = creditos + " créditos";
+    
+    // Requisitos
+    const filaRequisitos = document.querySelector("#fila-requisitos");
+    if (requisitos) {
+        filaRequisitos.style.display = "flex";
+        document.querySelector("#modal-info-requisitos").textContent = requisitos;
+    } else {
+        filaRequisitos.style.display = "none";
+    }
+    
+    // Equivalencias
+    const filaEquivalencias = document.querySelector("#fila-equivalencias");
+    if (equivalencias) {
+        filaEquivalencias.style.display = "flex";
+        document.querySelector("#modal-info-equivalencias").textContent = equivalencias;
+    } else {
+        filaEquivalencias.style.display = "none";
+    }
+    
+    // URL del programa
+    const filaPrograma = document.querySelector("#fila-programa");
+    if (urlPrograma) {
+        filaPrograma.style.display = "flex";
+        document.querySelector("#modal-info-url").href = urlPrograma;
+    } else {
+        filaPrograma.style.display = "none";
+    }
+    
+    // Último año dictado
+    const filaUltimoAnio = document.querySelector("#fila-ultimo-anio");
+    const advertenciaAnio = document.querySelector("#modal-info-advertencia-anio");
+    if (ultimoAnio > 0) {
+        filaUltimoAnio.style.display = "flex";
+        document.querySelector("#modal-info-ultimo-anio").textContent = ultimoAnio.toString();
+        
+        // Mostrar advertencia si no se ha dictado hace 2 o más años
+        const anioActual = new Date().getFullYear();
+        if (anioActual - ultimoAnio >= 2) {
+            advertenciaAnio.style.display = "inline";
+        } else {
+            advertenciaAnio.style.display = "none";
+        }
+    } else {
+        filaUltimoAnio.style.display = "none";
+    }
+    
+    // Estaciones
+    const filaEstaciones = document.querySelector("#fila-estaciones");
+    const listaEstaciones = document.querySelector("#modal-info-estaciones");
+    listaEstaciones.innerHTML = "";
+    
+    if (estaciones.length > 0 && estaciones[0] !== "") {
+        filaEstaciones.style.display = "block";
+        estaciones.forEach(estacion => {
+            const li = document.createElement("li");
+            li.textContent = estacion.trim();
+            listaEstaciones.appendChild(li);
+        });
+    } else {
+        filaEstaciones.style.display = "none";
+    }
+    
+    // Mostrar modal
+    modal.style.display = "flex";
+};
+
+// Cierra el modal de información
+const cerrarModalInfo = () => {
+    document.querySelector("#modal-info-ramo").style.display = "none";
+};
+
+// Agrega símbolos a un único ramo (usado para bloques dinámicos)
+const agregarSimbolosAUnRamo = (ramo) => {
+    // Si ya tiene símbolos, no duplicar
+    if (ramo.querySelector(".ramo-simbolos")) return;
+    
+    const requisitos = ramo.dataset.requisitos || "";
+    const estaciones = ramo.dataset.estaciones ? ramo.dataset.estaciones.split(",").map(e => e.trim()) : [];
+    
+    // Crear contenedor de símbolos
+    const contenedorSimbolos = document.createElement("div");
+    contenedorSimbolos.className = "ramo-simbolos";
+    
+    // Verificar requisitos especiales (AUTOR y/o créditos)
+    const tieneAUTOR = requisitos.includes("AUTOR");
+    const matchCreditos = requisitos.match(/CR(\d+)/);
+    const creditosRequeridos = matchCreditos ? parseInt(matchCreditos[1]) : 0;
+    
+    if (tieneAUTOR || creditosRequeridos > 0) {
+        const simboloEspecial = document.createElement("span");
+        simboloEspecial.className = "simbolo simbolo-especial";
+        simboloEspecial.textContent = "⭐";
+        
+        // Crear tooltip
+        let tooltipTexto = [];
+        if (tieneAUTOR) tooltipTexto.push("Requiere autorización");
+        if (creditosRequeridos > 0) tooltipTexto.push(`Requiere ${creditosRequeridos} créditos`);
+        simboloEspecial.title = tooltipTexto.join(" | ");
+        
+        contenedorSimbolos.appendChild(simboloEspecial);
+    }
+    
+    // Verificar estaciones (solo si es exclusivo de Otoño o Primavera)
+    const tieneOtonio = estaciones.includes("Otoño");
+    const tienePrimavera = estaciones.includes("Primavera");
+    const tieneVerano = estaciones.includes("Verano");
+    
+    // Solo mostrar O o P si es exclusivo (no si se da en ambas)
+    if (tieneOtonio && !tienePrimavera) {
+        const simboloOtonio = document.createElement("span");
+        simboloOtonio.className = "simbolo simbolo-estacion simbolo-otonio";
+        simboloOtonio.textContent = "O";
+        simboloOtonio.title = "Solo se dicta en Otoño";
+        contenedorSimbolos.appendChild(simboloOtonio);
+    } else if (tienePrimavera && !tieneOtonio) {
+        const simboloPrimavera = document.createElement("span");
+        simboloPrimavera.className = "simbolo simbolo-estacion simbolo-primavera";
+        simboloPrimavera.textContent = "P";
+        simboloPrimavera.title = "Solo se dicta en Primavera";
+        contenedorSimbolos.appendChild(simboloPrimavera);
+    }
+    
+    // Mostrar V si se da en Verano
+    if (tieneVerano) {
+        const simboloVerano = document.createElement("span");
+        simboloVerano.className = "simbolo simbolo-estacion simbolo-verano";
+        simboloVerano.textContent = "V";
+        simboloVerano.title = "Se dicta en Verano";
+        contenedorSimbolos.appendChild(simboloVerano);
+    }
+    
+    // Solo agregar si hay símbolos
+    if (contenedorSimbolos.children.length > 0) {
+        ramo.appendChild(contenedorSimbolos);
+    }
+};
+
+// Agrega los símbolos indicadores a cada ramo
+const agregarSimbolosARamos = () => {
+    document.querySelectorAll(".ramo-bloque").forEach(ramo => {
+        agregarSimbolosAUnRamo(ramo);
+    });
+};

@@ -1,4 +1,5 @@
 import { guardarRamosSeleccionados, guardarRamosEnGenerador, estadoGlobal } from './estado.js';
+import { isModoInfoActivo } from './ramoInfo.js';
 
 // Función para obtener lista de todos los ramos desde el DOM
 const obtenerTodosLosRamos = () => {
@@ -146,6 +147,11 @@ export const agregarListenerAElementoRamo = (ramo) => {
     ramo.dataset.listenerAdjunto = 'true';
 
     ramo.addEventListener("click", () => {
+        // Prevenir acción si el modo info está activo
+        if (isModoInfoActivo()) {
+            return;
+        }
+        
         // Prevenir acción en ramos tomados o bloqueados
         if (ramo.classList.contains("tomado") || ramo.classList.contains("bloqueado")) {
             return;
