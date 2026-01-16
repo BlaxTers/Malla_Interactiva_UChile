@@ -269,7 +269,7 @@ const agregarSimbolosAUnRamo = (ramo) => {
         simboloDescontinuado.className = "simbolo simbolo-descontinuado";
         simboloDescontinuado.textContent = ultimoAnio === 0 ? "❓" : "⚠️";
         simboloDescontinuado.title = ultimoAnio === 0 
-            ? "Sin datos de dictación. Podría ser un ramo plantilla o estar descontinuado."
+            ? "El ramo es una plantilla o no se encuentran datos y podría estar descontinuado."
             : `Última dictación: ${ultimoAnio}. Podría estar descontinuado.`;
         contenedorSimbolos.appendChild(simboloDescontinuado);
     }
