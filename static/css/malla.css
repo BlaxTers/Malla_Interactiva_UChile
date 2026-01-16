@@ -516,6 +516,11 @@ body, h1, h2, h3 {
     background-color: #e1f5fe;
 }
 
+.simbolo-descontinuado {
+    font-size: 11px;
+    opacity: 0.85;
+}
+
 /* ===== BOTÓN TOGGLE INFO ACTIVO ===== */
 .botones button.activo {
     background-color: #2b3d63;
@@ -576,11 +581,6 @@ body, h1, h2, h3 {
 
 .info-link:hover {
     text-decoration: underline;
-}
-
-.info-advertencia {
-    margin-left: 8px;
-    cursor: help;
 }
 
 .info-estaciones {

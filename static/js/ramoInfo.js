@@ -96,7 +96,6 @@ const crearModalInfo = () => {
                 <div class="info-fila" id="fila-ultimo-anio">
                     <span class="info-label">Último año dictado:</span>
                     <span id="modal-info-ultimo-anio" class="info-valor"></span>
-                    <span id="modal-info-advertencia-anio" class="info-advertencia" title="Este ramo no se ha dictado en los últimos 2 años">⚠️</span>
                 </div>
                 <div class="info-estaciones" id="fila-estaciones">
                     <span class="info-label">Se dicta en:</span>
@@ -168,18 +167,9 @@ const mostrarInfoRamo = (e) => {
     
     // Último año dictado
     const filaUltimoAnio = document.querySelector("#fila-ultimo-anio");
-    const advertenciaAnio = document.querySelector("#modal-info-advertencia-anio");
     if (ultimoAnio > 0) {
         filaUltimoAnio.style.display = "flex";
         document.querySelector("#modal-info-ultimo-anio").textContent = ultimoAnio.toString();
-        
-        // Mostrar advertencia si no se ha dictado hace 2 o más años
-        const anioActual = new Date().getFullYear();
-        if (anioActual - ultimoAnio >= 2) {
-            advertenciaAnio.style.display = "inline";
-        } else {
-            advertenciaAnio.style.display = "none";
-        }
     } else {
         filaUltimoAnio.style.display = "none";
     }
@@ -267,6 +257,21 @@ const agregarSimbolosAUnRamo = (ramo) => {
         simboloVerano.textContent = "V";
         simboloVerano.title = "Se dicta en Verano";
         contenedorSimbolos.appendChild(simboloVerano);
+    }
+    
+    // Verificar si el ramo podría estar descontinuado
+    const ultimoAnio = parseInt(ramo.dataset.ultimoAnio) || 0;
+    const anioActual = new Date().getFullYear();
+    const sinDatosRecientes = ultimoAnio === 0 || (anioActual - ultimoAnio > 2);
+    
+    if (sinDatosRecientes) {
+        const simboloDescontinuado = document.createElement("span");
+        simboloDescontinuado.className = "simbolo simbolo-descontinuado";
+        simboloDescontinuado.textContent = ultimoAnio === 0 ? "❓" : "⚠️";
+        simboloDescontinuado.title = ultimoAnio === 0 
+            ? "Sin datos de dictación. Podría ser un ramo plantilla o estar descontinuado."
+            : `Última dictación: ${ultimoAnio}. Podría estar descontinuado.`;
+        contenedorSimbolos.appendChild(simboloDescontinuado);
     }
     
     // Solo agregar si hay símbolos
