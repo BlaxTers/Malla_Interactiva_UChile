@@ -44,14 +44,14 @@ const toggleModoInfo = () => {
     const btn = document.querySelector("#toggle-ramo-info");
     
     if (modoInfoActivo) {
-        btn.textContent = "Ocultar información de los ramos";
+        btn.textContent = "Desactivar modo información";
         btn.classList.add("activo");
         document.querySelectorAll(".ramo-bloque").forEach(ramo => {
             ramo.classList.add("modo-info");
             ramo.addEventListener("click", mostrarInfoRamo);
         });
     } else {
-        btn.textContent = "Mostrar información de los ramos";
+        btn.textContent = "Activar información al clic";
         btn.classList.remove("activo");
         document.querySelectorAll(".ramo-bloque").forEach(ramo => {
             ramo.classList.remove("modo-info");
@@ -233,7 +233,7 @@ const agregarSimbolosAUnRamo = (ramo) => {
         
         // Crear tooltip
         let tooltipTexto = [];
-        if (tieneAUTOR) tooltipTexto.push("Requiere autorización");
+        if (tieneAUTOR) tooltipTexto.push("Contiene requisito de AUTOR");
         if (creditosRequeridos > 0) tooltipTexto.push(`Requiere ${creditosRequeridos} créditos`);
         simboloEspecial.title = tooltipTexto.join(" | ");
         

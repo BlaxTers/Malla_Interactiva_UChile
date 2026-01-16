@@ -158,17 +158,6 @@
     "equivalencias": "EI2001",
     "ultimo_anio": 2025
   },
-  "EL6930": {
-    "codigo": "EL6930",
-    "nombre": "Trabajo de Memoria de Título",
-    "creditos": 27,
-    "url_programa": "",
-    "semestre": "11",
-    "requisitos": "AUTOR,CR300",
-    "estaciones": [],
-    "equivalencias": "",
-    "ultimo_anio": 0
-  },
   "MA2001": {
     "codigo": "MA2001",
     "nombre": "Cálculo en Varias Variables",
