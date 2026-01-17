@@ -3,8 +3,13 @@ Script para generar configuración de electivos del die que mapea plantillas a b
 Lee los bloques extraídos y crea el archivo de configuración.
 """
 from utils import quitar_tildes
+from carreras import Carreras
 import json
 import os
+
+# Ramos obligatorios
+carreras = Carreras() if Carreras else []
+
 
 def generar_config_die():
     """Genera configuración para DIE basándose en electivos extraídos."""
@@ -117,18 +122,96 @@ if __name__ == "__main__":
     print("Carreras con configuración disponible: DIE")
     
     while True:
-        carrera = input("\nIngresa el código de carrera: ").strip().lower()
+        codigo = input("\nIngresa el código de carrera: ").strip().lower()
         
-        if not carrera:
+        if not codigo:
             print("Debes ingresar un código.")
             continue
         
-        if carrera == "die":
+        if codigo == "die":
             config = generar_config_die()
             print(f"\n✓ Configuración generada para DIE con {len(config)} plantillas")
             break
         else:
-            print(f"Configuración para '{carrera.upper()}' no implementada aún.")
-            continuar = input("¿Intentar con otra carrera? (s/n): ").strip().lower()
-            if continuar != 's':
-                break
+            carrera = next((c for c in Carreras if c["codigo"].lower() == codigo), None)
+            if carrera:
+                categoria = quitar_tildes(carrera.categoria).lower().replace(' ', '_')
+                ruta_electivos = f"data/carreras/{categoria}/{codigo}/electivos.json"
+                ruta_config = f"data/carreras/{categoria}/{codigo}/config_electivos.json"
+
+                with open(ruta_electivos, "r", encoding="utf-8") as f:
+                    bloques = json.load(f)
+
+                config = {}
+                print(f"\nConfigurando electivos para {carrera.nombre} ({carrera.codigo})")
+                for bloque_id, bloque in bloques.items():
+                    res = input(f"\nBloque: {bloque['nombre']}\nDesea asginar plantilla(s) a este bloque? (s/n): ")
+                    if res.strip().lower() == 'n':
+                        continue
+                    elif res.strip().lower() == 's':
+                        while True:
+                            creditos = input("Ingrese los créditos asignados a cada plantilla: ")
+                            if not creditos.isdigit() or bloque["creditos"] % int(creditos) != 0:
+                                print(f"Créditos inválidos. El bloque tiene {bloque['creditos']} créditos.")
+                                continue
+                            break
+                        while True:
+                            plantillas_res = input("Desea asignar el código de las plantillas manualmente o usar los generados automáticamente? (m/a): ")
+                            if plantillas_res.strip().lower() == 'm':
+                                codigos_plantillas = input("Ingrese los códigos de las plantillas separados por comas: ")
+                                codigos_plantillas = [n.strip() for n in codigos_plantillas.split(",") if n.strip()]
+                                break
+                            elif plantillas_res.strip().lower() == 'a':
+                                num_plantillas = bloque["creditos"] // int(creditos)
+                                # Se generan códigos automáticos a partir de las iniciales del nombre del bloque ignorando lo que esté dentro de paréntesis
+                                # Seguido de los dos primeros dígitos del id del bloque y un número secuencial
+                                iniciales = ''.join([palabra[0] for palabra in bloque["nombre"].split() if not palabra.startswith('(')])
+                                codigos_plantillas = [f"{iniciales}{bloque_id[-2:]}{i+1:02d}" for i in range(num_plantillas)]
+                                break
+                            else:
+                                print("Opción inválida. Intente nuevamente.")
+                                continue
+                        for codigo_plantilla in codigos_plantillas:
+                            while True:
+                                semestre = input(f"Ingrese el semestre recomendado para la plantilla {codigo_plantilla}: ")
+                                if semestre.isdigit() and 1 <= int(semestre) <= 15:
+                                    config[codigo_plantilla] = {
+                                        "bloque_id": bloque_id,
+                                        "nombre": bloque["nombre"],
+                                        "nombre_alt": None,
+                                        "semestre": int(semestre),
+                                        "creditos": int(creditos)
+                                    }
+                                    break
+                                else:
+                                    print("Semestre inválido. Intente nuevamente.")
+                                    continue 
+                        while True:
+                            nombre_alt_res = input("Desea asignar un nombre alternativo para mostrar en la malla? (s/n): ")
+                            if nombre_alt_res.strip().lower() == 's':
+                                res2 = input("¿Asignar el mismo nombre alternativo a todas las plantillas de este bloque? (s/n): ")
+                                if res2.strip().lower() == 's':
+                                    nombre_alt = input("Ingrese el nombre alternativo: ")
+                                    for codigo_plantilla in codigos_plantillas:
+                                        config[codigo_plantilla]["nombre_alt"] = nombre_alt
+                                    break
+                                elif res2.strip().lower() == 'n':
+                                    for codigo_plantilla in codigos_plantillas:
+                                        nombre_alt = input(f"Ingrese el nombre alternativo para la plantilla {codigo_plantilla}: ")
+                                        config[codigo_plantilla]["nombre_alt"] = nombre_alt
+                                    break
+                            elif nombre_alt_res.strip().lower() == 'n':
+                                break
+                            else:
+                                print("Opción inválida. Intente nuevamente.")
+                                continue
+                # Guardar
+                os.makedirs(f"data/carreras/{categoria}/{codigo}", exist_ok=True)
+                with open(ruta_config, "w", encoding="utf-8") as f:
+                    json.dump(config, f, ensure_ascii=False, indent=2)
+                print(f"\n✓ Configuración generada para {carrera.nombre} con {len(config)} plantillas")
+            else:
+                print(f"Configuración para '{codigo.upper()}' no implementada aún.")
+                continuar = input("¿Intentar con otra carrera? (s/n): ").strip().lower()
+                if continuar != 's':
+                    break

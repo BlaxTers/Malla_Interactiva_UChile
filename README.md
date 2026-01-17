@@ -48,6 +48,7 @@ flask run
 - Cambiar el argumento de la página al seleccionar un ramo a malla/?categoria_carrera=XXX&num_carrera=XXX. Donde num_carrera es el número que aparece de argumento al ingresar a una de las mallas de carreras en Ucampus (esto es porque al generar el codigo de carrera, puede que alguno se repita por como está formado, para evitar confusiones mejor lo cambio). Verificar el uso de este argumento en los scripts de JS, en particular, electivos.js lo usa.
 - Poner la página principal como selección de categoría de carrera, y luego la carrera en sí (por ello, son dos )
 - Hacer que los electivos en su info muestren a la categoría más baja a la que corresponden (como los electivos de otras especialidades, que a pesar de ser electivos de especialización, su categoría más baja es la de otras especialidades). Además, mostrar todas los niveles a los que corresponde.
-- También, poner como nota los ramos que tienen categorías o condiciones especiales (se debe)
+- También, poner como nota los ramos que tienen categorías o condiciones especiales (se debe ver cómo hacer eso aún)
+- Dejar de mostrar el código de los ramos plantilla al querer ver la info de esos ramos
 
 # ERRRORES A CORREGIR
