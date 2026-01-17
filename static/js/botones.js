@@ -77,8 +77,7 @@ export const actualizarTextoSemestre = () => {
 
 // Botones
 export const siguienteSemestre = async () => {
-    if (estadoGlobal.semestreActual >= 18) {
-        alert("Ya no puedes agregar más semestres.");
+    if (estadoGlobal.semestreActual >= 99) {
         return;
     }
     estadoGlobal.semestreActual++;
@@ -90,7 +89,6 @@ export const siguienteSemestre = async () => {
 
 export const anteriorSemestre = async () => {
     if (estadoGlobal.semestreActual <= 1) {
-        alert("Ya no puedes retroceder más semestres.");
         return;
     }
     estadoGlobal.semestreActual--;

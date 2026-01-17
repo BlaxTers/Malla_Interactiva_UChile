@@ -263,13 +263,16 @@ const agregarSimbolosAUnRamo = (ramo) => {
     const ultimoAnio = parseInt(ramo.dataset.ultimoAnio) || 0;
     const anioActual = new Date().getFullYear();
     const sinDatosRecientes = ultimoAnio === 0 || (anioActual - ultimoAnio > 2);
+    const codigo = ramo.dataset.codigo || "";
+    const plantillaCodigo = ramo.dataset.plantillaCodigo || "";
+    const esPlantillla = codigo !== "" && codigo === plantillaCodigo;
     
-    if (sinDatosRecientes) {
+    if (sinDatosRecientes && !esPlantillla) {
         const simboloDescontinuado = document.createElement("span");
         simboloDescontinuado.className = "simbolo simbolo-descontinuado";
         simboloDescontinuado.textContent = ultimoAnio === 0 ? "❓" : "⚠️";
         simboloDescontinuado.title = ultimoAnio === 0 
-            ? "El ramo es una plantilla o no se encuentran datos y podría estar descontinuado."
+            ? "El ramo es un curso validado o no se encuentran datos y podría estar descontinuado."
             : `Última dictación: ${ultimoAnio}. Podría estar descontinuado.`;
         contenedorSimbolos.appendChild(simboloDescontinuado);
     }
