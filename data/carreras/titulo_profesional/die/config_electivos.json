@@ -83,6 +83,13 @@
     "semestre": 8,
     "creditos": 6
   },
+  "FI2004/IQ2212": {
+    "bloque_id": "2128839706dc6a9ce2a7bf329f96b0ef",
+    "nombre": "FI2004/IQ2212",
+    "nombre_alt": "Termodinámica/ Termodinámica Química",
+    "semestre": 4,
+    "creditos": 6
+  },
   "FX0001": {
     "bloque_id": "49accd70cb61bdce739951bcd1bea145",
     "nombre": "Formación Integral (FG/EH/EI/DR/FT)",

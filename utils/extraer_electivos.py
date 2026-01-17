@@ -7,15 +7,11 @@ from selenium import webdriver
 from selenium.webdriver.firefox.service import Service as FirefoxService
 from selenium.webdriver.firefox.options import Options
 from bs4 import BeautifulSoup
-from extraccion_ramos import guardar_ramos_json
+from extraccion_ramos import guardar_ramos_json, solicitar_carrera
+from utils.utils import quitar_tildes
 import time
 import re
 import os
-
-URL_CARRERAS = {
-    "DIE": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=15",
-    "DCC": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=41"
-}
 
 
 def extraer_electivos_desde_url(url):
@@ -123,24 +119,17 @@ def extraer_electivos_desde_url(url):
     return electivos
 
 if __name__ == "__main__":
-    # Extraer electivos para DIE
-    print("Extrayendo electivos de DIE...")
-    electivos_die = extraer_electivos_desde_url(URL_CARRERAS["DIE"])
-    
-    # Crear carpeta si no existe
-    carpeta_die = "data/carreras/die"
-    os.makedirs(carpeta_die, exist_ok=True)
-    
-    guardar_ramos_json(electivos_die, os.path.join(carpeta_die, "electivos.json"))
-    print(f"Guardados {len(electivos_die)} bloques de electivos DIE en {carpeta_die}/")
-    
-    # Extraer electivos para DCC
-    print("\nExtrayendo electivos de DCC...")
-    electivos_dcc = extraer_electivos_desde_url(URL_CARRERAS["DCC"])
-    
-    # Crear carpeta si no existe
-    carpeta_dcc = "data/carreras/dcc"
-    os.makedirs(carpeta_dcc, exist_ok=True)
-    
-    guardar_ramos_json(electivos_dcc, os.path.join(carpeta_dcc, "electivos.json"))
-    print(f"Guardados {len(electivos_dcc)} bloques de electivos DCC en {carpeta_dcc}/")
+    carrera = solicitar_carrera()
+    print(f"\nExtrayendo electivos de {carrera['nombre']}...")
+    print(f"URL: {carrera['url']}")
+
+    electivos = extraer_electivos_desde_url(carrera['url'])
+
+    # Carpeta: data/carreras/{categoria_sin_tilde}/{codigo}
+    categoria = quitar_tildes(carrera['categoria']).lower().replace(' ', '_')
+    codigo = carrera['codigo']
+    carpeta = f"data/carreras/{categoria}/{codigo}"
+    os.makedirs(carpeta, exist_ok=True)
+
+    guardar_ramos_json(electivos, os.path.join(carpeta, "electivos.json"))
+    print(f"Guardados {len(electivos)} bloques de electivos en {carpeta}/electivos.json")

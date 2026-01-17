@@ -147,6 +147,13 @@ def sintetizar_ramos_json(ramos):
     
     for codigo in hash:
         primero = hash[codigo][0]
+        ultimo_anio = max(r.get("anio", 0) for r in hash[codigo])
+        # Solo incluir estaciones de años recientes (máximo 2 años antes del último)
+        estaciones_recientes = [
+            r.get("estacion", "") 
+            for r in hash[codigo] 
+            if ultimo_anio - r.get("anio", 0) <= 2
+        ]
         sintetizado.append({
             "codigo": primero.get("codigo", ""),
             "nombre": primero.get("nombre", ""),
@@ -154,8 +161,8 @@ def sintetizar_ramos_json(ramos):
             "url_programa": primero.get("url_programa", ""),
             "requisitos": primero.get("requisitos", ""),
             "equivalencias": primero.get("equivalencias", ""),
-            "estaciones": list(set([f"{r.get('estacion', '')}" for r in hash[codigo]])),
-            "ultimo_anio": max([r.get("anio", 0) for r in hash[codigo]])
+            "estaciones": list(set(estaciones_recientes)),
+            "ultimo_anio": ultimo_anio
         })
     return sintetizado
 

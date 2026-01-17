@@ -19,7 +19,7 @@ En la portada eliges una carrera. La app te muestra su malla como un grid; haces
 ## Extracción y BD (opcional):
 - extraccion_ramos.py: Scraper con Firefox/Selenium + BeautifulSoup para sacar ramos desde UCampus (pide manualmente el semestre de cada ramo). El ramo queda como un diccionario con el siguiente formato:
 ```python
-ramo = {'codigo': ..., 'nombre': ..., 'creditos': ..., 'url_programa': ..., 'semestre': ..., 'requisitos': ...}
+ramo = {'codigo': ..., 'nombre': ..., 'creditos': ..., 'url_programa': ..., 'semestre': ..., 'requisitos': ..., 'equivalencias': ..., 'estaciones': ...}
 ```
 
 Si se usara alguna BD, se debe documentar y conectar db.py al esquema y cambiar el selector en get_ramos_de_carrera en 1.
@@ -39,16 +39,15 @@ flask run
 ```
 
 # Lista de cosas que revisar
-- Pensar si ordenar los ramos de cada semestre por su código o dejarlo como viene
-- Revisar si usar el escape para los templates
-- Debo dejar de mostrar disponible los ramos que se seleccionaron para un semestre posterior al actualmente elegido en el generador
-- Debo mostrar los ramos como ya dados para los ramos que se encuentran antes del semestre actual
-- Debo cambiar los alert en los botones sig. semestre y ant. semestre
-- Debo hacer que al poner el cursor encima de un ramo se muestre los ramos que pide para darlo
-- Necesito también funciones para el botón para ver la info de los ramos (al clickarlo, permite clickear en los ramos para ver su info y al clickear de nuevo se selecciona como se hace normalmente)
 
-
-- Obtener los ramos de cada carrera cruzando datos entre los ramos que hay en catalogo_ramos_sintetizado.json y los que aparecen en ramos.py
 - Recordar que los ramos que todos los ramos que son equivalentes, deben aparecer como ya tomados (aprobados) en la malla interactiva
+- debo hacer funcional el botón de seleccionar semestre
+- Debo generalizar el script generar_config_electivos.py para cualquier carrera, además del resto de scripts extractores correctamente
+- Hay que deconstruir data como sigue: data/categoria_carrera/codigo_carrera/archivo_datos.py
+- Adaptar todo al formato anterior descrito
+- Cambiar el argumento de la página al seleccionar un ramo a malla/?categoria_carrera=XXX&num_carrera=XXX. Donde num_carrera es el número que aparece de argumento al ingresar a una de las mallas de carreras en Ucampus (esto es porque al generar el codigo de carrera, puede que alguno se repita por como está formado, para evitar confusiones mejor lo cambio). Verificar el uso de este argumento en los scripts de JS, en particular, electivos.js lo usa.
+- Poner la página principal como selección de categoría de carrera, y luego la carrera en sí (por ello, son dos )
+- Hacer que los electivos en su info muestren a la categoría más baja a la que corresponden (como los electivos de otras especialidades, que a pesar de ser electivos de especialización, su categoría más baja es la de otras especialidades). Además, mostrar todas los niveles a los que corresponde.
+- También, poner como nota los ramos que tienen categorías o condiciones especiales (se debe)
 
 # ERRRORES A CORREGIR

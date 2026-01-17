@@ -2,20 +2,25 @@
 Script para generar configuración de electivos del die que mapea plantillas a bloques reales.
 Lee los bloques extraídos y crea el archivo de configuración.
 """
-
+from utils import quitar_tildes
 import json
 import os
 
 def generar_config_die():
     """Genera configuración para DIE basándose en electivos extraídos."""
-    
+    categoria = quitar_tildes("Título Profesional").lower().replace(' ', '_')
+    codigo = "die"
+    ruta_electivos = f"data/carreras/{categoria}/{codigo}/electivos.json"
+    ruta_config = f"data/carreras/{categoria}/{codigo}/config_electivos.json"
+
     # Leer bloques reales extraídos
-    with open("data/carreras/die/electivos.json", "r", encoding="utf-8") as f:
+    with open(ruta_electivos, "r", encoding="utf-8") as f:
         bloques = json.load(f)
-    
+
     # Semestres recomendados por plantilla (de ElectivosDIE en ramos.py)
     semestres = {
-        "FX0001": 2, "FX0002": 4,
+        "FX0001": 2, "FX0002": 4, 
+        "FI2004/IQ2212": 4,
         "FX0003": 6, "FX0004": 6,
         "EX0001": 7, "EX0002": 8,
         "NX0001": 8, "LX0001": 8,
@@ -26,6 +31,7 @@ def generar_config_die():
     # Créditos por plantilla: FX tienen 3 créditos, el resto 6
     creditos_plantilla = {
         "FX0001": 3, "FX0002": 3, "FX0003": 3, "FX0004": 3,
+        "FI2004/IQ2212": 6,
         "EX0001": 6, "EX0002": 6,
         "NX0001": 6, "LX0001": 6,
         "EE0001": 6, "EE0002": 6, "EE0003": 6,
@@ -36,6 +42,7 @@ def generar_config_die():
     nombres_alternativos = {
         "FX0001": "Formación Integral",
         "FX0002": "Formación Integral",
+        "FI2004/IQ2212": "Termodinámica/ Termodinámica Química",
         "FX0003": "Formación Integral Licenciatura",
         "FX0004": "Formación Integral Licenciatura",
         "EX0001": "Electivo de Licenciatura",
@@ -54,6 +61,7 @@ def generar_config_die():
     mapeo_plantillas = {
         "Formación Integral (FG/EH/EI/DR/FT)": ["FX0001", "FX0002"],
         "Formación Integral Licenciatura (FG/EH)": ["FX0003", "FX0004"],
+        "FI2004/IQ2212": ["FI2004/IQ2212"],
         "Licenciatura Electivos Eléctrica V5": ["EX0001", "EX0002"],
         "Núcleo Línea de Especialización Eléctrica V5": ["NX0001"],
         "Laboratorio de Línea de Especialización Eléctrica V5": ["LX0001"],
@@ -98,12 +106,29 @@ def generar_config_die():
         }
     
     # Guardar
-    os.makedirs("data/carreras/die", exist_ok=True)
-    with open("data/carreras/die/config_electivos.json", "w", encoding="utf-8") as f:
+    os.makedirs(f"data/carreras/{categoria}/{codigo}", exist_ok=True)
+    with open(ruta_config, "w", encoding="utf-8") as f:
         json.dump(config, f, ensure_ascii=False, indent=2)
     
     return config
 
 
 if __name__ == "__main__":
-    generar_config_die()
+    print("Carreras con configuración disponible: DIE")
+    
+    while True:
+        carrera = input("\nIngresa el código de carrera: ").strip().lower()
+        
+        if not carrera:
+            print("Debes ingresar un código.")
+            continue
+        
+        if carrera == "die":
+            config = generar_config_die()
+            print(f"\n✓ Configuración generada para DIE con {len(config)} plantillas")
+            break
+        else:
+            print(f"Configuración para '{carrera.upper()}' no implementada aún.")
+            continuar = input("¿Intentar con otra carrera? (s/n): ").strip().lower()
+            if continuar != 's':
+                break

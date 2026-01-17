@@ -2,7 +2,6 @@ from sqlalchemy import create_engine, Column, Integer, BigInteger, String, Forei
 from sqlalchemy.orm import sessionmaker, declarative_base, relationship, joinedload
 from datetime import datetime
 from pytz import timezone
-from utils.carreras import Carreras
 # --- Database Configuration ---
 DB_NAME = 'X'
 DB_USERNAME = 'X'
@@ -114,30 +113,6 @@ def get_requisitos():
         .all()
     session.close()
     return requisitos
-    
-def get_ramos_de_carrera_de_db(codigo_carrera: str) -> list:
-    """
-    Obtiene los ramos de una carrera específica desde la base de datos.
-    :param codigo_carrera: Código de la carrera.
-    :return: Lista de ramos con sus detalles y semestre.
-    """
-    session = SessionLocal()
-    resultados = session.query(Ramo, CarreraRamo.semestre)\
-        .join(CarreraRamo, Ramo.codigo == CarreraRamo.ramo_codigo)\
-        .filter(CarreraRamo.carrera_codigo == codigo_carrera)\
-        .order_by(CarreraRamo.semestre, Ramo.codigo)\
-        .all()
-    resultadosDict = [
-        {
-            "codigo": ramo[0].codigo,
-            "nombre": ramo[0].nombre,
-            "creditos": ramo[0].creditos,
-            "descripcion_url": ramo[0].descripcion_url,
-            "semestre": ramo[1]
-        }
-        for ramo in resultados
-    ]
-    return resultadosDict
 
 # Create registers in the database
 def create_carrera(codigo, nombre):

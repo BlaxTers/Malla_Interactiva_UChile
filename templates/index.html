@@ -12,7 +12,7 @@
     <p>Selecciona una carrera para ver su malla curricular.</p>
     <div class="carreras">
         {% for carrera in carreras %}
-            <a class="carrera-btn" href="{{ url_for('malla', carrera=carrera['codigo']) }}">
+            <a class="carrera-btn" href="{{ url_for('malla', carrera=carrera['carr_codigo']) }}">
                 {{ carrera['nombre'] }}
             </a>
         {% endfor %}

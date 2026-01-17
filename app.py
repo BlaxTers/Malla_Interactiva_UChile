@@ -1,8 +1,7 @@
 from flask import Flask, request, render_template, redirect, url_for, session, jsonify
-from database import db
 from markupsafe import escape
-from utils.carreras import Carreras
 from utils.requisitos import cumple_requisito
+from utils.utils import cargar_carreras, agrupar_y_ordenar
 import json
 import os
 
@@ -18,34 +17,46 @@ catalogo = {}
 ramos_carreras = {}
 electivos_carreras = {}
 config_electivos_carreras = {}
+Carreras = []  # Lista de carreras
+
+
+
+from utils.utils import quitar_tildes
 
 def cargar_datos():
     """Carga catálogo, ramos, electivos y config desde JSON."""
-    global catalogo, ramos_carreras, electivos_carreras, config_electivos_carreras
-    
+    global catalogo, ramos_carreras, electivos_carreras, config_electivos_carreras, Carreras
+
     with open("data/catalogo.json", "r", encoding="utf-8") as f:
         catalogo = json.load(f)
-    
+
+    Carreras = cargar_carreras()
+
     for carrera in Carreras:
+        try:
+            num_carrera = int(carrera["carr_codigo"])
+        except ValueError:
+            continue  # Saltar si no es un número válido
         codigo = carrera["codigo"].lower()
-        
+        categoria = quitar_tildes(carrera["categoria"]).lower().replace(' ', '_')
+
         # Ramos obligatorios
-        ruta_ramos = f"data/carreras/{codigo}/ramos.json"
+        ruta_ramos = f"data/carreras/{categoria}/{codigo}/ramos.json"
         if os.path.exists(ruta_ramos):
             with open(ruta_ramos, "r", encoding="utf-8") as f:
-                ramos_carreras[codigo] = json.load(f)
-        
+                ramos_carreras[num_carrera] = json.load(f)
+
         # Bloques de electivos (para el modal)
-        ruta_electivos = f"data/carreras/{codigo}/electivos.json"
+        ruta_electivos = f"data/carreras/{categoria}/{codigo}/electivos.json"
         if os.path.exists(ruta_electivos):
             with open(ruta_electivos, "r", encoding="utf-8") as f:
-                electivos_carreras[codigo] = json.load(f)
-        
+                electivos_carreras[num_carrera] = json.load(f)
+
         # Configuración de plantillas (para mostrar en malla)
-        ruta_config = f"data/carreras/{codigo}/config_electivos.json"
+        ruta_config = f"data/carreras/{categoria}/{codigo}/config_electivos.json"
         if os.path.exists(ruta_config):
             with open(ruta_config, "r", encoding="utf-8") as f:
-                config_electivos_carreras[codigo] = json.load(f)
+                config_electivos_carreras[num_carrera] = json.load(f)
 
 cargar_datos()
 
@@ -61,22 +72,22 @@ def malla():
     if not malla_codigo:
         return render_template("index.html", error="Debe ser una carrera válida"), 400
     
-    carrera_encontrada = next((c for c in Carreras if c["codigo"] == malla_codigo), None)
+    carrera_encontrada = next((c for c in Carreras if c["carr_codigo"] == malla_codigo), None)
     if not carrera_encontrada:
         return render_template("index.html", error="Carrera no encontrada"), 404
     
     try:
-        codigo = malla_codigo.lower()
+        codigo = str(malla_codigo).lower()
         
         # Obtener ramos obligatorios
-        ramos_dict = ramos_carreras.get(codigo, {})
+        ramos_dict = ramos_carreras.get(int(codigo), {})
         if not ramos_dict:
             return render_template("index.html", error="No se encontraron ramos para la carrera seleccionada."), 404
         
         ramos_lista = list(ramos_dict.values())
         
         # Obtener plantillas de electivos (con semestre recomendado)
-        config_electivos = config_electivos_carreras.get(codigo, {})
+        config_electivos = config_electivos_carreras.get(int(codigo), {})
         plantillas = []
         for plantilla_id, info in config_electivos.items():
             if not plantilla_id.startswith("_"):  # Ignorar validaciones especiales
@@ -97,7 +108,6 @@ def malla():
         # Combinar ramos obligatorios + plantillas de electivos
         todos_ramos = ramos_lista + plantillas
         
-        from utils.utils import agrupar_y_ordenar
         ramos_agrupados = agrupar_y_ordenar(todos_ramos, "semestre")
         
         return render_template("malla.html", ramos=ramos_agrupados, carrera=carrera_encontrada["nombre"])
@@ -114,7 +124,7 @@ def get_ramos_validos(carrera, bloque_id):
     """
     try:
         codigo = carrera.lower()
-        electivos = electivos_carreras.get(codigo, {})
+        electivos = electivos_carreras.get(int(codigo), {})
         
         if bloque_id not in electivos:
             return jsonify({"error": "Bloque no encontrado"}), 404

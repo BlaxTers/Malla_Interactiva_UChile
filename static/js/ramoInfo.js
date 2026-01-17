@@ -270,9 +270,9 @@ const agregarSimbolosAUnRamo = (ramo) => {
     if (sinDatosRecientes && !esPlantillla) {
         const simboloDescontinuado = document.createElement("span");
         simboloDescontinuado.className = "simbolo simbolo-descontinuado";
-        simboloDescontinuado.textContent = ultimoAnio === 0 ? "❓" : "⚠️";
+        simboloDescontinuado.textContent = ultimoAnio === 0 ? "❓" : "☠️";
         simboloDescontinuado.title = ultimoAnio === 0 
-            ? "El ramo es un curso validado o no se encuentran datos y podría estar descontinuado."
+            ? "El ramo es un curso validado o no se encuentran datos recientes y podría estar descontinuado."
             : `Última dictación: ${ultimoAnio}. Podría estar descontinuado.`;
         contenedorSimbolos.appendChild(simboloDescontinuado);
     }

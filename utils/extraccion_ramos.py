@@ -3,14 +3,62 @@ from selenium import webdriver
 from selenium.webdriver.firefox.service import Service as FirefoxService
 from selenium.webdriver.firefox.options import Options
 from bs4 import BeautifulSoup
+from utils.utils import quitar_tildes
 import time
 import json
 import os
 
-URL_CARRERAS = {
-    "DIE": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=15",
-    "DCC": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=41"
-}
+
+# Cargar carreras y armar un diccionario extendido para búsqueda por código y por número
+try:
+    from carreras import Carreras
+except ImportError:
+    Carreras = []
+
+# Diccionario: codigo -> datos carrera
+_CARRERAS_POR_CODIGO = {c['codigo'].upper(): c for c in Carreras}
+# Diccionario: carr_codigo (número) -> datos carrera
+_CARRERAS_POR_NUMERO = {c['carr_codigo']: c for c in Carreras}
+
+def solicitar_carrera():
+    """Solicita una carrera válida al usuario y retorna el diccionario completo de la carrera seleccionada."""
+    print("\nCarreras disponibles:")
+    for c in Carreras:
+        print(f"  - {c['codigo']} ({c['nombre']}) [{c['carr_codigo']}] - {c['categoria']}")
+    print("  (También puedes ingresar un carr_codigo numérico)")
+
+    while True:
+        entrada = input("\nIngresa el código o número de carrera: ").strip()
+        if not entrada:
+            print("Debes ingresar un código o número.")
+            continue
+
+        entrada_upper = entrada.upper()
+        # Buscar por código
+        if entrada_upper in _CARRERAS_POR_CODIGO:
+            return _CARRERAS_POR_CODIGO[entrada_upper]
+        # Buscar por número
+        if entrada in _CARRERAS_POR_NUMERO:
+            return _CARRERAS_POR_NUMERO[entrada]
+        # Si es numérico, construir datos mínimos
+        if entrada.isdigit():
+            return {
+                "codigo": f"CARR_{entrada}",
+                "nombre": f"Carrera {entrada}",
+                "url": f"https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo={entrada}",
+                "carr_codigo": entrada,
+                "categoria": "Desconocida"
+            }
+        print(f"'{entrada}' no está en la lista de carreras conocidas.")
+        confirmar = input("¿Continuar de todos modos? (s/n): ").strip().lower()
+        if confirmar == 's':
+            return {
+                "codigo": entrada_upper,
+                "nombre": entrada,
+                "url": f"https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo={entrada}",
+                "carr_codigo": entrada,
+                "categoria": "Desconocida"
+            }
 
 def extraer_ramos_desde_url(url, catalogo_path="data/catalogo.json"):
     """
@@ -93,29 +141,21 @@ def guardar_ramos_json(ramos, ruta):
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(ramos, f, ensure_ascii=False, indent=2)
 
-
 if __name__ == "__main__":
-    # Extraer ramos obligatorios para DIE
-    print("Extrayendo ramos de DIE...")
-    ramos_die = extraer_ramos_desde_url(URL_CARRERAS["DIE"])
-    
-    # Crear carpeta si no existe
-    carpeta_die = "data/carreras/die"
-    os.makedirs(carpeta_die, exist_ok=True)
-    
-    guardar_ramos_json(ramos_die, os.path.join(carpeta_die, "ramos.json"))
-    print(f"Guardados {len(ramos_die)} ramos de DIE en {carpeta_die}/")
-    
-    # Extraer ramos obligatorios para DCC
-    print("\nExtrayendo ramos de DCC...")
-    ramos_dcc = extraer_ramos_desde_url(URL_CARRERAS["DCC"])
-    
-    # Crear carpeta si no existe
-    carpeta_dcc = "data/carreras/dcc"
-    os.makedirs(carpeta_dcc, exist_ok=True)
-    
-    guardar_ramos_json(ramos_dcc, os.path.join(carpeta_dcc, "ramos.json"))
-    print(f"Guardados {len(ramos_dcc)} ramos de DCC en {carpeta_dcc}/")
+    carrera = solicitar_carrera()
+    print(f"\nExtrayendo ramos de {carrera['nombre']}...")
+    print(f"URL: {carrera['url']}")
+
+    ramos = extraer_ramos_desde_url(carrera['url'])
+
+    # Carpeta: data/carreras/{categoria_sin_tilde}/{codigo}
+    categoria = quitar_tildes(carrera['categoria']).lower().replace(' ', '_')
+    codigo = carrera['codigo']
+    carpeta = f"data/carreras/{categoria}/{codigo}"
+    os.makedirs(carpeta, exist_ok=True)
+
+    guardar_ramos_json(ramos, os.path.join(carpeta, "ramos.json"))
+    print(f"Guardados {len(ramos)} ramos en {carpeta}/ramos.json")
 
 
 
