@@ -51,4 +51,8 @@ flask run
 - También, poner como nota los ramos que tienen categorías o condiciones especiales (se debe ver cómo hacer eso aún)
 - Dejar de mostrar el código de los ramos plantilla al querer ver la info de esos ramos
 
+EN CUANTO A LOS DATOS DE LAS CARRERAS:
+- Revisar los semestres de los ramos de: DFI, DAS, DGL, DCC, DII, DIM, DIMIN (aquí agregar como electivo uno de los ramos de optimización), DIMEC (lo mismo que DIMIN), DIQBM-Q (sobre todo los ramos de Diseño de Reactores, Operaciones de Transferencia de Masa y Separación y Trabajo de Título), los DIC (lo mismo que DIMIN) y los DGEO (lo mismo que DIMIN y además, con Proba DIM y el General)
+- Ver si realmente es necesario poner los ramos llamados Memoria de Título y Examen de Suficiencia en Inglés I/II
+
 # ERRRORES A CORREGIR

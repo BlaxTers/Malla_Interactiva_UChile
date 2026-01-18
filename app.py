@@ -63,8 +63,14 @@ cargar_datos()
 # --- Routes ---
 @app.route("/")
 def portada():
+    carreras_por_categoria = {}
+    for carrera in Carreras:
+        categoria = carrera["categoria"]
+        if categoria not in carreras_por_categoria:
+            carreras_por_categoria[categoria] = []
+        carreras_por_categoria[categoria].append(carrera)
     # Se muestra la portada
-    return render_template("index.html", carreras=Carreras)
+    return render_template("index.html", carreras=carreras_por_categoria)
 
 @app.route("/malla")
 def malla():

@@ -223,7 +223,7 @@ const agregarSimbolosAUnRamo = (ramo) => {
         
         // Crear tooltip
         let tooltipTexto = [];
-        if (tieneAUTOR) tooltipTexto.push("Contiene requisito de AUTOR");
+        if (tieneAUTOR) tooltipTexto.push("Tiene requisito de AUTOR");
         if (creditosRequeridos > 0) tooltipTexto.push(`Requiere ${creditosRequeridos} créditos`);
         simboloEspecial.title = tooltipTexto.join(" | ");
         

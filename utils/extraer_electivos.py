@@ -8,7 +8,7 @@ from selenium.webdriver.firefox.service import Service as FirefoxService
 from selenium.webdriver.firefox.options import Options
 from bs4 import BeautifulSoup
 from extraccion_ramos import guardar_ramos_json, solicitar_carrera
-from utils.utils import quitar_tildes
+from utils import quitar_tildes
 import time
 import re
 import os
@@ -127,7 +127,7 @@ if __name__ == "__main__":
 
     # Carpeta: data/carreras/{categoria_sin_tilde}/{codigo}
     categoria = quitar_tildes(carrera['categoria']).lower().replace(' ', '_')
-    codigo = carrera['codigo']
+    codigo = carrera['codigo'].lower()
     carpeta = f"data/carreras/{categoria}/{codigo}"
     os.makedirs(carpeta, exist_ok=True)
 

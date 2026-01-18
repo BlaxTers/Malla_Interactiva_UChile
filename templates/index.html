@@ -10,13 +10,16 @@
 <body>
     <h1>Malla Interactiva UChile</h1>
     <p>Selecciona una carrera para ver su malla curricular.</p>
-    <div class="carreras">
-        {% for carrera in carreras %}
-            <a class="carrera-btn" href="{{ url_for('malla', carrera=carrera['carr_codigo']) }}">
-                {{ carrera['nombre'] }}
-            </a>
-        {% endfor %}
-    </div>
+    {% for categoria, carreras_categoria in carreras.items() %}
+        <h2>{{ categoria }}</h2>
+        <div class="carreras">
+            {% for carrera in carreras_categoria %}
+                <a class="carrera-btn" href="{{ url_for('malla', carrera=carrera['carr_codigo']) }}">
+                    {{ carrera['nombre'] }}
+                </a>
+            {% endfor %}
+        </div>
+    {% endfor %}
 </body>
 
 

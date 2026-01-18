@@ -8,7 +8,20 @@ import json
 import os
 
 # Ramos obligatorios
-carreras = Carreras() if Carreras else []
+carreras = Carreras if Carreras else []
+
+def generar_codigo(nombre):
+    """Genera código usando iniciales en mayúscula."""
+    # Obtener iniciales de palabras significativas (ignorar preposiciones cortas)
+    palabras_ignorar = {"en", "de", "del", "la", "el", "y", "e", "para", "con", "mención", "mencion", "a", "los", "las", "por", "al"}
+    palabras = nombre.split()
+    iniciales = "".join(
+        p[0].upper() 
+        for p in palabras 
+        if p.lower() not in palabras_ignorar and len(p) > 1 and not p.startswith('(')
+    )
+    
+    return iniciales
 
 
 def generar_config_die():
@@ -119,7 +132,9 @@ def generar_config_die():
 
 
 if __name__ == "__main__":
-    print("Carreras con configuración disponible: DIE")
+    print(f"Carreras disponibles ({len(carreras)}):")
+    for c in carreras:
+        print(f"- {c['codigo']} ")
     
     while True:
         codigo = input("\nIngresa el código de carrera: ").strip().lower()
@@ -135,7 +150,7 @@ if __name__ == "__main__":
         else:
             carrera = next((c for c in Carreras if c["codigo"].lower() == codigo), None)
             if carrera:
-                categoria = quitar_tildes(carrera.categoria).lower().replace(' ', '_')
+                categoria = quitar_tildes(carrera["categoria"]).lower().replace(' ', '_')
                 ruta_electivos = f"data/carreras/{categoria}/{codigo}/electivos.json"
                 ruta_config = f"data/carreras/{categoria}/{codigo}/config_electivos.json"
 
@@ -143,7 +158,7 @@ if __name__ == "__main__":
                     bloques = json.load(f)
 
                 config = {}
-                print(f"\nConfigurando electivos para {carrera.nombre} ({carrera.codigo})")
+                print(f"\nConfigurando electivos para {carrera['nombre']} ({carrera['codigo']})")
                 for bloque_id, bloque in bloques.items():
                     res = input(f"\nBloque: {bloque['nombre']}\nDesea asginar plantilla(s) a este bloque? (s/n): ")
                     if res.strip().lower() == 'n':
@@ -165,8 +180,8 @@ if __name__ == "__main__":
                                 num_plantillas = bloque["creditos"] // int(creditos)
                                 # Se generan códigos automáticos a partir de las iniciales del nombre del bloque ignorando lo que esté dentro de paréntesis
                                 # Seguido de los dos primeros dígitos del id del bloque y un número secuencial
-                                iniciales = ''.join([palabra[0] for palabra in bloque["nombre"].split() if not palabra.startswith('(')])
-                                codigos_plantillas = [f"{iniciales}{bloque_id[-2:]}{i+1:02d}" for i in range(num_plantillas)]
+                                iniciales = generar_codigo(bloque["nombre"])
+                                codigos_plantillas = [f"{iniciales[-2:]}{bloque_id[-2:].upper()}{i+1:02d}" for i in range(num_plantillas)]
                                 break
                             else:
                                 print("Opción inválida. Intente nuevamente.")
@@ -209,7 +224,7 @@ if __name__ == "__main__":
                 os.makedirs(f"data/carreras/{categoria}/{codigo}", exist_ok=True)
                 with open(ruta_config, "w", encoding="utf-8") as f:
                     json.dump(config, f, ensure_ascii=False, indent=2)
-                print(f"\n✓ Configuración generada para {carrera.nombre} con {len(config)} plantillas")
+                print(f"\n✓ Configuración generada para {carrera['nombre']} con {len(config)} plantillas")
             else:
                 print(f"Configuración para '{codigo.upper()}' no implementada aún.")
                 continuar = input("¿Intentar con otra carrera? (s/n): ").strip().lower()

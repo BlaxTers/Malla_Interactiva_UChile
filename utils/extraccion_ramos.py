@@ -3,10 +3,12 @@ from selenium import webdriver
 from selenium.webdriver.firefox.service import Service as FirefoxService
 from selenium.webdriver.firefox.options import Options
 from bs4 import BeautifulSoup
-from utils.utils import quitar_tildes
+from utils import quitar_tildes
 import time
 import json
 import os
+
+from extraer_semestres_web import get_semestres_desde_web
 
 
 # Cargar carreras y armar un diccionario extendido para búsqueda por código y por número
@@ -60,7 +62,7 @@ def solicitar_carrera():
                 "categoria": "Desconocida"
             }
 
-def extraer_ramos_desde_url(url, catalogo_path="data/catalogo.json"):
+def extraer_ramos_desde_url(url, catalogo_path="data/catalogo.json", url_semestre = None):
     """
     Extrae los códigos de ramos desde la malla de UCampus y enriquece los datos
     desde el catálogo sintetizado.
@@ -118,8 +120,31 @@ def extraer_ramos_desde_url(url, catalogo_path="data/catalogo.json"):
             
             # Pedir al usuario el semestre
             nombre = ramo_catalogo.get("nombre", "")
-            semestre = input(f"Ingrese el semestre del ramo {nombre} (1-11): ")
-            
+            if url_semestre:
+                # Detectar mención automáticamente si existe en el nombre de la carrera
+                nombre_mencion = None
+                if "mención" in nombre.lower():
+                    import re
+                    match = re.search(r"mención ([^,]+)", nombre, re.IGNORECASE)
+                    if match:
+                        nombre_mencion = match.group(1).strip()
+                semestres_extraidos = get_semestres_desde_web(url_semestre, nombre_mencion=nombre_mencion)
+                semestre = semestres_extraidos.get(codigo, None)
+                if semestre is None:
+                    print(f"Semestre no encontrado para ramo {nombre} ({codigo}) en la URL proporcionada.")
+                    semestre = input(f"Ingrese el semestre del ramo {nombre} (1-11) (0 si no aplica): ")
+                    while not (semestre.isdigit() and 0 <= int(semestre) <= 11):
+                        print("Semestre inválido. Intente nuevamente.")
+                        semestre = input(f"Ingrese el semestre del ramo {nombre} (1-11): (0 si no aplica) ")
+                    if int(semestre) == 0:
+                        continue
+            else:
+                semestre = input(f"Ingrese el semestre del ramo {nombre} (1-11) (0 si no aplica): ")
+                while not (semestre.isdigit() and 0 <= int(semestre) <= 11):
+                    print("Semestre inválido. Intente nuevamente.")
+                    semestre = input(f"Ingrese el semestre del ramo {nombre} (1-11): (0 si no aplica) ")
+                if int(semestre) == 0:
+                    continue
             ramos[codigo] = {
                 "codigo": codigo,
                 "nombre": nombre,
@@ -146,12 +171,19 @@ if __name__ == "__main__":
     print(f"\nExtrayendo ramos de {carrera['nombre']}...")
     print(f"URL: {carrera['url']}")
 
-    ramos = extraer_ramos_desde_url(carrera['url'])
-
+    while True:
+        res = input("¿Quieres extraer los semestres desde la web? (s/n): ").strip().lower()
+        if res in ('s', 'n'):
+            break
+    if res == 's':
+        url_semestre = input("Ingrese la URL para extraer los semestres: ").strip()
+        ramos = extraer_ramos_desde_url(carrera['url'], url_semestre=url_semestre)
+    else:
+        ramos = extraer_ramos_desde_url(carrera['url'])
     # Carpeta: data/carreras/{categoria_sin_tilde}/{codigo}
     categoria = quitar_tildes(carrera['categoria']).lower().replace(' ', '_')
     codigo = carrera['codigo']
-    carpeta = f"data/carreras/{categoria}/{codigo}"
+    carpeta = f"data/carreras/{categoria}/{codigo.lower()}"
     os.makedirs(carpeta, exist_ok=True)
 
     guardar_ramos_json(ramos, os.path.join(carpeta, "ramos.json"))
