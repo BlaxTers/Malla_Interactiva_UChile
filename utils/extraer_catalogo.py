@@ -38,9 +38,15 @@ def _parsear_semestre_label(label):
 
 
 def _parsear_ramo_div(ramo_div, meta):
+
     objeto = ramo_div.find("div", class_="objeto")
     if not objeto:
         return None
+
+    # Eliminar span de sustentabilidad si existe
+    span_sust = objeto.find("span", class_="opcion sustentable")
+    if span_sust:
+        span_sust.decompose()
 
     codigo = objeto.get("id", "").strip()
     nombre_raw = objeto.get_text(strip=True)

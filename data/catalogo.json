@@ -3808,7 +3808,7 @@
   },
   "CC5002": {
     "codigo": "CC5002",
-    "nombre": "Desarrollo de Aplicaciones WebRelacionado con Sustentabilidad",
+    "nombre": "Desarrollo de Aplicaciones Web",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=144438",
     "requisitos": "CC3001/CC30A",
@@ -5873,7 +5873,7 @@
   },
   "CM4201": {
     "codigo": "CM4201",
-    "nombre": "Materiales de IngenieríaRelacionado con Sustentabilidad",
+    "nombre": "Materiales de Ingeniería",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=161030",
     "requisitos": "CM3201/IQ3215/ME3110",
@@ -6579,7 +6579,7 @@
   },
   "EH2103": {
     "codigo": "EH2103",
-    "nombre": "Filosofía PolíticaRelacionado con Sustentabilidad",
+    "nombre": "Filosofía Política",
     "creditos": 3,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=191802",
     "requisitos": "",
@@ -7575,7 +7575,7 @@
   },
   "EL4030": {
     "codigo": "EL4030",
-    "nombre": "Seminario de Diseño e Innovación TecnológicaRelacionado con Sustentabilidad",
+    "nombre": "Seminario de Diseño e Innovación Tecnológica",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=4406",
     "requisitos": "AUTOR",
@@ -7743,7 +7743,7 @@
   },
   "EL5030": {
     "codigo": "EL5030",
-    "nombre": "Seminario de Diseño e Innovación Tecnológica IIRelacionado con Sustentabilidad",
+    "nombre": "Seminario de Diseño e Innovación Tecnológica II",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=4407",
     "requisitos": "EL4030/ME4030",
@@ -7782,7 +7782,7 @@
   },
   "EL5203": {
     "codigo": "EL5203",
-    "nombre": "Laboratorio de EnergíaRelacionado con Sustentabilidad",
+    "nombre": "Laboratorio de Energía",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=170710",
     "requisitos": "EL4111",
@@ -7931,7 +7931,7 @@
   },
   "EL6030": {
     "codigo": "EL6030",
-    "nombre": "Seminario de Diseño e Innovación Tecnológica IIIRelacionado con Sustentabilidad",
+    "nombre": "Seminario de Diseño e Innovación Tecnológica III",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=4429",
     "requisitos": "EL4030",
@@ -10520,7 +10520,7 @@
   },
   "MIE7301": {
     "codigo": "MIE7301",
-    "nombre": "Financiamiento y Sustentabilidad Económica de los ProyectosRelacionado con Sustentabilidad",
+    "nombre": "Financiamiento y Sustentabilidad Económica de los Proyectos",
     "creditos": 3,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=129602",
     "requisitos": "CR150",
@@ -12909,7 +12909,7 @@
   },
   "GL4401": {
     "codigo": "GL4401",
-    "nombre": "Introducción a Yacimientos MineralesRelacionado con Sustentabilidad",
+    "nombre": "Introducción a Yacimientos Minerales",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=115958",
     "requisitos": "IN3301,GL4205",
@@ -13156,7 +13156,7 @@
   },
   "GL6101": {
     "codigo": "GL6101",
-    "nombre": "Geología de Campo IIRelacionado con Sustentabilidad",
+    "nombre": "Geología de Campo II",
     "creditos": 9,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=151254",
     "requisitos": "GL5314,GL5301",
@@ -13169,7 +13169,7 @@
   },
   "GL6301": {
     "codigo": "GL6301",
-    "nombre": "Geología EconómicaRelacionado con Sustentabilidad",
+    "nombre": "Geología Económica",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=148118",
     "requisitos": "GL5311,GL5321",
@@ -13435,7 +13435,7 @@
   },
   "IN2201": {
     "codigo": "IN2201",
-    "nombre": "EconomíaRelacionado con Sustentabilidad",
+    "nombre": "Economía",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=60130",
     "requisitos": "MA2001",
@@ -13552,7 +13552,7 @@
   },
   "IN3301": {
     "codigo": "IN3301",
-    "nombre": "Evaluación de ProyectosRelacionado con Sustentabilidad",
+    "nombre": "Evaluación de Proyectos",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=189122",
     "requisitos": "IN2201,(IN3141/MA3403/MA3401)",
@@ -15500,7 +15500,7 @@
   },
   "MA5405": {
     "codigo": "MA5405",
-    "nombre": "Modelamiento y Análisis de Redes BiológicasRelacionado con Sustentabilidad",
+    "nombre": "Modelamiento y Análisis de Redes Biológicas",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=58126",
     "requisitos": "AUTOR",
@@ -15983,7 +15983,7 @@
   },
   "ME4030": {
     "codigo": "ME4030",
-    "nombre": "Seminario de Diseño e Innovación TecnológicaRelacionado con Sustentabilidad",
+    "nombre": "Seminario de Diseño e Innovación Tecnológica",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=3853",
     "requisitos": "FI2001,(CC1001/(CC1000,CC1002))",
@@ -16369,7 +16369,7 @@
   },
   "ME7002": {
     "codigo": "ME7002",
-    "nombre": "Nanomateriales funcionales para recolectores de energía mecánica y sensoresRelacionado con Sustentabilidad",
+    "nombre": "Nanomateriales funcionales para recolectores de energía mecánica y sensores",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=116114",
     "requisitos": "ME3110/ME4601/AUTOR",
@@ -16909,7 +16909,7 @@
   },
   "MI5073": {
     "codigo": "MI5073",
-    "nombre": "Planificación MineraRelacionado con Sustentabilidad",
+    "nombre": "Planificación Minera",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=3706",
     "requisitos": "MI5071,MI5041",
@@ -17496,7 +17496,7 @@
   },
   "MI76C": {
     "codigo": "MI76C",
-    "nombre": "Minería y Desarrollo EconómicoRelacionado con Sustentabilidad",
+    "nombre": "Minería y Desarrollo Económico",
     "creditos": 6,
     "url_programa": "",
     "requisitos": "AUTOR",
@@ -17597,7 +17597,7 @@
   },
   "BT3401": {
     "codigo": "BT3401",
-    "nombre": "Biología y BiotecnologíaRelacionado con Sustentabilidad",
+    "nombre": "Biología y Biotecnología",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=6777",
     "requisitos": "",
@@ -17747,7 +17747,7 @@
   },
   "BT6702": {
     "codigo": "BT6702",
-    "nombre": "Taller de ProyectosRelacionado con Sustentabilidad",
+    "nombre": "Taller de Proyectos",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=3771",
     "requisitos": "IN3301S,(IQ5701/BT5701),IQ4305,IQ4801,IQ4303,(IQ5306/BT5301S),(IQ4304/BT5304S),BT5304",
@@ -17811,7 +17811,7 @@
   },
   "BT7434": {
     "codigo": "BT7434",
-    "nombre": "Ingeniería Metabólica y FermentaciónRelacionado con Sustentabilidad",
+    "nombre": "Ingeniería Metabólica y Fermentación",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=174422",
     "requisitos": "AUTOR",
@@ -18029,7 +18029,7 @@
   },
   "IQ4421": {
     "codigo": "IQ4421",
-    "nombre": "PolímerosRelacionado con Sustentabilidad",
+    "nombre": "Polímeros",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=161034",
     "requisitos": "FI2004/IQ2212",
@@ -18116,7 +18116,7 @@
   },
   "IQ5422": {
     "codigo": "IQ5422",
-    "nombre": "Introducción a los Bio y NanomaterialesRelacionado con Sustentabilidad",
+    "nombre": "Introducción a los Bio y Nanomateriales",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=161014",
     "requisitos": "ME3110/IQ3215",
@@ -18140,7 +18140,7 @@
   },
   "IQ5441": {
     "codigo": "IQ5441",
-    "nombre": "Instrumentación de Procesos IndustrialesRelacionado con Sustentabilidad",
+    "nombre": "Instrumentación de Procesos Industriales",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=198662",
     "requisitos": "IQ3301/IQ3311",
@@ -18393,7 +18393,7 @@
   },
   "IQ7436": {
     "codigo": "IQ7436",
-    "nombre": "Tópicos Avanzados en Materiales PoliméricosRelacionado con Sustentabilidad",
+    "nombre": "Tópicos Avanzados en Materiales Poliméricos",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=174410",
     "requisitos": "AUTOR",
@@ -19620,7 +19620,7 @@
   },
   "IE4000": {
     "codigo": "IE4000",
-    "nombre": "Proyectos de Ingeniería y Ciencias al Servicio de la ComunidadRelacionado con Sustentabilidad",
+    "nombre": "Proyectos de Ingeniería y Ciencias al Servicio de la Comunidad",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=176058",
     "requisitos": "CD2201",
@@ -22027,7 +22027,7 @@
   },
   "GL6001": {
     "codigo": "GL6001",
-    "nombre": "Remociones en MasaRelacionado con Sustentabilidad",
+    "nombre": "Remociones en Masa",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=40065",
     "requisitos": "GL4402",
@@ -23371,7 +23371,7 @@
   },
   "ME6600": {
     "codigo": "ME6600",
-    "nombre": "Proyecto en Ingeniería MecánicaRelacionado con Sustentabilidad",
+    "nombre": "Proyecto en Ingeniería Mecánica",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=6050",
     "requisitos": "ME5601,IN3301",
@@ -23457,7 +23457,7 @@
   },
   "MI6144": {
     "codigo": "MI6144",
-    "nombre": "Liderazgo en MineríaRelacionado con Sustentabilidad",
+    "nombre": "Liderazgo en Minería",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=160410",
     "requisitos": "(MI5901,CR264)/AUTOR",
@@ -23709,7 +23709,7 @@
   },
   "BT4451": {
     "codigo": "BT4451",
-    "nombre": "Introducción a la Sostenibilidad EcológicaRelacionado con Sustentabilidad",
+    "nombre": "Introducción a la Sostenibilidad Ecológica",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=193294",
     "requisitos": "",
@@ -23758,7 +23758,7 @@
   },
   "BT5422": {
     "codigo": "BT5422",
-    "nombre": "Tecnologías MicrobianasRelacionado con Sustentabilidad",
+    "nombre": "Tecnologías Microbianas",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=65586",
     "requisitos": "BT4201/BT3112",
@@ -23770,7 +23770,7 @@
   },
   "BT5501": {
     "codigo": "BT5501",
-    "nombre": "Inmunología BásicaRelacionado con Sustentabilidad",
+    "nombre": "Inmunología Básica",
     "creditos": 3,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=4120",
     "requisitos": "BT3102,BT3101",
@@ -23832,7 +23832,7 @@
   },
   "BT7431": {
     "codigo": "BT7431",
-    "nombre": "Biología Molecular e Ingeniería GenéticaRelacionado con Sustentabilidad",
+    "nombre": "Biología Molecular e Ingeniería Genética",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=154038",
     "requisitos": "BT4103/BT4104/AUTOR",
@@ -23965,7 +23965,7 @@
   },
   "IQ5432": {
     "codigo": "IQ5432",
-    "nombre": "Tecnología de Materiales PlásticosRelacionado con Sustentabilidad",
+    "nombre": "Tecnología de Materiales Plásticos",
     "creditos": 6,
     "url_programa": "",
     "requisitos": "IQ4305/IQ4314/AUTOR",
@@ -23977,7 +23977,7 @@
   },
   "IQ5472": {
     "codigo": "IQ5472",
-    "nombre": "Industria de Procesos Químicos y BiotecnológicosRelacionado con Sustentabilidad",
+    "nombre": "Industria de Procesos Químicos y Biotecnológicos",
     "creditos": 3,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=3870",
     "requisitos": "IQ4801/(IQ5811,IQ4305)/IQ4314",
@@ -27871,7 +27871,7 @@
   },
   "IQ6702": {
     "codigo": "IQ6702",
-    "nombre": "Taller de ProyectosRelacionado con Sustentabilidad",
+    "nombre": "Taller de Proyectos",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=5109",
     "requisitos": "IN3301S,(IQ5701/BT5701),IQ4305,IQ4801,IQ4303,(IQ5306/BT5301S),(IQ4304/BT5304S)",
@@ -29599,7 +29599,7 @@
   },
   "ME719": {
     "codigo": "ME719",
-    "nombre": "Radiación TérmicaRelacionado con Sustentabilidad",
+    "nombre": "Radiación Térmica",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=3826",
     "requisitos": "ME4302/IQ3202",
@@ -29649,7 +29649,7 @@
   },
   "MI6081": {
     "codigo": "MI6081",
-    "nombre": "Gestión de Operaciones MinerasRelacionado con Sustentabilidad",
+    "nombre": "Gestión de Operaciones Mineras",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=3739",
     "requisitos": "MI5071,(MI5021/MI5101),MI5051S",
@@ -29759,7 +29759,7 @@
   },
   "IQ5701": {
     "codigo": "IQ5701",
-    "nombre": "Taller de Diseño de ProcesosRelacionado con Sustentabilidad",
+    "nombre": "Taller de Diseño de Procesos",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=28618",
     "requisitos": "(IQ5306/IQ5317/BT5312/BT5301),(IQ4303/IQ4315/BT4315)",
@@ -30842,7 +30842,7 @@
   },
   "EH2203": {
     "codigo": "EH2203",
-    "nombre": "Introduccion a la BioéticaRelacionado con Sustentabilidad",
+    "nombre": "Introduccion a la Bioética",
     "creditos": 3,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=128026",
     "requisitos": "",
@@ -31002,7 +31002,7 @@
   },
   "EL6020": {
     "codigo": "EL6020",
-    "nombre": "Taller de Innovación Tecnológica y EmprendimientoRelacionado con Sustentabilidad",
+    "nombre": "Taller de Innovación Tecnológica y Emprendimiento",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=4426",
     "requisitos": "CR237",
@@ -32221,7 +32221,7 @@
   },
   "GL5201": {
     "codigo": "GL5201",
-    "nombre": "Geología AplicadaRelacionado con Sustentabilidad",
+    "nombre": "Geología Aplicada",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=9274",
     "requisitos": "IN3301,GL4102",
@@ -32233,7 +32233,7 @@
   },
   "GL5212": {
     "codigo": "GL5212",
-    "nombre": "Volcanología FísicaRelacionado con Sustentabilidad",
+    "nombre": "Volcanología Física",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=3681",
     "requisitos": "GL5102",
@@ -32500,7 +32500,7 @@
   },
   "MI5082": {
     "codigo": "MI5082",
-    "nombre": "Gestión y Evaluación de Proyectos MinerosRelacionado con Sustentabilidad",
+    "nombre": "Gestión y Evaluación de Proyectos Mineros",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=3663",
     "requisitos": "MI5071,MI5041S",
@@ -32526,7 +32526,7 @@
   },
   "MI6131": {
     "codigo": "MI6131",
-    "nombre": "Legislación MineraRelacionado con Sustentabilidad",
+    "nombre": "Legislación Minera",
     "creditos": 3,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=24654",
     "requisitos": "MI3130,MI5901",
@@ -32577,7 +32577,7 @@
   },
   "IQ3205": {
     "codigo": "IQ3205",
-    "nombre": "Química InorgánicaRelacionado con Sustentabilidad",
+    "nombre": "Química Inorgánica",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=55414",
     "requisitos": "(FI2004/CM2004),FI2003",
@@ -32685,7 +32685,7 @@
   },
   "EH2204": {
     "codigo": "EH2204",
-    "nombre": "Problemas Éticos en la Investigación CientíficaRelacionado con Sustentabilidad",
+    "nombre": "Problemas Éticos en la Investigación Científica",
     "creditos": 3,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=142958",
     "requisitos": "",

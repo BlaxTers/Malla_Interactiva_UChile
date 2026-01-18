@@ -250,7 +250,7 @@
   },
   "IN2201": {
     "codigo": "IN2201",
-    "nombre": "EconomíaRelacionado con Sustentabilidad",
+    "nombre": "Economía",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=60130",
     "semestre": 4,
@@ -322,7 +322,7 @@
   },
   "IN3301": {
     "codigo": "IN3301",
-    "nombre": "Evaluación de ProyectosRelacionado con Sustentabilidad",
+    "nombre": "Evaluación de Proyectos",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=189122",
     "semestre": 6,
@@ -575,7 +575,7 @@
   },
   "GL4401": {
     "codigo": "GL4401",
-    "nombre": "Introducción a Yacimientos MineralesRelacionado con Sustentabilidad",
+    "nombre": "Introducción a Yacimientos Minerales",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=115958",
     "semestre": 8,
@@ -702,7 +702,7 @@
   },
   "GL6301": {
     "codigo": "GL6301",
-    "nombre": "Geología EconómicaRelacionado con Sustentabilidad",
+    "nombre": "Geología Económica",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=148118",
     "semestre": 10,
@@ -716,7 +716,7 @@
   },
   "GL6101": {
     "codigo": "GL6101",
-    "nombre": "Geología de Campo IIRelacionado con Sustentabilidad",
+    "nombre": "Geología de Campo II",
     "creditos": 9,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=151254",
     "semestre": 10,
