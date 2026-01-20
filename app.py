@@ -179,30 +179,42 @@ def verificar_requisitos():
         datos = request.json
         ramos_aprobados = set(datos.get("ramos_aprobados", []))
         creditos = datos.get("creditos", 0)
-        todos_los_ramos = datos.get("todos_los_ramos", [])
-        
+        todos_los_ramos = datos.get("todos_los_ramos", {})
+
+
+        # Expandir ramos_aprobados con equivalentes
+        ramos_aprobados_expandidos = set(ramos_aprobados)
+        for codigo in list(ramos_aprobados):
+            ramo = todos_los_ramos.get(codigo)
+            if ramo and ramo.get("equivalencias"):
+                ramos_aprobados_expandidos.update(e.strip() for e in ramo["equivalencias"].split(",") if e.strip())
+
         estado = {
-            "ramos_aprobados": ramos_aprobados,
+            "ramos_aprobados": ramos_aprobados_expandidos,
             "creditos": creditos
         }
-        
+
         disponibles = []
         bloqueados = []
-        
-        for ramo in todos_los_ramos:
-            codigo = ramo.get("codigo")
+
+        for codigo, ramo in todos_los_ramos.items():
             requisitos = ramo.get("requisitos")
-            
-            # No verificar ramos ya aprobados
-            if codigo in ramos_aprobados:
+
+            # Revisar equivalentes
+            equivalentes = set([codigo])
+            if ramo.get("equivalencias"):
+                equivalentes.update(e.strip() for e in ramo["equivalencias"].split(",") if e.strip())
+
+            # No verificar ramos ya aprobados ni equivalentes
+            if equivalentes & ramos_aprobados:
                 continue
-            
+
             # Verificar si cumple requisitos
             if cumple_requisito(requisitos, estado):
                 disponibles.append(codigo)
             else:
                 bloqueados.append(codigo)
-        
+
         return jsonify({
             "disponibles": disponibles,
             "bloqueados": bloqueados

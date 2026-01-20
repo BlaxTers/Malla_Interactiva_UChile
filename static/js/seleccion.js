@@ -3,13 +3,13 @@ import { isModoInfoActivo } from './ramoInfo.js';
 
 // Función para obtener lista de todos los ramos desde el DOM
 const obtenerTodosLosRamos = () => {
-    const ramos = [];
+    const ramos = {};
     document.querySelectorAll(".ramo-bloque").forEach(ramoDiv => {
-        ramos.push({
-            codigo: ramoDiv.dataset.codigo,
+        ramos[ramoDiv.dataset.codigo] = {
             nombre: ramoDiv.dataset.nombre,
-            requisitos: ramoDiv.dataset.requisitos || ""
-        });
+            requisitos: ramoDiv.dataset.requisitos || "",
+            equivalencias: ramoDiv.dataset.equivalencias || ""
+        };
     });
     return ramos;
 };
@@ -63,35 +63,41 @@ const verificarDisponibilidadRamos = async () => {
 // Función para parsear requisitos desde texto y extraer información
 const parsearRequisitos = (textoRequisitos) => {
     if (!textoRequisitos || textoRequisitos.trim() === "") {
-        return { ramos: [], tieneAUTOR: false, creditosRequeridos: 0 };
+        return [];
     }
 
     // Remover paréntesis
     let texto = textoRequisitos.replace(/[()]/g, "");
-    
+
     // Separar por , o /
     const elementos = texto.split(/[,/]/).map(e => e.trim()).filter(e => e !== "");
-    
-    const ramos = [];
-    let tieneAUTOR = false;
-    let creditosRequeridos = 0;
 
-    elementos.forEach(elem => {
-        if (elem === "AUTOR") {
-            tieneAUTOR = true;
-        } else if (elem.startsWith("CR")) {
-            // Extraer número de créditos
-            const creditos = parseInt(elem.substring(2));
-            if (!isNaN(creditos)) {
-                creditosRequeridos = creditos; // No debería haber más de un CR, a menos que esté bug la página de Ucampus y lo muestre mal
-            }
-        } else if (elem.length > 0) {
-            // Es un código de ramo
-            ramos.push(elem);
+    // Filtrar solo códigos de ramos (no AUTOR ni CR...)
+    const codigosRequisito = elementos.filter(elem => (elem !== "AUTOR" && !elem.startsWith("CR") && elem.length > 0));
+
+    // Construir lista de grupos (cada grupo: [codigo, ...equivalentes])
+    const todosLosRamos = obtenerTodosLosRamos();
+    const grupos = [];
+    Object.entries(todosLosRamos).forEach(([codigo, datos]) => {
+        const grupo = [codigo];
+        if (datos.equivalencias) {
+            grupo.push(...datos.equivalencias.split(/[,/]/).map(e => e.trim()).filter(e => e.length > 0));
+        }
+        // Evitar grupos de un solo elemento vacío
+        if (grupo.length > 0 && grupo.some(c => c.length > 0)) {
+            grupos.push(grupo);
         }
     });
 
-    return { ramos, tieneAUTOR, creditosRequeridos };
+    // Para cada grupo, si algún código del grupo está en los requisitos, agregar todo el grupo
+    const resultado = [];
+    grupos.forEach(grupo => {
+        if (grupo.some(c => codigosRequisito.includes(c))) {
+            resultado.push(grupo);
+        }
+    });
+
+    return resultado;
 };
 
 // Función para actualizar los estados visuales de todos los ramos
@@ -190,17 +196,17 @@ export const agregarListenerAElementoRamo = (ramo) => {
     ramo.addEventListener("mouseover", () => {
         // Parsear requisitos desde texto
         const textoRequisitos = ramo.dataset.requisitos;
-        const { ramos, tieneAUTOR, creditosRequeridos } = parsearRequisitos(textoRequisitos);
-        
-        // Marcar ramos requeridos
-        ramos.forEach(codigoRamo => {
-            const ramoRequerido = document.querySelector(`.ramo-bloque[data-codigo="${codigoRamo.trim()}"]`);
-            if (ramoRequerido) {
-                ramoRequerido.classList.add("requerido");
-            }
-        });
+        const grupos = parsearRequisitos(textoRequisitos);
 
-        // Aquí tengo que agregar lógica para manejar AUTOR y créditos (debería agregar un indicador visual nomas)
+        // Marcar ramos requeridos de forma eficiente
+        grupos.forEach(grupo => {
+            grupo.forEach(codigo => {
+                const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
+                if (ramoDiv) {
+                    ramoDiv.classList.add("requerido");
+                }
+            });
+        });
     });
     
     ramo.addEventListener("mouseout", () => {
