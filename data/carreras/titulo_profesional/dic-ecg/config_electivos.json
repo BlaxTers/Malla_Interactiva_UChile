@@ -1,0 +1,100 @@
+{
+  "EVED01": {
+    "bloque_id": "93de6ae736467d4bd58a482344803fed",
+    "nombre": "Ingeniería Electivos Estructura V5",
+    "nombre_alt": "Electivos de Especialidad",
+    "semestre": 9,
+    "creditos": 6
+  },
+  "EVED02": {
+    "bloque_id": "93de6ae736467d4bd58a482344803fed",
+    "nombre": "Ingeniería Electivos Estructura V5",
+    "nombre_alt": "Electivos de Especialidad",
+    "semestre": 10,
+    "creditos": 6
+  },
+  "EVED03": {
+    "bloque_id": "93de6ae736467d4bd58a482344803fed",
+    "nombre": "Ingeniería Electivos Estructura V5",
+    "nombre_alt": "Electivos de Especialidad",
+    "semestre": 10,
+    "creditos": 3
+  },
+  "CV7101": {
+    "bloque_id": "74b1de922c15b245b53f498f39baaf71",
+    "nombre": "Trabajo de Habilitación Profesional II Civil V5",
+    "nombre_alt": "Trabajo de Habilitación Profesional II",
+    "semestre": 11,
+    "creditos": 27
+  },
+  "CV4F01": {
+    "bloque_id": "627c83f13c143d4cff4a6a0df51db84f",
+    "nombre": "Trabajo de Habilitación Profesional I Civil V5",
+    "nombre_alt": "Trabajo de Habilitación Profesional I",
+    "semestre": 10,
+    "creditos": 3
+  },
+  "CVF901": {
+    "bloque_id": "2832121becbaef01f01af51d52198df9",
+    "nombre": "Licenciatura Electivos Civil V5",
+    "nombre_alt": "Electivos de Licenciatura",
+    "semestre": 7,
+    "creditos": 6
+  },
+  "ILBF01": {
+    "bloque_id": "e6d168d5af03dfd21402c7b04eab2ebf",
+    "nombre": "Formación Integral Licenciatura (FG/EH)",
+    "nombre_alt": "Formación Integral Licenciatura",
+    "semestre": 8,
+    "creditos": 3
+  },
+  "ILBF02": {
+    "bloque_id": "e6d168d5af03dfd21402c7b04eab2ebf",
+    "nombre": "Formación Integral Licenciatura (FG/EH)",
+    "nombre_alt": "Formación Integral Licenciatura",
+    "semestre": 8,
+    "creditos": 3
+  },
+  "NID001": {
+    "bloque_id": "1b927fc26423769d2785e014beb9f7d0",
+    "nombre": "Cálculo Numérico para Ingeniería",
+    "nombre_alt": "Cálculo Numérico para Ingeniería",
+    "semestre": 6,
+    "creditos": 6
+  },
+  "FI2004/IQ2212": {
+    "bloque_id": "2128839706dc6a9ce2a7bf329f96b0ef",
+    "nombre": "FI2004/IQ2212",
+    "nombre_alt": "Termodinámica/ Termodinámica Química",
+    "semestre": 4,
+    "creditos": 6
+  },
+  "FI4501": {
+    "bloque_id": "49accd70cb61bdce739951bcd1bea145",
+    "nombre": "Formación Integral (FG/EH/EI/DR/FT)",
+    "nombre_alt": "Formación Integral",
+    "semestre": 2,
+    "creditos": 3
+  },
+  "FI4502": {
+    "bloque_id": "49accd70cb61bdce739951bcd1bea145",
+    "nombre": "Formación Integral (FG/EH/EI/DR/FT)",
+    "nombre_alt": "Formación Integral",
+    "semestre": 4,
+    "creditos": 3
+  },
+  "EVB401": {
+    "bloque_id": "c53dab97deef5e928a62de55820766b4",
+    "nombre": "Ingeniería Integral Estructura V5",
+    "nombre_alt": "Formación Integral de Especialidad",
+    "semestre": 11,
+    "creditos": 3
+  },
+  "MA3701/IN3171": {
+    "bloque_id": "bea1c46fbdd7d3c64ea00a078fd4060b",
+    "nombre": "MA3701/IN3171",
+    "nombre_alt": "Optimización/ Modelamiento y Optimización",
+    "semestre": 5,
+    "creditos": 6
+  }
+}
