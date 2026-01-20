@@ -1,7 +1,7 @@
 from flask import Flask, request, render_template, redirect, url_for, session, jsonify
 from markupsafe import escape
 from utils.requisitos import cumple_requisito
-from utils.utils import cargar_carreras, agrupar_y_ordenar
+from utils.utils import cargar_carreras, agrupar_y_ordenar, construir_catalogo_equivalencias, quitar_tildes
 import json
 import os
 
@@ -18,17 +18,16 @@ ramos_carreras = {}
 electivos_carreras = {}
 config_electivos_carreras = {}
 Carreras = []  # Lista de carreras
-
-
-
-from utils.utils import quitar_tildes
+catalogo_equivalentes = {}
 
 def cargar_datos():
     """Carga catálogo, ramos, electivos y config desde JSON."""
-    global catalogo, ramos_carreras, electivos_carreras, config_electivos_carreras, Carreras
+    global catalogo, catalogo_equivalentes, ramos_carreras, electivos_carreras, config_electivos_carreras, Carreras
 
     with open("data/catalogo.json", "r", encoding="utf-8") as f:
         catalogo = json.load(f)
+    
+    catalogo_equivalentes = construir_catalogo_equivalencias(catalogo)
 
     Carreras = cargar_carreras()
 
@@ -181,13 +180,11 @@ def verificar_requisitos():
         creditos = datos.get("creditos", 0)
         todos_los_ramos = datos.get("todos_los_ramos", {})
 
-
-        # Expandir ramos_aprobados con equivalentes
+        # Expandir ramos_aprobados con equivalentes transitivos usando catalogo_equivalentes
         ramos_aprobados_expandidos = set(ramos_aprobados)
         for codigo in list(ramos_aprobados):
-            ramo = todos_los_ramos.get(codigo)
-            if ramo and ramo.get("equivalencias"):
-                ramos_aprobados_expandidos.update(e.strip() for e in ramo["equivalencias"].split(",") if e.strip())
+            equivalentes = catalogo_equivalentes.get(codigo, [])
+            ramos_aprobados_expandidos.update(equivalentes)
 
         estado = {
             "ramos_aprobados": ramos_aprobados_expandidos,
@@ -200,13 +197,12 @@ def verificar_requisitos():
         for codigo, ramo in todos_los_ramos.items():
             requisitos = ramo.get("requisitos")
 
-            # Revisar equivalentes
+            # Revisar equivalentes transitivos
             equivalentes = set([codigo])
-            if ramo.get("equivalencias"):
-                equivalentes.update(e.strip() for e in ramo["equivalencias"].split(",") if e.strip())
+            equivalentes.update(catalogo_equivalentes.get(codigo, []))
 
             # No verificar ramos ya aprobados ni equivalentes
-            if equivalentes & ramos_aprobados:
+            if equivalentes & ramos_aprobados_expandidos:
                 continue
 
             # Verificar si cumple requisitos
@@ -224,6 +220,11 @@ def verificar_requisitos():
         return jsonify({
             "error": str(e)
         }), 500
+    
+@app.route("/api/catalogo-equivalentes")
+def api_catalogo_equivalentes():
+    """Devuelve el catálogo de equivalencias transitivas (clave: ramo, valor: lista de equivalentes)."""
+    return jsonify(catalogo_equivalentes)
     
 # --- Filters ---
 @app.template_filter('a_romano')

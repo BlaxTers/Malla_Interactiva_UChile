@@ -1,6 +1,23 @@
 import { guardarRamosSeleccionados, guardarRamosEnGenerador, estadoGlobal } from './estado.js';
 import { isModoInfoActivo } from './ramoInfo.js';
 
+// --- Catálogo de equivalencias transitivas (se carga una vez) ---
+let catalogoEquivalentes = null;
+
+// Función para cargar el catálogo de equivalencias transitivas
+const cargarCatalogoEquivalentes = async () => {
+    if (catalogoEquivalentes) return catalogoEquivalentes;
+    try {
+        const resp = await fetch("/api/catalogo-equivalentes");
+        catalogoEquivalentes = await resp.json();
+        return catalogoEquivalentes;
+    } catch (e) {
+        console.error("No se pudo cargar el catálogo de equivalentes", e);
+        catalogoEquivalentes = {};
+        return catalogoEquivalentes;
+    }
+};
+
 // Función para obtener lista de todos los ramos desde el DOM
 const obtenerTodosLosRamos = () => {
     const ramos = {};
@@ -60,8 +77,8 @@ const verificarDisponibilidadRamos = async () => {
     }
 };
 
-// Función para parsear requisitos desde texto y extraer información
-const parsearRequisitos = (textoRequisitos) => {
+// Función para parsear requisitos desde texto y extraer información (usa equivalencias transitivas)
+const parsearRequisitos = async (textoRequisitos) => {
     if (!textoRequisitos || textoRequisitos.trim() === "") {
         return [];
     }
@@ -75,28 +92,15 @@ const parsearRequisitos = (textoRequisitos) => {
     // Filtrar solo códigos de ramos (no AUTOR ni CR...)
     const codigosRequisito = elementos.filter(elem => (elem !== "AUTOR" && !elem.startsWith("CR") && elem.length > 0));
 
-    // Construir lista de grupos (cada grupo: [codigo, ...equivalentes])
-    const todosLosRamos = obtenerTodosLosRamos();
-    const grupos = [];
-    Object.entries(todosLosRamos).forEach(([codigo, datos]) => {
-        const grupo = [codigo];
-        if (datos.equivalencias) {
-            grupo.push(...datos.equivalencias.split(/[,/]/).map(e => e.trim()).filter(e => e.length > 0));
-        }
-        // Evitar grupos de un solo elemento vacío
-        if (grupo.length > 0 && grupo.some(c => c.length > 0)) {
-            grupos.push(grupo);
-        }
-    });
+    // Cargar catálogo de equivalentes
+    const catalogo = await cargarCatalogoEquivalentes();
 
-    // Para cada grupo, si algún código del grupo está en los requisitos, agregar todo el grupo
-    const resultado = [];
-    grupos.forEach(grupo => {
-        if (grupo.some(c => codigosRequisito.includes(c))) {
-            resultado.push(grupo);
-        }
+    // Para cada código de requisito, obtener su grupo de equivalentes (incluyéndose a sí mismo)
+    const resultado = codigosRequisito.map(codigo => {
+        const grupo = [codigo, ...(catalogo[codigo] || [])];
+        // Filtrar duplicados y vacíos
+        return Array.from(new Set(grupo)).filter(c => c.length > 0);
     });
-
     return resultado;
 };
 
@@ -193,10 +197,10 @@ export const agregarListenerAElementoRamo = (ramo) => {
         actualizarEstadosRamos();
     });
 
-    ramo.addEventListener("mouseover", () => {
-        // Parsear requisitos desde texto
+    ramo.addEventListener("mouseover", async () => {
+        // Parsear requisitos desde texto (ahora asíncrono)
         const textoRequisitos = ramo.dataset.requisitos;
-        const grupos = parsearRequisitos(textoRequisitos);
+        const grupos = await parsearRequisitos(textoRequisitos);
 
         // Marcar ramos requeridos de forma eficiente
         grupos.forEach(grupo => {
