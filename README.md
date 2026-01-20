@@ -40,19 +40,15 @@ flask run
 
 # Lista de cosas que revisar
 
-- Recordar que los ramos que todos los ramos que son equivalentes, deben aparecer como ya tomados (aprobados) en la malla interactiva
 - debo hacer funcional el botón de seleccionar semestre
-- Debo generalizar el script generar_config_electivos.py para cualquier carrera, además del resto de scripts extractores correctamente
-- Hay que deconstruir data como sigue: data/categoria_carrera/codigo_carrera/archivo_datos.py
-- Adaptar todo al formato anterior descrito
-- Cambiar el argumento de la página al seleccionar un ramo a malla/?categoria_carrera=XXX&num_carrera=XXX. Donde num_carrera es el número que aparece de argumento al ingresar a una de las mallas de carreras en Ucampus (esto es porque al generar el codigo de carrera, puede que alguno se repita por como está formado, para evitar confusiones mejor lo cambio). Verificar el uso de este argumento en los scripts de JS, en particular, electivos.js lo usa.
-- Poner la página principal como selección de categoría de carrera, y luego la carrera en sí (por ello, son dos )
 - Hacer que los electivos en su info muestren a la categoría más baja a la que corresponden (como los electivos de otras especialidades, que a pesar de ser electivos de especialización, su categoría más baja es la de otras especialidades). Además, mostrar todas los niveles a los que corresponde.
-- También, poner como nota los ramos que tienen categorías o condiciones especiales (se debe ver cómo hacer eso aún)
+- También, poner como nota los ramos que tienen categorías o condiciones especiales (se debe ver cómo hacer eso aún), esto pasa solo en eléctrica por lo que he visto de momento, ya he verificado en dcc, dic y dim
 - Dejar de mostrar el código de los ramos plantilla al querer ver la info de esos ramos
+- Hacer que al elegir un electivo que solo tiene dos o tres ramos, al seleccionar la plantilla, se da como por tomado ambos ramos (hay ramos que piden cualquiera de los dos y para facilitar, que se pueda hacer eso)
+- Hacer que al cambiar un ramo electivo de un solo bloque, se cambie también en el generador si es que se cambia por un ramo con los suficientes créditos como para no necesitar crear algun bloque extra (o sea, mientras no sea necesario o no hayan bloques extras, poder cambiar así los electivos por facilidad).
 
 EN CUANTO A LOS DATOS DE LAS CARRERAS:
-- Revisar los semestres de los ramos de: DFI, DAS, DGL, DCC, DII, DIM, DIMIN (aquí agregar como electivo uno de los ramos de optimización), DIMEC (lo mismo que DIMIN), DIQBM-Q (sobre todo los ramos de Diseño de Reactores, Operaciones de Transferencia de Masa y Separación y Trabajo de Título), los DIC (lo mismo que DIMIN) y los DGEO (lo mismo que DIMIN y además, con Proba DIM y el General)
-- Ver si realmente es necesario poner los ramos llamados Memoria de Título y Examen de Suficiencia en Inglés I/II
+- Revisar los semestres de los ramos de: DFI, DAS (DFI y DAS deben marcarse como dados la plantilla de termo ya que lo pide un ramo), DGL, DCC, DII, DIM, DIMIN (aquí agregar como electivo uno de los ramos de optimización), DIMEC (lo mismo que DIMIN), DIQBM-Q (sobre todo los ramos de Diseño de Reactores, Operaciones de Transferencia de Masa y Separación y Trabajo de Título), los DIC (lo mismo que DIMIN) y los DGEO (lo mismo que DIMIN y además, con Proba DIM y el General)
+- Ver si realmente es necesario poner los ramos llamados Memoria de Título y Examen de Suficiencia en Inglés I/II (este al final lo agrego porque literalmente hay ramos que sí lo piden como requisito)
 
 # ERRRORES A CORREGIR
