@@ -98,11 +98,11 @@ export const anteriorSemestre = async () => {
     actualizarEstadosRamos();
 };
 
+
 // Toggle para mostrar/ocultar el generador
 export const toggleGenerador = () => {
     const generador = document.querySelector(".generador-malla");
     const boton = document.querySelector("#toggle-generador");
-    
     if (generador.classList.contains("oculto")) {
         generador.classList.remove("oculto");
         boton.textContent = ">";
@@ -111,3 +111,43 @@ export const toggleGenerador = () => {
         boton.textContent = "<";
     }
 };
+
+// --- Modal de selección de semestre ---
+function mostrarModalSemestres() {
+    const modal = document.getElementById("modal-semestres");
+    const lista = document.getElementById("lista-semestres");
+    lista.innerHTML = "";
+    // Obtener los semestres únicos con ramos en el generador
+    const semestres = [...new Set(estadoGlobal.ramosEnGenerador.map(r => r.semestre))].sort((a,b) => a-b);
+    if (semestres.length === 0) {
+        lista.innerHTML = "<p>No hay semestres con ramos.</p>";
+    } else {
+        semestres.forEach(sem => {
+            const btn = document.createElement("button");
+            btn.textContent = `Semestre ${sem}`;
+            btn.onclick = () => {
+                estadoGlobal.semestreActual = sem;
+                actualizarTextoSemestre();
+                cargarRamosEnGenerador();
+                actualizarEstadosRamos();
+                modal.classList.add("oculto");
+            };
+            lista.appendChild(btn);
+        });
+    }
+    modal.classList.remove("oculto");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const btnSeleccionarSemestre = document.getElementById("seleccionar-semestre");
+    const modal = document.getElementById("modal-semestres");
+    const btnCerrarModal = document.getElementById("cerrar-modal-semestres");
+    if (btnSeleccionarSemestre) {
+        btnSeleccionarSemestre.addEventListener("click", mostrarModalSemestres);
+    }
+    if (btnCerrarModal) {
+        btnCerrarModal.addEventListener("click", () => {
+            modal.classList.add("oculto");
+        });
+    }
+});
