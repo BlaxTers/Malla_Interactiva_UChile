@@ -50,7 +50,10 @@ export const cargarUnRamoEnGenerador = (nombre, codigo, semestre) => {
 export const cargarRamosEnGenerador = () => {
     const semestreRamos = document.querySelector(".semestre-ramos");
     semestreRamos.innerHTML = '';
-    estadoGlobal.ramosEnGenerador
-        .filter(r => r.semestre == estadoGlobal.semestreActual)
+    // Recargar el estado por si se cambió de carrera (por ejemplo, al navegar)
+    // Esto asegura que si el usuario navega entre carreras, se actualiza el generador
+    const { ramosEnGenerador, semestreActual } = estadoGlobal;
+    ramosEnGenerador
+        .filter(r => r.semestre == semestreActual)
         .forEach(r => cargarUnRamoEnGenerador(r.nombre, r.codigo, r.semestre));
 };
