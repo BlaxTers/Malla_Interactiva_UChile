@@ -75,5 +75,19 @@
     "nombre_alt": "Formación Integral",
     "semestre": 4,
     "creditos": 3
+  },
+  "MA3701/IN3171": {
+    "bloque_id": "bea1c46fbdd7d3c64ea00a078fd4060b",
+    "nombre": "MA3701/IN3171",
+    "nombre_alt": "Optimización/ Modelamiento y Optimización",
+    "semestre": 6,
+    "creditos": 6
+  },
+  "MA3401/MA3403": {
+    "bloque_id": "10d2152217d008263fb5963a6cb88f52",
+    "nombre": "MA3401/MA3403",
+    "nombre_alt": "Probabilidades/ Probabilidades y Estadística",
+    "semestre": 5,
+    "creditos": 6
   }
 }

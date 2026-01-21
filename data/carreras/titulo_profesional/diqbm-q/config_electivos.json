@@ -82,5 +82,12 @@
     "nombre_alt": "Formación Integral",
     "semestre": 4,
     "creditos": 3
+  },
+  "IQ6920/IQ6930": {
+    "bloque_id": "e991ff32fffe528402e3721db0752ac1",
+    "nombre": "IQ6920/IQ6930",
+    "nombre_alt": "Trabajo de Título/ Trabajo de Memoria de Título",
+    "semestre": 11,
+    "creditos": 24
   }
 }

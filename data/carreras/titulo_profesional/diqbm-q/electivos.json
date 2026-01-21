@@ -13128,5 +13128,22 @@
         "creditos": 1
       }
     ]
+  },
+  "e991ff32fffe528402e3721db0752ac1": {
+    "id": "e991ff32fffe528402e3721db0752ac1",
+    "nombre": "IQ6920/IQ6930",
+    "creditos": 24,
+    "ramos_validos": [
+      {
+        "codigo": "IQ6930",
+        "nombre": "Trabajo de Memoria de Título",
+        "creditos": 24
+      },
+      {
+        "codigo": "IQ6920",
+        "nombre": "Trabajo de Título",
+        "creditos": 24
+      }
+    ]
   }
 }

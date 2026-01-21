@@ -168,6 +168,24 @@
       }
     ]
   },
+  "627c83f13c143d4cff4a6a0df51db84f": {
+    "id": "627c83f13c143d4cff4a6a0df51db84f",
+    "nombre": "Trabajo de Habilitación Profesional I Civil V5",
+    "creditos": 3,
+    "ramos_validos": [
+      {
+        "codigo": "CI5909",
+        "nombre": "Introducción a la Práctica de Título",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI6908",
+        "nombre": "Introducción al Trabajo de Título",
+        "creditos": 3
+      }
+    ]
+  },
+  
   "2832121becbaef01f01af51d52198df9": {
     "id": "2832121becbaef01f01af51d52198df9",
     "nombre": "Licenciatura Electivos Civil V5",
@@ -12795,6 +12813,100 @@
         "codigo": "VA-FG-4",
         "nombre": "Ramo de Formación General",
         "creditos": 1
+      }
+    ]
+  },
+  "c03851887ed19ae797838a37a3f4f146": {
+    "id": "c03851887ed19ae797838a37a3f4f146",
+    "nombre": "Ingeniería Integral Hidráulica V5",
+    "creditos": 3,
+    "ramos_validos": [
+      {
+        "codigo": "CFIE003", 
+        "nombre": "Curso Formación Integral de Especialidad", 
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5551", 
+        "nombre": "Seminario: Mercado de Energía Convencional y Renovable para Ingeniería", 
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5801", 
+        "nombre": "Taller de Redacción y Comprensión de Textos", 
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5802", 
+        "nombre": "Tecnologías de Información", 
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5803", 
+        "nombre": "Trabajo Dirigido en Ingeniería Civil", 
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5804", 
+        "nombre": "Fundamentos de Seguridad Ocupacional", 
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5805", 
+        "nombre": "Aspectos Legales en la Ingeniería Civil", 
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5806", 
+        "nombre": "Gestión de la Innovación", 
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5807", 
+        "nombre": "Derecho y Regulación Ambiental", 
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5808", 
+        "nombre": "Evaluación de impacto ambiental", 
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5809", 
+        "nombre": "Taller de Liderazgo y Trabajo en equipo para Ingenieros Civiles", 
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5810", 
+        "nombre": "Oratoria para Ingenieros Civiles", 
+        "creditos": 3
+      },
+      {
+        "codigo": "IN4302", 
+        "nombre": "Finanzas I", 
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ5502", 
+        "nombre": "Ingeniería Integral para el Desarrollo Local Sostenible", 
+        "creditos": 3
+      }
+    ]
+  },
+  "bea1c46fbdd7d3c64ea00a078fd4060b": {
+    "id": "bea1c46fbdd7d3c64ea00a078fd4060b",
+    "nombre": "MA3701/IN3171",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "IN3171",
+        "nombre": "Modelamiento y Optimización",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA3701",
+        "nombre": "Optimización",
+        "creditos": 6
       }
     ]
   }

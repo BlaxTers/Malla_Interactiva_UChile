@@ -669,19 +669,5 @@
     ],
     "equivalencias": "",
     "ultimo_anio": 2025
-  },
-  "BT6920": {
-    "codigo": "BT6920",
-    "nombre": "Trabajo de Título",
-    "creditos": 24,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=167398",
-    "semestre": 11,
-    "requisitos": "BT6906,IQ5113,BT5316,BT5715",
-    "estaciones": [
-      "Otoño",
-      "Primavera"
-    ],
-    "equivalencias": "BT6909",
-    "ultimo_anio": 2025
   }
 }

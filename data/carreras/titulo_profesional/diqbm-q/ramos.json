@@ -685,19 +685,5 @@
     ],
     "equivalencias": "",
     "ultimo_anio": 2025
-  },
-  "IQ6920": {
-    "codigo": "IQ6920",
-    "nombre": "Trabajo de Título",
-    "creditos": 24,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=167402",
-    "semestre": "11",
-    "requisitos": "IN4273,IQ5113,IQ6906,IQ5715",
-    "estaciones": [
-      "Otoño",
-      "Primavera"
-    ],
-    "equivalencias": "IQ6909",
-    "ultimo_anio": 2025
   }
 }

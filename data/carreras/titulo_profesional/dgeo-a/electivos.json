@@ -1339,6 +1339,16 @@
         "codigo": "GF5910",
         "nombre": "Práctica de Título",
         "creditos": 12
+      },
+      {
+        "codigo": "GF6909",
+        "nombre": "Trabajo de Título",
+        "creditos": 12
+      },
+      {
+        "codigo": "GF6930",
+        "nombre": "Trabajo de Memoria de Título",
+        "creditos": 12
       }
     ]
   },
@@ -9990,6 +10000,40 @@
         "codigo": "VA-FG-4",
         "nombre": "Ramo de Formación General",
         "creditos": 1
+      }
+    ]
+  },
+  "bea1c46fbdd7d3c64ea00a078fd4060b": {
+    "id": "bea1c46fbdd7d3c64ea00a078fd4060b",
+    "nombre": "MA3701/IN3171",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "IN3171",
+        "nombre": "Modelamiento y Optimización",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA3701",
+        "nombre": "Optimización",
+        "creditos": 6
+      }
+    ]
+  },
+  "10d2152217d008263fb5963a6cb88f52": {
+    "id": "10d2152217d008263fb5963a6cb88f52",
+    "nombre": "MA3401/MA3403",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "MA3401",
+        "nombre": "Probabilidades",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA3403",
+        "nombre": "Probabilidades y Estadística",
+        "creditos": 6
       }
     ]
   }

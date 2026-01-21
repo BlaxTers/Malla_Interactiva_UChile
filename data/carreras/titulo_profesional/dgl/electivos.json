@@ -13308,5 +13308,22 @@
         "creditos": 1
       }
     ]
+  },
+  "28a54d592e32dd88b1ae0f1c8381eeb4": {
+    "id": "28a54d592e32dd88b1ae0f1c8381eeb4",
+    "nombre": "GL6919/GL6930",
+    "creditos": 24,
+    "ramos_validos": [
+      {
+        "codigo": "GL6919",
+        "nombre": "Trabajo de Título",
+        "creditos": 24
+      },
+      {
+        "codigo": "GL6930",
+        "nombre": "Trabajo de Memoria de Título",
+        "creditos": 24
+      }
+    ]
   }
 }

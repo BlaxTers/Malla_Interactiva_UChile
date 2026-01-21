@@ -124,5 +124,12 @@
     "nombre_alt": "Formación Integral",
     "semestre": 4,
     "creditos": 3
+  },
+  "CC6919/CC6910/CC6930": {
+    "bloque_id": "baaf7feadab2d4ade980a09c61a84e3d3",
+    "nombre": "CC6919/CC6930",
+    "nombre_alt": "Trabajo de Título/ Trabajo de Memoria de Título",
+    "semestre": 11,
+    "creditos": 3
   }
 }

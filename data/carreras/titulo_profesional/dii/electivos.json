@@ -16295,5 +16295,22 @@
         "creditos": 1
       }
     ]
+  },
+  "9c9d61c263ef433c957cec5b0d8eaf83": {
+    "id": "9c9d61c263ef433c957cec5b0d8eaf83",
+    "nombre": "IN6193/IN6930",
+    "creditos": 15,
+    "ramos_validos": [
+      {
+        "codigo": "IN6193",
+        "nombre": "Proyecto de Título",
+        "creditos": 15
+      },
+      {
+        "codigo": "IN6930",
+        "nombre": "Proyecto de Memoria de Título",
+        "creditos": 15
+      }
+    ]
   }
 }

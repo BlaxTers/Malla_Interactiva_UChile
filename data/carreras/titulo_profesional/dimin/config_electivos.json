@@ -54,5 +54,19 @@
     "nombre_alt": "Formación Integral",
     "semestre": 4,
     "creditos": 3
+  },
+  "MA3701/IN3171": {
+    "bloque_id": "bea1c46fbdd7d3c64ea00a078fd4060b",
+    "nombre": "MA3701/IN3171",
+    "nombre_alt": "Optimización/ Modelamiento y Optimización",
+    "semestre": 6,
+    "creditos": 6
+  },
+  "MI6919/MI6930": {
+    "bloque_id": "0781dace9f1e325c2625b64007aafd51",
+    "nombre": "MI6919/MI6930",
+    "nombre_alt": "Trabajo de Título/ Trabajo de Memoria de Título",
+    "semestre": 11,
+    "creditos": 30
   }
 }

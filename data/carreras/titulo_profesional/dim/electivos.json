@@ -13282,5 +13282,27 @@
         "creditos": 1
       }
     ]
+  },
+  "78868bc98b808daf10d5a7cc58963adf": {
+    "id": "78868bc98b808daf10d5a7cc58963adf",
+    "nombre": "MA6909/MA6910/MA6930",
+    "creditos": 21,
+    "ramos_validos": [
+      {
+        "codigo": "MA6909",
+        "nombre": "Trabajo de Título",
+        "creditos": 21
+      },
+      {
+        "codigo": "MA6910",
+        "nombre": "Trabajo de Memoria de Título",
+        "creditos": 21
+      },
+      {
+        "codigo": "MA6930",
+        "nombre": "Trabajo de Memoria de Título",
+        "creditos": 21
+      }
+    ]
   }
 }

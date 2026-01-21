@@ -558,19 +558,5 @@
     ],
     "equivalencias": "CC61A",
     "ultimo_anio": 2025
-  },
-  "CC6919": {
-    "codigo": "CC6919",
-    "nombre": "Trabajo de Título",
-    "creditos": 24,
-    "url_programa": "",
-    "semestre": "11",
-    "requisitos": "CC6907",
-    "estaciones": [
-      "Otoño",
-      "Primavera"
-    ],
-    "equivalencias": "",
-    "ultimo_anio": 2025
   }
 }

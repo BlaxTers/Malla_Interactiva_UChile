@@ -585,19 +585,5 @@
     ],
     "equivalencias": "EL6020",
     "ultimo_anio": 2025
-  },
-  "EL6919": {
-    "codigo": "EL6919",
-    "nombre": "Trabajo de Título",
-    "creditos": 27,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=189298",
-    "semestre": "11",
-    "requisitos": "EL6908",
-    "estaciones": [
-      "Primavera",
-      "Otoño"
-    ],
-    "equivalencias": "EL6909",
-    "ultimo_anio": 2025
   }
 }

@@ -262,20 +262,6 @@
     "equivalencias": "CM1001",
     "ultimo_anio": 2025
   },
-  "MA6909": {
-    "codigo": "MA6909",
-    "nombre": "Trabajo de Título",
-    "creditos": 21,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=5846",
-    "semestre": 11,
-    "requisitos": "(MA6908/MA6907),(EI4205S/EI2090)",
-    "estaciones": [
-      "Otoño",
-      "Primavera"
-    ],
-    "equivalencias": "MA69F",
-    "ultimo_anio": 2025
-  },
   "MA2002": {
     "codigo": "MA2002",
     "nombre": "Cálculo Avanzado y Aplicaciones",

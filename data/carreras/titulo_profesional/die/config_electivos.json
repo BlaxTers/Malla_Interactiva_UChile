@@ -104,6 +104,13 @@
     "semestre": 4,
     "creditos": 3
   },
+  "EL6919/EL6930": {
+    "bloque_id": "70e9f23fe47afc9571f2a611157089f1",
+    "nombre": "EL6919/EL6930",
+    "nombre_alt": "Trabajo de Título/ Trabajo de Memoria de Título",
+    "semestre": 11,
+    "creditos": 27
+  },
   "_validaciones_especiales": {
     "electivos_especialidad": {
       "bloque_principal": "51fbaa9a3b82ad5637c5c9b99aab887a",

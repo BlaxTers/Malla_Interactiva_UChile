@@ -13267,5 +13267,23 @@
         "creditos": 1
       }
     ]
+  },
+  "baaf7feadab2d4ade980a09c61a84e3d3": {
+    "id": "baaf7feadab2d4ade980a09c61a84e3d3",
+    "nombre": "CC6919/CC6930",
+    "creditos": 24,
+    "ramos_validos": [
+      {
+        "codigo": "CC6919",
+        "nombre": "Trabajo de Título",
+        "creditos": 24
+      },
+      {
+        "codigo": "CC6930",
+        "nombre": "Trabajo de Memoria de Título",
+        "creditos": 24
+      }
+    ]
+
   }
 }

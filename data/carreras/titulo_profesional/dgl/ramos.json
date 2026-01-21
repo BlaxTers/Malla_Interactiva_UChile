@@ -727,19 +727,5 @@
     ],
     "equivalencias": "GL61E",
     "ultimo_anio": 2025
-  },
-  "GL6919": {
-    "codigo": "GL6919",
-    "nombre": "Trabajo de Título",
-    "creditos": 24,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=176898",
-    "semestre": 11,
-    "requisitos": "GL6908,GL5902",
-    "estaciones": [
-      "Otoño",
-      "Primavera"
-    ],
-    "equivalencias": "GL6909",
-    "ultimo_anio": 2025
   }
 }

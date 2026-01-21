@@ -321,33 +321,6 @@
     "equivalencias": "",
     "ultimo_anio": 2025
   },
-  "MA3401": {
-    "codigo": "MA3401",
-    "nombre": "Probabilidades",
-    "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=187830",
-    "semestre": "5",
-    "requisitos": "MA2001/MA2A1",
-    "estaciones": [
-      "Otoño"
-    ],
-    "equivalencias": "MA34A",
-    "ultimo_anio": 2025
-  },
-  "MA3403": {
-    "codigo": "MA3403",
-    "nombre": "Probabilidades y Estadística",
-    "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=185466",
-    "semestre": "5",
-    "requisitos": "MA2001/MA2A1",
-    "estaciones": [
-      "Otoño",
-      "Primavera"
-    ],
-    "equivalencias": "",
-    "ultimo_anio": 2025
-  },
   "IN3301": {
     "codigo": "IN3301",
     "nombre": "Evaluación de Proyectos",
@@ -430,34 +403,6 @@
       "Primavera"
     ],
     "equivalencias": "MA33A/FI46A/MA367",
-    "ultimo_anio": 2025
-  },
-  "IN3171": {
-    "codigo": "IN3171",
-    "nombre": "Modelamiento y Optimización",
-    "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=174702",
-    "semestre": "6",
-    "requisitos": "MA2002",
-    "estaciones": [
-      "Otoño",
-      "Primavera"
-    ],
-    "equivalencias": "IN3701",
-    "ultimo_anio": 2025
-  },
-  "MA3701": {
-    "codigo": "MA3701",
-    "nombre": "Optimización",
-    "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=185462",
-    "semestre": "6",
-    "requisitos": "MA2002",
-    "estaciones": [
-      "Otoño",
-      "Primavera"
-    ],
-    "equivalencias": "MA37A/MA3711",
     "ultimo_anio": 2025
   },
   "FI3001": {

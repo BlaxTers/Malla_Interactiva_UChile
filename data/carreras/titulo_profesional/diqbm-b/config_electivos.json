@@ -75,5 +75,12 @@
     "nombre_alt": "Formación Integral",
     "semestre": 4,
     "creditos": 3
+  },
+  "BT6920/BT6930": {
+    "bloque_id": "d8d2fb4ca3c45a9b04f6627d8869c726",
+    "nombre": "BT6920/BT6930",
+    "nombre_alt": "Trabajo de Título/ Trabajo de Memoria de Título",
+    "semestre": 11,
+    "creditos": 24
   }
 }

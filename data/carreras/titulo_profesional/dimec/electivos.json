@@ -8946,5 +8946,44 @@
         "creditos": 1
       }
     ]
+  },
+  "bea1c46fbdd7d3c64ea00a078fd4060b": {
+    "id": "bea1c46fbdd7d3c64ea00a078fd4060b",
+    "nombre": "MA3701/IN3171",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "IN3171",
+        "nombre": "Modelamiento y Optimización",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA3701",
+        "nombre": "Optimización",
+        "creditos": 6
+      }
+    ]
+  },
+  "a75be0db8dbe0f433d0557c4aecfdbfc": {
+    "id": "a75be0db8dbe0f433d0557c4aecfdbfc",
+    "nombre": "ME6909/ME6910/ME6930",
+    "creditos": 21,
+    "ramos_validos": [
+      {
+        "codigo": "ME6909",
+        "nombre": "Trabajo de Título",
+        "creditos": 21
+      },
+      {
+        "codigo": "ME6910",
+        "nombre": "Trabajo de Memoria de Título",
+        "creditos": 21
+      },
+      {
+        "codigo": "ME6930",
+        "nombre": "Trabajo de Memoria de Título",
+        "creditos": 21
+      }
+    ]
   }
 }

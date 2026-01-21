@@ -138,5 +138,12 @@
     "nombre_alt": "Formación Integral",
     "semestre": 4,
     "creditos": 3
+  },
+  "MA6909/MA6910/MA6930": {
+    "bloque_id": "78868bc98b808daf10d5a7cc58963adf",
+    "nombre": "MA6909/MA6910/MA6930",
+    "nombre_alt": "Trabajo de Título/ Trabajo de Memoria de Título",
+    "semestre": 11,
+    "creditos": 21
   }
 }

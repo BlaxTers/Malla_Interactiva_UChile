@@ -82,5 +82,12 @@
     "nombre_alt": "Formación Integral",
     "semestre": 4,
     "creditos": 3
+  },
+  "GL6919/GL6930": {
+    "bloque_id": "28a54d592e32dd88b1ae0f1c8381eeb4",
+    "nombre": "GL6919/GL6930",
+    "nombre_alt": "Trabajo de Título/ Trabajo de Memoria de Título",
+    "semestre": 11,
+    "creditos": 6
   }
 }

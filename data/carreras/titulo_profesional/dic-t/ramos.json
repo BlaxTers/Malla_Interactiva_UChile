@@ -418,34 +418,6 @@
     "equivalencias": "CI3101",
     "ultimo_anio": 2025
   },
-  "IN3171": {
-    "codigo": "IN3171",
-    "nombre": "Modelamiento y Optimización",
-    "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=174702",
-    "semestre": "5",
-    "requisitos": "MA2002",
-    "estaciones": [
-      "Otoño",
-      "Primavera"
-    ],
-    "equivalencias": "IN3701",
-    "ultimo_anio": 2025
-  },
-  "MA3701": {
-    "codigo": "MA3701",
-    "nombre": "Optimización",
-    "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=185462",
-    "semestre": "5",
-    "requisitos": "MA2002",
-    "estaciones": [
-      "Otoño",
-      "Primavera"
-    ],
-    "equivalencias": "MA37A/MA3711",
-    "ultimo_anio": 2025
-  },
   "CI3252": {
     "codigo": "CI3252",
     "nombre": "Topografía",

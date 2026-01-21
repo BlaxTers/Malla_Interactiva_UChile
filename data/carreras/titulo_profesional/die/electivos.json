@@ -13934,5 +13934,22 @@
         "creditos": 1
       }
     ]
+  },
+  "70e9f23fe47afc9571f2a611157089f1": {
+    "id": "70e9f23fe47afc9571f2a611157089f1",
+    "nombre": "EL6919/EL6930",
+    "creditos": 27,
+    "ramos_validos": [
+      {
+        "codigo": "EL6919",
+        "nombre": "Trabajo de Título",
+        "creditos": 27
+      },
+      {
+        "codigo": "EL6930",
+        "nombre": "Trabajo de Memoria de Título",
+        "creditos": 27
+      }
+    ]
   }
 }

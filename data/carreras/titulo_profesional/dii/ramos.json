@@ -187,20 +187,6 @@
     "equivalencias": "EI2001",
     "ultimo_anio": 2025
   },
-  "IN6193": {
-    "codigo": "IN6193",
-    "nombre": "Proyecto de Título",
-    "creditos": 15,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=160950",
-    "semestre": 11,
-    "requisitos": "AUTOR,CR300",
-    "estaciones": [
-      "Otoño",
-      "Primavera"
-    ],
-    "equivalencias": "IN6193P",
-    "ultimo_anio": 2025
-  },
   "MA2001": {
     "codigo": "MA2001",
     "nombre": "Cálculo en Varias Variables",
