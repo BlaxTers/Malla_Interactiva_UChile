@@ -1,5 +1,6 @@
 import { guardarRamosSeleccionados, guardarRamosEnGenerador, estadoGlobal } from './estado.js';
 import { isModoInfoActivo } from './ramoInfo.js';
+import { limpiarYReordenarGenerador } from './botones.js';
 
 // --- Catálogo de equivalencias transitivas (se carga una vez) ---
 let catalogoEquivalentes = null;
@@ -189,6 +190,16 @@ export const agregarListenerAElementoRamo = (ramo) => {
             if (ramoEnGenerador && ramoEnGenerador.semestre === estadoGlobal.semestreActual) {
                 estadoGlobal.ramosSeleccionados = estadoGlobal.ramosSeleccionados.filter(r => r.codigo !== codigo);
                 estadoGlobal.ramosEnGenerador = estadoGlobal.ramosEnGenerador.filter(r => r.codigo !== codigo);
+                guardarRamosSeleccionados();
+                guardarRamosEnGenerador();
+                // Solo limpiar y reordenar si existen ramos en semestres posteriores
+                const hayPosteriores = estadoGlobal.ramosEnGenerador.some(r => r.semestre > estadoGlobal.semestreActual);
+                if (hayPosteriores) {
+                    limpiarYReordenarGenerador();
+                } else {
+                    actualizarEstadosRamos();
+                }
+                return;
             }
         }
 

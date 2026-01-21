@@ -622,6 +622,7 @@ body, h1, h2, h3 {
 
 .info-estaciones {
     padding: 12px 0 0;
+    text-align: left;
 }
 
 .info-estaciones .info-label {

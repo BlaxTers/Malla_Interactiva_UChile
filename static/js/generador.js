@@ -1,5 +1,6 @@
 import { estadoGlobal, guardarRamosSeleccionados, guardarRamosEnGenerador } from './estado.js';
 import { actualizarEstadosRamos } from './seleccion.js';
+import { limpiarYReordenarGenerador } from './botones.js';
 
 // Crea un ramo en el generador
 export const crearRamoGenerador = (nombre, codigo, onEliminar) => {
@@ -29,6 +30,12 @@ export const cargarUnRamoEnGenerador = (nombre, codigo, semestre) => {
         // Prevenir eliminación si el ramo es de un semestre anterior (tomado)
         const ramoEnGenerador = estadoGlobal.ramosEnGenerador.find(r => r.codigo === codigo);
         if (ramoEnGenerador && ramoEnGenerador.semestre < estadoGlobal.semestreActual) {
+            // Si se elimina un ramo de un semestre anterior, limpiar y reordenar generador
+            estadoGlobal.ramosSeleccionados = estadoGlobal.ramosSeleccionados.filter(r => r.codigo !== codigo);
+            estadoGlobal.ramosEnGenerador = estadoGlobal.ramosEnGenerador.filter(r => r.codigo !== codigo);
+            guardarRamosSeleccionados();
+            guardarRamosEnGenerador();
+            limpiarYReordenarGenerador();
             return;
         }
 

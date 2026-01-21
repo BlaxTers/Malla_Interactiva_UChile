@@ -1,14 +1,3 @@
-
-// Obtener el código de carrera actual desde la URL
-function getCarreraCodigo() {
-    const params = new URLSearchParams(window.location.search);
-    return params.get('carrera') || 'default';
-}
-
-function getKey(base) {
-    return `${base}_${getCarreraCodigo()}`;
-}
-
 export const estadoGlobal = {
     semestreActual: 1,
     ramosSeleccionados: JSON.parse(localStorage.getItem(getKey("ramosSeleccionados")) || "[]"),
@@ -31,3 +20,13 @@ export const guardarRamosEnGenerador = async () => {
 export const guardarRamosElectivos = () => {
     localStorage.setItem(getKey("ramosElectivos"), JSON.stringify(estadoGlobal.ramosElectivos));
 };
+
+// Obtener el código de carrera actual desde la URL
+function getCarreraCodigo() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('carrera') || 'default';
+}
+
+function getKey(base) {
+    return `${base}_${getCarreraCodigo()}`;
+}
