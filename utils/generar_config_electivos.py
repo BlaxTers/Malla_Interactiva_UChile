@@ -114,13 +114,12 @@ def generar_config_die():
     # Configuración opcional para métricas de sub-bloque Otras Especialidades (sin mínimos obligatorios)
     if bloque_especialidad_id and bloque_otras_id:
         config["_validaciones_especiales"] = {
-            "electivos_especialidad": {
-                "bloque_principal": bloque_especialidad_id,
-                "bloque_otras": bloque_otras_id,
-                "creditos_totales": 36,
-                "plantillas": ["EE0001", "EE0002", "EE0003", "EE0004", "EE0005", "EE0006"],
-                "nota": "Se reportarán métricas de créditos de Otras Especialidades; no se aplica mínimo obligatorio" # De esto no estoy seguro aún
-            }
+            "bloque_principal": bloque_especialidad_id,
+            "bloque_otras": bloque_otras_id,
+            "creditos_totales": 36,
+            "creditos_otras_max": 18,
+            "plantillas": ["EE0001", "EE0002", "EE0003", "EE0004", "EE0005", "EE0006"],
+            "nota": "Se reportarán métricas de créditos de Otras Especialidades; no se aplica mínimo obligatorio" # De esto no estoy seguro aún
         }
     
     # Guardar

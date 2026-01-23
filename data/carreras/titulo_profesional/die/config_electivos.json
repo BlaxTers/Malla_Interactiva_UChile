@@ -112,19 +112,18 @@
     "creditos": 27
   },
   "_validaciones_especiales": {
-    "electivos_especialidad": {
-      "bloque_principal": "51fbaa9a3b82ad5637c5c9b99aab887a",
-      "bloque_otras": "1d6910bc8a8751aaba090fc93eff970c",
-      "creditos_totales": 36,
-      "plantillas": [
-        "EE0001",
-        "EE0002",
-        "EE0003",
-        "EE0004",
-        "EE0005",
-        "EE0006"
-      ],
-      "nota": "Se reportarán métricas de créditos de Otras Especialidades; no se aplica mínimo obligatorio"
-    }
+    "bloque_principal": "51fbaa9a3b82ad5637c5c9b99aab887a",
+    "bloque_otras": "1d6910bc8a8751aaba090fc93eff970c",
+    "creditos_totales": 36,
+    "creditos_otras_max": 18,
+    "plantillas": [
+      "EE0001",
+      "EE0002",
+      "EE0003",
+      "EE0004",
+      "EE0005",
+      "EE0006"
+    ],
+    "nota": "Máximo son 18 créditos de electivos de otras especialidades, el resto deben ser de la especialidad."
   }
 }

@@ -1,4 +1,4 @@
-from utils.requisitos import cumple_requisito, parsear_seguro
+from utils.requisitos import cumple_requisito
 
 
 class Ramo:

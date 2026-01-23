@@ -317,6 +317,7 @@ body, h1, h2, h3 {
     flex: 1;
     font-size: 13px;
     color: #555;
+    text-align: left;
 }
 
 .electivo-item .creditos {
@@ -638,4 +639,28 @@ body, h1, h2, h3 {
 .info-estaciones li {
     padding: 4px 0;
     color: #555;
+}
+
+/* Filtros de electivos en el modal */
+.electivos-filtros {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.electivos-filtros label {
+  font-size: 13px;
+  text-align: left;
+  margin-left: 4px;
+  margin-bottom: 0;
+  color: #555;
+  font-weight: 450;
+}
+.electivos-filtros input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin-right: 2px;
+  vertical-align: middle;
+  border-radius: 50%;
 }

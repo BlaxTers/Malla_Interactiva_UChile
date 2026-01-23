@@ -45,101 +45,210 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
   const modal = crearModal(plantillaNombre, plantillaCreditos);
   document.body.appendChild(modal);
 
+  // REVISAR ESTO
+  // Insertar controles de filtro
+  const header = modal.querySelector('.modal-header');
+  const filtrosDiv = document.createElement('div');
+  filtrosDiv.className = 'electivos-filtros';
+  filtrosDiv.style.display = 'flex';
+  filtrosDiv.style.gap = '1em';
+  filtrosDiv.style.alignItems = 'center';
+
+  // Checkbox ocultar no disponibles
+  const chkNoDisponibles = document.createElement('input');
+  chkNoDisponibles.type = 'checkbox';
+  chkNoDisponibles.id = 'chk-no-disponibles';
+  const lblNoDisponibles = document.createElement('label');
+  lblNoDisponibles.htmlFor = 'chk-no-disponibles';
+  lblNoDisponibles.textContent = 'Ocultar ramos no disponibles';
+  filtrosDiv.appendChild(chkNoDisponibles);
+  filtrosDiv.appendChild(lblNoDisponibles);
+
+  // Checkbox ocultar descontinuados
+  const chkDescontinuados = document.createElement('input');
+  chkDescontinuados.type = 'checkbox';
+  chkDescontinuados.id = 'chk-descontinuados';
+  const lblDescontinuados = document.createElement('label');
+  lblDescontinuados.htmlFor = 'chk-descontinuados';
+  lblDescontinuados.textContent = 'Ocultar ramos descontinuados y cursos validados';
+  filtrosDiv.appendChild(chkDescontinuados);
+  filtrosDiv.appendChild(lblDescontinuados);
+
+  // Insertar filtros debajo del buscador
+  const buscador = modal.querySelector('.electivos-busca');
+  buscador.parentNode.insertBefore(filtrosDiv, buscador.nextSibling);
+
+  // HASTA AQUÍ
+
   // Cargar ramos válidos
   fetch(`/api/electivos/${carreraCodigo}/${bloqueId}/ramos-validos`)
     .then(res => res.json())
     .then(data => {
-      const ramos = data.ramos || [];
+      const ramos = data.bloque["ramos"];
+      let ramos_especial = [];
+      if (data.bloque_especial && ("ramos" in data.bloque_especial)) {
+        ramos_especial = data.bloque_especial["ramos"];
+      }
       const listaCont = modal.querySelector('.electivos-lista');
-      
+
+      // Set con los códigos de ramos de otras especialidades (para buscar más rápido)
+      const codigosOtrasEspecialidades = new Set(ramos_especial.map(r => r.codigo));
+
+      // Sumar créditos de ramos de otras especialidades ya seleccionados
+      const seleccionados = estadoGlobal.ramosElectivos[plantillaCodigo] || [];
+      let creditosOtras = 0;
+      seleccionados.forEach(r => {
+        if (codigosOtrasEspecialidades.has(r.codigo)) {
+          creditosOtras += parseInt(r.creditos) || 0;
+        }
+      });
+      const LIMITE_OTRAS = data.bloque_especial?.creditos || 0;
+
       // Opción "Sin selección"
       const sinSeleccion = document.createElement('div');
       sinSeleccion.className = 'electivo-item sin-seleccion';
       sinSeleccion.innerHTML = '<strong>Sin selección</strong><p>Restaurar a plantilla</p>';
       sinSeleccion.addEventListener('click', () => {
-        // Guardar ramos anteriores para sincronizar con generador
         const ramosAnteriores = [...(estadoGlobal.ramosElectivos[plantillaCodigo] || [])];
-        
         restaurarPlantilla(bloqueEl);
         limpiarBloqueExtras(plantillaCodigo);
         actualizarElectivos(plantillaCodigo, plantillaCreditos, null);
         guardarRamosElectivos();
-        
-        // Sincronizar con generador (eliminar todos los anteriores)
         sincronizarConGenerador(ramosAnteriores, [], plantillaCodigo);
-        
         cerrarModal(modal);
       });
       listaCont.appendChild(sinSeleccion);
 
-      // Agregar ramos a lista (primero los seleccionados)
-      const ramoSeleccionados = estadoGlobal.ramosElectivos[plantillaCodigo] || [];
-      const ramosOrdenados = [...ramos].sort((a, b) => {
-        const aSeleccionado = ramoSeleccionados.some(r => r.codigo === a.codigo);
-        const bSeleccionado = ramoSeleccionados.some(r => r.codigo === b.codigo);
+      // Unir ramos de especialidad y otras especialidades
+      const todosRamos = [...ramos, ...ramos_especial];
+      // Ordenar: primero seleccionados, luego el resto
+      const ramoSeleccionados = seleccionados;
+      const codigosSeleccionados = new Set(ramoSeleccionados.map(r => r.codigo));
+      const ramosOrdenados = [...todosRamos].sort((a, b) => {
+        const aSeleccionado = codigosSeleccionados.has(a.codigo);
+        const bSeleccionado = codigosSeleccionados.has(b.codigo);
         if (aSeleccionado && !bSeleccionado) return -1;
         if (!aSeleccionado && bSeleccionado) return 1;
         return 0;
       });
-      
+
+      // Filtrar ramos descontinuados (sin datos en los últimos 2-3 años)
+      const anioActual = new Date().getFullYear();
+      todosRamos.forEach(r => {
+        console.log(r.ultimo_anio);
+      });
+      const descontinuados = new Set(todosRamos.filter(r => (anioActual - r.ultimo_anio > 2)).map(r => r.codigo));
+
       ramosOrdenados.forEach(ramo => {
         const item = document.createElement('div');
         item.className = 'electivo-item';
-        
+
         // Verificar si el ramo ya está seleccionado en ESTA plantilla
-        const yaSeleccionado = ramoSeleccionados.some(r => r.codigo === ramo.codigo);
-        
+        const yaSeleccionado = codigosSeleccionados.has(ramo.codigo);
         // Verificar si el ramo ya está seleccionado en OTRA plantilla
         const enOtraPlantilla = Object.entries(estadoGlobal.ramosElectivos)
           .filter(([codigo, _]) => codigo !== plantillaCodigo)
           .some(([_, ramos]) => ramos.some(r => r.codigo === ramo.codigo));
-        
+
+        // Si es de otras especialidades y ya se alcanzó el límite, bloquear
         if (yaSeleccionado) {
           item.classList.add('seleccionado');
         }
-        
-        if (enOtraPlantilla) {
+        else if (
+          (codigosOtrasEspecialidades.has(ramo.codigo) &&
+          creditosOtras >= LIMITE_OTRAS) ||
+          (enOtraPlantilla)
+        ) {
           item.classList.add('no-disponible');
         }
-        
+
+        if (descontinuados.has(ramo.codigo)) {
+          item.classList.add('descontinuado');
+        }
+
         item.innerHTML = `
           <strong>${ramo.codigo}</strong>
           <p>${ramo.nombre}</p>
           <span class="creditos">${ramo.creditos} cr</span>
         `;
-        
+
         item.addEventListener('click', () => {
+          // Solo permitir acción si no está bloqueado
+          if (item.classList.contains('no-disponible')) return;
           const resultado = seleccionarDeseleccionarRamo(bloqueEl, plantillaCodigo, plantillaCreditos, ramo);
           guardarRamosElectivos();
-          
-          // Solo permitir acción si no hay error
           if (resultado.error) return;
-
-          // Actualizar aspecto visual del item (toggle inmediato)
           item.classList.toggle('seleccionado');
-          
-          // Cerrar modal si está completado
           if (resultado.completado) {
             cerrarModal(modal);
           }
         });
-        
         listaCont.appendChild(item);
       });
+      // REVISAR ESTO
+      // Listeners para los filtros
+      function aplicarFiltrosElectivos() {
+        const items = listaCont.querySelectorAll('.electivo-item');
+        items.forEach(item => {
+          let visible = true;
+          if (chkNoDisponibles.checked && item.classList.contains('no-disponible')) visible = false;
+          if (chkDescontinuados.checked && item.classList.contains('descontinuado')) visible = false;
+          item.style.display = visible ? '' : 'none';
+        });
+      }
+      chkNoDisponibles.addEventListener('change', aplicarFiltrosElectivos);
+      chkDescontinuados.addEventListener('change', aplicarFiltrosElectivos);
+      aplicarFiltrosElectivos();
+      // HASTA AQUÍ
 
       // Búsqueda en tiempo real (código Y nombre)
       const inputBusca = modal.querySelector('.electivos-busca');
       inputBusca.addEventListener('input', (e) => {
         const query = normalizarTexto(e.target.value.toLowerCase());
         const items = listaCont.querySelectorAll('.electivo-item');
-        
         items.forEach(item => {
           const codigo = item.querySelector('strong')?.textContent.toLowerCase() || '';
           const nombre = normalizarTexto(item.querySelector('p')?.textContent.toLowerCase() || '');
           const match = codigo.includes(query) || nombre.includes(query);
-          item.style.display = match ? 'block' : 'none';
+          let visible = match; // REVISAR ESTO
+          if (chkNoDisponibles.checked && item.classList.contains('no-disponible')) visible = false;
+          if (chkDescontinuados.checked && item.classList.contains('descontinuado')) visible = false;
+          item.style.display = visible ? '' : 'none';
         });
       });
+
+      // Tooltip para el checkbox de descontinuados
+      const tooltipMsg = 'Ramos descontinuados o de validación: aquellos que no se han dictado en los últimos 2-3 años o son cursos validados respectivamente.';
+      let tooltipTimeout = null;
+      chkDescontinuados.addEventListener('mouseenter', () => {
+        tooltipTimeout = setTimeout(() => {
+          mostrarTooltip(chkDescontinuados, tooltipMsg);
+        }, 500);
+      });
+      chkDescontinuados.addEventListener('mouseleave', () => {
+        clearTimeout(tooltipTimeout);
+        ocultarTooltip();
+      });
+    // Tooltip helpers
+    function mostrarTooltip(elemento, texto) {
+      let tooltip = document.getElementById('electivos-tooltip');
+      if (!tooltip) {
+        tooltip = document.createElement('div');
+        tooltip.id = 'electivos-tooltip';
+        document.body.appendChild(tooltip);
+      }
+      tooltip.textContent = texto;
+      const rect = elemento.getBoundingClientRect();
+      tooltip.style.top = (rect.bottom + 8) + 'px';
+      tooltip.style.left = (rect.left + window.scrollX) + 'px';
+      tooltip.style.display = 'block';
+    }
+
+    function ocultarTooltip() {
+      const tooltip = document.getElementById('electivos-tooltip');
+      if (tooltip) tooltip.style.display = 'none';
+    }
+    // HASTA AQUÍ
     })
     .catch(err => {
       console.error('Error cargando electivos:', err);

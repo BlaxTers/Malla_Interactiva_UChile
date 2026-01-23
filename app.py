@@ -135,6 +135,21 @@ def get_ramos_validos(carrera, bloque_id):
             return jsonify({"error": "Bloque no encontrado"}), 404
         
         bloque = electivos[bloque_id]
+
+        especial = {}
+        bloque_especial = {}
+        nota = ""
+        if config_electivos_carreras[int(carrera)]["_validaciones_especiales"] and bloque_id in config_electivos_carreras[int(carrera)]["_validaciones_especiales"]["bloque_principal"]:
+            id_especial = config_electivos_carreras[int(carrera)]["_validaciones_especiales"]["bloque_otras"]
+            bloque_especial = electivos[id_especial]
+            nota = bloque_especial.get("nota", "")
+            especial = {
+                "id": bloque_especial.get("id", ""),
+                "nombre": bloque_especial.get("nombre", ""),
+                "creditos": bloque_especial.get("creditos", 0),
+                "ramos": [],
+                "nota": nota
+            }
         
         # Obtener info completa de cada ramo válido
         ramos = []
@@ -145,16 +160,28 @@ def get_ramos_validos(carrera, bloque_id):
                 ramo_completo = {**ramo_info, **catalogo[cod]}
                 ramos.append(ramo_completo)
             else:
-                # Si no está en catálogo, usar solo info del bloque
+                ramo_info['ultimo_anio'] = 0  # Para que no se filtre como descontinuado
                 ramos.append(ramo_info)
+        ramos_especial = []
+        if bloque_especial:
+            for ramo_info in bloque_especial.get("ramos_validos", []):
+                cod = ramo_info["codigo"]
+                if cod in catalogo:
+                    ramo_completo = {**ramo_info, **catalogo[cod]}
+                    ramos_especial.append(ramo_completo)
+                else:
+                    ramo_info['ultimo_anio'] = 0  # Para que no se filtre como descontinuado
+                    ramos_especial.append(ramo_info)
+            especial["ramos"] = ramos_especial
         
         return jsonify({
             "bloque": {
                 "id": bloque_id,
                 "nombre": bloque["nombre"],
-                "creditos": bloque["creditos"]
+                "creditos": bloque["creditos"],
+                "ramos": ramos
             },
-            "ramos": ramos
+            "bloque_especial": especial
         })
     
     except Exception as e:
