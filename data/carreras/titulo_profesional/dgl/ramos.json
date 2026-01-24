@@ -727,5 +727,20 @@
     ],
     "equivalencias": "GL61E",
     "ultimo_anio": 2025
+  },
+  "EI2090": {
+    "codigo": "EI2090",
+    "nombre": "Examen de Suficiencia en Inglés II",
+    "creditos": 0,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=16502",
+    "semestre": 11,
+    "requisitos": "EI1090",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "EI29A",
+    "ultimo_anio": 2025
   }
 }

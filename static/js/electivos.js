@@ -45,7 +45,6 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
   const modal = crearModal(plantillaNombre, plantillaCreditos);
   document.body.appendChild(modal);
 
-  // REVISAR ESTO
   // Insertar controles de filtro
   const header = modal.querySelector('.modal-header');
   const filtrosDiv = document.createElement('div');
@@ -54,31 +53,41 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
   filtrosDiv.style.gap = '1em';
   filtrosDiv.style.alignItems = 'center';
 
-  // Checkbox ocultar no disponibles
-  const chkNoDisponibles = document.createElement('input');
-  chkNoDisponibles.type = 'checkbox';
-  chkNoDisponibles.id = 'chk-no-disponibles';
-  const lblNoDisponibles = document.createElement('label');
-  lblNoDisponibles.htmlFor = 'chk-no-disponibles';
-  lblNoDisponibles.textContent = 'Ocultar ramos no disponibles';
-  filtrosDiv.appendChild(chkNoDisponibles);
-  filtrosDiv.appendChild(lblNoDisponibles);
+  // Checkbox y label juntos para área clickeable y tooltip
+  const filtroNoSeleccionables = document.createElement('label');
+  filtroNoSeleccionables.style.display = 'flex';
+  filtroNoSeleccionables.style.alignItems = 'center';
+  filtroNoSeleccionables.style.gap = '0.5em';
+  filtroNoSeleccionables.htmlFor = 'chk-no-seleccionables';
 
-  // Checkbox ocultar descontinuados
+  const chkNoSeleccionables = document.createElement('input');
+  chkNoSeleccionables.type = 'checkbox';
+  chkNoSeleccionables.id = 'chk-no-seleccionables';
+  const textoNoSeleccionables = document.createTextNode('Ocultar ramos no disponibles');
+
+  filtroNoSeleccionables.appendChild(chkNoSeleccionables);
+  filtroNoSeleccionables.appendChild(textoNoSeleccionables);
+  filtrosDiv.appendChild(filtroNoSeleccionables);
+
+  // Checkbox y label juntos para área clickeable y tooltip (descontinuados)
+  const filtroDescontinuados = document.createElement('label');
+  filtroDescontinuados.style.display = 'flex';
+  filtroDescontinuados.style.alignItems = 'center';
+  filtroDescontinuados.style.gap = '0.5em';
+  filtroDescontinuados.htmlFor = 'chk-descontinuados';
+
   const chkDescontinuados = document.createElement('input');
   chkDescontinuados.type = 'checkbox';
   chkDescontinuados.id = 'chk-descontinuados';
-  const lblDescontinuados = document.createElement('label');
-  lblDescontinuados.htmlFor = 'chk-descontinuados';
-  lblDescontinuados.textContent = 'Ocultar ramos descontinuados y cursos validados';
-  filtrosDiv.appendChild(chkDescontinuados);
-  filtrosDiv.appendChild(lblDescontinuados);
+  const textoDescontinuados = document.createTextNode('Ocultar ramos descontinuados y cursos validados');
+
+  filtroDescontinuados.appendChild(chkDescontinuados);
+  filtroDescontinuados.appendChild(textoDescontinuados);
+  filtrosDiv.appendChild(filtroDescontinuados);
 
   // Insertar filtros debajo del buscador
   const buscador = modal.querySelector('.electivos-busca');
   buscador.parentNode.insertBefore(filtrosDiv, buscador.nextSibling);
-
-  // HASTA AQUÍ
 
   // Cargar ramos válidos
   fetch(`/api/electivos/${carreraCodigo}/${bloqueId}/ramos-validos`)
@@ -134,9 +143,6 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
 
       // Filtrar ramos descontinuados (sin datos en los últimos 2-3 años)
       const anioActual = new Date().getFullYear();
-      todosRamos.forEach(r => {
-        console.log(r.ultimo_anio);
-      });
       const descontinuados = new Set(todosRamos.filter(r => (anioActual - r.ultimo_anio > 2)).map(r => r.codigo));
 
       ramosOrdenados.forEach(ramo => {
@@ -159,7 +165,7 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
           creditosOtras >= LIMITE_OTRAS) ||
           (enOtraPlantilla)
         ) {
-          item.classList.add('no-disponible');
+          item.classList.add('no-seleccionable');
         }
 
         if (descontinuados.has(ramo.codigo)) {
@@ -185,21 +191,19 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
         });
         listaCont.appendChild(item);
       });
-      // REVISAR ESTO
       // Listeners para los filtros
       function aplicarFiltrosElectivos() {
         const items = listaCont.querySelectorAll('.electivo-item');
         items.forEach(item => {
           let visible = true;
-          if (chkNoDisponibles.checked && item.classList.contains('no-disponible')) visible = false;
+          if (chkNoSeleccionables.checked && item.classList.contains('no-seleccionable')) visible = false;
           if (chkDescontinuados.checked && item.classList.contains('descontinuado')) visible = false;
           item.style.display = visible ? '' : 'none';
         });
       }
-      chkNoDisponibles.addEventListener('change', aplicarFiltrosElectivos);
+      chkNoSeleccionables.addEventListener('change', aplicarFiltrosElectivos);
       chkDescontinuados.addEventListener('change', aplicarFiltrosElectivos);
       aplicarFiltrosElectivos();
-      // HASTA AQUÍ
 
       // Búsqueda en tiempo real (código Y nombre)
       const inputBusca = modal.querySelector('.electivos-busca');
@@ -210,25 +214,39 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
           const codigo = item.querySelector('strong')?.textContent.toLowerCase() || '';
           const nombre = normalizarTexto(item.querySelector('p')?.textContent.toLowerCase() || '');
           const match = codigo.includes(query) || nombre.includes(query);
-          let visible = match; // REVISAR ESTO
-          if (chkNoDisponibles.checked && item.classList.contains('no-disponible')) visible = false;
+          let visible = match;
+          if (chkNoSeleccionables.checked && item.classList.contains('no-seleccionable')) visible = false;
           if (chkDescontinuados.checked && item.classList.contains('descontinuado')) visible = false;
           item.style.display = visible ? '' : 'none';
         });
       });
 
-      // Tooltip para el checkbox de descontinuados
-      const tooltipMsg = 'Ramos descontinuados o de validación: aquellos que no se han dictado en los últimos 2-3 años o son cursos validados respectivamente.';
+      // Tooltip para el área completa de filtro descontinuados
+      const tooltipMsg = `Ramos descontinuados o validados: Son los ramos que no se han dictado desde ${anioActual - 2} o son cursos validados respectivamente.`;
       let tooltipTimeout = null;
-      chkDescontinuados.addEventListener('mouseenter', () => {
+      filtroDescontinuados.addEventListener('mouseenter', () => {
         tooltipTimeout = setTimeout(() => {
-          mostrarTooltip(chkDescontinuados, tooltipMsg);
+          mostrarTooltip(filtroDescontinuados, tooltipMsg);
         }, 500);
       });
-      chkDescontinuados.addEventListener('mouseleave', () => {
+      filtroDescontinuados.addEventListener('mouseleave', () => {
         clearTimeout(tooltipTimeout);
         ocultarTooltip();
       });
+
+      // Tooltip para el área completa de filtro no seleccionables
+      const tooltipMsgNoSel = 'Ramos no seleccionables: Son ramos que ya se encuentran en la malla o no son seleccionables por otras condiciones del bloque de electivos.';
+      let tooltipTimeoutNoSel = null;
+      filtroNoSeleccionables.addEventListener('mouseenter', () => {
+        tooltipTimeoutNoSel = setTimeout(() => {
+          mostrarTooltip(filtroNoSeleccionables, tooltipMsgNoSel);
+        }, 500);
+      });
+      filtroNoSeleccionables.addEventListener('mouseleave', () => {
+        clearTimeout(tooltipTimeoutNoSel);
+        ocultarTooltip();
+      });
+
     // Tooltip helpers
     function mostrarTooltip(elemento, texto) {
       let tooltip = document.getElementById('electivos-tooltip');
@@ -248,7 +266,6 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
       const tooltip = document.getElementById('electivos-tooltip');
       if (tooltip) tooltip.style.display = 'none';
     }
-    // HASTA AQUÍ
     })
     .catch(err => {
       console.error('Error cargando electivos:', err);

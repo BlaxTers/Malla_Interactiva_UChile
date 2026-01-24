@@ -350,14 +350,14 @@ body, h1, h2, h3 {
 }
 
 /* Ramos no disponibles (ya seleccionados en otra plantilla) */
-.electivo-item.no-disponible {
+.electivo-item.no-seleccionable {
     opacity: 0.5;
     pointer-events: none;
     background: #f5f5f5;
 }
 
-.electivo-item.no-disponible strong,
-.electivo-item.no-disponible p {
+.electivo-item.no-seleccionable strong,
+.electivo-item.no-seleccionable p {
     text-decoration: line-through;
     color: #999;
 }

@@ -139,9 +139,10 @@ def get_ramos_validos(carrera, bloque_id):
         especial = {}
         bloque_especial = {}
         nota = ""
-        if config_electivos_carreras[int(carrera)]["_validaciones_especiales"] and bloque_id in config_electivos_carreras[int(carrera)]["_validaciones_especiales"]["bloque_principal"]:
-            id_especial = config_electivos_carreras[int(carrera)]["_validaciones_especiales"]["bloque_otras"]
-            bloque_especial = electivos[id_especial]
+        validaciones = config_electivos_carreras[int(carrera)].get("_validaciones_especiales")
+        if validaciones and bloque_id in validaciones.get("bloque_principal", []):
+            id_especial = validaciones.get("bloque_otras")
+            bloque_especial = electivos.get(id_especial, {})
             nota = bloque_especial.get("nota", "")
             especial = {
                 "id": bloque_especial.get("id", ""),
@@ -156,22 +157,21 @@ def get_ramos_validos(carrera, bloque_id):
         for ramo_info in bloque.get("ramos_validos", []):
             cod = ramo_info["codigo"]
             if cod in catalogo:
-                # Combinar info del catálogo (requisitos, etc.) con info del bloque
-                ramo_completo = {**ramo_info, **catalogo[cod]}
-                ramos.append(ramo_completo)
+                ramo_completo = catalogo[cod]
+                ramo_info["ultimo_anio"] = ramo_completo.get("ultimo_anio", 0)
             else:
-                ramo_info['ultimo_anio'] = 0  # Para que no se filtre como descontinuado
-                ramos.append(ramo_info)
+                ramo_info['ultimo_anio'] = 0  # Para que no falle (si no sería undefined)
+            ramos.append(ramo_info)
         ramos_especial = []
         if bloque_especial:
             for ramo_info in bloque_especial.get("ramos_validos", []):
                 cod = ramo_info["codigo"]
                 if cod in catalogo:
-                    ramo_completo = {**ramo_info, **catalogo[cod]}
-                    ramos_especial.append(ramo_completo)
+                    ramo_completo = catalogo[cod]
+                    ramo_info["ultimo_anio"] = ramo_completo.get("ultimo_anio", 0)
                 else:
-                    ramo_info['ultimo_anio'] = 0  # Para que no se filtre como descontinuado
-                    ramos_especial.append(ramo_info)
+                    ramo_info['ultimo_anio'] = 0 
+                ramos_especial.append(ramo_info)
             especial["ramos"] = ramos_especial
         
         return jsonify({
