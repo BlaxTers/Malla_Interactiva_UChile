@@ -102,17 +102,20 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
 
       // Set con los códigos de ramos de otras especialidades (para buscar más rápido)
       const codigosOtrasEspecialidades = new Set(ramos_especial.map(r => r.codigo));
+      const codigosEspecialidad = new Set(ramos.map(r => r.codigo));
       console.log("Estado actual ramos electivos:", estadoGlobal.ramosElectivos);
 
-      // Sumar créditos de ramos de otras especialidades ya seleccionados
-      const seleccionados = estadoGlobal.ramosElectivos[plantillaCodigo] || [];
+      // Sumar créditos de ramos de otras especialidades ya seleccionados en este bloque
       let creditosOtras = 0;
-      seleccionados.forEach(r => {
-        if (codigosOtrasEspecialidades.has(r.codigo)) {
-          creditosOtras += parseInt(r.creditos) || 0;
-        }
+      Object.values(estadoGlobal.ramosElectivos[bloqueId] || {}).forEach(lista => {
+        (lista || []).forEach(r => {
+          if (codigosOtrasEspecialidades.has(r.codigo)) {
+            creditosOtras += parseInt(r.creditos) || 0;
+          }
+        });
       });
-      console.log("Créditos otras especialidades seleccionados:", creditosOtras); // He aquí el error, solo cuenta los créditos de la plantilla en específico, no de todas las plantillas del mismo bloque
+      console.log("Créditos otras especialidades seleccionados:", creditosOtras);
+      const seleccionados = estadoGlobal.ramosElectivos?.[bloqueId]?.[plantillaCodigo] ?? [];
       const LIMITE_OTRAS = data.bloque_especial?.creditos || 0;
 
       // Opción "Sin selección"
@@ -120,18 +123,25 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
       sinSeleccion.className = 'electivo-item sin-seleccion';
       sinSeleccion.innerHTML = '<strong>Sin selección</strong><p>Restaurar a plantilla</p>';
       sinSeleccion.addEventListener('click', () => {
-        const ramosAnteriores = [...(estadoGlobal.ramosElectivos[plantillaCodigo] || [])];
+        const ramosAnteriores = [...(estadoGlobal.ramosElectivos?.[bloqueId]?.[plantillaCodigo] ?? [])];
         restaurarPlantilla(bloqueEl);
         limpiarBloqueExtras(plantillaCodigo);
-        actualizarElectivos(plantillaCodigo, plantillaCreditos, null);
+        actualizarElectivos(bloqueId, plantillaCodigo, plantillaCreditos, null);
         guardarRamosElectivos();
         sincronizarConGenerador(ramosAnteriores, [], plantillaCodigo);
         cerrarModal(modal);
       });
       listaCont.appendChild(sinSeleccion);
 
-      // Unir ramos de especialidad y otras especialidades
-      const todosRamos = [...ramos, ...ramos_especial];
+      // Unir ramos de especialidad y otras especialidades, eliminando duplicados por código
+      const todosRamos = [];
+      const codigosAgregados = new Set();
+      for (const r of [...ramos, ...ramos_especial]) {
+        if (!codigosAgregados.has(r.codigo)) {
+          todosRamos.push(r);
+          codigosAgregados.add(r.codigo);
+        }
+      }
       // Ordenar: primero seleccionados, luego el resto
       const ramoSeleccionados = seleccionados;
       const codigosSeleccionados = new Set(ramoSeleccionados.map(r => r.codigo));
@@ -140,6 +150,10 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
         const bSeleccionado = codigosSeleccionados.has(b.codigo);
         if (aSeleccionado && !bSeleccionado) return -1;
         if (!aSeleccionado && bSeleccionado) return 1;
+        // Si ambos no están seleccionados, ordenar por código
+        if (!aSeleccionado && !bSeleccionado) {
+          return a.codigo.localeCompare(b.codigo);
+        }
         return 0;
       });
 
@@ -153,10 +167,18 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
 
         // Verificar si el ramo ya está seleccionado en ESTA plantilla
         const yaSeleccionado = codigosSeleccionados.has(ramo.codigo);
-        // Verificar si el ramo ya está seleccionado en OTRA plantilla
-        const enOtraPlantilla = Object.entries(estadoGlobal.ramosElectivos)
-          .filter(([codigo, _]) => codigo !== plantillaCodigo)
-          .some(([_, ramos]) => ramos.some(r => r.codigo === ramo.codigo));
+        // Verificar si el ramo ya está seleccionado en OTRA plantilla (en cualquier bloqueId y plantillaCodigo, excepto la actual)
+        let enOtraPlantilla = false;
+        for (const [otroBloqueId, plantillas] of Object.entries(estadoGlobal.ramosElectivos)) {
+          for (const [otroPlantillaCodigo, ramos] of Object.entries(plantillas)) {
+            if (otroBloqueId === bloqueId && otroPlantillaCodigo === plantillaCodigo) continue;
+            if ((ramos || []).some(r => r.codigo === ramo.codigo)) {
+              enOtraPlantilla = true;
+              break;
+            }
+          }
+          if (enOtraPlantilla) break;
+        }
 
         // Si es de otras especialidades y ya se alcanzó el límite, bloquear
         if (yaSeleccionado) {
@@ -164,6 +186,7 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
         }
         else if (
           (codigosOtrasEspecialidades.has(ramo.codigo) &&
+          !codigosEspecialidad.has(ramo.codigo) &&
           creditosOtras >= LIMITE_OTRAS) ||
           (enOtraPlantilla)
         ) {
@@ -347,21 +370,23 @@ function restaurarPlantilla(bloqueEl) {
   actualizarSimbolosDeRamo(bloqueEl);
 }
 
-function actualizarElectivos(plantillaCodigo, plantillaCreditos, ramo) {
-  const ramosElectivos = estadoGlobal.ramosElectivos;
-  
+function actualizarElectivos(bloqueId, plantillaCodigo, plantillaCreditos, ramo) {
+  if (!estadoGlobal.ramosElectivos[bloqueId]) {
+    estadoGlobal.ramosElectivos[bloqueId] = {};
+  }
+  const ramosElectivos = estadoGlobal.ramosElectivos[bloqueId];
   // Caso especial: botón "Sin selección" pasa null para limpiar
   if (ramo === null) {
     delete ramosElectivos[plantillaCodigo];
+    if (Object.keys(ramosElectivos).length === 0) {
+      delete estadoGlobal.ramosElectivos[bloqueId];
+    }
     return { completado: false };
   }
-
   if (!ramosElectivos[plantillaCodigo]) {
     ramosElectivos[plantillaCodigo] = [];
   }
-
   const listaRamos = ramosElectivos[plantillaCodigo];
-
   // Agregar ramo
   const datoElectivo = {
     codigo: ramo.codigo,
@@ -373,10 +398,9 @@ function actualizarElectivos(plantillaCodigo, plantillaCreditos, ramo) {
     estaciones: ramo.estaciones || [],
     ultimo_anio: ramo.ultimo_anio || null
   };
-
   const creditosTotales = listaRamos.reduce((acc, x) => acc + x.creditos, 0);
   if (ramo.creditos + creditosTotales >= plantillaCreditos) {
-    // Ordenar de MAYOR a MENOR para priorizar ramos grandes y descartar pequeños innecesarios (aún no estoy seguro de hacer esto o agregar los ramos innecesarios a una lista de ramos extras)
+    // Ordenar de MAYOR a MENOR para priorizar ramos grandes y descartar pequeños innecesarios
     const ordenadas = [...listaRamos, datoElectivo].sort((a, b) => b.creditos - a.creditos);
     let conteo = 0;
     const listaNueva = [];
@@ -393,7 +417,6 @@ function actualizarElectivos(plantillaCodigo, plantillaCreditos, ramo) {
     ramosElectivos[plantillaCodigo] = resultado;
     return { completado: true };
   }
-  
   listaRamos.push(datoElectivo);
   return { completado: false };
 }
@@ -460,51 +483,63 @@ function quitarDelGenerador(codigo) {
 
 
 function seleccionarDeseleccionarRamo(bloqueEl, plantillaCodigo, plantillaCreditos, ramo) {
+  const bloqueId = bloqueEl.dataset.bloqueId;
   const ramosElectivos = estadoGlobal.ramosElectivos;
-  const listaRamos = ramosElectivos[plantillaCodigo] || [];
+  const listaRamos = (ramosElectivos[bloqueId]?.[plantillaCodigo]) || [];
   const yaSeleccionado = listaRamos.some(r => r.codigo === ramo.codigo);
-  
+
   // Guardar copia de los ramos anteriores para sincronizar con generador
   const ramosAnteriores = [...listaRamos];
-  
+
   let resultado = {};
-  
+
   if (yaSeleccionado) {
     // Deseleccionar: remover de la lista
-    ramosElectivos[plantillaCodigo] = listaRamos.filter(r => r.codigo !== ramo.codigo);
+    ramosElectivos[bloqueId][plantillaCodigo] = listaRamos.filter(r => r.codigo !== ramo.codigo);
     resultado.seleccionado = false;
     resultado.completado = false;
-    
+
     // Si no quedan ramos, restaurar plantilla
-    if (ramosElectivos[plantillaCodigo].length === 0) {
-      delete ramosElectivos[plantillaCodigo];
+    if (ramosElectivos[bloqueId][plantillaCodigo].length === 0) {
+      delete ramosElectivos[bloqueId][plantillaCodigo];
+      if (Object.keys(ramosElectivos[bloqueId]).length === 0) {
+        delete ramosElectivos[bloqueId];
+      }
       restaurarPlantilla(bloqueEl);
       limpiarBloqueExtras(plantillaCodigo);
     } else {
       // Siempre mostrar el PRIMER ramo de la lista en la plantilla
-      const primerRamo = ramosElectivos[plantillaCodigo][0];
+      const primerRamo = ramosElectivos[bloqueId][plantillaCodigo][0];
       seleccionarRamo(bloqueEl, primerRamo);
-      
-      if (ramosElectivos[plantillaCodigo].length === 1) {
+
+      if (ramosElectivos[bloqueId][plantillaCodigo].length === 1) {
         // Solo queda uno, limpiar extras
         limpiarBloqueExtras(plantillaCodigo);
       } else {
         // Siguen múltiples, actualizar bloques extras
-        crearBloqueExtras(bloqueEl, ramosElectivos[plantillaCodigo]);
+        crearBloqueExtras(bloqueEl, ramosElectivos[bloqueId][plantillaCodigo]);
       }
     }
   } else {
-    // Verificar si el ramo ya está seleccionado en otra plantilla
-    const enOtraPlantilla = Object.entries(ramosElectivos)
-      .filter(([codigo, _]) => codigo !== plantillaCodigo)
-      .some(([_, ramos]) => ramos.some(r => r.codigo === ramo.codigo));
-    
+    // Verificar si el ramo ya está seleccionado en otra plantilla (en cualquier bloqueId y plantillaCodigo, excepto la actual)
+    let enOtraPlantilla = false;
+    for (const [otroBloqueId, plantillas] of Object.entries(ramosElectivos)) {
+      for (const [otroPlantillaCodigo, ramos] of Object.entries(plantillas)) {
+        if (otroBloqueId === bloqueId && otroPlantillaCodigo === plantillaCodigo) continue;
+        if ((ramos || []).some(r => r.codigo === ramo.codigo)) {
+          enOtraPlantilla = true;
+          break;
+        }
+      }
+      if (enOtraPlantilla) break;
+    }
+
     if (enOtraPlantilla) {
       resultado.error = `Este ramo ya está seleccionado en otra plantilla de electivos.`;
       resultado.seleccionado = false;
       return resultado;
     }
-    
+
     // Verificar si los créditos ya están completos
     const creditosTotales = listaRamos.reduce((sum, r) => sum + (parseInt(r.creditos) || 0), 0);
     if (creditosTotales >= plantillaCreditos) {
@@ -512,27 +547,27 @@ function seleccionarDeseleccionarRamo(bloqueEl, plantillaCodigo, plantillaCredit
       resultado.seleccionado = false;
       return resultado;
     }
-    
+
     // Seleccionar: agregar a la lista
-    resultado = actualizarElectivos(plantillaCodigo, plantillaCreditos, ramo);
+    resultado = actualizarElectivos(bloqueId, plantillaCodigo, plantillaCreditos, ramo);
     resultado.seleccionado = true;
-    
+
     // Siempre mostrar el PRIMER ramo en la plantilla
-    const primerRamo = ramosElectivos[plantillaCodigo][0];
+    const primerRamo = ramosElectivos[bloqueId][plantillaCodigo][0];
     seleccionarRamo(bloqueEl, primerRamo);
-    
+
     // Limpiar extras previos (pueden haber quedado obsoletos si se eliminaron ramos)
     limpiarBloqueExtras(plantillaCodigo);
-    
+
     // Si hay múltiples ramos, crear bloques extras
-    if (ramosElectivos[plantillaCodigo].length > 1) {
-      crearBloqueExtras(bloqueEl, ramosElectivos[plantillaCodigo]);
+    if (ramosElectivos[bloqueId][plantillaCodigo].length > 1) {
+      crearBloqueExtras(bloqueEl, ramosElectivos[bloqueId][plantillaCodigo]);
     }
   }
-  
+
   // Sincronizar cambios con el generador
-  sincronizarConGenerador(ramosAnteriores, ramosElectivos[plantillaCodigo] || [], plantillaCodigo);
-  
+  sincronizarConGenerador(ramosAnteriores, (ramosElectivos[bloqueId]?.[plantillaCodigo]) || [], plantillaCodigo);
+
   return resultado;
 }
 
@@ -602,36 +637,38 @@ function limpiarBloqueExtras(plantillaCodigo) {
 
 function restaurarElectivosGuardados() {
   // Restaurar electivos desde localStorage al cargar la página
-  Object.entries(estadoGlobal.ramosElectivos || {}).forEach(([plantillaCodigo, listaRamos]) => {
-    if (!listaRamos || listaRamos.length === 0) return;
+  Object.entries(estadoGlobal.ramosElectivos || {}).forEach(([_ , plantillas]) => {
+    Object.entries(plantillas || {}).forEach(([plantillaCodigo, listaRamos]) => {
+      if (!listaRamos || listaRamos.length === 0) return;
 
-    const bloqueEl = document.querySelector(`.ramo-bloque[data-plantilla-codigo="${plantillaCodigo}"]`);
-    if (!bloqueEl) return;
+      const bloqueEl = document.querySelector(`.ramo-bloque[data-plantilla-codigo="${plantillaCodigo}"]`);
+      if (!bloqueEl) return;
 
-    const primerRamo = listaRamos[0];
+      const primerRamo = listaRamos[0];
 
-    // Actualizar bloque principal
-    bloqueEl.dataset.ramoSeleccionado = primerRamo.codigo;
-    bloqueEl.dataset.codigo = primerRamo.codigo;
-    bloqueEl.dataset.nombre = primerRamo.nombre;
-    bloqueEl.dataset.creditos = primerRamo.creditos;
-    bloqueEl.dataset.requisitos = primerRamo.requisitos || '';
-    bloqueEl.dataset.equivalencias = primerRamo.equivalencias || '';
-    bloqueEl.dataset.urlPrograma = primerRamo.url_programa || '';
-    bloqueEl.dataset.estaciones = primerRamo.estaciones ? primerRamo.estaciones.join(',') : '';
-    bloqueEl.dataset.ultimoAnio = primerRamo.ultimo_anio || '';
-    
-    bloqueEl.querySelector('.codigo').textContent = primerRamo.codigo;
-    bloqueEl.querySelector('.nombre').textContent = primerRamo.nombre;
-    bloqueEl.querySelector('.creditos').textContent = primerRamo.creditos + ' créditos';
-    
-    // Actualizar símbolos indicadores
-    actualizarSimbolosDeRamo(bloqueEl);
-    
-    // Si hay múltiples, crear bloques extras
-    if (listaRamos.length > 1) {
-      crearBloqueExtras(bloqueEl, listaRamos);
-    }
+      // Actualizar bloque principal
+      bloqueEl.dataset.ramoSeleccionado = primerRamo.codigo;
+      bloqueEl.dataset.codigo = primerRamo.codigo;
+      bloqueEl.dataset.nombre = primerRamo.nombre;
+      bloqueEl.dataset.creditos = primerRamo.creditos;
+      bloqueEl.dataset.requisitos = primerRamo.requisitos || '';
+      bloqueEl.dataset.equivalencias = primerRamo.equivalencias || '';
+      bloqueEl.dataset.urlPrograma = primerRamo.url_programa || '';
+      bloqueEl.dataset.estaciones = primerRamo.estaciones ? primerRamo.estaciones.join(',') : '';
+      bloqueEl.dataset.ultimoAnio = primerRamo.ultimo_anio || '';
+
+      bloqueEl.querySelector('.codigo').textContent = primerRamo.codigo;
+      bloqueEl.querySelector('.nombre').textContent = primerRamo.nombre;
+      bloqueEl.querySelector('.creditos').textContent = primerRamo.creditos + ' créditos';
+
+      // Actualizar símbolos indicadores
+      actualizarSimbolosDeRamo(bloqueEl);
+
+      // Si hay múltiples, crear bloques extras
+      if (listaRamos.length > 1) {
+        crearBloqueExtras(bloqueEl, listaRamos);
+      }
+    });
   });
   
   // Recalcular estados de disponibilidad después de restaurar

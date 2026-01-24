@@ -404,21 +404,6 @@
     "equivalencias": "IQ3204",
     "ultimo_anio": 2025
   },
-  "IN3301": {
-    "codigo": "IN3301",
-    "nombre": "Evaluación de Proyectos",
-    "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=189122",
-    "semestre": "7",
-    "requisitos": "IN2201,(IN3141/MA3403/MA3401)",
-    "estaciones": [
-      "Otoño",
-      "Primavera",
-      "Verano"
-    ],
-    "equivalencias": "IN4301",
-    "ultimo_anio": 2025
-  },
   "IQ3312": {
     "codigo": "IQ3312",
     "nombre": "Fenómenos de Transporte",
