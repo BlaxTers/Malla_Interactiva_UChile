@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <title>Malla Interactiva: {{ carrera }}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/malla.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/tooltip.css') }}"> <!-- VER SI CONSERVAR ESTO -->
     <script type="module" src="{{ url_for('static', filename='js/malla.js') }}" defer></script>
 </head>
 <body>
@@ -44,6 +43,7 @@
                              data-plantilla-nombre="{{ ramo.nombre }}"
                              data-plantilla-creditos="{{ ramo.creditos }}"
                              data-ramo-seleccionado=""
+                             data-nota="{{ ramo.nota if ramo.nota else '' }}"
                              {% endif %}>
                             {% if ramo.es_electivo %}
                             <div class="codigo"></div>

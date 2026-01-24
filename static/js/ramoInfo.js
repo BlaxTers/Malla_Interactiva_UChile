@@ -16,7 +16,7 @@ export const initRamoInfo = () => {
 // Función exportada para agregar símbolos y listeners a un ramo específico (útil para bloques dinámicos)
 export const agregarInfoARamo = (ramo) => {
     agregarSimbolosAUnRamo(ramo);
-    
+
     // Si el modo info está activo, agregar el listener
     if (modoInfoActivo) {
         ramo.classList.add("modo-info");
@@ -97,9 +97,13 @@ const crearModalInfo = () => {
                     <span class="info-label">Último año dictado:</span>
                     <span id="modal-info-ultimo-anio" class="info-valor"></span>
                 </div>
-                <div class="info-estaciones" id="fila-estaciones">
+                <div class="info-fila" id="fila-estaciones">
                     <span class="info-label">Se dicta en:</span>
-                    <ul id="modal-info-estaciones"></ul>
+                    <ul id="modal-info-estaciones" class="info-estaciones"></ul>
+                </div>
+                <div class="info-fila" id="fila-nota">
+                    <span class="info-label">Nota:</span>
+                    <span id="modal-info-nota" class="info-valor"></span>
                 </div>
             </div>
         </div>
@@ -132,6 +136,7 @@ const mostrarInfoRamo = (e) => {
     const urlPrograma = ramo.dataset.urlPrograma || "";
     const ultimoAnio = parseInt(ramo.dataset.ultimoAnio) || 0;
     const estaciones = ramo.dataset.estaciones ? ramo.dataset.estaciones.split(",") : [];
+    const nota = ramo.dataset.nota || "";
     
     // Llenar el modal
     document.querySelector("#modal-info-nombre").textContent = nombre;
@@ -180,7 +185,8 @@ const mostrarInfoRamo = (e) => {
     listaEstaciones.innerHTML = "";
     
     if (estaciones.length > 0 && estaciones[0] !== "") {
-        filaEstaciones.style.display = "block";
+        filaEstaciones.style.display = "flex";
+        filaEstaciones.style.alignItems = "flex-start";
         estaciones.forEach(estacion => {
             const li = document.createElement("li");
             li.textContent = estacion.trim();
@@ -188,6 +194,14 @@ const mostrarInfoRamo = (e) => {
         });
     } else {
         filaEstaciones.style.display = "none";
+    }
+    // Nota
+    const filaNota = document.querySelector("#fila-nota");
+    if (nota) {
+        filaNota.style.display = "flex";
+        document.querySelector("#modal-info-nota").textContent = nota;
+    } else {
+        filaNota.style.display = "none";
     }
     
     // Mostrar modal

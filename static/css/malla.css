@@ -590,7 +590,7 @@ body, h1, h2, h3 {
 
 .info-fila {
     display: flex;
-    align-items: center;
+    align-items: left;
     padding: 8px 0;
     border-bottom: 1px solid #f0f0f0;
     gap: 10px;
@@ -621,14 +621,18 @@ body, h1, h2, h3 {
     text-decoration: underline;
 }
 
-.info-estaciones {
-    padding: 12px 0 0;
-    text-align: left;
-}
 
 .info-estaciones .info-label {
     display: block;
     margin-bottom: 8px;
+}
+
+.info-estaciones {
+    display: inline-block;
+    vertical-align: top;
+    margin: 0 0 0 4px;
+    padding-left: 20px;
+    text-align: left;
 }
 
 .info-estaciones ul {
@@ -637,8 +641,10 @@ body, h1, h2, h3 {
 }
 
 .info-estaciones li {
+    text-align: left;
     padding: 4px 0;
     color: #555;
+    text-align: left;
 }
 
 /* Filtros de electivos en el modal */
@@ -663,4 +669,26 @@ body, h1, h2, h3 {
   margin-right: 2px;
   vertical-align: middle;
   border-radius: 50%;
+}
+/* Tooltip para electivos y otros elementos */
+#electivos-tooltip {
+    position: fixed;
+    z-index: 9999;
+    background: #fff;
+    border: 1px solid #d32f2f;
+    color: #d32f2f;
+    padding: 6px 12px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    pointer-events: none;
+    display: none;
+    font-size: 13px;
+    max-width: 320px;
+    word-break: break-word;
+}
+
+/* Alinear texto de la nota a la izquierda en el modal de info */
+#fila-nota .info-valor {
+    text-align: left;
+    display: block;
 }

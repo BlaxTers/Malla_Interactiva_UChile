@@ -102,6 +102,7 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
 
       // Set con los códigos de ramos de otras especialidades (para buscar más rápido)
       const codigosOtrasEspecialidades = new Set(ramos_especial.map(r => r.codigo));
+      console.log("Estado actual ramos electivos:", estadoGlobal.ramosElectivos);
 
       // Sumar créditos de ramos de otras especialidades ya seleccionados
       const seleccionados = estadoGlobal.ramosElectivos[plantillaCodigo] || [];
@@ -111,6 +112,7 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
           creditosOtras += parseInt(r.creditos) || 0;
         }
       });
+      console.log("Créditos otras especialidades seleccionados:", creditosOtras); // He aquí el error, solo cuenta los créditos de la plantilla en específico, no de todas las plantillas del mismo bloque
       const LIMITE_OTRAS = data.bloque_especial?.creditos || 0;
 
       // Opción "Sin selección"
@@ -143,7 +145,7 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
 
       // Filtrar ramos descontinuados (sin datos en los últimos 2-3 años)
       const anioActual = new Date().getFullYear();
-      const descontinuados = new Set(todosRamos.filter(r => (anioActual - r.ultimo_anio > 2)).map(r => r.codigo));
+      const descontinuados = new Set(todosRamos.filter(r => (anioActual - (r.ultimo_anio ?? 0) > 2)).map(r => r.codigo));
 
       ramosOrdenados.forEach(ramo => {
         const item = document.createElement('div');
@@ -220,7 +222,7 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
           item.style.display = visible ? '' : 'none';
         });
       });
-
+      // TOOLTIPS
       // Tooltip para el área completa de filtro descontinuados
       const tooltipMsg = `Ramos descontinuados o validados: Son los ramos que no se han dictado desde ${anioActual - 2} o son cursos validados respectivamente.`;
       let tooltipTimeout = null;

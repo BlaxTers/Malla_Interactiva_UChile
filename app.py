@@ -94,10 +94,20 @@ def malla():
         # Obtener plantillas de electivos (con semestre recomendado)
         config_electivos = config_electivos_carreras.get(int(codigo), {})
         plantillas = []
-        for plantilla_id, info in config_electivos.items():
-            if not plantilla_id.startswith("_"):  # Ignorar validaciones especiales
+        validaciones_especiales = config_electivos.get("_validaciones_especiales", {})
+        ids_esp = set()
+        if validaciones_especiales:
+            bloque_principal = validaciones_especiales.get("bloque_principal")
+            ids_esp.add(bloque_principal)
+            bloque_otras = validaciones_especiales.get("bloque_otras")
+            if bloque_otras:
+                ids_esp.add(bloque_otras)
+        for codigoPlantilla, info in config_electivos.items():
+            if not codigoPlantilla.startswith("_"):
+                es_especial = info["bloque_id"] in ids_esp
+                nota = validaciones_especiales.get("nota", "") if es_especial else ""
                 plantillas.append({
-                    "codigo": plantilla_id,  # Usar el código de plantilla como identificador único
+                    "codigo": codigoPlantilla,
                     "nombre": info["nombre"] if not info.get("nombre_alt") else info["nombre_alt"],
                     "creditos": info["creditos"],
                     "semestre": str(info["semestre"]),
@@ -105,11 +115,11 @@ def malla():
                     "requisitos": None,
                     "equivalencias": None,
                     "url_programa": None,
-                    "estaciones": [],  # Las plantillas de electivos no tienen estaciones definidas
-                    "ultimo_anio": None,  # Las plantillas de electivos no tienen último año
-                    "es_electivo": True  # Flag para distinguir en template
+                    "estaciones": [],
+                    "ultimo_anio": None,
+                    "es_electivo": True,
+                    "nota": nota
                 })
-        
         # Combinar ramos obligatorios + plantillas de electivos
         todos_ramos = ramos_lista + plantillas
         
@@ -157,21 +167,19 @@ def get_ramos_validos(carrera, bloque_id):
         for ramo_info in bloque.get("ramos_validos", []):
             cod = ramo_info["codigo"]
             if cod in catalogo:
-                ramo_completo = catalogo[cod]
-                ramo_info["ultimo_anio"] = ramo_completo.get("ultimo_anio", 0)
+                ramo_completo = {**ramo_info, **catalogo[cod]}
+                ramos.append(ramo_completo)
             else:
-                ramo_info['ultimo_anio'] = 0  # Para que no falle (si no sería undefined)
-            ramos.append(ramo_info)
+                ramos.append(ramo_info)  # Si no está en catálogo, devolver info básica
         ramos_especial = []
         if bloque_especial:
             for ramo_info in bloque_especial.get("ramos_validos", []):
                 cod = ramo_info["codigo"]
                 if cod in catalogo:
-                    ramo_completo = catalogo[cod]
-                    ramo_info["ultimo_anio"] = ramo_completo.get("ultimo_anio", 0)
+                    ramo_completo = {**ramo_info, **catalogo[cod]}
+                    ramos_especial.append(ramo_completo)
                 else:
-                    ramo_info['ultimo_anio'] = 0 
-                ramos_especial.append(ramo_info)
+                    ramos_especial.append(ramo_info)  # Si no está en catálogo, devolver info básica
             especial["ramos"] = ramos_especial
         
         return jsonify({

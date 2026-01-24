@@ -50,6 +50,5 @@ flask run
 
 EN CUANTO A LOS DATOS DE LAS CARRERAS:
 - Revisar los semestres de los ramos de: DFI, DAS (DFI y DAS deben marcarse como dados la plantilla de termo ya que lo pide un ramo), DGL, DCC, DII, DIM, DIMIN (aquí agregar como electivo uno de los ramos de optimización), DIMEC (lo mismo que DIMIN), DIQBM-Q (sobre todo los ramos de Diseño de Reactores, Operaciones de Transferencia de Masa y Separación y Trabajo de Título), los DIC (lo mismo que DIMIN) y los DGEO (lo mismo que DIMIN y además, con Proba DIM y el General)
-- Agregar en la malla los Examenes de Inglés I y II (no sé cuáles faltan, hay que revisar)
 
 # ERRRORES A CORREGIR

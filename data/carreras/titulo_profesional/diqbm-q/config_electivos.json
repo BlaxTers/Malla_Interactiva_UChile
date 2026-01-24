@@ -89,5 +89,12 @@
     "nombre_alt": "Trabajo de Título/ Trabajo de Memoria de Título",
     "semestre": 11,
     "creditos": 24
+  },
+  "ME4262/IN3301": {
+    "bloque_id": "843ca8ac882c9ea47c7afcadae1f3a29",
+    "nombre": "ME4262/IN3301",
+    "nombre_alt": "Evaluación de Proyectos en Ingeniería/ Evaluación de Proyectos",
+    "semestre": 7,
+    "creditos": 6
   }
 }

@@ -13145,5 +13145,22 @@
         "creditos": 24
       }
     ]
+  },
+  "843ca8ac882c9ea47c7afcadae1f3a29": {
+    "id": "843ca8ac882c9ea47c7afcadae1f3a29",
+    "nombre": "ME4262/IN3301",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "ME4262",
+        "nombre": "Evaluación de Proyectos de Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN3301",
+        "nombre": "Evaluación de Proyectos",
+        "creditos": 6
+      }
+    ]
   }
 }
