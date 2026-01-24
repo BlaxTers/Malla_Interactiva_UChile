@@ -89,10 +89,31 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
   const buscador = modal.querySelector('.electivos-busca');
   buscador.parentNode.insertBefore(filtrosDiv, buscador.nextSibling);
 
-  // Cargar ramos válidos
-  fetch(`/api/electivos/${carreraCodigo}/${bloqueId}/ramos-validos`)
-    .then(res => res.json())
-    .then(data => {
+  // Cargar ramos válidos y catálogo de equivalentes en paralelo
+  Promise.all([
+    fetch(`/api/electivos/${carreraCodigo}/${bloqueId}/ramos-validos`).then(res => res.json()),
+    fetch('/api/catalogo-equivalentes').then(res => res.json())
+  ]).then(([data, catalogoEquivalentes]) => {
+            // --- Construir set de códigos presentes en la malla (incluyendo electivos seleccionados) ---
+            const codigosEnMalla = new Set();
+            document.querySelectorAll('.ramo-bloque').forEach(bloque => {
+              const codigo = bloque.dataset.codigo;
+              if (codigo) codigosEnMalla.add(codigo);
+            });
+            document.querySelectorAll('.ramo-bloque-extra').forEach(bloque => {
+              const codigo = bloque.dataset.codigo;
+              if (codigo) codigosEnMalla.add(codigo);
+            });
+
+            // --- Construir set de equivalentes a los presentes en la malla ---
+            const codigosEquivalentesEnMalla = new Set();
+            codigosEnMalla.forEach(cod => {
+              codigosEquivalentesEnMalla.add(cod);
+              const eqs = catalogoEquivalentes[cod];
+              if (Array.isArray(eqs)) {
+                eqs.forEach(eq => codigosEquivalentesEnMalla.add(eq));
+              }
+            });
       const ramos = data.bloque["ramos"];
       let ramos_especial = [];
       if (data.bloque_especial && ("ramos" in data.bloque_especial)) {
@@ -103,7 +124,6 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
       // Set con los códigos de ramos de otras especialidades (para buscar más rápido)
       const codigosOtrasEspecialidades = new Set(ramos_especial.map(r => r.codigo));
       const codigosEspecialidad = new Set(ramos.map(r => r.codigo));
-      console.log("Estado actual ramos electivos:", estadoGlobal.ramosElectivos);
 
       // Sumar créditos de ramos de otras especialidades ya seleccionados en este bloque
       let creditosOtras = 0;
@@ -114,7 +134,6 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
           }
         });
       });
-      console.log("Créditos otras especialidades seleccionados:", creditosOtras);
       const seleccionados = estadoGlobal.ramosElectivos?.[bloqueId]?.[plantillaCodigo] ?? [];
       const LIMITE_OTRAS = data.bloque_especial?.creditos || 0;
 
@@ -180,6 +199,9 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
           if (enOtraPlantilla) break;
         }
 
+        // Verificar si el ramo es equivalente a alguno ya presente en la malla
+        const esEquivalenteEnMalla = codigosEquivalentesEnMalla.has(ramo.codigo);
+
         // Si es de otras especialidades y ya se alcanzó el límite, bloquear
         if (yaSeleccionado) {
           item.classList.add('seleccionado');
@@ -188,7 +210,8 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
           (codigosOtrasEspecialidades.has(ramo.codigo) &&
           !codigosEspecialidad.has(ramo.codigo) &&
           creditosOtras >= LIMITE_OTRAS) ||
-          (enOtraPlantilla)
+          (enOtraPlantilla) ||
+          (esEquivalenteEnMalla)
         ) {
           item.classList.add('no-seleccionable');
         }
@@ -205,7 +228,7 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
 
         item.addEventListener('click', () => {
           // Solo permitir acción si no está bloqueado
-          if (item.classList.contains('no-disponible')) return;
+          if (item.classList.contains('no-seleccionable')) return;
           const resultado = seleccionarDeseleccionarRamo(bloqueEl, plantillaCodigo, plantillaCreditos, ramo);
           guardarRamosElectivos();
           if (resultado.error) return;
