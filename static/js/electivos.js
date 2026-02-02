@@ -1,16 +1,7 @@
 import { estadoGlobal, guardarRamosElectivos, guardarRamosSeleccionados, guardarRamosEnGenerador } from './estado.js';
 import { actualizarEstadosRamos, agregarListenerAElementoRamo } from './seleccion.js';
 import { agregarInfoARamo, actualizarSimbolosDeRamo } from './ramoInfo.js';
-
-// Normaliza texto quitando tildes
-function normalizarTexto(texto) {
-  return texto
-    .replace(/[áàäâ]/g, 'a')
-    .replace(/[éèëê]/g, 'e')
-    .replace(/[íìïî]/g, 'i')
-    .replace(/[óòöô]/g, 'o')
-    .replace(/[úùüû]/g, 'u');
-}
+import { quitarTildes } from './utils.js';
 
 export function initElectivos() {
   // Leer código de carrera directo de la URL
@@ -89,12 +80,67 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
   const buscador = modal.querySelector('.electivos-busca');
   buscador.parentNode.insertBefore(filtrosDiv, buscador.nextSibling);
 
-  // Cargar ramos válidos y catálogo de equivalentes en paralelo
-  Promise.all([
-    fetch(`/api/electivos/${carreraCodigo}/${bloqueId}/ramos-validos`).then(res => res.json()),
-    fetch('/api/catalogo-equivalentes').then(res => res.json())
-  ]).then(([data, catalogoEquivalentes]) => {
-            // --- Construir set de códigos presentes en la malla (incluyendo electivos seleccionados) ---
+  // Cargar ramos válidos desde datos locales
+  const electivos = window.datosCarrera.electivos;
+  const catalogo = window.datosCarrera.catalogo;
+  const catalogoEquivalentes = window.datosCarrera.catalogoEquivalentes;
+
+  Promise.resolve().then(() => {
+    // Obtener bloque de electivos
+    const bloque = electivos[bloqueId];
+    if (!bloque) {
+      throw new Error('Bloque de electivos no encontrado');
+    }
+
+    // Obtener info completa de cada ramo válido desde el catálogo
+    const ramos = [];
+    for (const ramoInfo of bloque.ramos_validos || []) {
+      const cod = ramoInfo.codigo;
+      if (catalogo[cod]) {
+        ramos.push({ ...ramoInfo, ...catalogo[cod] });
+      } else {
+        ramos.push(ramoInfo);
+      }
+    }
+
+    // Obtener bloque especial si existe
+    let bloqueEspecial = {};
+    let ramosEspecial = [];
+    const validaciones = window.datosCarrera.configElectivos._validaciones_especiales;
+    if (validaciones && bloqueId === validaciones.bloque_principal) {
+      const idEspecial = validaciones.bloque_otras;
+      bloqueEspecial = electivos[idEspecial] || {};
+      if (bloqueEspecial.ramos_validos) {
+        for (const ramoInfo of bloqueEspecial.ramos_validos) {
+          const cod = ramoInfo.codigo;
+          if (catalogo[cod]) {
+            ramosEspecial.push({ ...ramoInfo, ...catalogo[cod] });
+          } else {
+            ramosEspecial.push(ramoInfo);
+          }
+        }
+      }
+    }
+
+    const data = {
+      bloque: {
+        id: bloqueId,
+        nombre: bloque.nombre,
+        creditos: bloque.creditos,
+        ramos: ramos
+      },
+      bloque_especial: {
+        id: bloqueEspecial.id || '',
+        nombre: bloqueEspecial.nombre || '',
+        creditos: bloqueEspecial.creditos || 0,
+        ramos: ramosEspecial,
+        nota: bloqueEspecial.nota || ''
+      }
+    };
+    
+    return [data, catalogoEquivalentes];
+  }).then(([data, catalogoEquivalentes]) => {
+            // Construir set de códigos presentes en la malla (incluyendo electivos seleccionados)
             const codigosEnMalla = new Set();
             document.querySelectorAll('.ramo-bloque').forEach(bloque => {
               const codigo = bloque.dataset.codigo;
@@ -105,7 +151,7 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
               if (codigo) codigosEnMalla.add(codigo);
             });
 
-            // --- Construir set de equivalentes a los presentes en la malla ---
+            // Construir set de equivalentes a los presentes en la malla
             const codigosEquivalentesEnMalla = new Set();
             codigosEnMalla.forEach(cod => {
               codigosEquivalentesEnMalla.add(cod);
@@ -256,11 +302,11 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
       // Búsqueda en tiempo real (código Y nombre)
       const inputBusca = modal.querySelector('.electivos-busca');
       inputBusca.addEventListener('input', (e) => {
-        const query = normalizarTexto(e.target.value.toLowerCase());
+        const query = quitarTildes(e.target.value.toLowerCase());
         const items = listaCont.querySelectorAll('.electivo-item');
         items.forEach(item => {
           const codigo = item.querySelector('strong')?.textContent.toLowerCase() || '';
-          const nombre = normalizarTexto(item.querySelector('p')?.textContent.toLowerCase() || '');
+          const nombre = quitarTildes(item.querySelector('p')?.textContent.toLowerCase() || '');
           const match = codigo.includes(query) || nombre.includes(query);
           let visible = match;
           if (chkNoSeleccionables.checked && item.classList.contains('no-seleccionable')) visible = false;
@@ -350,7 +396,6 @@ function crearModal(plantillaNombre, plantillaCreditos) {
 }
 
 function seleccionarRamo(bloqueEl, ramo) {
-  // Actualizar data-attributes del bloque
   bloqueEl.dataset.ramoSeleccionado = ramo.codigo;
   bloqueEl.dataset.codigo = ramo.codigo;
   bloqueEl.dataset.nombre = ramo.nombre;
@@ -361,19 +406,15 @@ function seleccionarRamo(bloqueEl, ramo) {
   bloqueEl.dataset.estaciones = ramo.estaciones ? ramo.estaciones.join(',') : '';
   bloqueEl.dataset.ultimoAnio = ramo.ultimo_anio || '';
 
-  // Actualizar vista
   bloqueEl.querySelector('.codigo').textContent = ramo.codigo;
   bloqueEl.querySelector('.nombre').textContent = ramo.nombre;
   bloqueEl.querySelector('.creditos').textContent = ramo.creditos + ' créditos';
   
-  // Actualizar símbolos indicadores
   actualizarSimbolosDeRamo(bloqueEl);
 }
 
 function restaurarPlantilla(bloqueEl) {
-  // Restaurar data-attributes
   bloqueEl.dataset.ramoSeleccionado = '';
-  // Volver al código de plantilla para habilitar disponibilidad
   bloqueEl.dataset.codigo = bloqueEl.dataset.plantillaCodigo;
   bloqueEl.dataset.nombre = bloqueEl.dataset.plantillaNombre;
   bloqueEl.dataset.creditos = bloqueEl.dataset.plantillaCreditos;

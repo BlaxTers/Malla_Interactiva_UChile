@@ -5,3 +5,5 @@ __pycache__/
 database/create_user.sql
 .venv/
 venv/
+CONVERSION_A_ESTATICO.md
+run_local.py

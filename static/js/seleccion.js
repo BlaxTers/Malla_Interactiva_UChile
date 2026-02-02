@@ -1,22 +1,11 @@
 import { guardarRamosSeleccionados, guardarRamosEnGenerador, estadoGlobal } from './estado.js';
 import { isModoInfoActivo } from './ramoInfo.js';
 import { limpiarYReordenarGenerador } from './botones.js';
-
-// --- Catálogo de equivalencias transitivas (se carga una vez) ---
-let catalogoEquivalentes = null;
+import { verificarRequisitos } from './requisitos.js';
 
 // Función para cargar el catálogo de equivalencias transitivas
-const cargarCatalogoEquivalentes = async () => {
-    if (catalogoEquivalentes) return catalogoEquivalentes;
-    try {
-        const resp = await fetch("/api/catalogo-equivalentes");
-        catalogoEquivalentes = await resp.json();
-        return catalogoEquivalentes;
-    } catch (e) {
-        console.error("No se pudo cargar el catálogo de equivalentes", e);
-        catalogoEquivalentes = {};
-        return catalogoEquivalentes;
-    }
+const cargarCatalogoEquivalentes = () => {
+    return window.datosCarrera?.catalogoEquivalentes || {};
 };
 
 // Función para obtener lista de todos los ramos desde el DOM
@@ -38,7 +27,7 @@ const calcularEstadoAlumno = () => {
         .filter(r => r.semestre < estadoGlobal.semestreActual)
         .map(r => r.codigo);
     
-    let creditos = 0; // Aquí debo ver si tomo los créditos desde el DOM o si sigo de esta forma
+    let creditos = 0;
     ramosAprobados.forEach(codigo => {
         const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
         if (ramoDiv && ramoDiv.dataset.creditos) {
@@ -52,25 +41,21 @@ const calcularEstadoAlumno = () => {
     };
 };
 
-// Función para verificar disponibilidad de ramos con el servidor
+// Función para verificar disponibilidad de ramos localmente
 const verificarDisponibilidadRamos = async () => {
     try {
         const estado = calcularEstadoAlumno();
         const todosLosRamos = obtenerTodosLosRamos();
+        const catalogoEquivalentes = cargarCatalogoEquivalentes();
         
-        const response = await fetch("/api/verificar-requisitos", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                ramos_aprobados: estado.ramos_aprobados,
-                creditos: estado.creditos,
-                todos_los_ramos: todosLosRamos
-            })
-        });
+        // Usar función local en vez de fetch a la API
+        const datos = verificarRequisitos(
+            estado.ramos_aprobados,
+            estado.creditos,
+            todosLosRamos,
+            catalogoEquivalentes
+        );
         
-        const datos = await response.json();
         return datos;
     } catch (error) {
         console.error("Error al verificar requisitos:", error);
@@ -94,7 +79,7 @@ const parsearRequisitos = async (textoRequisitos) => {
     const codigosRequisito = elementos.filter(elem => (elem !== "AUTOR" && !elem.startsWith("CR") && elem.length > 0));
 
     // Cargar catálogo de equivalentes
-    const catalogo = await cargarCatalogoEquivalentes();
+    const catalogo = cargarCatalogoEquivalentes();
 
     // Para cada código de requisito, obtener su grupo de equivalentes (incluyéndose a sí mismo)
     const resultado = codigosRequisito.map(codigo => {

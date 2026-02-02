@@ -9,6 +9,8 @@ export const initRamoInfo = () => {
     
     const btnToggleInfo = document.querySelector("#toggle-ramo-info");
     if (btnToggleInfo) {
+        // Establecer texto inicial basado en el estado
+        btnToggleInfo.textContent = modoInfoActivo ? "Salir del modo información" : "Modo información";
         btnToggleInfo.addEventListener("click", toggleModoInfo);
     }
 };
@@ -44,14 +46,14 @@ const toggleModoInfo = () => {
     const btn = document.querySelector("#toggle-ramo-info");
     
     if (modoInfoActivo) {
-        btn.textContent = "Desactivar modo información";
+        btn.textContent = "Salir del modo información";
         btn.classList.add("activo");
         document.querySelectorAll(".ramo-bloque").forEach(ramo => {
             ramo.classList.add("modo-info");
             ramo.addEventListener("click", mostrarInfoRamo);
         });
     } else {
-        btn.textContent = "Activar información al clic";
+        btn.textContent = "Modo información";
         btn.classList.remove("activo");
         document.querySelectorAll(".ramo-bloque").forEach(ramo => {
             ramo.classList.remove("modo-info");

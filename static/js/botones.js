@@ -1,15 +1,13 @@
 import { estadoGlobal, guardarRamosElectivos, guardarRamosEnGenerador } from './estado.js';
 import { cargarRamosEnGenerador } from './generador.js';
 import { actualizarEstadosRamos } from './seleccion.js';
+import { verificarRequisitos } from './requisitos.js';
 
-
-// Función para englobar la lógica de posicionamiento de ramos por semestre
 export const actualizarTextoSemestre = () => {
     const texto = `Seleccione los ramos del semestre ${estadoGlobal.semestreActual}:`;
     document.querySelector("#semestre-actual").textContent = texto;
 };
 
-// Botones
 export const siguienteSemestre = async () => {
     if (estadoGlobal.semestreActual >= 99) {
         return;
@@ -44,7 +42,6 @@ export const toggleGenerador = () => {
     }
 };
 
-// --- Modal de selección de semestre ---
 export const mostrarModalSemestres = () => {
     const modal = document.getElementById("modal-semestres");
     const lista = document.getElementById("lista-semestres");
@@ -71,7 +68,6 @@ export const mostrarModalSemestres = () => {
 }
 
 
-// --- Resetear generador ---
 export const resetearGenerador = () => {
     if (confirm("¿Seguro que quieres resetear el generador? Se eliminarán todos los ramos seleccionados.")) {
         estadoGlobal.ramosEnGenerador = [];
@@ -86,7 +82,6 @@ export const resetearGenerador = () => {
     }
 }
 
-// --- Limpiar y reordenar semestres si hay dependencias rotas ---
 export const limpiarYReordenarGenerador = () => {
     // 1. Eliminar ramos que ya no cumplen requisitos
     // 2. Reordenar los semestres para que no haya "huecos"
@@ -111,18 +106,12 @@ export const limpiarYReordenarGenerador = () => {
             requisitos: ramoDiv.dataset.requisitos || ""
         };
     });
-    // Verificar con el backend
-    fetch("/api/verificar-requisitos", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            ramos_aprobados: ramosAprobados,
-            creditos: creditos,
-            todos_los_ramos: todosLosRamos
-        })
-    })
-    .then(resp => resp.json())
-    .then(datos => {
+    
+    // Verificar localmente en vez de con el backend
+    const catalogoEquivalentes = window.datosCarrera?.catalogoEquivalentes || {};
+    const datos = verificarRequisitos(ramosAprobados, creditos, todosLosRamos, catalogoEquivalentes);
+    
+    {
         const bloqueados = datos.bloqueados || [];
         // Eliminar ramos bloqueados SOLO de semestres posteriores al actual
         let nuevosRamos = ramos.filter(r => {
@@ -153,7 +142,7 @@ export const limpiarYReordenarGenerador = () => {
         actualizarTextoSemestre();
         cargarRamosEnGenerador();
         actualizarEstadosRamos();
-    });
+    }
 }
 
 document.addEventListener("DOMContentLoaded", () => {

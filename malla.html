@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+    <meta charset="UTF-8">
+    <title>Malla Interactiva</title>
+    <link rel="stylesheet" href="static/css/malla.css">
+    <!-- Cargar el módulo principal que inicializa todo -->
+    <script type="module" src="static/js/malla.js"></script>
+</head>
+<body>
+    <h1 style="text-align: center;">Malla Interactiva</h1>
+
+    <div class="botones">
+        <button id="toggle-ramo-info">Modo información</button>
+    </div>
+
+    <div class="malla-y-generador">
+        <div class="malla-container">
+            <!-- El contenido se generará dinámicamente con JavaScript -->
+        </div>
+
+        <div class="generador-contenedor">
+            <button id="toggle-generador" class="btn-toggle-generador">></button>
+            <div class="generador-malla">
+                <h2>Arma tu Malla</h2>
+            <p id="semestre-actual">Seleccione los ramos del semestre 1:</p>
+            <div class="semestre-ramos">
+                <!-- Aquí se mostrarán los ramos seleccionados para el semestre actual -->
+            </div>
+                <button id="siguiente-semestre">Siguiente Semestre</button>
+                <button id="anterior-semestre">Anterior Semestre</button>
+                <button id="seleccionar-semestre">Seleccionar Semestre</button>
+                <button id="resetear-generador" style="margin-top:10px;">Resetear Generador</button>
+                <div id="modal-semestres" class="modal-semestres oculto">
+                    <div class="modal-contenido">
+                        <h3>Selecciona un semestre</h3>
+                        <div id="lista-semestres"></div>
+                        <button id="cerrar-modal-semestres">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
