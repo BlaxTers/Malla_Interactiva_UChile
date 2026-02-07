@@ -4,6 +4,7 @@
 
 import { cargarDatosCarrera } from './dataLoader.js';
 import { agruparYOrdenar, aRomano } from './utils.js';
+import { toggleSeleccionSemestre } from './seleccion.js';
 
 /**
  * Renderiza la malla curricular completa
@@ -134,6 +135,9 @@ function renderizarGrid(ramosAgrupados) {
         const headerItem = document.createElement('div');
         headerItem.className = 'semestre-header';
         headerItem.textContent = aRomano(parseInt(semestre));
+        headerItem.dataset.semestre = semestre;
+        headerItem.title = 'Seleccionar/deseleccionar ramos de este semestre';
+        headerItem.addEventListener('click', () => toggleSeleccionSemestre(semestre));
         headerDiv.appendChild(headerItem);
     }
     

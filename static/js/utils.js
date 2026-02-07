@@ -144,3 +144,73 @@ export function construirCatalogoEquivalencias(ramosDict) {
     
     return catalogo;
 }
+
+/**
+ * Expande ramos aprobados con códigos de plantillas especiales
+ * (Termo/Proba/Opti) cuando la plantilla está seleccionada.
+ * @param {Array<string>} ramosAprobados - Lista de códigos aprobados
+ * @param {Object} ramosElectivos - Estado de electivos con ramos seleccionados por bloque
+ * @param {Object} datosCarrera - datos de la carrera (configElectivos/electivos)
+ * @returns {Array<string>} Lista expandida
+ */
+export function expandirRamosAprobadosConPlantillasEspeciales(ramosAprobados, ramosElectivos, datosCarrera) {
+    const configElectivos = datosCarrera?.configElectivos || {};
+    const electivos = datosCarrera?.electivos || {};
+    const salida = new Set(ramosAprobados);
+
+    for (const codigoPlantilla of ramosAprobados) {
+        const config = configElectivos[codigoPlantilla];
+        if (!config) continue;
+
+        const bloqueId = config.bloque_id;
+        const bloque = electivos[bloqueId];
+        const ramosValidos = (bloque?.ramos_validos || [])
+            .map(r => r.codigo)
+            .filter(Boolean);
+
+        if (ramosValidos.length < 2 || ramosValidos.length > 3) continue;
+
+        // Solo expandir si NO hay un ramo individual seleccionado en este bloque
+        const hayRamoIndividual = ramosElectivos?.[bloqueId]?.[codigoPlantilla]?.length > 0;
+        if (hayRamoIndividual) continue;
+
+        ramosValidos.forEach(cod => salida.add(cod));
+    }
+
+    return Array.from(salida);
+}
+
+/**
+ * Encuentra todas las plantillas que contienen un código de ramo en sus ramos válidos.
+ * Solo considera plantillas con 2-3 ramos y sin ramo individual seleccionado.
+ * @param {string} codigoRamo - Código del ramo a buscar
+ * @param {Object} ramosElectivos - Estado de electivos con ramos seleccionados
+ * @param {Object} datosCarrera - Datos de la carrera
+ * @returns {Array<string>} Lista de códigos de plantillas que contienen el ramo
+ */
+export function encontrarPlantillasConRamo(codigoRamo, ramosElectivos, datosCarrera) {
+    const configElectivos = datosCarrera?.configElectivos || {};
+    const electivos = datosCarrera?.electivos || {};
+    const plantillasEncontradas = [];
+
+    for (const [codigoPlantilla, config] of Object.entries(configElectivos)) {
+        const bloqueId = config.bloque_id;
+        const bloque = electivos[bloqueId];
+        const ramosValidos = (bloque?.ramos_validos || [])
+            .map(r => r.codigo)
+            .filter(Boolean);
+
+        if (ramosValidos.length < 2 || ramosValidos.length > 3) continue;
+
+        // Solo considerar si NO hay ramo individual seleccionado
+        const hayRamoIndividual = ramosElectivos?.[bloqueId]?.[codigoPlantilla]?.length > 0;
+        if (hayRamoIndividual) continue;
+
+        // Verificar si el código está en los ramos válidos
+        if (ramosValidos.includes(codigoRamo)) {
+            plantillasEncontradas.push(codigoPlantilla);
+        }
+    }
+
+    return plantillasEncontradas;
+}

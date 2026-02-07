@@ -1,7 +1,9 @@
 import { guardarRamosSeleccionados, guardarRamosEnGenerador, estadoGlobal } from './estado.js';
 import { isModoInfoActivo } from './ramoInfo.js';
-import { limpiarYReordenarGenerador } from './botones.js';
+import { limpiarYReordenarGenerador, actualizarTextoSemestre, actualizarCreditosSemestre } from './botones.js';
 import { verificarRequisitos } from './requisitos.js';
+import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo } from './utils.js';
+import { cargarRamosEnGenerador } from './generador.js';
 
 // Función para cargar el catálogo de equivalencias transitivas
 const cargarCatalogoEquivalentes = () => {
@@ -23,9 +25,15 @@ const obtenerTodosLosRamos = () => {
 
 // Función para calcular estado del alumno (ramos aprobados y créditos)
 const calcularEstadoAlumno = () => {
-    const ramosAprobados = estadoGlobal.ramosEnGenerador
+    let ramosAprobados = estadoGlobal.ramosEnGenerador
         .filter(r => r.semestre < estadoGlobal.semestreActual)
         .map(r => r.codigo);
+
+    ramosAprobados = expandirRamosAprobadosConPlantillasEspeciales(
+        ramosAprobados,
+        estadoGlobal.ramosElectivos,
+        window.datosCarrera
+    );
     
     let creditos = 0;
     ramosAprobados.forEach(codigo => {
@@ -191,6 +199,7 @@ export const agregarListenerAElementoRamo = (ramo) => {
         guardarRamosSeleccionados();
         guardarRamosEnGenerador();
         actualizarEstadosRamos();
+        actualizarCreditosSemestre();
     });
 
     ramo.addEventListener("mouseover", async () => {
@@ -205,6 +214,15 @@ export const agregarListenerAElementoRamo = (ramo) => {
                 if (ramoDiv) {
                     ramoDiv.classList.add("requerido");
                 }
+                
+                // Buscar plantillas que contengan este código como ramo válido
+                const plantillas = encontrarPlantillasConRamo(codigo, estadoGlobal.ramosElectivos, window.datosCarrera);
+                plantillas.forEach(codigoPlantilla => {
+                    const plantillaDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigoPlantilla}"]`);
+                    if (plantillaDiv) {
+                        plantillaDiv.classList.add("requerido");
+                    }
+                });
             });
         });
     });
@@ -221,4 +239,50 @@ export const agregarListenersDeRamo = () => {
     document.querySelectorAll(".ramo-bloque").forEach(ramo => {
         agregarListenerAElementoRamo(ramo);
     });
+};
+
+// Seleccionar/deseleccionar todos los ramos de un semestre desde el header
+export const toggleSeleccionSemestre = async (semestre) => {
+    const semestreNum = parseInt(semestre, 10);
+    if (Number.isNaN(semestreNum)) return;
+
+    await actualizarEstadosRamos();
+
+    const ramosEnColumna = Array.from(document.querySelectorAll(`.ramo-bloque[data-semestre="${semestreNum}"]`));
+    const ramosEnGenerador = estadoGlobal.ramosEnGenerador;
+
+    const tieneSeleccionableFaltante = ramosEnColumna.some(ramo => {
+        const codigo = ramo.dataset.codigo;
+        if (!codigo) return false;
+        const existente = ramosEnGenerador.find(r => r.codigo === codigo);
+        if (existente) return false;
+        if (ramo.classList.contains('bloqueado')) return false;
+        return true;
+    });
+
+    if (tieneSeleccionableFaltante) {
+        // Seleccionar ramos faltantes del semestre clickeado
+        ramosEnColumna.forEach(ramo => {
+            const codigo = ramo.dataset.codigo;
+            const nombre = ramo.dataset.nombre;
+            if (!codigo) return;
+            if (ramo.classList.contains('bloqueado')) return;
+            const existente = ramosEnGenerador.find(r => r.codigo === codigo);
+            if (existente) return;
+            ramosEnGenerador.push({ nombre, codigo, semestre: estadoGlobal.semestreActual });
+        });
+    } else {
+        // Deseleccionar todos los ramos del semestre clickeado que están en el semestre actual
+        const codigosEnColumna = ramosEnColumna.map(r => r.dataset.codigo).filter(c => c);
+        estadoGlobal.ramosEnGenerador = ramosEnGenerador.filter(r => {
+            const esDeLaColumna = codigosEnColumna.includes(r.codigo);
+            const estaEnSemestreActual = r.semestre === estadoGlobal.semestreActual;
+            return !(esDeLaColumna && estaEnSemestreActual);
+        });
+    }
+
+    guardarRamosSeleccionados();
+    guardarRamosEnGenerador();
+    cargarRamosEnGenerador();
+    await actualizarEstadosRamos();
 };

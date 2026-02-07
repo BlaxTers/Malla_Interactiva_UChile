@@ -2,10 +2,28 @@ import { estadoGlobal, guardarRamosElectivos, guardarRamosEnGenerador } from './
 import { cargarRamosEnGenerador } from './generador.js';
 import { actualizarEstadosRamos } from './seleccion.js';
 import { verificarRequisitos } from './requisitos.js';
+import { expandirRamosAprobadosConPlantillasEspeciales } from './utils.js';
+
 
 export const actualizarTextoSemestre = () => {
     const texto = `Seleccione los ramos del semestre ${estadoGlobal.semestreActual}:`;
     document.querySelector("#semestre-actual").textContent = texto;
+    actualizarCreditosSemestre();
+};
+
+export const actualizarCreditosSemestre = () => {
+    const creditosEl = document.querySelector("#creditos-semestre-actual");
+    if (!creditosEl) return;
+
+    const total = estadoGlobal.ramosEnGenerador
+        .filter(r => r.semestre === estadoGlobal.semestreActual)
+        .reduce((acc, r) => {
+            const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${r.codigo}"]`);
+            const creditos = ramoDiv?.dataset?.creditos;
+            return acc + (parseInt(creditos, 10) || 0);
+        }, 0);
+
+    creditosEl.textContent = `Créditos del semestre: ${total}`;
 };
 
 export const siguienteSemestre = async () => {
@@ -16,6 +34,7 @@ export const siguienteSemestre = async () => {
     actualizarTextoSemestre();
     cargarRamosEnGenerador();
     actualizarEstadosRamos();
+    actualizarCreditosSemestre();
 };
 
 export const anteriorSemestre = async () => {
@@ -26,6 +45,7 @@ export const anteriorSemestre = async () => {
     actualizarTextoSemestre();
     cargarRamosEnGenerador();
     actualizarEstadosRamos();
+    actualizarCreditosSemestre();
 };
 
 
@@ -91,6 +111,11 @@ export const limpiarYReordenarGenerador = () => {
     let cambios = false;
     // Paso 1: Eliminar ramos que no cumplen requisitos
     let ramosAprobados = ramos.filter(r => r.semestre <= estadoGlobal.semestreActual).map(r => r.codigo);
+    ramosAprobados = expandirRamosAprobadosConPlantillasEspeciales(
+        ramosAprobados,
+        estadoGlobal.ramosElectivos,
+        window.datosCarrera
+    );
     let creditos = 0;
     ramosAprobados.forEach(codigo => {
         const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);

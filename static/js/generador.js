@@ -1,6 +1,6 @@
 import { estadoGlobal, guardarRamosSeleccionados, guardarRamosEnGenerador } from './estado.js';
 import { actualizarEstadosRamos } from './seleccion.js';
-import { limpiarYReordenarGenerador } from './botones.js';
+import { limpiarYReordenarGenerador, actualizarCreditosSemestre } from './botones.js';
 
 // Crea un ramo en el generador
 export const crearRamoGenerador = (nombre, codigo, onEliminar) => {
@@ -36,6 +36,7 @@ export const cargarUnRamoEnGenerador = (nombre, codigo, semestre) => {
             guardarRamosSeleccionados();
             guardarRamosEnGenerador();
             limpiarYReordenarGenerador();
+            actualizarCreditosSemestre();
             return;
         }
 
@@ -47,6 +48,7 @@ export const cargarUnRamoEnGenerador = (nombre, codigo, semestre) => {
         guardarRamosSeleccionados();
         guardarRamosEnGenerador(); // Revisar esta dependencia circular media extraña, seguramente con await se soluciona pero quiero evitarlo
         actualizarEstadosRamos();
+        actualizarCreditosSemestre();
         ramoContenido.remove();
     });
 
@@ -57,10 +59,9 @@ export const cargarUnRamoEnGenerador = (nombre, codigo, semestre) => {
 export const cargarRamosEnGenerador = () => {
     const semestreRamos = document.querySelector(".semestre-ramos");
     semestreRamos.innerHTML = '';
-    // Recargar el estado por si se cambió de carrera (por ejemplo, al navegar)
-    // Esto asegura que si el usuario navega entre carreras, se actualiza el generador
     const { ramosEnGenerador, semestreActual } = estadoGlobal;
     ramosEnGenerador
         .filter(r => r.semestre == semestreActual)
         .forEach(r => cargarUnRamoEnGenerador(r.nombre, r.codigo, r.semestre));
+    actualizarCreditosSemestre();
 };

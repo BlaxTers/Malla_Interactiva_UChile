@@ -1,3 +1,42 @@
+/* Navegación de semestres */
+.navegacion-semestres {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.navegacion-semestres button {
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #f7f7f7;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.navegacion-semestres button:hover {
+    background: #e0e0e0;
+    border-color: #999;
+}
+
+.navegacion-semestres .btn-navegacion {
+    font-size: 20px;
+    padding: 8px 8px;
+    font-weight: bold;
+    min-width: 35px;
+    max-width: 45px;
+    flex-shrink: 0;
+}
+
+.navegacion-semestres #seleccionar-semestre {
+    flex: 1;
+    min-width: 200px;
+    max-width: none;
+}
+
 /* Modal para seleccionar semestre */
 .modal-semestres {
     position: fixed;
@@ -77,6 +116,17 @@ body, h1, h2, h3 {
     padding: 0 20px 10px;
     min-width: calc(120px * var(--num-cols) + (var(--gap-grid) * (var(--num-cols) - 1)) + 40px);
     position: relative;
+}
+
+.semestre-header {
+    cursor: pointer;
+    user-select: none;
+    padding: 6px 0;
+    border-radius: 6px;
+}
+
+.semestre-header:hover {
+    background-color: rgba(255, 255, 255, 0.15);
 }
 
 /* Grid de ramos */
@@ -442,6 +492,12 @@ body, h1, h2, h3 {
     font-weight: bold;
     color: #333;
     margin: 15px 0;
+}
+
+#creditos-semestre-actual {
+    font-size: 14px;
+    color: #555;
+    margin: 8px 0 12px;
 }
 
 .semestre-ramos {

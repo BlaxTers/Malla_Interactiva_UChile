@@ -285,24 +285,11 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
         });
         listaCont.appendChild(item);
       });
+      const inputBusca = modal.querySelector('.electivos-busca');
+
       // Listeners para los filtros
       function aplicarFiltrosElectivos() {
-        const items = listaCont.querySelectorAll('.electivo-item');
-        items.forEach(item => {
-          let visible = true;
-          if (chkNoSeleccionables.checked && item.classList.contains('no-seleccionable')) visible = false;
-          if (chkDescontinuados.checked && item.classList.contains('descontinuado')) visible = false;
-          item.style.display = visible ? '' : 'none';
-        });
-      }
-      chkNoSeleccionables.addEventListener('change', aplicarFiltrosElectivos);
-      chkDescontinuados.addEventListener('change', aplicarFiltrosElectivos);
-      aplicarFiltrosElectivos();
-
-      // Búsqueda en tiempo real (código Y nombre)
-      const inputBusca = modal.querySelector('.electivos-busca');
-      inputBusca.addEventListener('input', (e) => {
-        const query = quitarTildes(e.target.value.toLowerCase());
+        const query = quitarTildes((inputBusca?.value || '').toLowerCase());
         const items = listaCont.querySelectorAll('.electivo-item');
         items.forEach(item => {
           const codigo = item.querySelector('strong')?.textContent.toLowerCase() || '';
@@ -313,6 +300,14 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
           if (chkDescontinuados.checked && item.classList.contains('descontinuado')) visible = false;
           item.style.display = visible ? '' : 'none';
         });
+      }
+      chkNoSeleccionables.addEventListener('change', aplicarFiltrosElectivos);
+      chkDescontinuados.addEventListener('change', aplicarFiltrosElectivos);
+      aplicarFiltrosElectivos();
+
+      // Búsqueda en tiempo real (código Y nombre)
+      inputBusca.addEventListener('input', () => {
+        aplicarFiltrosElectivos();
       });
       // TOOLTIPS
       // Tooltip para el área completa de filtro descontinuados
