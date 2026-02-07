@@ -1,0 +1,93 @@
+{
+  "GVA701": {
+    "bloque_id": "6b9cdd7575b2391167b5882ce696f9a7",
+    "nombre": "Licenciatura Electivos Geología V5",
+    "nombre_alt": "Electivos de Licenciatura",
+    "semestre": 6,
+    "creditos": 3
+  },
+  "GVA702": {
+    "bloque_id": "6b9cdd7575b2391167b5882ce696f9a7",
+    "nombre": "Licenciatura Electivos Geología V5",
+    "nombre_alt": "Electivos de Licenciatura",
+    "semestre": 8,
+    "creditos": 3
+  },
+  "GVA703": {
+    "bloque_id": "6b9cdd7575b2391167b5882ce696f9a7",
+    "nombre": "Licenciatura Electivos Geología V5",
+    "nombre_alt": "Electivos de Licenciatura",
+    "semestre": 8,
+    "creditos": 3
+  },
+  "VEA601": {
+    "bloque_id": "d87c808569e24bad1c1be08f548b74a6",
+    "nombre": "Geología V5, Electivos",
+    "nombre_alt": "Electivos de Especialidad",
+    "semestre": 9,
+    "creditos": 3
+  },
+  "VEA602": {
+    "bloque_id": "d87c808569e24bad1c1be08f548b74a6",
+    "nombre": "Geología V5, Electivos",
+    "nombre_alt": "Electivos de Especialidad",
+    "semestre": 10,
+    "creditos": 6
+  },
+  "VEA603": {
+    "bloque_id": "d87c808569e24bad1c1be08f548b74a6",
+    "nombre": "Geología V5, Electivos",
+    "nombre_alt": "Electivos de Especialidad",
+    "semestre": 10,
+    "creditos": 3
+  },
+  "VEA604": {
+    "bloque_id": "d87c808569e24bad1c1be08f548b74a6",
+    "nombre": "Geología V5, Electivos",
+    "nombre_alt": "Electivos de Especialidad",
+    "semestre": 11,
+    "creditos": 6
+  },
+  "ILBF01": {
+    "bloque_id": "e6d168d5af03dfd21402c7b04eab2ebf",
+    "nombre": "Formación Integral Licenciatura (FG/EH)",
+    "nombre_alt": "Formación Integral Licenciatura",
+    "semestre": 5,
+    "creditos": 3
+  },
+  "ILBF02": {
+    "bloque_id": "e6d168d5af03dfd21402c7b04eab2ebf",
+    "nombre": "Formación Integral Licenciatura (FG/EH)",
+    "nombre_alt": "Formación Integral Licenciatura",
+    "semestre": 5,
+    "creditos": 3
+  },
+  "FI2004/IQ2212": {
+    "bloque_id": "2128839706dc6a9ce2a7bf329f96b0ef",
+    "nombre": "FI2004/IQ2212",
+    "nombre_alt": "Termodinámica/ Termodinámica Química",
+    "semestre": 4,
+    "creditos": 6
+  },
+  "FI4501": {
+    "bloque_id": "49accd70cb61bdce739951bcd1bea145",
+    "nombre": "Formación Integral (FG/EH/EI/DR/FT)",
+    "nombre_alt": "Formación Integral",
+    "semestre": 2,
+    "creditos": 3
+  },
+  "FI4502": {
+    "bloque_id": "49accd70cb61bdce739951bcd1bea145",
+    "nombre": "Formación Integral (FG/EH/EI/DR/FT)",
+    "nombre_alt": "Formación Integral",
+    "semestre": 4,
+    "creditos": 3
+  },
+  "GL6919/GL6930": {
+    "bloque_id": "28a54d592e32dd88b1ae0f1c8381eeb4",
+    "nombre": "GL6919/GL6930",
+    "nombre_alt": "Trabajo de Título/ Trabajo de Memoria de Título",
+    "semestre": 11,
+    "creditos": 24
+  }
+}

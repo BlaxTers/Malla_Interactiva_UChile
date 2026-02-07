@@ -1,0 +1,746 @@
+{
+  "BT1211": {
+    "codigo": "BT1211",
+    "nombre": "Aplicaciones de la Biología a la Ingeniería y Ciencias",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48665",
+    "semestre": 1,
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "CD1100": {
+    "codigo": "CD1100",
+    "nombre": "Desafíos de Innovación en Ingeniería y Ciencias",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=49257",
+    "semestre": 1,
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "EI1101/EI1102",
+    "ultimo_anio": 2025
+  },
+  "MA1101": {
+    "codigo": "MA1101",
+    "nombre": "Introducción al Álgebra",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48693",
+    "semestre": 1,
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "MA110",
+    "ultimo_anio": 2025
+  },
+  "MA1001": {
+    "codigo": "MA1001",
+    "nombre": "Introducción al Cálculo",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48689",
+    "semestre": 1,
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "MA100",
+    "ultimo_anio": 2025
+  },
+  "FI1000": {
+    "codigo": "FI1000",
+    "nombre": "Introducción a la Física Clásica",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": 1,
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "FI1001",
+    "ultimo_anio": 2025
+  },
+  "MA1102": {
+    "codigo": "MA1102",
+    "nombre": "Álgebra Lineal",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=45189",
+    "semestre": 2,
+    "requisitos": "(MA1101/MA110)",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "MA1B2",
+    "ultimo_anio": 2025
+  },
+  "MA1002": {
+    "codigo": "MA1002",
+    "nombre": "Cálculo Diferencial e Integral",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48717",
+    "semestre": 2,
+    "requisitos": "(MA1001/MA100)",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "MA1A2",
+    "ultimo_anio": 2025
+  },
+  "CC1000": {
+    "codigo": "CC1000",
+    "nombre": "Herramientas Computacionales para Ingeniería y Ciencias",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=174450",
+    "semestre": 1,
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "FI1100": {
+    "codigo": "FI1100",
+    "nombre": "Introducción a la Física Moderna",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48273",
+    "semestre": 2,
+    "requisitos": "FI1000,MA1101,MA1001",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "FI1002",
+    "ultimo_anio": 2025
+  },
+  "CC1002": {
+    "codigo": "CC1002",
+    "nombre": "Introducción a la Programación",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=174538",
+    "semestre": 2,
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "CD1201": {
+    "codigo": "CD1201",
+    "nombre": "Proyecto de Innovación en Ingeniería y Ciencias",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48729",
+    "semestre": 2,
+    "requisitos": "CD1100",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "EI2001",
+    "ultimo_anio": 2025
+  },
+  "MA2001": {
+    "codigo": "MA2001",
+    "nombre": "Cálculo en Varias Variables",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48697",
+    "semestre": 3,
+    "requisitos": "(MA1002/MA1A2),(MA1102/MA1B2)",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "MA2A1/MA22A/MA220",
+    "ultimo_anio": 2025
+  },
+  "MA2601": {
+    "codigo": "MA2601",
+    "nombre": "Ecuaciones Diferenciales Ordinarias",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48701",
+    "semestre": 3,
+    "requisitos": "(MA1002/MA1A2),(MA1102/MA1B2)",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "MA2G1/MA26A/MA261",
+    "ultimo_anio": 2025
+  },
+  "FI2001": {
+    "codigo": "FI2001",
+    "nombre": "Mecánica",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=50965",
+    "semestre": 3,
+    "requisitos": "(FI1100/FI1002),(MA1002/MA1A2),(MA1102/MA1B2)",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "FI2A1/FI21A/FI215",
+    "ultimo_anio": 2025
+  },
+  "FI2003": {
+    "codigo": "FI2003",
+    "nombre": "Métodos Experimentales",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48649",
+    "semestre": 3,
+    "requisitos": "(MA1002/MA1A2),(FI1100/FI2A1)",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "FI2A3/(FI25A,FI35A)/FI2003E",
+    "ultimo_anio": 2025
+  },
+  "IQ2211": {
+    "codigo": "IQ2211",
+    "nombre": "Química",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=195994",
+    "semestre": 3,
+    "requisitos": "FI1100,CC1002",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "CM1001",
+    "ultimo_anio": 2025
+  },
+  "MA2002": {
+    "codigo": "MA2002",
+    "nombre": "Cálculo Avanzado y Aplicaciones",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=13266",
+    "semestre": 4,
+    "requisitos": "(MA2001/MA2A1),(MA2601/MA2G1)",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "MA2A2/MA26B/MA221",
+    "ultimo_anio": 2025
+  },
+  "IN2201": {
+    "codigo": "IN2201",
+    "nombre": "Economía",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=60130",
+    "semestre": 4,
+    "requisitos": "MA2001",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "IN2C1/IN41A/IN301",
+    "ultimo_anio": 2025
+  },
+  "FI2002": {
+    "codigo": "FI2002",
+    "nombre": "Electromagnetismo",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=189458",
+    "semestre": 4,
+    "requisitos": "MA2001,MA2601,FI2001",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "FI33A/FI2A2/FI302/FI2002E",
+    "ultimo_anio": 2025
+  },
+  "CD2201": {
+    "codigo": "CD2201",
+    "nombre": "Módulo Interdisciplinario",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=189462",
+    "semestre": 4,
+    "requisitos": "CD1201,FI2003",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "MA3403": {
+    "codigo": "MA3403",
+    "nombre": "Probabilidades y Estadística",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=185466",
+    "semestre": 5,
+    "requisitos": "MA2001/MA2A1",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "GL3103": {
+    "codigo": "GL3103",
+    "nombre": "Ciencia de los Minerales I",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=210094",
+    "semestre": 5,
+    "requisitos": "FI2004/IQ2212",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL3301",
+    "ultimo_anio": 2025
+  },
+  "IN3301": {
+    "codigo": "IN3301",
+    "nombre": "Evaluación de Proyectos",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=189122",
+    "semestre": 6,
+    "requisitos": "IN2201,(IN3141/MA3403/MA3401)",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "IN4301",
+    "ultimo_anio": 2025
+  },
+  "GF3001": {
+    "codigo": "GF3001",
+    "nombre": "Geofísica General",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=153218",
+    "semestre": 5,
+    "requisitos": "FI2002",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GF31A",
+    "ultimo_anio": 2025
+  },
+  "GL3101": {
+    "codigo": "GL3101",
+    "nombre": "Geología General",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=174438",
+    "semestre": 5,
+    "requisitos": "MA2002,(FI2004/IQ2212)",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL31A",
+    "ultimo_anio": 2025
+  },
+  "GL3203": {
+    "codigo": "GL3203",
+    "nombre": "Ciencia de los Minerales II",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=81297",
+    "semestre": 6,
+    "requisitos": "GL3103",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL4502",
+    "ultimo_anio": 2025
+  },
+  "GL3204": {
+    "codigo": "GL3204",
+    "nombre": "Energía de Procesos Geológicos",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=81293",
+    "semestre": 6,
+    "requisitos": "GL3101",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL3102",
+    "ultimo_anio": 2025
+  },
+  "GL3201": {
+    "codigo": "GL3201",
+    "nombre": "Sedimentología",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=81301",
+    "semestre": 6,
+    "requisitos": "GL3101",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL5102",
+    "ultimo_anio": 2025
+  },
+  "GL3205": {
+    "codigo": "GL3205",
+    "nombre": "Sistemas de Información Geográfica para Geología",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=81289",
+    "semestre": 6,
+    "requisitos": "GL3101,GF3001",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL4012",
+    "ultimo_anio": 2025
+  },
+  "GL4204": {
+    "codigo": "GL4204",
+    "nombre": "Estratigrafía",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=89094",
+    "semestre": 7,
+    "requisitos": "GL3201",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "GL4101": {
+    "codigo": "GL4101",
+    "nombre": "Geología Estructural",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=89082",
+    "semestre": 7,
+    "requisitos": "GL3205/AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL4102",
+    "ultimo_anio": 2025
+  },
+  "GL4203": {
+    "codigo": "GL4203",
+    "nombre": "Geomorfología Dinámica",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=89814",
+    "semestre": 7,
+    "requisitos": "GL3205",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL3402",
+    "ultimo_anio": 2025
+  },
+  "GL4205": {
+    "codigo": "GL4205",
+    "nombre": "Geoquímica",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=89090",
+    "semestre": 7,
+    "requisitos": "GL3204",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL4503",
+    "ultimo_anio": 2025
+  },
+  "GL4206": {
+    "codigo": "GL4206",
+    "nombre": "Paleontología",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=89098",
+    "semestre": 7,
+    "requisitos": "GL3201",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "GL4202": {
+    "codigo": "GL4202",
+    "nombre": "Petrología Ignea",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=89834",
+    "semestre": 7,
+    "requisitos": "GL3204,GL3203",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "GL4403": {
+    "codigo": "GL4403",
+    "nombre": "Petrología Metamórfica",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=115966",
+    "semestre": 8,
+    "requisitos": "GL3204,GL3203",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "GL4901": {
+    "codigo": "GL4901",
+    "nombre": "Práctica Profesional I",
+    "creditos": 7,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=160562",
+    "semestre": 8,
+    "requisitos": "GL3205",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL49A",
+    "ultimo_anio": 2025
+  },
+  "EI1090": {
+    "codigo": "EI1090",
+    "nombre": "Examen de Suficiencia en Inglés I",
+    "creditos": 0,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=16498",
+    "semestre": 8,
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "EI19A",
+    "ultimo_anio": 2025
+  },
+  "GL4402": {
+    "codigo": "GL4402",
+    "nombre": "Geología de Campo I",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=151246",
+    "semestre": 8,
+    "requisitos": "(GL4102/GL4101),GL4202,GL4203,GL4204",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL44B",
+    "ultimo_anio": 2025
+  },
+  "GL5213": {
+    "codigo": "GL5213",
+    "nombre": "HidrogeologíaEnfocado en Sustentabilidad",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=143962",
+    "semestre": 9,
+    "requisitos": "GL4205,GL3201",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "GL4401": {
+    "codigo": "GL4401",
+    "nombre": "Introducción a Yacimientos Minerales",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=115958",
+    "semestre": 8,
+    "requisitos": "IN3301,GL4205",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL54A",
+    "ultimo_anio": 2025
+  },
+  "GL6908": {
+    "codigo": "GL6908",
+    "nombre": "Introducción al Trabajo de Título",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=176902",
+    "semestre": 10,
+    "requisitos": "CR270,GL4901",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL69E",
+    "ultimo_anio": 2025
+  },
+  "GL5902": {
+    "codigo": "GL5902",
+    "nombre": "Práctica Profesional II",
+    "creditos": 14,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=160558",
+    "semestre": 10,
+    "requisitos": "GL4901",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "GL5901",
+    "ultimo_anio": 2025
+  },
+  "GL4212": {
+    "codigo": "GL4212",
+    "nombre": "Volcanología Física",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=115942",
+    "semestre": 8,
+    "requisitos": "(GL4203,GL4202)/GL5102",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL5212",
+    "ultimo_anio": 2025
+  },
+  "GL5314": {
+    "codigo": "GL5314",
+    "nombre": "Geología Andina",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=140438",
+    "semestre": 9,
+    "requisitos": "(GL4402,GL4212,GL4206)/GL3004",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL5114",
+    "ultimo_anio": 2025
+  },
+  "GL5321": {
+    "codigo": "GL5321",
+    "nombre": "Geología Aplicada a la Ingeniería",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=126402",
+    "semestre": 9,
+    "requisitos": "GL4402",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL5201",
+    "ultimo_anio": 2025
+  },
+  "GL5301": {
+    "codigo": "GL5301",
+    "nombre": "Geotectónica",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=143134",
+    "semestre": 9,
+    "requisitos": "GL4402",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "GL5311": {
+    "codigo": "GL5311",
+    "nombre": "Metalogénesis",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=127862",
+    "semestre": 9,
+    "requisitos": "((GL4401,GL4403)/GL5103)",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "GL6302": {
+    "codigo": "GL6302",
+    "nombre": "Geología Ambiental",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=148114",
+    "semestre": 10,
+    "requisitos": "GL5213",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "GL6301": {
+    "codigo": "GL6301",
+    "nombre": "Geología Económica",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=148118",
+    "semestre": 10,
+    "requisitos": "GL5311,GL5321",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL61F",
+    "ultimo_anio": 2025
+  },
+  "GL6101": {
+    "codigo": "GL6101",
+    "nombre": "Geología de Campo II",
+    "creditos": 9,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=151254",
+    "semestre": 10,
+    "requisitos": "GL5314,GL5301",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "GL61E",
+    "ultimo_anio": 2025
+  },
+  "EI2090": {
+    "codigo": "EI2090",
+    "nombre": "Examen de Suficiencia en Inglés II",
+    "creditos": 0,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=16502",
+    "semestre": 11,
+    "requisitos": "EI1090",
+    "estaciones": [
+      "Otoño",
+      "Primavera",
+      "Verano"
+    ],
+    "equivalencias": "EI29A",
+    "ultimo_anio": 2025
+  }
+}

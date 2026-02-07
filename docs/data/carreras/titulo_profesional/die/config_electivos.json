@@ -1,0 +1,129 @@
+{
+  "EE0001": {
+    "bloque_id": "51fbaa9a3b82ad5637c5c9b99aab887a",
+    "nombre": "Ingeniería Electivos Eléctrica, V5",
+    "nombre_alt": "Electivo de Especialización",
+    "semestre": 9,
+    "creditos": 6
+  },
+  "EE0002": {
+    "bloque_id": "51fbaa9a3b82ad5637c5c9b99aab887a",
+    "nombre": "Ingeniería Electivos Eléctrica, V5",
+    "nombre_alt": "Electivo de Especialización",
+    "semestre": 9,
+    "creditos": 6
+  },
+  "EE0003": {
+    "bloque_id": "51fbaa9a3b82ad5637c5c9b99aab887a",
+    "nombre": "Ingeniería Electivos Eléctrica, V5",
+    "nombre_alt": "Electivo de Especialización",
+    "semestre": 9,
+    "creditos": 6
+  },
+  "EE0004": {
+    "bloque_id": "51fbaa9a3b82ad5637c5c9b99aab887a",
+    "nombre": "Ingeniería Electivos Eléctrica, V5",
+    "nombre_alt": "Electivo de Especialización",
+    "semestre": 10,
+    "creditos": 6
+  },
+  "EE0005": {
+    "bloque_id": "51fbaa9a3b82ad5637c5c9b99aab887a",
+    "nombre": "Ingeniería Electivos Eléctrica, V5",
+    "nombre_alt": "Electivo de Especialización",
+    "semestre": 10,
+    "creditos": 6
+  },
+  "EE0006": {
+    "bloque_id": "51fbaa9a3b82ad5637c5c9b99aab887a",
+    "nombre": "Ingeniería Electivos Eléctrica, V5",
+    "nombre_alt": "Electivo de Especialización",
+    "semestre": 10,
+    "creditos": 6
+  },
+  "EX0001": {
+    "bloque_id": "a9521f84538970c977ff8bc5e09fdd26",
+    "nombre": "Licenciatura Electivos Eléctrica V5",
+    "nombre_alt": "Electivo de Licenciatura",
+    "semestre": 7,
+    "creditos": 6
+  },
+  "EX0002": {
+    "bloque_id": "a9521f84538970c977ff8bc5e09fdd26",
+    "nombre": "Licenciatura Electivos Eléctrica V5",
+    "nombre_alt": "Electivo de Licenciatura",
+    "semestre": 8,
+    "creditos": 6
+  },
+  "FX0003": {
+    "bloque_id": "e6d168d5af03dfd21402c7b04eab2ebf",
+    "nombre": "Formación Integral Licenciatura (FG/EH)",
+    "nombre_alt": "Formación Integral Licenciatura",
+    "semestre": 6,
+    "creditos": 3
+  },
+  "FX0004": {
+    "bloque_id": "e6d168d5af03dfd21402c7b04eab2ebf",
+    "nombre": "Formación Integral Licenciatura (FG/EH)",
+    "nombre_alt": "Formación Integral Licenciatura",
+    "semestre": 6,
+    "creditos": 3
+  },
+  "NX0001": {
+    "bloque_id": "9a655ef52da89c8d7ff7579286f95174",
+    "nombre": "Núcleo Línea de Especialización Eléctrica V5",
+    "nombre_alt": "Núcleo de Especialización",
+    "semestre": 8,
+    "creditos": 6
+  },
+  "LX0001": {
+    "bloque_id": "7c10f3c4f8adb100e5df9265349af30b",
+    "nombre": "Laboratorio de Línea de Especialización Eléctrica V5",
+    "nombre_alt": "Laboratorio de Especialización",
+    "semestre": 8,
+    "creditos": 6
+  },
+  "FI2004/IQ2212": {
+    "bloque_id": "2128839706dc6a9ce2a7bf329f96b0ef",
+    "nombre": "FI2004/IQ2212",
+    "nombre_alt": "Termodinámica/ Termodinámica Química",
+    "semestre": 4,
+    "creditos": 6
+  },
+  "FX0001": {
+    "bloque_id": "49accd70cb61bdce739951bcd1bea145",
+    "nombre": "Formación Integral (FG/EH/EI/DR/FT)",
+    "nombre_alt": "Formación Integral",
+    "semestre": 2,
+    "creditos": 3
+  },
+  "FX0002": {
+    "bloque_id": "49accd70cb61bdce739951bcd1bea145",
+    "nombre": "Formación Integral (FG/EH/EI/DR/FT)",
+    "nombre_alt": "Formación Integral",
+    "semestre": 4,
+    "creditos": 3
+  },
+  "EL6919/EL6930": {
+    "bloque_id": "70e9f23fe47afc9571f2a611157089f1",
+    "nombre": "EL6919/EL6930",
+    "nombre_alt": "Trabajo de Título/ Trabajo de Memoria de Título",
+    "semestre": 11,
+    "creditos": 27
+  },
+  "_validaciones_especiales": {
+    "bloque_principal": "51fbaa9a3b82ad5637c5c9b99aab887a",
+    "bloque_otras": "1d6910bc8a8751aaba090fc93eff970c",
+    "creditos_totales": 36,
+    "creditos_otras_max": 18,
+    "plantillas": [
+      "EE0001",
+      "EE0002",
+      "EE0003",
+      "EE0004",
+      "EE0005",
+      "EE0006"
+    ],
+    "nota": "Máximo son 18 créditos de electivos de otras especialidades, el resto deben ser de la especialidad."
+  }
+}

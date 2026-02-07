@@ -1,0 +1,135 @@
+{
+  "IV3D01": {
+    "bloque_id": "301b45f1779c14e0552ae6c0da604d3d",
+    "nombre": "Ingeniería Electivos Industrial, V5",
+    "nombre_alt": "Electivos de Especialidad",
+    "semestre": 9,
+    "creditos": 6
+  },
+  "IV3D02": {
+    "bloque_id": "301b45f1779c14e0552ae6c0da604d3d",
+    "nombre": "Ingeniería Electivos Industrial, V5",
+    "nombre_alt": "Electivos de Especialidad",
+    "semestre": 10,
+    "creditos": 6
+  },
+  "IV3D03": {
+    "bloque_id": "301b45f1779c14e0552ae6c0da604d3d",
+    "nombre": "Ingeniería Electivos Industrial, V5",
+    "nombre_alt": "Electivos de Especialidad",
+    "semestre": 10,
+    "creditos": 6
+  },
+  "IV3D04": {
+    "bloque_id": "301b45f1779c14e0552ae6c0da604d3d",
+    "nombre": "Ingeniería Electivos Industrial, V5",
+    "nombre_alt": "Electivos de Especialidad",
+    "semestre": 10,
+    "creditos": 6
+  },
+  "IV3201": {
+    "bloque_id": "b4c577d797763066a75a527717b3a132",
+    "nombre": "Especialización Industrial V5",
+    "nombre_alt": "Especialización",
+    "semestre": 9,
+    "creditos": 6
+  },
+  "IV3202": {
+    "bloque_id": "b4c577d797763066a75a527717b3a132",
+    "nombre": "Especialización Industrial V5",
+    "nombre_alt": "Especialización",
+    "semestre": 9,
+    "creditos": 6
+  },
+  "IV3203": {
+    "bloque_id": "b4c577d797763066a75a527717b3a132",
+    "nombre": "Especialización Industrial V5",
+    "nombre_alt": "Especialización",
+    "semestre": 10,
+    "creditos": 6
+  },
+  "IV3204": {
+    "bloque_id": "b4c577d797763066a75a527717b3a132",
+    "nombre": "Especialización Industrial V5",
+    "nombre_alt": "Especialización",
+    "semestre": 10,
+    "creditos": 6
+  },
+  "IV1001": {
+    "bloque_id": "84fb92f1dfdfa4f9c1d4beea6de1da10",
+    "nombre": "Licenciatura Electivos Industrial V5",
+    "nombre_alt": "Electivos de Licenciatura",
+    "semestre": 5,
+    "creditos": 6
+  },
+  "IV1002": {
+    "bloque_id": "84fb92f1dfdfa4f9c1d4beea6de1da10",
+    "nombre": "Licenciatura Electivos Industrial V5",
+    "nombre_alt": "Electivos de Licenciatura",
+    "semestre": 6,
+    "creditos": 6
+  },
+  "IV1003": {
+    "bloque_id": "84fb92f1dfdfa4f9c1d4beea6de1da10",
+    "nombre": "Licenciatura Electivos Industrial V5",
+    "nombre_alt": "Electivos de Licenciatura",
+    "semestre": 7,
+    "creditos": 6
+  },
+  "IV1004": {
+    "bloque_id": "84fb92f1dfdfa4f9c1d4beea6de1da10",
+    "nombre": "Licenciatura Electivos Industrial V5",
+    "nombre_alt": "Electivos de Licenciatura",
+    "semestre": 8,
+    "creditos": 6
+  },
+  "IV1005": {
+    "bloque_id": "84fb92f1dfdfa4f9c1d4beea6de1da10",
+    "nombre": "Licenciatura Electivos Industrial V5",
+    "nombre_alt": "Electivos de Licenciatura",
+    "semestre": 8,
+    "creditos": 6
+  },
+  "ILBF01": {
+    "bloque_id": "e6d168d5af03dfd21402c7b04eab2ebf",
+    "nombre": "Formación Integral Licenciatura (FG/EH)",
+    "nombre_alt": "Formación Integral Licenciatura",
+    "semestre": 5,
+    "creditos": 3
+  },
+  "ILBF02": {
+    "bloque_id": "e6d168d5af03dfd21402c7b04eab2ebf",
+    "nombre": "Formación Integral Licenciatura (FG/EH)",
+    "nombre_alt": "Formación Integral Licenciatura",
+    "semestre": 5,
+    "creditos": 3
+  },
+  "FI2004/IQ2212": {
+    "bloque_id": "2128839706dc6a9ce2a7bf329f96b0ef",
+    "nombre": "FI2004/IQ2212",
+    "nombre_alt": "Termodinámica/ Termodinámica Química",
+    "semestre": 4,
+    "creditos": 6
+  },
+  "FI4501": {
+    "bloque_id": "49accd70cb61bdce739951bcd1bea145",
+    "nombre": "Formación Integral (FG/EH/EI/DR/FT)",
+    "nombre_alt": "Formación Integral",
+    "semestre": 2,
+    "creditos": 3
+  },
+  "FI4502": {
+    "bloque_id": "49accd70cb61bdce739951bcd1bea145",
+    "nombre": "Formación Integral (FG/EH/EI/DR/FT)",
+    "nombre_alt": "Formación Integral",
+    "semestre": 4,
+    "creditos": 3
+  },
+  "IN6193/IN6930": {
+    "bloque_id": "9c9d61c263ef433c957cec5b0d8eaf83",
+    "nombre": "IN6193/IN6930",
+    "nombre_alt": "Proyecto de Título/ Proyecto de Memoria de Título",
+    "semestre": 11,
+    "creditos": 15
+  }
+}

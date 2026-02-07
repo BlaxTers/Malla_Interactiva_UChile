@@ -1,0 +1,248 @@
+{
+  "Licenciatura": [
+    {
+      "codigo": "DAS",
+      "nombre": "Licenciatura en Ciencias, Mención Astronomía",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=131",
+      "carr_codigo": "131"
+    },
+    {
+      "codigo": "DFI",
+      "nombre": "Licenciatura en Ciencias, Mención Física",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=38",
+      "carr_codigo": "38"
+    }
+  ],
+  "Título Profesional": [
+    {
+      "codigo": "DGEO-A",
+      "nombre": "Geofísica con mención en Atmósfera",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11032110",
+      "carr_codigo": "11032110"
+    },
+    {
+      "codigo": "DGEO-TS",
+      "nombre": "Geofísica con mención en Tierra Sólida",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11032106",
+      "carr_codigo": "11032106"
+    },
+    {
+      "codigo": "DGL",
+      "nombre": "Geología",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=6",
+      "carr_codigo": "6"
+    },
+    {
+      "codigo": "DIC-ECG",
+      "nombre": "Ingeniería Civil, Mención Estructuras, Construcción y Geotecnia",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=10",
+      "carr_codigo": "10"
+    },
+    {
+      "codigo": "DIC-IHSA",
+      "nombre": "Ingeniería Civil, Mención Ingeniería Hidráulica, Sanitaria y Ambiental",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=14",
+      "carr_codigo": "14"
+    },
+    {
+      "codigo": "DIC-T",
+      "nombre": "Ingeniería Civil, Mención Transporte",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11",
+      "carr_codigo": "11"
+    },
+    {
+      "codigo": "DIE",
+      "nombre": "Ingeniería Civil Eléctrica",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=15",
+      "carr_codigo": "15"
+    },
+    {
+      "codigo": "DII",
+      "nombre": "Ingeniería Civil Industrial",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=16",
+      "carr_codigo": "16"
+    },
+    {
+      "codigo": "DIM",
+      "nombre": "Ingeniería Civil Matemática",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=17",
+      "carr_codigo": "17"
+    },
+    {
+      "codigo": "DIMEC",
+      "nombre": "Ingeniería Civil Mecánica",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=18",
+      "carr_codigo": "18"
+    },
+    {
+      "codigo": "DIQBM-Q",
+      "nombre": "Ingeniería Civil Química",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=25",
+      "carr_codigo": "25"
+    },
+    {
+      "codigo": "DIMIN",
+      "nombre": "Ingeniería Civil de Minas",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=22",
+      "carr_codigo": "22"
+    },
+    {
+      "codigo": "DIQBM-B",
+      "nombre": "Ingeniería Civil en Biotecnología",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=124",
+      "carr_codigo": "124"
+    },
+    {
+      "codigo": "DCC",
+      "nombre": "Ingeniería Civil en Computación",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=41",
+      "carr_codigo": "41"
+    }
+  ],
+  "Magíster": [
+    {
+      "codigo": "MAN",
+      "nombre": "Magíster en Analítica de Negocios",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11032694",
+      "carr_codigo": "11032694"
+    },
+    {
+      "codigo": "MDS",
+      "nombre": "Magíster en Ciencia de Datos",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11031257",
+      "carr_codigo": "11031257"
+    },
+    {
+      "codigo": "MCC",
+      "nombre": "Magíster en Ciencias, mención Computación",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=44",
+      "carr_codigo": "44"
+    },
+    {
+      "codigo": "MCF",
+      "nombre": "Magíster en Ciencias, mención Física",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=45",
+      "carr_codigo": "45"
+    },
+    {
+      "codigo": "MCG",
+      "nombre": "Magíster en Ciencias, mención Geofísica",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=46",
+      "carr_codigo": "46"
+    },
+    {
+      "codigo": "MCG",
+      "nombre": "Magíster en Ciencias, mención Geología",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=47",
+      "carr_codigo": "47"
+    },
+    {
+      "codigo": "MCIE",
+      "nombre": "Magíster en Ciencias de la Ingeniería, mención Eléctrica",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=51",
+      "carr_codigo": "51"
+    },
+    {
+      "codigo": "MCIIESG",
+      "nombre": "Magíster en Ciencias de la Ingeniería, mención Ingeniería Estructural, Sísmica y Geotécnica",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11030494",
+      "carr_codigo": "11030494"
+    },
+    {
+      "codigo": "MCIMA",
+      "nombre": "Magíster en Ciencias de la Ingeniería, mención Matemáticas Aplicadas",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=60",
+      "carr_codigo": "60"
+    },
+    {
+      "codigo": "MCIM",
+      "nombre": "Magíster en Ciencias de la Ingeniería, mención Mecánica",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=61",
+      "carr_codigo": "61"
+    },
+    {
+      "codigo": "MCIQ",
+      "nombre": "Magíster en Ciencias de la Ingeniería, mención Química",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=57",
+      "carr_codigo": "57"
+    },
+    {
+      "codigo": "MCIRMAH",
+      "nombre": "Magíster en Ciencias de la Ingeniería, mención Recursos y Medio Ambiente Hídrico",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=135",
+      "carr_codigo": "135"
+    },
+    {
+      "codigo": "MCIT",
+      "nombre": "Magíster en Ciencias de la Ingeniería, mención Transporte",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=59",
+      "carr_codigo": "59"
+    },
+    {
+      "codigo": "MEA",
+      "nombre": "Magíster en Economía Aplicada",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=128",
+      "carr_codigo": "128"
+    },
+    {
+      "codigo": "MGO",
+      "nombre": "Magíster en Gestión de Operaciones",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=130",
+      "carr_codigo": "130"
+    },
+    {
+      "codigo": "MGG",
+      "nombre": "Magíster en Gestión para la Globalización",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=148",
+      "carr_codigo": "148"
+    },
+    {
+      "codigo": "MGDE",
+      "nombre": "Magíster en Gestión y Dirección de Empresas",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=126",
+      "carr_codigo": "126"
+    },
+    {
+      "codigo": "MGPP",
+      "nombre": "Magíster en Gestión y Políticas Públicas",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=42",
+      "carr_codigo": "42"
+    },
+    {
+      "codigo": "MINTI",
+      "nombre": "Magíster en Ingeniería de Negocios con Tecnologías de Información",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=138",
+      "carr_codigo": "138"
+    },
+    {
+      "codigo": "MIECT",
+      "nombre": "Magíster en Innovación y Emprendimiento en Ciencia y Tecnología",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11031166",
+      "carr_codigo": "11031166"
+    },
+    {
+      "codigo": "MMC",
+      "nombre": "Magíster en Meteorología y Climatología",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=147",
+      "carr_codigo": "147"
+    },
+    {
+      "codigo": "MM",
+      "nombre": "Magíster en Minería",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=137",
+      "carr_codigo": "137"
+    },
+    {
+      "codigo": "MTI",
+      "nombre": "Magíster en Tecnologías de la Información",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=139",
+      "carr_codigo": "139"
+    },
+    {
+      "codigo": "PCA",
+      "nombre": "Postgrado en Ciencias, mención Astronomía/Magíster",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=142",
+      "carr_codigo": "142"
+    }
+  ]
+}

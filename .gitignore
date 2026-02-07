@@ -7,3 +7,4 @@ database/create_user.sql
 venv/
 CONVERSION_A_ESTATICO.md
 run_local.py
+build_docs.py
