@@ -19,7 +19,7 @@ export async function cargarCatalogo() {
         return cache.catalogo;
     }
     
-    const response = await fetch('../data/catalogo.json');
+    const response = await fetch('./data/catalogo.json');
     cache.catalogo = await response.json();
     return cache.catalogo;
 }
@@ -47,7 +47,7 @@ export async function cargarCarreras() {
         return cache.carreras;
     }
     
-    const response = await fetch('../data/carreras.json');
+    const response = await fetch('./data/carreras.json');
     const data = await response.json();
     
     // Aplanar el diccionario por categoría a una lista
@@ -68,7 +68,7 @@ export async function cargarCarreras() {
  * @returns {Promise<Object>} Objeto {categoria: [carreras]}
  */
 export async function cargarCarrerasPorCategoria() {
-    const response = await fetch('../data/carreras.json');
+    const response = await fetch('./data/carreras.json');
     return await response.json();
 }
 
@@ -97,7 +97,7 @@ export async function cargarRamosCarrera(carrCodigo, codigo, categoria) {
     
     const categoriaNorm = quitarTildes(categoria).toLowerCase().replace(/\s+/g, '_');
     const codigoLower = codigo.toLowerCase();
-    const ruta = `../data/carreras/${categoriaNorm}/${codigoLower}/ramos.json`;
+    const ruta = `./data/carreras/${categoriaNorm}/${codigoLower}/ramos.json`;
     
     try {
         const response = await fetch(ruta);
@@ -128,7 +128,7 @@ export async function cargarElectivosCarrera(carrCodigo, codigo, categoria) {
     
     const categoriaNorm = quitarTildes(categoria).toLowerCase().replace(/\s+/g, '_');
     const codigoLower = codigo.toLowerCase();
-    const ruta = `../data/carreras/${categoriaNorm}/${codigoLower}/electivos.json`;
+    const ruta = `./data/carreras/${categoriaNorm}/${codigoLower}/electivos.json`;
     
     try {
         const response = await fetch(ruta);
@@ -159,7 +159,7 @@ export async function cargarConfigElectivosCarrera(carrCodigo, codigo, categoria
     
     const categoriaNorm = quitarTildes(categoria).toLowerCase().replace(/\s+/g, '_');
     const codigoLower = codigo.toLowerCase();
-    const ruta = `../data/carreras/${categoriaNorm}/${codigoLower}/config_electivos.json`;
+    const ruta = `./data/carreras/${categoriaNorm}/${codigoLower}/config_electivos.json`;
     
     try {
         const response = await fetch(ruta);
