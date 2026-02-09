@@ -145,22 +145,27 @@ export const limpiarYReordenarGenerador = () => {
             }
             return true; // mantener si es del semestre actual o anterior, o no está bloqueado
         });
-        // Paso 2: Reordenar semestres (sin huecos)
-        const semestresConRamos = [...new Set(nuevosRamos.map(r => r.semestre))].sort((a,b) => a-b);
-        let mapSemestres = {};
-        semestresConRamos.forEach((sem, idx) => { mapSemestres[sem] = idx+1; });
-        nuevosRamos = nuevosRamos.map(r => ({ ...r, semestre: mapSemestres[r.semestre] }));
-        // Paso 3: Si el semestre actual queda vacío, saltar al siguiente con ramos
-        if (!nuevosRamos.some(r => r.semestre === estadoGlobal.semestreActual)) {
-            const siguiente = semestresConRamos.find(sem => sem > estadoGlobal.semestreActual);
-            if (siguiente) {
-                estadoGlobal.semestreActual = mapSemestres[siguiente];
-            } else if (semestresConRamos.length > 0) {
-                estadoGlobal.semestreActual = 1;
-            } else {
-                estadoGlobal.semestreActual = 1;
-            }
-        }
+        // Paso 2: Reordenar semestres (sin huecos) SOLO para semestres posteriores al actual
+        // Los semestres <= semestreActual mantienen su número original
+        const ramosAnterioresOActuales = nuevosRamos.filter(r => r.semestre <= estadoGlobal.semestreActual);
+        const ramosPosteriores = nuevosRamos.filter(r => r.semestre > estadoGlobal.semestreActual);
+        
+        // Reordenar solo los semestres posteriores, comenzando desde (semestreActual + 1)
+        const semestresPosteriores = [...new Set(ramosPosteriores.map(r => r.semestre))].sort((a,b) => a-b);
+        let mapSemestresPosteriores = {};
+        semestresPosteriores.forEach((sem, idx) => { 
+            mapSemestresPosteriores[sem] = estadoGlobal.semestreActual + 1 + idx; 
+        });
+        
+        // Aplicar el mapeo solo a los ramos posteriores
+        const ramosPosterioresReordenados = ramosPosteriores.map(r => ({ 
+            ...r, 
+            semestre: mapSemestresPosteriores[r.semestre] 
+        }));
+        
+        nuevosRamos = [...ramosAnterioresOActuales, ...ramosPosterioresReordenados];
+        
+        // El semestre actual permanece fijo, no cambia aunque quede vacío
         estadoGlobal.ramosEnGenerador = nuevosRamos;
         estadoGlobal.ramosSeleccionados = nuevosRamos.filter(r => r.semestre === estadoGlobal.semestreActual).map(r => ({ nombre: r.nombre, codigo: r.codigo }));
         guardarRamosEnGenerador();

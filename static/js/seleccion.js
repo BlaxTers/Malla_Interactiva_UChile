@@ -279,6 +279,15 @@ export const toggleSeleccionSemestre = async (semestre) => {
             const estaEnSemestreActual = r.semestre === estadoGlobal.semestreActual;
             return !(esDeLaColumna && estaEnSemestreActual);
         });
+        
+        // Si hay ramos en semestres posteriores, verificar y limpiar los que ya no cumplen requisitos
+        const hayRamosPosteriores = estadoGlobal.ramosEnGenerador.some(r => r.semestre > estadoGlobal.semestreActual);
+        if (hayRamosPosteriores) {
+            guardarRamosSeleccionados();
+            guardarRamosEnGenerador();
+            limpiarYReordenarGenerador();
+            return;
+        }
     }
 
     guardarRamosSeleccionados();
