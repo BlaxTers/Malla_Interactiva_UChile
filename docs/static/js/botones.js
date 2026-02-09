@@ -188,6 +188,13 @@ document.addEventListener("DOMContentLoaded", () => {
             modal.classList.add("oculto");
         });
     }
+    if (modal) {
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) {
+                modal.classList.add("oculto");
+            }
+        });
+    }
     if (btnResetear) {
         btnResetear.addEventListener("click", resetearGenerador);
     }
