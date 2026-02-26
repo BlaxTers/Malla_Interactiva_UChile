@@ -3,16 +3,18 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Malla Interactiva UChile</title>
-    <link rel="stylesheet" href="static/css/portada.css">
+    <title>Inicio | Malla Interactiva UChile</title>
+    <link rel="stylesheet" href="static/css/index.css">
 </head>
 
 <body>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false">🌙 Modo oscuro</button>
     <h1>Malla Interactiva UChile</h1>
-    <p>Selecciona una carrera para ver su malla curricular.</p>
-    <div id="carreras-contenedor">
-        <!-- Las carreras se cargarán dinámicamente con JavaScript -->
+    <p>Selecciona el modo que deseas utilizar.</p>
+    <div class="carreras">
+        <a class="carrera-btn" href="listado.html">Malla Interactiva</a>
+        <a class="carrera-btn" href="multimalla.html">Multi-malla</a>
     </div>
-    <script type="module" src="static/js/portada.js"></script>
+    <script src="static/js/themeToggle.js"></script>
 </body>
 </html>

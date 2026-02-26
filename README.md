@@ -21,11 +21,18 @@ Y se debe ingresar a http://localhost:8000 para ver la página web
 # Lista de cosas que revisar o corregir
 
 - Dejar de mostrar el código de los ramos plantilla al querer ver la info de esos ramos (puede ser que lo deje así)
-- Poner la cantidad total de créditos del semestre
-- Hacer que se pueda clickar un semestre de la malla para agregar todos a la malla personalizada
-- Hacer que al elegir un electivo que solo tiene dos o tres ramos, al seleccionar la plantilla, se da como por tomado ambos ramos (hay ramos que piden cualquiera de los dos y para facilitar, que se pueda hacer eso) NOTA2: en realidad es mejor que solo ocurra con termo, proba y opti, los demás dan igual ya que son los trabajos de titulo y esos van al final, aunque no suponen ningún inconveniente, al ser a veces 3 puede hacer que algunos electivos que sean para elegir nucleo de especialidad se vayan a la shit, pero seguiré pensando en esto.
-(lo que sigue da un poco igual)
 - Hacer que al cambiar un ramo electivo de un solo bloque, se cambie también en el generador si es que se cambia por un ramo con los suficientes créditos como para no necesitar crear algun bloque extra (o sea, mientras no sea necesario o no hayan bloques extras, poder cambiar así los electivos por facilidad).
 - Agregar las descripciones de los ramos que estén en cada malla para lectura (aún decidiendo si hacerlo)
+- Agregar un botón para agregar ramos que no se encuentran en la malla normal
+- Agregar la funcionalidad de multi-malla
+
+# Multimalla
+- Debe crearse un nuevo menú de inicio (cambiarle el nombre al index.html actual y crear otro index.html), en la que te pregunte si deseas usar la malla interactiva o la multi-malla
+- Al seleccionar malla interactiva, te debe dejar ir a la que ya tenemos actualmente.
+- Al seleccionar la multimalla, debe aparecerse un visual que nuevamente contenga el listado de carreras, pero que en alguna parte (aun no decido donde) se muestre las dos carreras que seleccionarás para la multi-malla.
+- Debe haber una manera de mostrar las carreras que seleccionaste de primero y la de segundo, dejando dos huecos para ambos para poder ser rellenados, puedes clickar las selecciones para deseleccionarlos y al inicio, cuando selecciones una carrera, debe dejarte seleccionar la otra sin necesidad de tener que ir clickando los huecos faltantes para seleccionar las carreras.
+- Debe haber un botón que te permita continuar a la siguiente sección y eso (no sé si mostrar un minidisplay de las carreras mostrando una breve descripción).
+- Ya en la siguiente sección, se debe mostrar ya la multi-malla, que corresponde a dos secciones partidas en dos, donde la subdivisión se puede poner de un lado a otro. En cada sección debe mostrar la malla como tal de cada carrera alineadas por el semestre, donde ahora los ramos deben estar organizados en filas donde cada fila representa el semestre al que corresponde tomarlos. Luego, más a la derecha, debe estar ubicado el seleccionador de malla (lo que llamabamos generador de malla).
+- Esto podría verse bien si se achica un poco los cuadros de las mallas, así queda bien todo (y tal vez se vea mejor que la normal, si es así lo cambiaré).
 
 # ERRRORES A CORREGIR
