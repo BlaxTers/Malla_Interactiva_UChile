@@ -6,7 +6,7 @@ Actualmente se encuentra en desarrollo, pero la malla es funcional y permite arm
 
 En un futuro, se planea implementar una "Multi-malla", que facilitaría también poder hacer la doble titulación con carrera + magíster o carrera + carrera. Se podría ver fácilmente electivos que sirvan para ambos planes y covalidaciones entre ramos.
 
-Solo se encuentra disponible las licenciaturas y los títulos profesionales, los magísters se agregaran más adelante.
+Solo se encuentra disponible las licenciaturas, el MDS y los títulos profesionales, los demás magísters se agregarán más adelante.
 
 # ¿Cómo correr la página localmente?
 
@@ -25,7 +25,8 @@ Y se debe ingresar a http://localhost:8000 para ver la página web
 - Agregar las descripciones de los ramos que estén en cada malla para lectura (aún decidiendo si hacerlo)
 - Agregar un botón para agregar ramos que no se encuentran en la malla normal
 - Agregar la funcionalidad de multi-malla
-- Agregar un botón de configuración en la malla para cambiar algunas opciones (como no considerar los requisitos de Autor o no considerar los ramos equivalentes como aprobados)
+- Agregar un botón de configuración en la malla para cambiar algunas opciones (como no considerar los requisitos de Autor para que no aparezcan como disponibles o no considerar los ramos equivalentes como aprobados). También se podría agregar la opción de mostrar flechas hacia los ramos requisitos, que al seleccionar una plantilla de un electivo, se toma como dado si es que el bloque tiene x o menos cantidad de ramos seleccionables o si quieres que te permita seleccionar ramos no disponibles por requisitos.
+- Agregar una leyenda que indique que significa cada simbolo y color
 - Agregar un botón que permita agregar ramos que no están en la malla (o que no se ocupan) pero que ya se dieron (permitir también que se agreguen ramos que en el semestre si así lo desea la persona)
 - Agregar un botón de multimalla en la malla interactiva en el caso de que la persona quiera que con esa configuración de semestres y ramos vaya a multimalla con otro plan
 

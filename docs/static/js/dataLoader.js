@@ -69,7 +69,16 @@ export async function cargarCarreras() {
  */
 export async function cargarCarrerasPorCategoria() {
     const response = await fetch('./data/carreras.json');
-    return await response.json();
+    const data = await response.json();
+    for (const categoria in data) {
+        const categoriaNorm = quitarTildes(categoria).toLowerCase().replace(/\s+/g, '_');
+        const checks = await Promise.all(data[categoria].map(async (carrera) => {
+            const ruta = `./data/carreras/${categoriaNorm}/${carrera.codigo.toLowerCase()}/ramos.json`;
+            return (await fetch(ruta)).ok;
+        }));
+        data[categoria] = data[categoria].filter((_, i) => checks[i]);
+    }
+    return data;
 }
 
 /**

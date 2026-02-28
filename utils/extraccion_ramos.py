@@ -7,6 +7,7 @@ from utils import quitar_tildes
 import time
 import json
 import os
+import re
 
 from extraer_semestres_web import get_semestres_desde_web
 
@@ -105,12 +106,27 @@ def extraer_ramos_desde_url(url, catalogo_path="data/catalogo.json", url_semestr
     fichas = soup.find_all("div", class_="ficha")
 
     ramos = {}
+    print(f"Encontradas {len(fichas)} fichas de ramos en la malla.")
     for ficha in fichas:
-        # Obtener el código del ramo
-        codigo_id = ficha.get("id")
-        codigo = codigo_id if codigo_id and not codigo_id.startswith("plan") else ""
+        codigo = ""
 
-        # Si comienza con "plan" o no tiene código, lo dejamos vacío (electivos)
+        # 1) Intentar extraer desde id (ej: "ramoCC3201", "plan...")
+        codigo_id = ficha.get("id", "")
+        if codigo_id.startswith("plan"):
+            continue
+        if codigo_id.startswith("ramo") and len(codigo_id) > 4:
+            codigo = codigo_id[4:].strip().upper()
+
+        # 2) Fallback: extraer desde cabecera visual del código
+        if not codigo:
+            codigo_tag = ficha.select_one("span.codigo h2")
+            if codigo_tag:
+                codigo_txt = codigo_tag.get_text(strip=True).upper()
+                # Mantener formato típico de códigos FCFM (letras+números+letras opcionales)
+                match = re.match(r"^[A-Z]{2,}\d+[A-Z0-9]*$", codigo_txt)
+                if match:
+                    codigo = codigo_txt
+
         if not codigo:
             continue
 

@@ -1,0 +1,58 @@
+{
+  "MDS7201": {
+    "codigo": "MDS7201",
+    "nombre": "Proyecto de Ciencia de Datos",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=81125",
+    "semestre": "2",
+    "requisitos": "AUTOR/((CC5206/IN6531/MDS7102/CC5205),(CC3201/MDS7103))",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "CC5214",
+    "ultimo_anio": 2025
+  },
+  "MDS7202": {
+    "codigo": "MDS7202",
+    "nombre": "Laboratorio de Programación Científica para Ciencia de Datos",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=81121",
+    "semestre": "2",
+    "requisitos": "AUTOR/((EL4106/MA5204/MDS7104),(MDS7101/MA3402/IN3242/IN3401/CC6104))",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "MA6202",
+    "ultimo_anio": 2025
+  },
+  "MDS7305": {
+    "codigo": "MDS7305",
+    "nombre": "Seminario de Tesis I",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "3",
+    "requisitos": "MDS7201,MDS7202",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "MDS8405": {
+    "codigo": "MDS8405",
+    "nombre": "Seminario de Tesis II",
+    "creditos": 24,
+    "url_programa": "",
+    "semestre": "4",
+    "requisitos": "MDS7305",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  }
+}

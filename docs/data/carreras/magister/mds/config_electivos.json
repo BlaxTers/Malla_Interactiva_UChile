@@ -1,0 +1,65 @@
+{
+  "EM4201": {
+    "bloque_id": "dde93c549f0b69dcd64c380634e42d42",
+    "nombre": "Electivos Mds",
+    "nombre_alt": "Electivos MDS",
+    "semestre": 2,
+    "creditos": 6
+  },
+  "EM4202": {
+    "bloque_id": "dde93c549f0b69dcd64c380634e42d42",
+    "nombre": "Electivos Mds",
+    "nombre_alt": "Electivos MDS",
+    "semestre": 2,
+    "creditos": 6
+  },
+  "EM4203": {
+    "bloque_id": "dde93c549f0b69dcd64c380634e42d42",
+    "nombre": "Electivos Mds",
+    "nombre_alt": "Electivos MDS",
+    "semestre": 3,
+    "creditos": 6
+  },
+  "EM4204": {
+    "bloque_id": "dde93c549f0b69dcd64c380634e42d42",
+    "nombre": "Electivos Mds",
+    "nombre_alt": "Electivos MDS",
+    "semestre": 3,
+    "creditos": 6
+  },
+  "EM4205": {
+    "bloque_id": "dde93c549f0b69dcd64c380634e42d42",
+    "nombre": "Electivos Mds",
+    "nombre_alt": "Electivos MDS",
+    "semestre": 3,
+    "creditos": 6
+  },
+  "AMB801": {
+    "bloque_id": "47ab68db61fa0daa03327c4947d237b8",
+    "nombre": "Aprendizaje de Máquinas Opciones",
+    "nombre_alt": "Aprendizaje de Máquinas",
+    "semestre": 1,
+    "creditos": 6
+  },
+  "BD7701": {
+    "bloque_id": "de7889e681375c871292c0df34215677",
+    "nombre": "Bases de Datos Opciones",
+    "nombre_alt": "Bases de Datos",
+    "semestre": 1,
+    "creditos": 6
+  },
+  "EO7D01": {
+    "bloque_id": "47156220d18fdb764b9a1c27be32737d",
+    "nombre": "Estadística Opciones",
+    "nombre_alt": "Estadística",
+    "semestre": 1,
+    "creditos": 6
+  },
+  "MD2001": {
+    "bloque_id": "d3d93fbaeac01c58b5a6c40a9d9dfe20",
+    "nombre": "Minería de Datos Opciones",
+    "nombre_alt": "Minería de Datos",
+    "semestre": 1,
+    "creditos": 6
+  }
+}
