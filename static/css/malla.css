@@ -159,12 +159,25 @@ body {
     min-width: calc(120px * var(--num-cols) + (var(--gap-grid) * (var(--num-cols) - 1)) + 40px);
     position: relative;
 }
+html:not([data-theme="dark"]) .malla-header {
+    background: linear-gradient(to bottom, #bfd4f2, #aec8ec);
+    border: 1px solid #90b2de;
+    border-bottom: none;
+}
 
 .semestre-header {
     cursor: pointer;
     user-select: none;
     padding: 6px 0;
     border-radius: 6px;
+}
+html:not([data-theme="dark"]) .semestre-header {
+    color: #173862;
+    font-weight: 700;
+}
+
+html:not([data-theme="dark"]) .semestre-header:hover {
+    background-color: rgba(23, 56, 98, 0.2);
 }
 
 .semestre-header:hover {
@@ -216,9 +229,18 @@ body {
 .ramo-bloque .nombre {
     font-weight: bold;
     color: #222;
-    margin: auto;
-    max-width: 90%;
-    word-wrap: break-word;
+    margin: 0;
+    width: 100%;
+    padding: 0 2px;
+    box-sizing: border-box;
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 3;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
 }
 
 /* Créditos (abajo derecha) */
@@ -241,6 +263,11 @@ body {
 .ramo-bloque.disponible {
     border-color: #58b36e;
     cursor: pointer;
+}
+
+.ramo-bloque.disponible:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 14px rgba(33, 72, 124, 0.16);
 }
 
 .ramo-bloque.seleccionado {
@@ -454,27 +481,42 @@ body {
     color: #999;
 }
 
-/* Contenedor de botones */
+/* Leyenda de símbolos + modo información */
+.mini-leyenda,
 .botones {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
-    justify-content: center;
-    margin: 20px;
+    align-items: center;
+    margin: 14px auto 12px;
+    width: min(1320px, calc(100% - 40px));
+    color: var(--color-text-light);
+    font-size: 0.82rem;
 }
 
-.botones button {
-    padding: 10px 20px;
-    font-size: 14px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    background-color: #f9f9f9;
+.leyenda-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-info-leyenda {
+    margin-left: auto;
+    padding: 7px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-control-bg);
+    color: var(--color-text-dark);
+    font-size: 0.82rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
-.botones button:hover {
-    background-color: #e0e0e0;
-    border-color: #999;
+.btn-info-leyenda:hover {
+    border-color: color-mix(in srgb, var(--color-header) 55%, var(--color-border));
+    background: var(--color-control-hover);
+    transform: translateY(-1px);
 }
 
 /* Contenedor del generador con botón toggle */
@@ -490,20 +532,24 @@ body {
     min-width: 40px;
     padding: 10px;
     font-size: 18px;
-    font-weight: bold;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    background-color: #f9f9f9;
+    font-weight: 700;
+    border: 1px solid color-mix(in srgb, var(--color-header) 38%, var(--color-border));
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--color-control-bg) 82%, #dce9ff);
+    color: var(--color-header);
+    box-shadow: 0 5px 12px rgba(33, 72, 124, 0.12);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .btn-toggle-generador:hover {
-    background-color: #e0e0e0;
-    border-color: #999;
+    background: color-mix(in srgb, var(--color-control-hover) 86%, #cfe2ff);
+    border-color: color-mix(in srgb, var(--color-header) 58%, #6e98cb);
+    transform: translateY(-1px);
+    box-shadow: 0 7px 14px rgba(33, 72, 124, 0.16);
 }
 
 /* Generador de malla */
@@ -600,6 +646,27 @@ body {
 .generador-malla button:active {
     transform: scale(0.98);
 }
+html:not([data-theme="dark"]) #resetear-generador {
+    border-color: #8eaed8;
+    background: #cfe0f7;
+    color: #173862;
+}
+
+html:not([data-theme="dark"]) #resetear-generador:hover {
+    background: #bfd5f4;
+    border-color: #7598cb;
+}
+
+#cerrar-modal-semestres {
+    margin-top: 10px;
+    border: 1px solid var(--color-border);
+    background: var(--color-control-bg);
+    color: var(--color-text-dark);
+}
+
+#cerrar-modal-semestres:hover {
+    background: var(--color-control-hover);
+}
 
 /* ===== SÍMBOLOS INDICADORES EN RAMOS ===== */
 .ramo-simbolos {
@@ -658,10 +725,11 @@ body {
 }
 
 /* ===== BOTÓN TOGGLE INFO ACTIVO ===== */
+.btn-info-leyenda.activo,
 .botones button.activo {
-    background-color: #2b3d63;
-    color: white;
-    border-color: #1e2d4f;
+    background: var(--color-control-hover);
+    color: var(--color-text-dark);
+    border-color: color-mix(in srgb, var(--color-header) 55%, var(--color-border));
 }
 
 /* Cursor especial cuando modo info está activo */
@@ -823,7 +891,7 @@ body {
 
 .malla-header {
     background-color: var(--color-header);
-    padding: 4px var(--header-side-pad) 4px;
+    padding: 4px var(--header-side-pad) 6px;
     min-width: calc(var(--header-col-width) * var(--num-cols) + (var(--header-gap) * (var(--num-cols) - 1)));
     border-radius: 12px 12px 0 0;
 }
@@ -835,7 +903,7 @@ body {
 }
 
 .malla-grid {
-    padding: 0 var(--header-side-pad) 12px;
+    padding: 6px var(--header-side-pad) 14px;
     min-width: calc(var(--header-col-width) * var(--num-cols) + (var(--header-gap) * (var(--num-cols) - 1)));
 }
 
@@ -863,6 +931,7 @@ body {
 }
 
 .navegacion-semestres button,
+.btn-info-leyenda,
 .botones button,
 .btn-toggle-generador,
 #lista-semestres button {
@@ -872,10 +941,17 @@ body {
 }
 
 .navegacion-semestres button:hover,
+.btn-info-leyenda:hover,
 .botones button:hover,
 .btn-toggle-generador:hover,
 #lista-semestres button:hover {
     background: var(--color-control-hover);
+}
+
+html[data-theme="dark"] .btn-info-leyenda.activo {
+    background: var(--color-control-hover);
+    border-color: color-mix(in srgb, var(--color-header) 55%, var(--color-border));
+    color: var(--color-text-dark);
 }
 
 .modal-contenido,

@@ -55,10 +55,10 @@ export const toggleGenerador = () => {
     const boton = document.querySelector("#toggle-generador");
     if (generador.classList.contains("oculto")) {
         generador.classList.remove("oculto");
-        boton.textContent = ">";
+        boton.textContent = "<";
     } else {
         generador.classList.add("oculto");
-        boton.textContent = "<";
+        boton.textContent = ">";
     }
 };
 

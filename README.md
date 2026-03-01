@@ -37,14 +37,7 @@ Y se debe ingresar a http://localhost:8000 para ver la página web
 - Agregar un botón de multimalla en la malla interactiva en el caso de que la persona quiera que con esa configuración de semestres y ramos vaya a multimalla con otro plan
 
 # Multimalla
-- Debe crearse un nuevo menú de inicio (cambiarle el nombre al index.html actual y crear otro index.html), en la que te pregunte si deseas usar la malla interactiva o la multi-malla
-- Al seleccionar malla interactiva, te debe dejar ir a la que ya tenemos actualmente.
-- Al seleccionar la multimalla, debe aparecerse un visual que nuevamente contenga el listado de carreras, pero que en alguna parte (aun no decido donde) se muestre las dos carreras que seleccionarás para la multi-malla.
-- Debe haber una manera de mostrar las carreras que seleccionaste de primero y la de segundo, dejando dos huecos para ambos para poder ser rellenados, puedes clickar las selecciones para deseleccionarlos y al inicio, cuando selecciones una carrera, debe dejarte seleccionar la otra sin necesidad de tener que ir clickando los huecos faltantes para seleccionar las carreras.
-- Debe haber un botón que te permita continuar a la siguiente sección y eso (no sé si mostrar un minidisplay de las carreras mostrando una breve descripción).
-- Ya en la siguiente sección, se debe mostrar ya la multi-malla, que corresponde a dos secciones partidas en dos, donde la subdivisión se puede poner de un lado a otro. En cada sección debe mostrar la malla como tal de cada carrera alineadas por el semestre, donde ahora los ramos deben estar organizados en filas donde cada fila representa el semestre al que corresponde tomarlos. Luego, más a la derecha, debe estar ubicado el seleccionador de malla (lo que llamabamos generador de malla).
 - Agregar una forma de guardar la configuración hecha en multimalla cuando se termine de hacerla (algo así como un botón de guardar y que luego en el menu inicial de multimalla salga un botón para cargar multimallas creadas)
-- Esto podría verse bien si se achica un poco los cuadros de las mallas, así queda bien todo (y tal vez se vea mejor que la normal, si es así lo cambiaré).
 
 - Agregar un botón de basura al lado de cada configuración de multimalla guardada en el menú de cargar.
 - Agregar algún indicador visual de que se guardó correctamente la multimalla

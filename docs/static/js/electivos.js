@@ -401,9 +401,16 @@ function seleccionarRamo(bloqueEl, ramo) {
   bloqueEl.dataset.estaciones = ramo.estaciones ? ramo.estaciones.join(',') : '';
   bloqueEl.dataset.ultimoAnio = ramo.ultimo_anio || '';
 
-  bloqueEl.querySelector('.codigo').textContent = ramo.codigo;
-  bloqueEl.querySelector('.nombre').textContent = ramo.nombre;
-  bloqueEl.querySelector('.creditos').textContent = ramo.creditos + ' créditos';
+  const codigoEl = bloqueEl.querySelector('.codigo');
+  const nombreEl = bloqueEl.querySelector('.nombre');
+  const creditosEl = bloqueEl.querySelector('.creditos');
+
+  codigoEl.textContent = ramo.codigo;
+  codigoEl.title = ramo.codigo;
+  nombreEl.textContent = ramo.nombre;
+  nombreEl.title = ramo.nombre;
+  creditosEl.textContent = ramo.creditos + ' créditos';
+  creditosEl.title = ramo.creditos + ' créditos';
   
   actualizarSimbolosDeRamo(bloqueEl);
 }
@@ -421,9 +428,16 @@ function restaurarPlantilla(bloqueEl) {
 
   // Actualizar vista
   // No mostrar el código de plantilla
-  bloqueEl.querySelector('.codigo').textContent = '';
-  bloqueEl.querySelector('.nombre').textContent = bloqueEl.dataset.plantillaNombre;
-  bloqueEl.querySelector('.creditos').textContent = bloqueEl.dataset.plantillaCreditos + ' créditos';
+  const codigoEl = bloqueEl.querySelector('.codigo');
+  const nombreEl = bloqueEl.querySelector('.nombre');
+  const creditosEl = bloqueEl.querySelector('.creditos');
+
+  codigoEl.textContent = '';
+  codigoEl.title = '';
+  nombreEl.textContent = bloqueEl.dataset.plantillaNombre;
+  nombreEl.title = bloqueEl.dataset.plantillaNombre;
+  creditosEl.textContent = bloqueEl.dataset.plantillaCreditos + ' créditos';
+  creditosEl.title = bloqueEl.dataset.plantillaCreditos + ' créditos';
   
   // Actualizar símbolos indicadores (los limpia porque ya no hay datos)
   actualizarSimbolosDeRamo(bloqueEl);

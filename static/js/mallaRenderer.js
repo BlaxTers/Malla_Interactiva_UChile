@@ -193,14 +193,17 @@ function crearElementoRamo(ramo, semestre) {
     const codigoDiv = document.createElement('div');
     codigoDiv.className = 'codigo';
     codigoDiv.textContent = ramo.es_electivo ? '' : ramo.codigo;
+    codigoDiv.title = ramo.es_electivo ? '' : ramo.codigo;
     
     const nombreDiv = document.createElement('div');
     nombreDiv.className = 'nombre';
     nombreDiv.textContent = ramo.nombre;
+    nombreDiv.title = ramo.nombre;
     
     const creditosDiv = document.createElement('div');
     creditosDiv.className = 'creditos';
     creditosDiv.textContent = `${ramo.creditos} créditos`;
+    creditosDiv.title = `${ramo.creditos} créditos`;
     
     div.appendChild(codigoDiv);
     div.appendChild(nombreDiv);

@@ -11,8 +11,12 @@
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false">🌙 Modo oscuro</button>
     <h1 style="text-align: center;">Malla Interactiva</h1>
 
-    <div class="botones">
-        <button id="toggle-ramo-info">Modo información</button>
+    <div class="mini-leyenda" aria-label="Leyenda de símbolos">
+        <span class="leyenda-item"><span class="simbolo simbolo-especial">⭐</span> AUTOR / Créditos</span>
+        <span class="leyenda-item"><span class="simbolo simbolo-estacion simbolo-otonio">O</span> Solo Otoño</span>
+        <span class="leyenda-item"><span class="simbolo simbolo-estacion simbolo-primavera">P</span> Solo Primavera</span>
+        <span class="leyenda-item"><span class="simbolo simbolo-estacion simbolo-verano">V</span> Verano</span>
+        <button id="toggle-ramo-info" class="btn-info-leyenda" type="button">Modo información</button>
     </div>
 
     <div class="malla-y-generador">
@@ -21,7 +25,7 @@
         </div>
 
         <div class="generador-contenedor">
-            <button id="toggle-generador" class="btn-toggle-generador">></button>
+            <button id="toggle-generador" class="btn-toggle-generador"><</button>
             <div class="generador-malla">
                 <h2>Arma tu Malla</h2>
             <p id="semestre-actual">Seleccione los ramos del semestre 1:</p>
