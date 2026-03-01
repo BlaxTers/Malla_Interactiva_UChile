@@ -4,6 +4,7 @@ from werkzeug.utils import secure_filename
 from markupsafe import escape
 from utils.carreras import Carreras
 from utils.utils import get_ramos_de_carrera, agrupar_y_ordenar
+from utils.requisitos import cumple_requisito
 import os
 UPLOAD_FOLDER = 'static/uploads'
 
@@ -35,6 +36,58 @@ def malla():
     except Exception as e:
         # Esto es un error real de servidor
         return render_template("error.html", error=f"Error interno del servidor: {e}"), 500
+
+# --- API Routes ---
+@app.route("/api/verificar-requisitos", methods=["POST"])
+def verificar_requisitos():
+    """
+    Verifica qué ramos están disponibles y cuáles están bloqueados.
+    Recibe:
+    - ramos_aprobados: lista de códigos de ramos ya completados
+    - creditos: cantidad de créditos acumulados
+    - todos_los_ramos: lista de todos los ramos con sus requisitos
+    
+    Devuelve:
+    - disponibles: lista de códigos de ramos que cumplen requisitos
+    - bloqueados: lista de códigos de ramos que no cumplen requisitos
+    """
+    try:
+        datos = request.json
+        ramos_aprobados = set(datos.get("ramos_aprobados", []))
+        creditos = datos.get("creditos", 0)
+        todos_los_ramos = datos.get("todos_los_ramos", [])
+        
+        estado = {
+            "ramos_aprobados": ramos_aprobados,
+            "creditos": creditos
+        }
+        
+        disponibles = []
+        bloqueados = []
+        
+        for ramo in todos_los_ramos:
+            codigo = ramo.get("codigo")
+            requisitos = ramo.get("requisitos")
+            
+            # No verificar ramos ya aprobados
+            if codigo in ramos_aprobados:
+                continue
+            
+            # Verificar si cumple requisitos
+            if cumple_requisito(requisitos, estado):
+                disponibles.append(codigo)
+            else:
+                bloqueados.append(codigo)
+        
+        return jsonify({
+            "disponibles": disponibles,
+            "bloqueados": bloqueados
+        })
+    
+    except Exception as e:
+        return jsonify({
+            "error": str(e)
+        }), 500
     
 # --- Filters ---
 @app.template_filter('a_romano')

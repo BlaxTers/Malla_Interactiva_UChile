@@ -1,5 +1,64 @@
 import { guardarRamosSeleccionados, guardarRamosEnGenerador, estadoGlobal } from './estado.js';
 
+// Función para obtener lista de todos los ramos desde el DOM
+const obtenerTodosLosRamos = () => {
+    const ramos = [];
+    document.querySelectorAll(".ramo-bloque").forEach(ramoDiv => {
+        ramos.push({
+            codigo: ramoDiv.dataset.codigo,
+            nombre: ramoDiv.dataset.nombre,
+            requisitos: ramoDiv.dataset.requisitos || ""
+        });
+    });
+    return ramos;
+};
+
+// Función para calcular estado del alumno (ramos aprobados y créditos)
+const calcularEstadoAlumno = () => {
+    const ramosAprobados = estadoGlobal.ramosEnGenerador
+        .filter(r => r.semestre < estadoGlobal.semestreActual)
+        .map(r => r.codigo);
+    
+    let creditos = 0; // Aquí debo ver si tomo los créditos desde el DOM o si sigo de esta forma
+    ramosAprobados.forEach(codigo => {
+        const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
+        if (ramoDiv && ramoDiv.dataset.creditos) {
+            creditos += parseInt(ramoDiv.dataset.creditos) || 0;
+        }
+    });
+    
+    return {
+        ramos_aprobados: ramosAprobados,
+        creditos: creditos
+    };
+};
+
+// Función para verificar disponibilidad de ramos con el servidor
+const verificarDisponibilidadRamos = async () => {
+    try {
+        const estado = calcularEstadoAlumno();
+        const todosLosRamos = obtenerTodosLosRamos();
+        
+        const response = await fetch("/api/verificar-requisitos", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                ramos_aprobados: estado.ramos_aprobados,
+                creditos: estado.creditos,
+                todos_los_ramos: todosLosRamos
+            })
+        });
+        
+        const datos = await response.json();
+        return datos;
+    } catch (error) {
+        console.error("Error al verificar requisitos:", error);
+        return { disponibles: [], bloqueados: [] };
+    }
+};
+
 // Función para parsear requisitos desde texto y extraer información
 const parsearRequisitos = (textoRequisitos) => {
     if (!textoRequisitos || textoRequisitos.trim() === "") {
@@ -20,10 +79,10 @@ const parsearRequisitos = (textoRequisitos) => {
         if (elem === "AUTOR") {
             tieneAUTOR = true;
         } else if (elem.startsWith("CR")) {
-            // Extraer número de créditos (ej: CR300 → 300)
+            // Extraer número de créditos
             const creditos = parseInt(elem.substring(2));
             if (!isNaN(creditos)) {
-                creditosRequeridos = Math.max(creditosRequeridos, creditos);
+                creditosRequeridos = creditos; // No debería haber más de un CR, a menos que esté bug la página de Ucampus y lo muestre mal
             }
         } else if (elem.length > 0) {
             // Es un código de ramo
@@ -35,7 +94,7 @@ const parsearRequisitos = (textoRequisitos) => {
 };
 
 // Función para actualizar los estados visuales de todos los ramos
-export const actualizarEstadosRamos = () => {
+export const actualizarEstadosRamos = async () => {
     // Primero, limpiar todas las clases de estado
     document.querySelectorAll(".ramo-bloque").forEach(ramo => {
         ramo.classList.remove("seleccionado", "tomado", "disponible", "bloqueado");
@@ -57,11 +116,22 @@ export const actualizarEstadosRamos = () => {
             if (ramo) ramo.classList.add("seleccionado");
         });
 
-    // TODO: Marcar ramos disponibles o bloqueados según requisitos
-    // Por ahora todos los no tomados/no seleccionados son disponibles
-    document.querySelectorAll(".ramo-bloque:not(.tomado):not(.seleccionado)").forEach(ramo => {
-        const requisitos = ramo.dataset.requisitos;
-        ramo.classList.add("disponible");
+    // Obtener disponibles y bloqueados desde el servidor
+    const { disponibles, bloqueados } = await verificarDisponibilidadRamos();
+    
+    // Marcar ramos disponibles y bloqueados
+    disponibles.forEach(codigo => {
+        const ramo = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
+        if (ramo && !ramo.classList.contains("seleccionado") && !ramo.classList.contains("tomado")) {
+            ramo.classList.add("disponible");
+        }
+    });
+    
+    bloqueados.forEach(codigo => {
+        const ramo = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
+        if (ramo && !ramo.classList.contains("seleccionado") && !ramo.classList.contains("tomado")) {
+            ramo.classList.add("bloqueado");
+        }
     });
 };
 
