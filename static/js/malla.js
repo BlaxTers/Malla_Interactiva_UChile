@@ -5,8 +5,11 @@ import { agregarListenersDeRamo, actualizarEstadosRamos } from './seleccion.js';
 import { cargarRamosEnGenerador } from './generador.js';
 import { actualizarTextoSemestre, siguienteSemestre, anteriorSemestre, toggleGenerador } from './botones.js';
 import { initElectivos } from './electivos.js';
+import { initMenuOpciones } from './opciones.js';
 
 async function inicializarMalla() {
+    initMenuOpciones();
+
     // Primero renderizar la malla (carga datos y crea DOM)
     const exito = await renderizarMalla();
     
@@ -27,6 +30,12 @@ async function inicializarMalla() {
     document.querySelector("#siguiente-semestre").addEventListener("click", siguienteSemestre);
     document.querySelector("#anterior-semestre").addEventListener("click", anteriorSemestre);
     document.querySelector("#toggle-generador").addEventListener("click", toggleGenerador);
+
+    window.addEventListener('app-opciones-cambiadas', async () => {
+        await actualizarEstadosRamos();
+        cargarRamosEnGenerador();
+        actualizarTextoSemestre();
+    });
 }
 
 document.addEventListener("DOMContentLoaded", inicializarMalla);

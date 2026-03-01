@@ -132,6 +132,97 @@ body {
     box-shadow: var(--color-shadow);
 }
 
+.top-controls {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 1003;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.top-controls .theme-toggle {
+    position: static;
+    top: auto;
+    right: auto;
+    margin: 0;
+}
+
+.options-toggle {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-dark);
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--color-shadow);
+}
+
+.options-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(360px, calc(100vw - 24px));
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: var(--color-shadow);
+    padding: 12px;
+}
+
+.options-menu.hidden {
+    display: none;
+}
+
+.options-menu h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    color: var(--color-text-dark);
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--color-text-dark);
+    margin: 8px 0;
+}
+
+.option-item.option-inline {
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.option-item input[type="number"] {
+    width: 68px;
+    border: 1px solid var(--color-border);
+    background: var(--color-control-bg);
+    color: var(--color-text-dark);
+    border-radius: 8px;
+    padding: 5px 7px;
+}
+
+.option-item.disabled {
+    opacity: 0.65;
+}
+
+.option-help {
+    margin-left: auto;
+    font-size: 0.85rem;
+    opacity: 0.8;
+    cursor: help;
+    user-select: none;
+}
+
+.option-help:hover {
+    opacity: 1;
+}
+
 /* Contenedor principal para layout horizontal */
 .malla-y-generador {
     display: flex;
@@ -260,6 +351,16 @@ html:not([data-theme="dark"]) .semestre-header:hover {
     background-color: #e0e0e0;
 }
 
+html.opt-permitir-bloqueados .ramo-bloque.bloqueado {
+    cursor: pointer;
+    opacity: 0.78;
+}
+
+html.opt-permitir-bloqueados .ramo-bloque.bloqueado:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 14px rgba(33, 72, 124, 0.16);
+}
+
 .ramo-bloque.disponible {
     border-color: #58b36e;
     cursor: pointer;
@@ -288,6 +389,13 @@ html:not([data-theme="dark"]) .semestre-header:hover {
 .ramo-bloque.requerido {
     border-color: #ff9800;
     border-width: 2px;
+}
+
+.ramo-bloque.abre {
+    border-color: #00a9b8;
+    border-width: 2px;
+    border-style: dashed;
+    background-color: #e2f9fc;
 }
 
 /* Bloques extras para ramos de electivos con múltiples selecciones */
@@ -952,6 +1060,11 @@ html[data-theme="dark"] .btn-info-leyenda.activo {
     background: var(--color-control-hover);
     border-color: color-mix(in srgb, var(--color-header) 55%, var(--color-border));
     color: var(--color-text-dark);
+}
+
+html[data-theme="dark"] .ramo-bloque.abre {
+    border-color: #66e6ef;
+    background-color: #14444a;
 }
 
 .modal-contenido,

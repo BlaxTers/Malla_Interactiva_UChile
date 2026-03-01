@@ -31,7 +31,7 @@ Y se debe ingresar a http://localhost:8000 para ver la página web
     - Mostrar los ramos que abre un ramo en particular de la misma forma que mostramos los ramos que pide
     - Mostrar flechas hacia los ramos que se piden como requisitos y los que abre
     - Tomar como aprobado todos los ramos de la lista de una plantilla de electivos al seleccionarla si es que la lista es menor a x cantidad de ramos (donde x es personalizable).
-    - Permitir seleccionar ramos no disponibles por requisitos
+    - Permitir seleccionar ramos no disponibles por requisitos (solo esos, los que ya están tomados debería seguir pudiendose no seleccionarse NUNCA)
 - Agregar una leyenda que indique que significa cada simbolo y color
 - Agregar un botón que permita agregar ramos que no están en la malla (o que no se ocupan) pero que ya se dieron (permitir también que se agreguen ramos que en el semestre si así lo desea la persona)
 - Agregar un botón de multimalla en la malla interactiva en el caso de que la persona quiera que con esa configuración de semestres y ramos vaya a multimalla con otro plan

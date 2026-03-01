@@ -1,4 +1,4 @@
-import { estadoGlobal, guardarRamosElectivos, guardarRamosEnGenerador } from './estado.js';
+import { estadoGlobal, guardarRamosElectivos, guardarRamosEnGenerador, guardarSemestreActual } from './estado.js';
 import { cargarRamosEnGenerador } from './generador.js';
 import { actualizarEstadosRamos } from './seleccion.js';
 import { verificarRequisitos } from './requisitos.js';
@@ -31,6 +31,7 @@ export const siguienteSemestre = async () => {
         return;
     }
     estadoGlobal.semestreActual++;
+    guardarSemestreActual();
     actualizarTextoSemestre();
     cargarRamosEnGenerador();
     actualizarEstadosRamos();
@@ -42,6 +43,7 @@ export const anteriorSemestre = async () => {
         return;
     }
     estadoGlobal.semestreActual--;
+    guardarSemestreActual();
     actualizarTextoSemestre();
     cargarRamosEnGenerador();
     actualizarEstadosRamos();
@@ -76,6 +78,7 @@ export const mostrarModalSemestres = () => {
             btn.textContent = `Semestre ${sem}`;
             btn.onclick = () => {
                 estadoGlobal.semestreActual = sem;
+                guardarSemestreActual();
                 actualizarTextoSemestre();
                 cargarRamosEnGenerador();
                 actualizarEstadosRamos();
@@ -94,6 +97,7 @@ export const resetearGenerador = () => {
         estadoGlobal.ramosSeleccionados = [];
         estadoGlobal.ramosElectivos = {};
         estadoGlobal.semestreActual = 1;
+        guardarSemestreActual();
         guardarRamosEnGenerador();
         actualizarTextoSemestre();
         cargarRamosEnGenerador();

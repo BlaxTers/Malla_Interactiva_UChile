@@ -2,6 +2,8 @@
  * requisitos.js - Lógica de verificación de requisitos portada desde requisitos.py
  */
 
+import { getOpciones } from './opciones.js';
+
 function split(texto, separador) {
     const partes = [];
     let nivel = 0;
@@ -64,7 +66,7 @@ function buscarOperadorPrincipal(texto) {
     return null;
 }
 
-export function cumpleRequisito(texto, estado) {
+export function cumpleRequisito(texto, estado, contexto = null) {
     if (!texto) {
         return true; // Sin requisitos = requisito cumplido
     }
@@ -99,22 +101,22 @@ export function cumpleRequisito(texto, estado) {
         
         // Aplicar lógica según el operador
         if (separador === ",") {
-            return partes.every(p => cumpleRequisito(p, estado));
+            return partes.every(p => cumpleRequisito(p, estado, 'and'));
         } else { // separador === "/"
-            return partes.some(p => cumpleRequisito(p, estado));
+            return partes.some(p => cumpleRequisito(p, estado, 'or'));
         }
     }
     
     // Primero intentamos partir por "/" (disyunción, 'any')
     else if (buscarOperadorPrincipal(texto) === "/") {
         const partes = split(texto, "/");
-        return partes.some(p => cumpleRequisito(p, estado));
+        return partes.some(p => cumpleRequisito(p, estado, 'or'));
     }
     
     // Luego por "," (conjunción, 'all')
     else if (buscarOperadorPrincipal(texto) === ",") {
         const partes = split(texto, ",");
-        return partes.every(p => cumpleRequisito(p, estado));
+        return partes.every(p => cumpleRequisito(p, estado, 'and'));
     }
     
     // De aquí en adelante, asumimos que ya no hay más listas anidadas
@@ -125,6 +127,19 @@ export function cumpleRequisito(texto, estado) {
     
     // Un solo ramo, puede ser AUTOR o un código de ramo
     else if (texto === "AUTOR") {
+        const opciones = getOpciones();
+        if (!opciones.ignorarAutorEnRequisitos) {
+            return true;
+        }
+
+        if (contexto === 'and') {
+            return true;
+        }
+
+        if (contexto === 'or') {
+            return false;
+        }
+
         return true;
     }
     // Si es un ramo
@@ -134,10 +149,13 @@ export function cumpleRequisito(texto, estado) {
 }
 
 export function verificarRequisitos(ramosAprobados, creditos, todosLosRamos, catalogoEquivalentes) {
+    const opciones = getOpciones();
+    const catalogoAplicado = opciones.considerarEquivalentesAprobados ? (catalogoEquivalentes || {}) : {};
+
     // Expandir ramos_aprobados con equivalentes transitivos
     const ramosAprobadosExpandidos = new Set(ramosAprobados);
     for (const codigo of ramosAprobados) {
-        const equivalentes = catalogoEquivalentes[codigo] || [];
+        const equivalentes = catalogoAplicado[codigo] || [];
         equivalentes.forEach(eq => ramosAprobadosExpandidos.add(eq));
     }
     
@@ -155,7 +173,7 @@ export function verificarRequisitos(ramosAprobados, creditos, todosLosRamos, cat
         
         // Revisar equivalentes transitivos
         const equivalentes = new Set([codigo]);
-        const eqList = catalogoEquivalentes[codigo] || [];
+        const eqList = catalogoAplicado[codigo] || [];
         eqList.forEach(eq => equivalentes.add(eq));
         
         // No verificar ramos ya aprobados ni equivalentes

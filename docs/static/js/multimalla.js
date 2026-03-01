@@ -1,6 +1,7 @@
 import { cargarCarrerasPorCategoria, cargarDatosCarrera } from './dataLoader.js';
 import { verificarRequisitos } from './requisitos.js';
 import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo } from './utils.js';
+import { getOpciones, initMenuOpciones } from './opciones.js';
 
 const CONFIGS_KEY = 'multimalla_configs_v1';
 
@@ -330,6 +331,7 @@ function renderMalla(container, detalle, lado, semestres) {
 }
 
 function obtenerAccionYChipsSemestrePanel(lado, semestre) {
+    const opciones = getOpciones();
     const chips = Array.from(document.querySelectorAll(`.ramo-chip[data-lado="${lado}"][data-semestre="${semestre}"]`));
     if (!chips.length) {
         return { chips, chipsAfectados: [], accion: 'ninguna' };
@@ -338,7 +340,7 @@ function obtenerAccionYChipsSemestrePanel(lado, semestre) {
     const hayFaltanteSeleccionable = chips.some((chip) => {
         const codigo = chip.dataset.codigo;
         if (!codigo) return false;
-        if (chip.classList.contains('bloqueado')) return false;
+        if (chip.classList.contains('bloqueado') && !opciones.permitirSeleccionarBloqueados) return false;
         return !estado.seleccionados.has(codigo);
     });
 
@@ -346,7 +348,7 @@ function obtenerAccionYChipsSemestrePanel(lado, semestre) {
         const chipsAfectados = chips.filter((chip) => {
             const codigo = chip.dataset.codigo;
             if (!codigo) return false;
-            if (chip.classList.contains('bloqueado')) return false;
+            if (chip.classList.contains('bloqueado') && !opciones.permitirSeleccionarBloqueados) return false;
             return !estado.seleccionados.has(codigo);
         });
         return { chips, chipsAfectados, accion: 'seleccionar' };
@@ -384,9 +386,10 @@ function toggleSeleccionSemestrePanel(lado, semestre) {
 
     if (accion === 'seleccionar') {
         chips.forEach((chip) => {
+            const opciones = getOpciones();
             const codigo = chip.dataset.codigo;
             if (!codigo) return;
-            if (chip.classList.contains('bloqueado')) return;
+            if (chip.classList.contains('bloqueado') && !opciones.permitirSeleccionarBloqueados) return;
             if (estado.seleccionados.has(codigo)) return;
 
             estado.seleccionados.set(codigo, {
@@ -486,37 +489,79 @@ function parsearRequisitosConEquivalencias(textoRequisitos) {
     const texto = textoRequisitos.replace(/[()]/g, '');
     const elementos = texto.split(/[,/]/).map((e) => e.trim()).filter(Boolean);
     const codigos = elementos.filter((elem) => elem !== 'AUTOR' && !elem.startsWith('CR'));
+    const opciones = getOpciones();
 
     return codigos.map((codigo) => {
-        const grupo = [codigo, ...(estado.catalogoEquivalentes?.[codigo] || [])];
+        const equivalentes = opciones.considerarEquivalentesAprobados ? (estado.catalogoEquivalentes?.[codigo] || []) : [];
+        const grupo = [codigo, ...equivalentes];
         return Array.from(new Set(grupo)).filter(Boolean);
     });
 }
 
-function marcarRamosRequeridos(chip) {
-    const grupos = parsearRequisitosConEquivalencias(chip.dataset.requisitos || '');
-    if (!grupos.length) {
-        return;
+function extraerCodigosRequisito(textoRequisitos) {
+    if (!textoRequisitos || !textoRequisitos.trim()) {
+        return [];
     }
 
-    const codigosParaMarcar = new Set();
+    const texto = textoRequisitos.replace(/[()]/g, '');
+    const elementos = texto.split(/[,/]/).map((e) => e.trim()).filter(Boolean);
+    return elementos.filter((elem) => elem !== 'AUTOR' && !elem.startsWith('CR'));
+}
 
-    for (const grupo of grupos) {
-        for (const codigo of grupo) {
-            codigosParaMarcar.add(codigo);
+function obtenerRamosQueAbre(codigoRamo) {
+    if (!codigoRamo) {
+        return new Set();
+    }
 
-            const plantillas1 = encontrarPlantillasConRamo(codigo, {}, estado.detalle1?.datosCarrera);
-            const plantillas2 = encontrarPlantillasConRamo(codigo, {}, estado.detalle2?.datosCarrera);
+    const codigosAbiertos = new Set();
+    document.querySelectorAll('.ramo-chip').forEach((chip) => {
+        const codigoObjetivo = chip.dataset.codigo;
+        if (!codigoObjetivo || codigoObjetivo === codigoRamo) {
+            return;
+        }
 
-            plantillas1.forEach((cod) => codigosParaMarcar.add(cod));
-            plantillas2.forEach((cod) => codigosParaMarcar.add(cod));
+        const codigosReq = extraerCodigosRequisito(chip.dataset.requisitos || '');
+        if (codigosReq.includes(codigoRamo)) {
+            codigosAbiertos.add(codigoObjetivo);
+        }
+    });
+
+    return codigosAbiertos;
+}
+
+function marcarRamosRequeridos(chip) {
+    const grupos = parsearRequisitosConEquivalencias(chip.dataset.requisitos || '');
+    if (grupos.length) {
+        const codigosParaMarcar = new Set();
+
+        for (const grupo of grupos) {
+            for (const codigo of grupo) {
+                codigosParaMarcar.add(codigo);
+
+                const plantillas1 = encontrarPlantillasConRamo(codigo, {}, estado.detalle1?.datosCarrera);
+                const plantillas2 = encontrarPlantillasConRamo(codigo, {}, estado.detalle2?.datosCarrera);
+
+                plantillas1.forEach((cod) => codigosParaMarcar.add(cod));
+                plantillas2.forEach((cod) => codigosParaMarcar.add(cod));
+            }
+        }
+
+        for (const codigo of codigosParaMarcar) {
+            document.querySelectorAll(`.ramo-chip[data-codigo="${codigo}"]`).forEach((el) => {
+                el.classList.add('requerido');
+            });
         }
     }
 
-    for (const codigo of codigosParaMarcar) {
-        document.querySelectorAll(`.ramo-chip[data-codigo="${codigo}"]`).forEach((el) => {
-            el.classList.add('requerido');
-        });
+    const opciones = getOpciones();
+    if (opciones.mostrarRamosQueAbre) {
+        const codigoActual = chip.dataset.codigo;
+        const codigosQueAbre = obtenerRamosQueAbre(codigoActual);
+        for (const codigo of codigosQueAbre) {
+            document.querySelectorAll(`.ramo-chip[data-codigo="${codigo}"]`).forEach((el) => {
+                el.classList.add('abre');
+            });
+        }
     }
 }
 
@@ -524,15 +569,20 @@ function limpiarRamosRequeridos() {
     document.querySelectorAll('.ramo-chip.requerido').forEach((el) => {
         el.classList.remove('requerido');
     });
+    document.querySelectorAll('.ramo-chip.abre').forEach((el) => {
+        el.classList.remove('abre');
+    });
 }
 
 function getDisponibilidad(detalle) {
+    const opciones = getOpciones();
+    const catalogoAplicado = opciones.considerarEquivalentesAprobados ? (estado.catalogoEquivalentes || {}) : {};
     const estadoAlumno = calcularEstadoAlumno();
     const { disponibles, bloqueados } = verificarRequisitos(
         estadoAlumno.aprobados,
         estadoAlumno.creditos,
         detalle.todosLosRamos,
-        estado.catalogoEquivalentes || {}
+        catalogoAplicado
     );
 
     return {
@@ -556,8 +606,9 @@ function toggleSeleccionRamo(ramo) {
     const disp1 = getDisponibilidad(estado.detalle1);
     const disp2 = getDisponibilidad(estado.detalle2);
     const disponible = disp1.disponibles.has(ramo.codigo) || disp2.disponibles.has(ramo.codigo);
+    const opciones = getOpciones();
 
-    if (!actual && !disponible) {
+    if (!actual && !disponible && !opciones.permitirSeleccionarBloqueados) {
         return;
     }
 
@@ -1060,6 +1111,8 @@ function bindEventos() {
 
 async function init() {
     try {
+        initMenuOpciones();
+
         estado.carreras = await cargarCarrerasPorCategoria();
 
         for (const categoria in estado.carreras) {
@@ -1073,6 +1126,12 @@ async function init() {
         crearModalInfoMultimalla();
         initSplitDrag();
         bindEventos();
+
+        window.addEventListener('app-opciones-cambiadas', () => {
+            if (!paso2View.classList.contains('hidden')) {
+                renderEstadoSeleccion();
+            }
+        });
 
         const params = new URLSearchParams(window.location.search);
         const paso = params.get('paso');

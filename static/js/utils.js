@@ -2,6 +2,17 @@
  * utils.js - Funciones de utilidad portadas desde utils.py
  */
 
+import { getOpciones } from './opciones.js';
+
+function cumpleReglaPlantillaCorta(cantidadRamos) {
+    const opciones = getOpciones();
+    if (!opciones.autoAprobarPlantillasCortas) {
+        return false;
+    }
+    const umbral = Number(opciones.maxRamosAutoAprobadosPlantilla || 3);
+    return cantidadRamos >= 2 && cantidadRamos <= umbral;
+}
+
 /**
  * Elimina tildes/acentos de un string unicode
  * @param {string} s - String a normalizar
@@ -168,7 +179,7 @@ export function expandirRamosAprobadosConPlantillasEspeciales(ramosAprobados, ra
             .map(r => r.codigo)
             .filter(Boolean);
 
-        if (ramosValidos.length < 2 || ramosValidos.length > 3) continue;
+        if (!cumpleReglaPlantillaCorta(ramosValidos.length)) continue;
 
         // Solo expandir si NO hay un ramo individual seleccionado en este bloque
         const hayRamoIndividual = ramosElectivos?.[bloqueId]?.[codigoPlantilla]?.length > 0;
@@ -200,7 +211,7 @@ export function encontrarPlantillasConRamo(codigoRamo, ramosElectivos, datosCarr
             .map(r => r.codigo)
             .filter(Boolean);
 
-        if (ramosValidos.length < 2 || ramosValidos.length > 3) continue;
+        if (!cumpleReglaPlantillaCorta(ramosValidos.length)) continue;
 
         // Solo considerar si NO hay ramo individual seleccionado
         const hayRamoIndividual = ramosElectivos?.[bloqueId]?.[codigoPlantilla]?.length > 0;

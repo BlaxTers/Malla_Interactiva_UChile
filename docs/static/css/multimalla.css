@@ -89,6 +89,85 @@ p,
     box-shadow: var(--card-shadow);
 }
 
+.top-controls {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1003;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.top-controls .theme-toggle {
+    position: static;
+    top: auto;
+    right: auto;
+    margin: 0;
+}
+
+.options-toggle {
+    border: 1px solid var(--toggle-border);
+    background: var(--toggle-bg);
+    color: var(--toggle-text);
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+}
+
+.options-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(360px, calc(100vw - 24px));
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    padding: 12px;
+}
+
+.options-menu.hidden {
+    display: none;
+}
+
+.options-menu h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    color: var(--title);
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    margin: 8px 0;
+}
+
+.option-item.option-inline {
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.option-item input[type="number"] {
+    width: 68px;
+    border: 1px solid var(--card-border);
+    background: var(--panel-bg);
+    color: var(--text-main);
+    border-radius: 8px;
+    padding: 5px 7px;
+}
+
+.option-item.disabled {
+    opacity: 0.65;
+}
+
 .theme-toggle:hover {
     transform: translateY(-1px);
 }
@@ -841,6 +920,15 @@ p {
     transition: none;
 }
 
+.ramo-chip.abre {
+    border-color: #00a9b8;
+    border-style: dashed;
+    border-width: 2px;
+    background-color: #e2f9fc;
+    box-shadow: 0 0 0 1px rgba(0, 169, 184, 0.22);
+    transition: none;
+}
+
 .ramo-chip.preview-semestre {
     border-style: dashed;
     border-color: #b85e5e;
@@ -993,6 +1081,15 @@ html[data-theme="dark"] .ramo-chip.requerido {
     border-width: 2px;
     background-color: #5a4024;
     box-shadow: 0 0 0 1px rgba(255, 195, 109, 0.24);
+    transition: none;
+}
+
+html[data-theme="dark"] .ramo-chip.abre {
+    border-color: #66e6ef;
+    border-style: dashed;
+    border-width: 2px;
+    background-color: #14444a;
+    box-shadow: 0 0 0 1px rgba(102, 230, 239, 0.28);
     transition: none;
 }
 

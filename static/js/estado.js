@@ -1,5 +1,5 @@
 export const estadoGlobal = {
-    semestreActual: 1,
+    semestreActual: cargarSemestreActual(),
     ramosSeleccionados: JSON.parse(localStorage.getItem(getKey("ramosSeleccionados")) || "[]"),
     ramosEnGenerador: JSON.parse(localStorage.getItem(getKey("ramosEnGenerador")) || "[]"),
     ramosElectivos: JSON.parse(localStorage.getItem(getKey("ramosElectivos")) || "{}")
@@ -21,6 +21,10 @@ export const guardarRamosElectivos = () => {
     localStorage.setItem(getKey("ramosElectivos"), JSON.stringify(estadoGlobal.ramosElectivos));
 };
 
+export const guardarSemestreActual = () => {
+    localStorage.setItem(getKey("semestreActual"), JSON.stringify(estadoGlobal.semestreActual));
+};
+
 // Obtener el código de carrera actual desde la URL
 function getCarreraCodigo() {
     const params = new URLSearchParams(window.location.search);
@@ -29,4 +33,12 @@ function getCarreraCodigo() {
 
 function getKey(base) {
     return `${base}_${getCarreraCodigo()}`;
+}
+
+function cargarSemestreActual() {
+    const guardado = Number.parseInt(localStorage.getItem(getKey("semestreActual")) || "1", 10);
+    if (!Number.isFinite(guardado) || guardado < 1) {
+        return 1;
+    }
+    return guardado;
 }
