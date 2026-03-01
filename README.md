@@ -25,7 +25,13 @@ Y se debe ingresar a http://localhost:8000 para ver la página web
 - Agregar las descripciones de los ramos que estén en cada malla para lectura (aún decidiendo si hacerlo)
 - Agregar un botón para agregar ramos que no se encuentran en la malla normal
 - Agregar la funcionalidad de multi-malla
-- Agregar un botón de configuración en la malla para cambiar algunas opciones (como no considerar los requisitos de Autor para que no aparezcan como disponibles o no considerar los ramos equivalentes como aprobados). También se podría agregar la opción de mostrar flechas hacia los ramos requisitos, que al seleccionar una plantilla de un electivo, se toma como dado si es que el bloque tiene x o menos cantidad de ramos seleccionables o si quieres que te permita seleccionar ramos no disponibles por requisitos.
+- Agregar un botón de configuración en la malla y en la multimalla para cambiar algunas opciones como:
+    - No considerar los requisitos de autor a la hora de verificar los requisitos
+    - No considerar los ramos equivalentes como aprobados.
+    - Mostrar los ramos que abre un ramo en particular de la misma forma que mostramos los ramos que pide
+    - Mostrar flechas hacia los ramos que se piden como requisitos y los que abre
+    - Tomar como aprobado todos los ramos de la lista de una plantilla de electivos al seleccionarla si es que la lista es menor a x cantidad de ramos (donde x es personalizable).
+    - Permitir seleccionar ramos no disponibles por requisitos
 - Agregar una leyenda que indique que significa cada simbolo y color
 - Agregar un botón que permita agregar ramos que no están en la malla (o que no se ocupan) pero que ya se dieron (permitir también que se agreguen ramos que en el semestre si así lo desea la persona)
 - Agregar un botón de multimalla en la malla interactiva en el caso de que la persona quiera que con esa configuración de semestres y ramos vaya a multimalla con otro plan
@@ -37,7 +43,12 @@ Y se debe ingresar a http://localhost:8000 para ver la página web
 - Debe haber una manera de mostrar las carreras que seleccionaste de primero y la de segundo, dejando dos huecos para ambos para poder ser rellenados, puedes clickar las selecciones para deseleccionarlos y al inicio, cuando selecciones una carrera, debe dejarte seleccionar la otra sin necesidad de tener que ir clickando los huecos faltantes para seleccionar las carreras.
 - Debe haber un botón que te permita continuar a la siguiente sección y eso (no sé si mostrar un minidisplay de las carreras mostrando una breve descripción).
 - Ya en la siguiente sección, se debe mostrar ya la multi-malla, que corresponde a dos secciones partidas en dos, donde la subdivisión se puede poner de un lado a otro. En cada sección debe mostrar la malla como tal de cada carrera alineadas por el semestre, donde ahora los ramos deben estar organizados en filas donde cada fila representa el semestre al que corresponde tomarlos. Luego, más a la derecha, debe estar ubicado el seleccionador de malla (lo que llamabamos generador de malla).
-- Esto podría verse bien si se achica un poco los cuadros de las mallas, así queda bien todo (y tal vez se vea mejor que la normal, si es así lo cambiaré).
 - Agregar una forma de guardar la configuración hecha en multimalla cuando se termine de hacerla (algo así como un botón de guardar y que luego en el menu inicial de multimalla salga un botón para cargar multimallas creadas)
+- Esto podría verse bien si se achica un poco los cuadros de las mallas, así queda bien todo (y tal vez se vea mejor que la normal, si es así lo cambiaré).
+
+- Agregar un botón de basura al lado de cada configuración de multimalla guardada en el menú de cargar.
+- Agregar algún indicador visual de que se guardó correctamente la multimalla
+- Configurar los electivos
+- Hacer que en la malla interactiva se indique esa mini-leyenda sobre los íconos de los ramos
 
 # ERRRORES A CORREGIR
