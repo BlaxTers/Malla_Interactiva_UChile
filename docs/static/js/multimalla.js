@@ -43,12 +43,16 @@ const generadorSemestreTexto = document.getElementById('generador-semestre-texto
 const generadorLista = document.getElementById('generador-lista');
 const generadorCreditos = document.getElementById('generador-creditos');
 const generadorAnterior = document.getElementById('generador-anterior');
+const generadorCentro = document.getElementById('generador-centro');
 const generadorSiguiente = document.getElementById('generador-siguiente');
 const toggleGeneradorBtn = document.getElementById('toggle-generador');
 const generadorMallaPanel = document.getElementById('generador-malla-mm');
 const guardarConfigBtn = document.getElementById('guardar-config-btn');
 const resetearConfigBtn = document.getElementById('resetear-config-btn');
 const toggleInfoBtn = document.getElementById('toggle-ramo-info');
+const modalSemestres = document.getElementById('modal-semestres-mm');
+const listaSemestres = document.getElementById('lista-semestres-mm');
+const cerrarModalSemestresBtn = document.getElementById('cerrar-modal-semestres-mm');
 
 let modoInfoActivo = false;
 
@@ -752,11 +756,47 @@ function toggleGenerador() {
 
     if (generadorMallaPanel.classList.contains('oculto')) {
         generadorMallaPanel.classList.remove('oculto');
-        toggleGeneradorBtn.textContent = '>';
+        toggleGeneradorBtn.textContent = '<';
     } else {
         generadorMallaPanel.classList.add('oculto');
-        toggleGeneradorBtn.textContent = '<';
+        toggleGeneradorBtn.textContent = '>';
     }
+}
+
+function abrirModalSemestres() {
+    if (!modalSemestres || !listaSemestres) {
+        return;
+    }
+
+    listaSemestres.innerHTML = '';
+
+    const semestres = [...new Set([...estado.seleccionados.values()].map((r) => r.semestre))].sort((a, b) => a - b);
+    if (!semestres.length) {
+        listaSemestres.innerHTML = '<p>No hay semestres con ramos.</p>';
+    } else {
+        semestres.forEach((sem) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = `Semestre ${sem}`;
+            btn.addEventListener('click', () => {
+                estado.semestreActual = sem;
+                cerrarModalSemestres();
+                renderEstadoSeleccion();
+            });
+            listaSemestres.appendChild(btn);
+        });
+    }
+
+    modalSemestres.classList.remove('hidden');
+    modalSemestres.setAttribute('aria-hidden', 'false');
+}
+
+function cerrarModalSemestres() {
+    if (!modalSemestres) {
+        return;
+    }
+    modalSemestres.classList.add('hidden');
+    modalSemestres.setAttribute('aria-hidden', 'true');
 }
 
 function renderEstadoSeleccion() {
@@ -791,6 +831,10 @@ function renderEstadoSeleccion() {
     }
 
     generadorSemestreTexto.textContent = `Seleccione los ramos del semestre ${estado.semestreActual}:`;
+    if (generadorCentro) {
+        generadorCentro.textContent = 'Seleccionar Semestre';
+        generadorCentro.disabled = false;
+    }
 
     const seleccionSem = [...estado.seleccionados.values()]
         .filter((item) => item.semestre === estado.semestreActual)
@@ -1087,9 +1131,18 @@ function bindEventos() {
         renderEstadoSeleccion();
     });
 
+    generadorCentro?.addEventListener('click', abrirModalSemestres);
+
     generadorSiguiente?.addEventListener('click', () => {
         estado.semestreActual = Math.min(estado.maxSemestre, estado.semestreActual + 1);
         renderEstadoSeleccion();
+    });
+
+    cerrarModalSemestresBtn?.addEventListener('click', cerrarModalSemestres);
+    modalSemestres?.addEventListener('click', (e) => {
+        if (e.target === modalSemestres) {
+            cerrarModalSemestres();
+        }
     });
 
     toggleGeneradorBtn?.addEventListener('click', toggleGenerador);

@@ -867,6 +867,72 @@ p {
     color: #333;
 }
 
+.modal-semestres-mm {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-semestres-mm.hidden {
+    display: none !important;
+}
+
+.modal-semestres-contenido-mm {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    min-width: 220px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    color: var(--card-text);
+}
+
+#lista-semestres-mm {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+#lista-semestres-mm button {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+    padding: 6px 14px;
+    border-radius: 5px;
+    border: 1px solid var(--card-border);
+    background: var(--panel-bg);
+    color: var(--card-text);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#lista-semestres-mm button:hover {
+    background: var(--selected-bg);
+}
+
+#cerrar-modal-semestres-mm {
+    margin-top: 10px;
+    border: 1px solid var(--card-border);
+    background: var(--panel-bg);
+    color: var(--card-text);
+}
+
+#cerrar-modal-semestres-mm:hover {
+    background: var(--selected-bg);
+}
+
 .modal-info-multimalla .modal-cargar-contenido {
     width: min(450px, calc(100vw - 24px));
 }
@@ -1098,6 +1164,7 @@ html[data-theme="dark"] .ramo-chip.preview-semestre {
     border-color: #d99b9b;
     box-shadow: 0 0 0 2px rgba(217, 155, 155, 0.24);
 }
+
 
 html[data-theme="dark"] .ramo-simbolo-estacion {
     background-color: rgba(255, 255, 255, 0.14);
