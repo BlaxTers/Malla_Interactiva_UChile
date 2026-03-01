@@ -292,7 +292,7 @@ function renderMalla(container, detalle, lado, semestres) {
 
             const codigo = document.createElement('div');
             codigo.className = 'codigo';
-            codigo.textContent = ramo.codigo;
+            codigo.textContent = ramo.es_electivo ? '' : ramo.codigo;
 
             const label = document.createElement('span');
             label.className = 'ramo-label';
@@ -300,7 +300,7 @@ function renderMalla(container, detalle, lado, semestres) {
             label.title = ramo.nombre;
 
             const meta = document.createElement('small');
-            meta.textContent = `${ramo.codigo} · ${ramo.creditos} créditos`;
+            meta.textContent = `${ramo.creditos} créditos`;
 
             chip.append(codigo, label, meta);
 
@@ -319,8 +319,8 @@ function renderMalla(container, detalle, lado, semestres) {
             }
 
             chip.addEventListener('click', () => toggleSeleccionRamo(ramo));
-            chip.addEventListener('mouseover', () => marcarRamosRequeridos(chip));
-            chip.addEventListener('mouseout', limpiarRamosRequeridos);
+            chip.addEventListener('mouseenter', () => marcarRamosRequeridos(chip));
+            chip.addEventListener('mouseleave', limpiarRamosRequeridos);
             ramosRow.appendChild(chip);
         }
 
@@ -416,13 +416,13 @@ function obtenerSimbolosRamo(ramo) {
     const creditosReq = matchCreditos ? Number(matchCreditos[1]) : 0;
 
     if (tieneAUTOR || creditosReq > 0) {
-        const extras = [];
-        if (tieneAUTOR) extras.push('AUTOR');
-        if (creditosReq > 0) extras.push(`${creditosReq} créditos`);
+        const tooltipTexto = [];
+        if (tieneAUTOR) tooltipTexto.push('Tiene requisito de AUTOR');
+        if (creditosReq > 0) tooltipTexto.push(`Requiere ${creditosReq} créditos`);
         simbolos.push({
             texto: '⭐',
             clase: 'ramo-simbolo-especial',
-            title: `Requisito especial: ${extras.join(' y ')}`
+            title: tooltipTexto.join(' | ')
         });
     }
 

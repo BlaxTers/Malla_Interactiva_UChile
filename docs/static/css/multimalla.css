@@ -426,7 +426,7 @@ p {
 
 .ramo-chip {
     position: relative;
-    border: 1px solid #ccc;
+    border: 2px solid #ccc;
     background-color: #f9f9f9;
     color: #222;
     border-radius: 8px;
@@ -442,17 +442,17 @@ p {
     line-height: 1.25;
     cursor: pointer;
     overflow: hidden;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .ramo-chip .codigo {
     position: absolute;
     top: 6px;
-    left: 50%;
-    transform: translateX(-50%);
-    right: auto;
-    max-width: calc(100% - 44px);
-    text-align: center;
+    left: 8px;
+    right: 32px;
+    transform: none;
+    max-width: none;
+    text-align: left;
     font-size: 10px;
     font-weight: 700;
     color: #555;
@@ -545,6 +545,7 @@ p {
 
 .ramo-chip.disponible {
     border-color: #58b36e;
+    border-width: 1px;
 }
 
 .ramo-chip.tomado {
@@ -573,25 +574,29 @@ p {
 }
 
 .btn-toggle-generador {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    padding: 10px;
-    font-size: 18px;
-    font-weight: bold;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    background-color: #f9f9f9;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 700;
+    border: 1px solid #c47f7f;
+    border-radius: 10px;
+    background: linear-gradient(to bottom, #fff8f8, #ffecec);
+    color: #7e2020;
+    box-shadow: 0 4px 10px rgba(120, 20, 20, 0.16);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .btn-toggle-generador:hover {
-    background-color: #e0e0e0;
-    border-color: #999;
+    background: #ffe3e3;
+    border-color: #b85c5c;
+    box-shadow: 0 6px 14px rgba(120, 20, 20, 0.22);
+    transform: translateY(-1px);
 }
 
 .generador-malla {
@@ -833,6 +838,7 @@ p {
     border-width: 2px;
     background-color: #fff1dc;
     box-shadow: 0 0 0 1px rgba(216, 135, 26, 0.18);
+    transition: none;
 }
 
 .ramo-chip.preview-semestre {
@@ -962,6 +968,7 @@ html[data-theme="dark"] .ramo-chip small {
 
 html[data-theme="dark"] .ramo-chip.disponible {
     border-color: #68c881;
+    border-width: 1px;
 }
 
 html[data-theme="dark"] .ramo-chip.selected {
@@ -986,6 +993,7 @@ html[data-theme="dark"] .ramo-chip.requerido {
     border-width: 2px;
     background-color: #5a4024;
     box-shadow: 0 0 0 1px rgba(255, 195, 109, 0.24);
+    transition: none;
 }
 
 html[data-theme="dark"] .ramo-chip.preview-semestre {
@@ -1014,14 +1022,16 @@ html[data-theme="dark"] .ramo-simbolo-verano {
 }
 
 html[data-theme="dark"] .btn-toggle-generador {
-    border-color: var(--toggle-border);
-    background-color: var(--toggle-bg);
-    color: var(--toggle-text);
+    border-color: #9a5f5f;
+    background: linear-gradient(to bottom, #402626, #342020);
+    color: #ffdede;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.34);
 }
 
 html[data-theme="dark"] .btn-toggle-generador:hover {
-    background-color: #4a2e2e;
-    border-color: #a26a6a;
+    background: #4b2e2e;
+    border-color: #be7b7b;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
 }
 
 html[data-theme="dark"] .generador-malla {
