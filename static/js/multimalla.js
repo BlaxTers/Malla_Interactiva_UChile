@@ -1,4 +1,4 @@
-import { cargarCarrerasPorCategoria, cargarDatosCarrera } from './dataLoader.js';
+import { cargarCarrerasPorCategoria, cargarDatosCarrera, precalentarFiltroCarrerasConRamos } from './dataLoader.js';
 import { cumpleRequisito, verificarRequisitos } from './requisitos.js';
 import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo } from './utils.js';
 import { getOpciones, initMenuOpciones } from './opciones.js';
@@ -710,44 +710,6 @@ function pintarSeleccionCarreras() {
     for (const btn of carrerasContainer.querySelectorAll('.carrera-btn')) {
         btn.classList.toggle('selected', seleccionados.has(btn.dataset.codigo));
     }
-}
-
-function normalizarCategoriaParaRuta(categoria) {
-    return String(categoria || '')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-        .replace(/\s+/g, '_');
-}
-
-async function filtrarCarrerasConRamos(carrerasPorCategoria) {
-    const resultado = {};
-
-    for (const categoria in carrerasPorCategoria) {
-        const lista = Array.isArray(carrerasPorCategoria[categoria]) ? carrerasPorCategoria[categoria] : [];
-        const categoriaNorm = normalizarCategoriaParaRuta(categoria);
-
-        const checks = await Promise.all(
-            lista.map(async (carrera) => {
-                const codigo = String(carrera?.codigo || '').toLowerCase();
-                if (!codigo) {
-                    return false;
-                }
-
-                const ruta = `./data/carreras/${categoriaNorm}/${codigo}/ramos.json`;
-                try {
-                    const response = await fetch(ruta);
-                    return response.ok;
-                } catch {
-                    return false;
-                }
-            })
-        );
-
-        resultado[categoria] = lista.filter((_, index) => checks[index]);
-    }
-
-    return resultado;
 }
 
 function renderCarreras() {
@@ -2365,7 +2327,6 @@ async function init() {
         initOpcionesMultimalla();
 
         estado.carreras = await cargarCarrerasPorCategoria();
-        estado.carreras = await filtrarCarrerasConRamos(estado.carreras);
 
         for (const categoria in estado.carreras) {
             for (const carrera of estado.carreras[categoria]) {
@@ -2375,6 +2336,26 @@ async function init() {
 
         renderSeleccion();
         renderCarreras();
+
+        precalentarFiltroCarrerasConRamos()
+            .then(async (actualizoFiltro) => {
+                if (!actualizoFiltro || menuView.classList.contains('hidden')) {
+                    return;
+                }
+
+                estado.carreras = await cargarCarrerasPorCategoria({ forceRefresh: true });
+                estado.porCodigo.clear();
+
+                for (const categoria in estado.carreras) {
+                    for (const carrera of estado.carreras[categoria]) {
+                        estado.porCodigo.set(carrera.carr_codigo, carrera);
+                    }
+                }
+
+                renderCarreras();
+            })
+            .catch(() => {});
+
         crearModalInfoMultimalla();
         initSplitDrag();
         bindEventos();

@@ -37,6 +37,11 @@ export async function renderizarMalla() {
         
         // Obtener plantillas de electivos
         const plantillas = obtenerPlantillasElectivos(configElectivos);
+
+        if (Object.keys(ramos || {}).length === 0 && plantillas.length === 0) {
+            mostrarError('No hay una malla disponible para esta carrera en este momento.');
+            return false;
+        }
         
         // Combinar ramos obligatorios + plantillas de electivos
         const todosRamos = [...ramosLista, ...plantillas];
