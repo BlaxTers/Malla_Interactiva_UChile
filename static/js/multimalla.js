@@ -1,9 +1,13 @@
 import { cargarCarrerasPorCategoria, cargarDatosCarrera } from './dataLoader.js';
-import { verificarRequisitos } from './requisitos.js';
+import { cumpleRequisito, verificarRequisitos } from './requisitos.js';
 import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo } from './utils.js';
 import { getOpciones, initMenuOpciones } from './opciones.js';
 
 const CONFIGS_KEY = 'multimalla_configs_v1';
+const ELECTIVOS_AUTO_SYNC_KEY = 'multimalla_electivos_auto_sync_v1';
+const ELECTIVOS_INTERSECT_KEY = 'multimalla_electivos_intersect_v1';
+const MULTIMALLA_AUTO_GUARDADO_KEY = 'multimalla_auto_guardado_v1';
+const MULTIMALLA_PREGUNTAR_REPETIDA_KEY = 'multimalla_preguntar_repetida_v1';
 
 const estado = {
     primera: null,
@@ -13,10 +17,17 @@ const estado = {
     semestreActual: 1,
     maxSemestre: 1,
     split: 50,
+    configActualId: '',
+    configActualTitulo: '',
     seleccionados: new Map(),
+    electivosSeleccionados: {
+        c1: {},
+        c2: {}
+    },
     detalle1: null,
     detalle2: null,
-    catalogoEquivalentes: {}
+    catalogoEquivalentes: {},
+    sincronizandoElectivo: false
 };
 
 const slotsContainer = document.getElementById('slots-seleccion');
@@ -53,8 +64,456 @@ const toggleInfoBtn = document.getElementById('toggle-ramo-info');
 const modalSemestres = document.getElementById('modal-semestres-mm');
 const listaSemestres = document.getElementById('lista-semestres-mm');
 const cerrarModalSemestresBtn = document.getElementById('cerrar-modal-semestres-mm');
+const navToggleBtn = document.getElementById('nav-toggle');
+const navMenu = document.getElementById('nav-menu');
+const navBackdrop = document.getElementById('nav-backdrop');
 
 let modoInfoActivo = false;
+
+function initMenuNavegacion() {
+    if (!navToggleBtn || !navMenu || !navBackdrop) {
+        return;
+    }
+
+    const abrir = () => {
+        navMenu.classList.remove('hidden');
+        navBackdrop.classList.remove('hidden');
+        navMenu.setAttribute('aria-hidden', 'false');
+        navToggleBtn.setAttribute('aria-expanded', 'true');
+    };
+
+    const cerrar = () => {
+        navMenu.classList.add('hidden');
+        navBackdrop.classList.add('hidden');
+        navMenu.setAttribute('aria-hidden', 'true');
+        navToggleBtn.setAttribute('aria-expanded', 'false');
+    };
+
+    navToggleBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (navMenu.classList.contains('hidden')) {
+            abrir();
+        } else {
+            cerrar();
+        }
+    });
+
+    navMenu.addEventListener('click', (event) => {
+        event.stopPropagation();
+    });
+
+    navBackdrop.addEventListener('click', cerrar);
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !navMenu.classList.contains('hidden')) {
+            cerrar();
+        }
+    });
+
+    navMenu.querySelectorAll('[data-nav-link]').forEach((link) => {
+        link.addEventListener('click', cerrar);
+    });
+
+    document.addEventListener('click', () => {
+        if (!navMenu.classList.contains('hidden')) {
+            cerrar();
+        }
+    });
+}
+
+function getAutoSyncElectivos() {
+    const raw = localStorage.getItem(ELECTIVOS_AUTO_SYNC_KEY);
+    if (raw === null) {
+        return true;
+    }
+    return raw !== 'false';
+}
+
+function setAutoSyncElectivos(activo) {
+    localStorage.setItem(ELECTIVOS_AUTO_SYNC_KEY, activo ? 'true' : 'false');
+}
+
+function getIntersectElectivos() {
+    const raw = localStorage.getItem(ELECTIVOS_INTERSECT_KEY);
+    if (raw === null) {
+        return false;
+    }
+    return raw === 'true';
+}
+
+function setIntersectElectivos(activo) {
+    localStorage.setItem(ELECTIVOS_INTERSECT_KEY, activo ? 'true' : 'false');
+}
+
+function getAutoGuardadoMultimalla() {
+    return localStorage.getItem(MULTIMALLA_AUTO_GUARDADO_KEY) === 'true';
+}
+
+function setAutoGuardadoMultimalla(activo) {
+    localStorage.setItem(MULTIMALLA_AUTO_GUARDADO_KEY, activo ? 'true' : 'false');
+}
+
+function getPreguntarRepetidaMultimalla() {
+    const raw = localStorage.getItem(MULTIMALLA_PREGUNTAR_REPETIDA_KEY);
+    if (raw === null) {
+        return true;
+    }
+    return raw !== 'false';
+}
+
+function setPreguntarRepetidaMultimalla(activo) {
+    localStorage.setItem(MULTIMALLA_PREGUNTAR_REPETIDA_KEY, activo ? 'true' : 'false');
+}
+
+function crearModalParRepetido() {
+    if (document.getElementById('modal-par-repetido')) {
+        return;
+    }
+
+    const modal = document.createElement('div');
+    modal.id = 'modal-par-repetido';
+    modal.className = 'modal-cargar hidden';
+    modal.setAttribute('aria-hidden', 'true');
+    modal.innerHTML = `
+        <div class="modal-cargar-contenido modal-par-repetido-contenido">
+            <div class="modal-header">
+                <h3>Configuración repetida</h3>
+                <button id="cerrar-modal-par-repetido" class="modal-cerrar" type="button">×</button>
+            </div>
+            <p id="texto-modal-par-repetido" class="modal-par-repetido-texto"></p>
+            <label class="option-item modal-par-repetido-check">
+                <input type="checkbox" id="chk-par-repetido-no-preguntar">
+                <span>No volver a preguntar para pares repetidos</span>
+            </label>
+            <div class="modal-par-repetido-acciones">
+                <button id="btn-par-repetido-cargar" type="button">Cargar existente</button>
+                <button id="btn-par-repetido-nuevo" type="button">Crear nueva</button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+}
+
+function preguntarParRepetidoPersonalizado(config) {
+    crearModalParRepetido();
+
+    const modal = document.getElementById('modal-par-repetido');
+    const texto = document.getElementById('texto-modal-par-repetido');
+    const chkNoPreguntar = document.getElementById('chk-par-repetido-no-preguntar');
+    const btnCargar = document.getElementById('btn-par-repetido-cargar');
+    const btnNuevo = document.getElementById('btn-par-repetido-nuevo');
+    const btnCerrar = document.getElementById('cerrar-modal-par-repetido');
+
+    texto.textContent = `Ya existe una configuración para este par: "${config.titulo}".`;
+    chkNoPreguntar.checked = false;
+
+    modal.classList.remove('hidden');
+    modal.setAttribute('aria-hidden', 'false');
+
+    return new Promise((resolve) => {
+        let cerrado = false;
+
+        const cerrar = (usarExistente) => {
+            if (cerrado) {
+                return;
+            }
+            cerrado = true;
+
+            modal.classList.add('hidden');
+            modal.setAttribute('aria-hidden', 'true');
+
+            btnCargar.removeEventListener('click', onCargar);
+            btnNuevo.removeEventListener('click', onNuevo);
+            btnCerrar.removeEventListener('click', onNuevo);
+            modal.removeEventListener('click', onOverlay);
+
+            resolve({
+                usarExistente,
+                noPreguntar: chkNoPreguntar.checked
+            });
+        };
+
+        const onCargar = () => cerrar(true);
+        const onNuevo = () => cerrar(false);
+        const onOverlay = (event) => {
+            if (event.target === modal) {
+                cerrar(false);
+            }
+        };
+
+        btnCargar.addEventListener('click', onCargar);
+        btnNuevo.addEventListener('click', onNuevo);
+        btnCerrar.addEventListener('click', onNuevo);
+        modal.addEventListener('click', onOverlay);
+    });
+}
+
+function crearModalPrimerGuardado() {
+    if (document.getElementById('modal-primer-guardado')) {
+        return;
+    }
+
+    const modal = document.createElement('div');
+    modal.id = 'modal-primer-guardado';
+    modal.className = 'modal-cargar hidden';
+    modal.setAttribute('aria-hidden', 'true');
+    modal.innerHTML = `
+        <div class="modal-cargar-contenido modal-primer-guardado-contenido">
+            <div class="modal-header">
+                <h3>Guardar configuración</h3>
+                <button id="cerrar-modal-primer-guardado" class="modal-cerrar" type="button">×</button>
+            </div>
+            <label class="option-item option-inline" for="input-primer-guardado-nombre">
+                <span>Nombre de la configuración</span>
+                <input type="text" id="input-primer-guardado-nombre" class="modal-primer-guardado-input">
+            </label>
+            <label id="fila-primer-guardado-auto" class="option-item modal-primer-guardado-auto hidden">
+                <input type="checkbox" id="chk-primer-guardado-auto">
+                <span>Activar auto-guardado para multimalla</span>
+            </label>
+            <div class="modal-primer-guardado-acciones">
+                <button id="btn-primer-guardado-cancelar" type="button">Cancelar</button>
+                <button id="btn-primer-guardado-guardar" type="button">Guardar</button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+}
+
+function preguntarPrimerGuardadoPersonalizado(tituloDefault, mostrarAutoGuardado) {
+    crearModalPrimerGuardado();
+
+    const modal = document.getElementById('modal-primer-guardado');
+    const inputNombre = document.getElementById('input-primer-guardado-nombre');
+    const filaAuto = document.getElementById('fila-primer-guardado-auto');
+    const chkAuto = document.getElementById('chk-primer-guardado-auto');
+    const btnGuardar = document.getElementById('btn-primer-guardado-guardar');
+    const btnCancelar = document.getElementById('btn-primer-guardado-cancelar');
+    const btnCerrar = document.getElementById('cerrar-modal-primer-guardado');
+
+    inputNombre.value = tituloDefault;
+    if (mostrarAutoGuardado) {
+        filaAuto.classList.remove('hidden');
+        chkAuto.checked = false;
+    } else {
+        filaAuto.classList.add('hidden');
+        chkAuto.checked = getAutoGuardadoMultimalla();
+    }
+
+    modal.classList.remove('hidden');
+    modal.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => inputNombre.focus());
+
+    return new Promise((resolve) => {
+        let cerrado = false;
+
+        const cerrar = (aceptar) => {
+            if (cerrado) {
+                return;
+            }
+            cerrado = true;
+
+            modal.classList.add('hidden');
+            modal.setAttribute('aria-hidden', 'true');
+
+            btnGuardar.removeEventListener('click', onGuardar);
+            btnCancelar.removeEventListener('click', onCancelar);
+            btnCerrar.removeEventListener('click', onCancelar);
+            inputNombre.removeEventListener('keydown', onInputKeyDown);
+            modal.removeEventListener('click', onOverlay);
+
+            if (!aceptar) {
+                resolve({ cancelado: true });
+                return;
+            }
+
+            resolve({
+                cancelado: false,
+                titulo: normalizarTituloConfig(inputNombre.value, tituloDefault),
+                configurarAutoGuardado: mostrarAutoGuardado,
+                activarAutoGuardado: chkAuto.checked
+            });
+        };
+
+        const onGuardar = () => cerrar(true);
+        const onCancelar = () => cerrar(false);
+        const onInputKeyDown = (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                cerrar(true);
+            }
+        };
+        const onOverlay = (event) => {
+            if (event.target === modal) {
+                cerrar(false);
+            }
+        };
+
+        btnGuardar.addEventListener('click', onGuardar);
+        btnCancelar.addEventListener('click', onCancelar);
+        btnCerrar.addEventListener('click', onCancelar);
+        inputNombre.addEventListener('keydown', onInputKeyDown);
+        modal.addEventListener('click', onOverlay);
+    });
+}
+
+function crearModalConfirmacionSimple() {
+    if (document.getElementById('modal-confirmacion-simple')) {
+        return;
+    }
+
+    const modal = document.createElement('div');
+    modal.id = 'modal-confirmacion-simple';
+    modal.className = 'modal-cargar hidden';
+    modal.setAttribute('aria-hidden', 'true');
+    modal.innerHTML = `
+        <div class="modal-cargar-contenido modal-confirmacion-simple-contenido">
+            <div class="modal-header">
+                <h3 id="titulo-modal-confirmacion-simple">Confirmación</h3>
+                <button id="cerrar-modal-confirmacion-simple" class="modal-cerrar" type="button">×</button>
+            </div>
+            <p id="texto-modal-confirmacion-simple" class="modal-confirmacion-simple-texto"></p>
+            <div class="modal-confirmacion-simple-acciones">
+                <button id="btn-modal-confirmacion-cancelar" type="button">Cancelar</button>
+                <button id="btn-modal-confirmacion-aceptar" type="button">Aceptar</button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+}
+
+function preguntarConfirmacionSimple({ titulo = 'Confirmación', mensaje = '¿Deseas continuar?' } = {}) {
+    crearModalConfirmacionSimple();
+
+    const modal = document.getElementById('modal-confirmacion-simple');
+    const tituloEl = document.getElementById('titulo-modal-confirmacion-simple');
+    const textoEl = document.getElementById('texto-modal-confirmacion-simple');
+    const btnAceptar = document.getElementById('btn-modal-confirmacion-aceptar');
+    const btnCancelar = document.getElementById('btn-modal-confirmacion-cancelar');
+    const btnCerrar = document.getElementById('cerrar-modal-confirmacion-simple');
+
+    tituloEl.textContent = titulo;
+    textoEl.textContent = mensaje;
+
+    modal.classList.remove('hidden');
+    modal.setAttribute('aria-hidden', 'false');
+
+    return new Promise((resolve) => {
+        let cerrado = false;
+
+        const cerrar = (aceptar) => {
+            if (cerrado) {
+                return;
+            }
+            cerrado = true;
+
+            modal.classList.add('hidden');
+            modal.setAttribute('aria-hidden', 'true');
+
+            btnAceptar.removeEventListener('click', onAceptar);
+            btnCancelar.removeEventListener('click', onCancelar);
+            btnCerrar.removeEventListener('click', onCancelar);
+            modal.removeEventListener('click', onOverlay);
+
+            resolve(aceptar);
+        };
+
+        const onAceptar = () => cerrar(true);
+        const onCancelar = () => cerrar(false);
+        const onOverlay = (event) => {
+            if (event.target === modal) {
+                cerrar(false);
+            }
+        };
+
+        btnAceptar.addEventListener('click', onAceptar);
+        btnCancelar.addEventListener('click', onCancelar);
+        btnCerrar.addEventListener('click', onCancelar);
+        modal.addEventListener('click', onOverlay);
+    });
+}
+
+function initOpcionesMultimalla() {
+    const menu = document.getElementById('menu-opciones');
+    if (!menu || menu.querySelector('#opt-mm-auto-guardado')) {
+        return;
+    }
+
+    const seccion = document.createElement('div');
+    seccion.className = 'opciones-multimalla-seccion';
+    seccion.innerHTML = `
+        <h3>Opciones Multimalla</h3>
+        <label class="option-item">
+            <input type="checkbox" id="opt-mm-auto-guardado">
+            <span>Auto-guardar configuración multimalla</span>
+        </label>
+        <label class="option-item">
+            <input type="checkbox" id="opt-mm-preguntar-repetida">
+            <span>Preguntar al repetir par de carreras</span>
+        </label>
+    `;
+
+    menu.appendChild(seccion);
+
+    const chkAuto = seccion.querySelector('#opt-mm-auto-guardado');
+    const chkRepetida = seccion.querySelector('#opt-mm-preguntar-repetida');
+
+    const sync = () => {
+        chkAuto.checked = getAutoGuardadoMultimalla();
+        chkRepetida.checked = getPreguntarRepetidaMultimalla();
+    };
+
+    chkAuto.addEventListener('change', () => setAutoGuardadoMultimalla(chkAuto.checked));
+    chkRepetida.addEventListener('change', () => setPreguntarRepetidaMultimalla(chkRepetida.checked));
+    window.addEventListener('app-opciones-cambiadas', sync);
+    sync();
+}
+
+function normalizarTituloConfig(titulo, respaldo) {
+    const limpio = String(titulo || '').trim();
+    return limpio || respaldo;
+}
+
+function generarTituloUnico(tituloBase, configs = [], idActual = '') {
+    const base = normalizarTituloConfig(tituloBase, 'Configuración multimalla');
+    const usados = new Set(
+        configs
+            .filter((config) => String(config?.id || '') !== String(idActual || ''))
+            .map((config) => String(config?.titulo || '').trim())
+    );
+
+    if (!usados.has(base)) {
+        return base;
+    }
+
+    let contador = 1;
+    let candidato = `${base} (${contador})`;
+    while (usados.has(candidato)) {
+        contador += 1;
+        candidato = `${base} (${contador})`;
+    }
+
+    return candidato;
+}
+
+function coincideParCarreras(config, codigo1, codigo2) {
+    const a = config?.carrera1;
+    const b = config?.carrera2;
+    return (a === codigo1 && b === codigo2) || (a === codigo2 && b === codigo1);
+}
+
+function tryAutoGuardarMultimalla() {
+    if (!getAutoGuardadoMultimalla()) {
+        return;
+    }
+    if (!estado.configActualId) {
+        return;
+    }
+    guardarConfiguracionActual({ silencioso: true });
+}
 
 function aRomano(numero) {
     const romanos = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
@@ -88,6 +547,10 @@ function obtenerPlantillasElectivos(configElectivos = {}) {
             nombre: info.nombre_alt || info.nombre,
             creditos: Number(info.creditos || 0),
             semestre: Number(info.semestre || 1),
+            bloque_id: info.bloque_id || '',
+            plantilla_codigo: codigoPlantilla,
+            plantilla_nombre: info.nombre_alt || info.nombre,
+            plantilla_creditos: Number(info.creditos || 0),
             requisitos: '',
             equivalencias: '',
             estaciones: [],
@@ -115,6 +578,59 @@ function normalizarRamos(ramos = {}, configElectivos = {}) {
     }));
 
     return [...obligatorios, ...obtenerPlantillasElectivos(configElectivos)];
+}
+
+function obtenerDetallePorLado(lado) {
+    return lado === 'c1' ? estado.detalle1 : estado.detalle2;
+}
+
+function obtenerLadoOpuesto(lado) {
+    return lado === 'c1' ? 'c2' : 'c1';
+}
+
+function obtenerRamoDesdeCatalogo(detalle, codigo) {
+    if (!detalle?.datosCarrera?.catalogo || !codigo) {
+        return null;
+    }
+    const info = detalle.datosCarrera.catalogo[codigo];
+    if (!info) {
+        return null;
+    }
+    return {
+        codigo,
+        nombre: info.nombre || codigo,
+        creditos: Number(info.creditos || 0),
+        requisitos: info.requisitos || '',
+        equivalencias: info.equivalencias || '',
+        estaciones: Array.isArray(info.estaciones) ? info.estaciones : [],
+        ultimo_anio: Number(info.ultimo_anio || 0),
+        nota: info.nota || ''
+    };
+}
+
+function obtenerRamosValidosElectivo(detalle, bloqueId) {
+    const bloque = detalle?.datosCarrera?.electivos?.[bloqueId];
+    if (!bloque) {
+        return [];
+    }
+
+    const salida = [];
+    for (const ramoInfo of bloque.ramos_validos || []) {
+        const codigo = ramoInfo?.codigo;
+        if (!codigo) continue;
+        const ramo = obtenerRamoDesdeCatalogo(detalle, codigo);
+        if (ramo) {
+            salida.push(ramo);
+        }
+    }
+    return salida;
+}
+
+function obtenerChipElectivo(lado, plantillaCodigo) {
+    if (!plantillaCodigo) {
+        return null;
+    }
+    return document.querySelector(`.ramo-chip[data-lado="${lado}"][data-plantilla-codigo="${plantillaCodigo}"]`);
 }
 
 function crearIndiceRamos(ramos) {
@@ -227,9 +743,32 @@ function renderCarreras() {
     pintarSeleccionCarreras();
 }
 
-function irPaso2(configId = '') {
+async function irPaso2(configId = '') {
     if (!estado.primera || !estado.segunda) {
         return;
+    }
+
+    let configElegida = configId;
+
+    if (!configElegida && getPreguntarRepetidaMultimalla()) {
+        const existentes = getConfigsGuardadas().filter((config) =>
+            coincideParCarreras(config, estado.primera.carr_codigo, estado.segunda.carr_codigo)
+        );
+
+        if (existentes.length) {
+            const masReciente = existentes
+                .slice()
+                .sort((a, b) => String(b.actualizadoEn || '').localeCompare(String(a.actualizadoEn || '')))[0];
+
+            const decision = await preguntarParRepetidoPersonalizado(masReciente);
+            if (decision.noPreguntar) {
+                setPreguntarRepetidaMultimalla(false);
+            }
+
+            if (decision.usarExistente) {
+                configElegida = masReciente.id;
+            }
+        }
     }
 
     const params = new URLSearchParams({
@@ -238,8 +777,8 @@ function irPaso2(configId = '') {
         carrera2: estado.segunda.carr_codigo
     });
 
-    if (configId) {
-        params.set('config', configId);
+    if (configElegida) {
+        params.set('config', configElegida);
     }
 
     window.location.search = params.toString();
@@ -293,7 +832,17 @@ function renderMalla(container, detalle, lado, semestres) {
             chip.dataset.equivalencias = ramo.equivalencias || '';
             chip.dataset.estaciones = (ramo.estaciones || []).join(',');
             chip.dataset.nota = ramo.nota || '';
+            chip.dataset.ultimoAnio = String(ramo.ultimo_anio || 0);
             chip.title = ramo.requisitos ? `Requisitos: ${ramo.requisitos}` : 'Sin requisitos';
+
+            if (ramo.es_electivo) {
+                chip.dataset.esElectivo = 'true';
+                chip.dataset.bloqueId = ramo.bloque_id || '';
+                chip.dataset.plantillaCodigo = ramo.plantilla_codigo || ramo.codigo;
+                chip.dataset.plantillaNombre = ramo.plantilla_nombre || ramo.nombre;
+                chip.dataset.plantillaCreditos = String(ramo.plantilla_creditos || ramo.creditos || 0);
+                chip.dataset.ramoSeleccionado = '';
+            }
 
             const codigo = document.createElement('div');
             codigo.className = 'codigo';
@@ -323,7 +872,22 @@ function renderMalla(container, detalle, lado, semestres) {
                 chip.appendChild(contenedorSimbolos);
             }
 
-            chip.addEventListener('click', () => toggleSeleccionRamo(ramo));
+            if (ramo.es_electivo) {
+                const btnConfig = document.createElement('button');
+                btnConfig.type = 'button';
+                btnConfig.className = 'btn-config-electivo';
+                btnConfig.setAttribute('aria-label', 'Configurar electivo');
+                btnConfig.title = 'Configurar electivo';
+                btnConfig.textContent = '⚙';
+                btnConfig.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    abrirModalElectivoMultimalla(chip);
+                });
+                chip.appendChild(btnConfig);
+            }
+
+            chip.addEventListener('click', (event) => toggleSeleccionRamo(ramo, chip, event));
             chip.addEventListener('mouseenter', () => marcarRamosRequeridos(chip));
             chip.addEventListener('mouseleave', limpiarRamosRequeridos);
             ramosRow.appendChild(chip);
@@ -413,6 +977,7 @@ function toggleSeleccionSemestrePanel(lado, semestre) {
     }
 
     renderEstadoSeleccion();
+    tryAutoGuardarMultimalla();
 }
 
 function obtenerSimbolosRamo(ramo) {
@@ -578,6 +1143,444 @@ function limpiarRamosRequeridos() {
     });
 }
 
+function actualizarVisualChipElectivo(chip, codigo, nombre, creditos, requisitos, equivalencias, estaciones, ultimoAnio, nota, esPlantilla) {
+    chip.dataset.codigo = codigo;
+    chip.dataset.nombre = nombre;
+    chip.dataset.creditos = String(creditos);
+    chip.dataset.requisitos = requisitos || '';
+    chip.dataset.equivalencias = equivalencias || '';
+    chip.dataset.estaciones = (estaciones || []).join(',');
+    chip.dataset.ultimoAnio = String(ultimoAnio || 0);
+    chip.dataset.nota = nota || '';
+
+    const codigoEl = chip.querySelector('.codigo');
+    const nombreEl = chip.querySelector('.ramo-label');
+    const creditosEl = chip.querySelector('small');
+
+    if (codigoEl) {
+        codigoEl.textContent = esPlantilla ? '' : codigo;
+        codigoEl.title = esPlantilla ? '' : codigo;
+    }
+    if (nombreEl) {
+        nombreEl.textContent = nombre;
+        nombreEl.title = nombre;
+    }
+    if (creditosEl) {
+        creditosEl.textContent = `${creditos} créditos`;
+        creditosEl.title = `${creditos} créditos`;
+    }
+
+    chip.title = requisitos ? `Requisitos: ${requisitos}` : 'Sin requisitos';
+}
+
+function ramoYaExisteEnPlan(lado, codigo, plantillaActual) {
+    return Array.from(document.querySelectorAll(`.ramo-chip[data-lado="${lado}"]`)).some((chip) => {
+        const esElectivo = chip.dataset.esElectivo === 'true';
+        if (esElectivo) {
+            const plantilla = chip.dataset.plantillaCodigo;
+            if (plantilla === plantillaActual) {
+                return false;
+            }
+            return chip.dataset.ramoSeleccionado === codigo;
+        }
+        return chip.dataset.codigo === codigo;
+    });
+}
+
+function obtenerCodigosElectivosLado(lado, bloqueId = '') {
+    const detalle = obtenerDetallePorLado(lado);
+    if (!detalle?.datosCarrera?.electivos) {
+        return new Set();
+    }
+    const codigos = new Set();
+    for (const [idBloque, infoBloque] of Object.entries(detalle.datosCarrera.electivos)) {
+        if (bloqueId && idBloque !== bloqueId) {
+            continue;
+        }
+        for (const ramoInfo of infoBloque?.ramos_validos || []) {
+            if (ramoInfo?.codigo) {
+                codigos.add(ramoInfo.codigo);
+            }
+        }
+    }
+    return codigos;
+}
+
+function obtenerBloquesElectivosLado(lado) {
+    const detalle = obtenerDetallePorLado(lado);
+    if (!detalle?.datosCarrera?.electivos) {
+        return [];
+    }
+
+    return Object.entries(detalle.datosCarrera.electivos).map(([id, bloque]) => ({
+        id,
+        nombre: bloque?.nombre || `Bloque ${id.slice(0, 8)}`
+    }));
+}
+
+function obtenerCodigosComunesConOtraCarrera(lado, codigosLocales, bloqueIdOtraCarrera = '') {
+    const codigosOtroLado = obtenerCodigosElectivosLado(obtenerLadoOpuesto(lado), bloqueIdOtraCarrera);
+    return new Set(codigosLocales.filter((codigo) => codigosOtroLado.has(codigo)));
+}
+
+function aplicarSeleccionElectivoEnChip(chip, ramo, opciones = {}) {
+    const lado = chip.dataset.lado;
+    const plantillaCodigo = chip.dataset.plantillaCodigo || chip.dataset.codigo;
+    const bloqueId = chip.dataset.bloqueId || '';
+    const codigoAnterior = chip.dataset.codigo;
+    const seleccionadoAnterior = estado.seleccionados.get(codigoAnterior);
+
+    if (seleccionadoAnterior) {
+        estado.seleccionados.delete(codigoAnterior);
+    }
+
+    const creditos = Number(ramo.creditos || 0);
+    actualizarVisualChipElectivo(
+        chip,
+        ramo.codigo,
+        ramo.nombre,
+        creditos,
+        ramo.requisitos || '',
+        ramo.equivalencias || '',
+        ramo.estaciones || [],
+        ramo.ultimo_anio || 0,
+        ramo.nota || '',
+        false
+    );
+
+    chip.dataset.ramoSeleccionado = ramo.codigo;
+    estado.electivosSeleccionados[lado][plantillaCodigo] = {
+        ...ramo,
+        bloqueId,
+        plantillaCodigo
+    };
+
+    if (seleccionadoAnterior) {
+        estado.seleccionados.set(ramo.codigo, {
+            ...seleccionadoAnterior,
+            codigo: ramo.codigo,
+            nombre: ramo.nombre,
+            creditos
+        });
+    }
+
+    if (opciones.sincronizar !== false) {
+        sincronizarElectivoConOtraCarrera(lado, ramo, bloqueId, opciones.bloqueDestino || '');
+    }
+
+    renderEstadoSeleccion();
+    if (!estado.sincronizandoElectivo) {
+        tryAutoGuardarMultimalla();
+    }
+}
+
+function restaurarPlantillaElectivoEnChip(chip) {
+    const lado = chip.dataset.lado;
+    const plantillaCodigo = chip.dataset.plantillaCodigo || chip.dataset.codigo;
+    const plantillaNombre = chip.dataset.plantillaNombre || chip.dataset.nombre || plantillaCodigo;
+    const plantillaCreditos = Number(chip.dataset.plantillaCreditos || chip.dataset.creditos || 0);
+    const codigoAnterior = chip.dataset.codigo;
+    const seleccionadoAnterior = estado.seleccionados.get(codigoAnterior);
+
+    if (seleccionadoAnterior) {
+        estado.seleccionados.delete(codigoAnterior);
+    }
+
+    actualizarVisualChipElectivo(
+        chip,
+        plantillaCodigo,
+        plantillaNombre,
+        plantillaCreditos,
+        '',
+        '',
+        [],
+        0,
+        chip.dataset.nota || '',
+        true
+    );
+
+    chip.dataset.ramoSeleccionado = '';
+    delete estado.electivosSeleccionados[lado][plantillaCodigo];
+
+    if (seleccionadoAnterior) {
+        estado.seleccionados.set(plantillaCodigo, {
+            ...seleccionadoAnterior,
+            codigo: plantillaCodigo,
+            nombre: plantillaNombre,
+            creditos: plantillaCreditos
+        });
+    }
+
+    renderEstadoSeleccion();
+    tryAutoGuardarMultimalla();
+}
+
+function sincronizarElectivoConOtraCarrera(ladoOrigen, ramo, bloquePreferido = '', bloqueDestinoPreferido = '') {
+    if (estado.sincronizandoElectivo) {
+        return;
+    }
+
+    const ladoDestino = obtenerLadoOpuesto(ladoOrigen);
+    const detalleDestino = obtenerDetallePorLado(ladoDestino);
+    if (!detalleDestino) {
+        return;
+    }
+
+    const chipsDestino = Array.from(document.querySelectorAll(`.ramo-chip[data-lado="${ladoDestino}"][data-es-electivo="true"]`));
+    const candidatos = chipsDestino.filter((chip) => {
+        const bloqueId = chip.dataset.bloqueId || '';
+        const ramosValidos = obtenerRamosValidosElectivo(detalleDestino, bloqueId);
+        return ramosValidos.some((r) => r.codigo === ramo.codigo);
+    });
+
+    if (!candidatos.length) {
+        return;
+    }
+
+    const candidato =
+        candidatos.find((chip) => chip.dataset.bloqueId === bloqueDestinoPreferido) ||
+        candidatos.find((chip) => chip.dataset.bloqueId === bloquePreferido) ||
+        candidatos.find((chip) => !chip.dataset.ramoSeleccionado) ||
+        candidatos[0];
+
+    const ramoDestino = obtenerRamoDesdeCatalogo(detalleDestino, ramo.codigo);
+    if (!ramoDestino) {
+        return;
+    }
+
+    estado.sincronizandoElectivo = true;
+    try {
+        aplicarSeleccionElectivoEnChip(candidato, ramoDestino, { sincronizar: false });
+    } finally {
+        estado.sincronizandoElectivo = false;
+    }
+}
+
+function abrirModalElectivoMultimalla(chip) {
+    const lado = chip.dataset.lado;
+    const detalle = obtenerDetallePorLado(lado);
+    if (!detalle) {
+        return;
+    }
+
+    const plantillaCodigo = chip.dataset.plantillaCodigo || chip.dataset.codigo;
+    const plantillaNombre = chip.dataset.plantillaNombre || chip.dataset.nombre || plantillaCodigo;
+    const plantillaCreditos = Number(chip.dataset.plantillaCreditos || chip.dataset.creditos || 0);
+    const bloqueId = chip.dataset.bloqueId || '';
+    const ladoOpuesto = obtenerLadoOpuesto(lado);
+
+    const anterior = document.querySelector('.modal-electivos-overlay-mm');
+    if (anterior) {
+        anterior.remove();
+    }
+
+    const modal = document.createElement('div');
+    modal.className = 'modal-overlay modal-electivos-overlay-mm';
+    modal.innerHTML = `
+        <div class="modal-contenido modal-electivos-contenido-mm">
+            <div class="modal-header">
+                <h3>${plantillaNombre}</h3>
+                <span class="modal-creditos">${plantillaCreditos} créditos</span>
+                <button class="modal-cerrar" aria-label="Cerrar">✕</button>
+            </div>
+            <input type="text" class="electivos-busca" placeholder="Busca por código o nombre...">
+            <div class="electivos-filtros-mm">
+                <label><input type="checkbox" id="chk-no-sel-mm"> Ocultar ramos no disponibles</label>
+                <label><input type="checkbox" id="chk-descontinuados-mm"> Ocultar ramos descontinuados</label>
+                <label><input type="checkbox" id="chk-intersect-mm"> Usar intersección con la otra carrera</label>
+                <div class="electivos-opciones-intersect-mm">
+                    <label><input type="checkbox" id="chk-comunes-mm"> Solo ramos que coinciden en la lista elegida</label>
+                    <label><input type="checkbox" id="chk-auto-sync-mm"> Auto-sincronizar al otro plan</label>
+                    <label class="electivos-select-label-mm" for="sel-bloque-coincide-mm">Lista de la otra carrera para intersectar</label>
+                    <select id="sel-bloque-coincide-mm" class="electivos-select-mm"></select>
+                </div>
+            </div>
+            <div class="electivos-lista"></div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+
+    const lista = modal.querySelector('.electivos-lista');
+    const inputBusca = modal.querySelector('.electivos-busca');
+    const chkNoSel = modal.querySelector('#chk-no-sel-mm');
+    const chkDescontinuados = modal.querySelector('#chk-descontinuados-mm');
+    const chkIntersect = modal.querySelector('#chk-intersect-mm');
+    const chkComunes = modal.querySelector('#chk-comunes-mm');
+    const chkAutoSync = modal.querySelector('#chk-auto-sync-mm');
+    const selectBloque = modal.querySelector('#sel-bloque-coincide-mm');
+    const contenedorIntersect = modal.querySelector('.electivos-opciones-intersect-mm');
+
+    const ramos = obtenerRamosValidosElectivo(detalle, bloqueId);
+    const bloquesOpuestos = obtenerBloquesElectivosLado(ladoOpuesto);
+    const valorInicialBloque =
+        bloquesOpuestos.find((b) => b.id === bloqueId)?.id ||
+        bloquesOpuestos[0]?.id ||
+        '';
+
+    selectBloque.innerHTML = '';
+    if (!bloquesOpuestos.length) {
+        selectBloque.disabled = true;
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Sin listas disponibles en la otra carrera';
+        selectBloque.appendChild(opt);
+    } else {
+        bloquesOpuestos.forEach((bloque) => {
+            const opt = document.createElement('option');
+            opt.value = bloque.id;
+            opt.textContent = bloque.nombre;
+            selectBloque.appendChild(opt);
+        });
+        selectBloque.value = valorInicialBloque;
+    }
+
+    chkIntersect.checked = getIntersectElectivos();
+    chkAutoSync.checked = getAutoSyncElectivos();
+
+    const actualizarEstadoInterseccion = () => {
+        const activo = chkIntersect.checked;
+        contenedorIntersect.classList.toggle('deshabilitado', !activo);
+        chkComunes.disabled = !activo;
+        chkAutoSync.disabled = !activo;
+        selectBloque.disabled = !activo || !bloquesOpuestos.length;
+        if (!activo) {
+            chkComunes.checked = false;
+        }
+    };
+    actualizarEstadoInterseccion();
+
+    const anioActual = new Date().getFullYear();
+    const codigoSeleccionado = estado.electivosSeleccionados[lado]?.[plantillaCodigo]?.codigo || '';
+
+    const renderLista = () => {
+        lista.innerHTML = '';
+
+        const sinSeleccion = document.createElement('div');
+        sinSeleccion.className = 'electivo-item sin-seleccion';
+        sinSeleccion.innerHTML = '<strong>Sin selección</strong><p>Restaurar a plantilla</p>';
+        sinSeleccion.addEventListener('click', () => {
+            restaurarPlantillaElectivoEnChip(chip);
+            modal.remove();
+        });
+        lista.appendChild(sinSeleccion);
+
+        const termino = (inputBusca.value || '').trim().toLowerCase();
+        const interseccionActiva = chkIntersect.checked;
+        const bloqueInterseccion = interseccionActiva ? (selectBloque.value || '') : '';
+        const codigosComunes = interseccionActiva
+            ? obtenerCodigosComunesConOtraCarrera(lado, ramos.map((r) => r.codigo), bloqueInterseccion)
+            : new Set();
+        const filtrados = ramos.filter((ramo) => {
+            const codigo = ramo.codigo || '';
+            const nombre = ramo.nombre || '';
+            const ultimoAnio = Number(ramo.ultimo_anio || 0);
+            const descontinuado = !ultimoAnio || (anioActual - ultimoAnio > 2);
+            const noSeleccionable = ramoYaExisteEnPlan(lado, codigo, plantillaCodigo);
+            const esComun = codigosComunes.has(codigo);
+
+            if (termino && !codigo.toLowerCase().includes(termino) && !nombre.toLowerCase().includes(termino)) {
+                return false;
+            }
+            if (chkDescontinuados.checked && descontinuado) {
+                return false;
+            }
+            if (chkNoSel.checked && noSeleccionable) {
+                return false;
+            }
+            if (interseccionActiva && chkComunes.checked && !esComun) {
+                return false;
+            }
+            return true;
+        });
+
+        filtrados.forEach((ramo) => {
+            const item = document.createElement('div');
+            item.className = 'electivo-item';
+
+            const codigo = ramo.codigo || '';
+            const nombre = ramo.nombre || '';
+            const creditos = Number(ramo.creditos || 0);
+            const noSeleccionable = ramoYaExisteEnPlan(lado, codigo, plantillaCodigo);
+            const esComun = codigosComunes.has(codigo);
+
+            if (noSeleccionable) {
+                item.classList.add('no-seleccionable');
+            }
+            if (codigo === codigoSeleccionado) {
+                item.classList.add('seleccionado');
+            }
+
+            const badgeComun = (interseccionActiva && esComun) ? '<span class="electivo-badge-mm">Coincide</span>' : '';
+            item.innerHTML = `
+                <strong>${codigo}</strong>
+                <p>${nombre}</p>
+                <span class="creditos">${creditos} cr</span>
+                ${badgeComun}
+            `;
+
+            item.addEventListener('click', () => {
+                if (noSeleccionable) {
+                    return;
+                }
+                aplicarSeleccionElectivoEnChip(chip, ramo, {
+                    sincronizar: interseccionActiva && chkAutoSync.checked,
+                    bloqueDestino: interseccionActiva ? (selectBloque.value || '') : ''
+                });
+                modal.remove();
+            });
+
+            lista.appendChild(item);
+        });
+    };
+
+    inputBusca.addEventListener('input', renderLista);
+    chkNoSel.addEventListener('change', renderLista);
+    chkDescontinuados.addEventListener('change', renderLista);
+    chkIntersect.addEventListener('change', () => {
+        setIntersectElectivos(chkIntersect.checked);
+        actualizarEstadoInterseccion();
+        renderLista();
+    });
+    chkComunes.addEventListener('change', renderLista);
+    chkAutoSync.addEventListener('change', () => setAutoSyncElectivos(chkAutoSync.checked));
+    selectBloque.addEventListener('change', renderLista);
+
+    modal.querySelector('.modal-cerrar')?.addEventListener('click', () => modal.remove());
+    modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            modal.remove();
+        }
+    });
+
+    renderLista();
+}
+
+function restaurarElectivosConfigurados() {
+    const lados = ['c1', 'c2'];
+    for (const lado of lados) {
+        const configurados = estado.electivosSeleccionados[lado] || {};
+        for (const [plantillaCodigo, ramo] of Object.entries(configurados)) {
+            const chip = obtenerChipElectivo(lado, plantillaCodigo);
+            if (!chip || !ramo?.codigo) {
+                continue;
+            }
+            actualizarVisualChipElectivo(
+                chip,
+                ramo.codigo,
+                ramo.nombre || ramo.codigo,
+                Number(ramo.creditos || 0),
+                ramo.requisitos || '',
+                ramo.equivalencias || '',
+                ramo.estaciones || [],
+                ramo.ultimo_anio || 0,
+                ramo.nota || '',
+                false
+            );
+            chip.dataset.ramoSeleccionado = ramo.codigo;
+        }
+    }
+}
+
 function getDisponibilidad(detalle) {
     const opciones = getOpciones();
     const catalogoAplicado = opciones.considerarEquivalentesAprobados ? (estado.catalogoEquivalentes || {}) : {};
@@ -595,13 +1598,21 @@ function getDisponibilidad(detalle) {
     };
 }
 
-function toggleSeleccionRamo(ramo) {
-    if (modoInfoActivo) {
-        mostrarInfoRamoDesdeCodigo(ramo.codigo);
+function toggleSeleccionRamo(ramo, chipEl = null, event = null) {
+    if (event?.target?.closest('.btn-config-electivo')) {
         return;
     }
 
-    const actual = estado.seleccionados.get(ramo.codigo);
+    if (modoInfoActivo) {
+        mostrarInfoRamoDesdeCodigo(chipEl?.dataset.codigo || ramo.codigo);
+        return;
+    }
+
+    const codigoActual = chipEl?.dataset.codigo || ramo.codigo;
+    const nombreActual = chipEl?.dataset.nombre || ramo.nombre;
+    const creditosActuales = Number(chipEl?.dataset.creditos || ramo.creditos || 0);
+
+    const actual = estado.seleccionados.get(codigoActual);
 
     if (actual && actual.semestre < estado.semestreActual) {
         return;
@@ -609,7 +1620,7 @@ function toggleSeleccionRamo(ramo) {
 
     const disp1 = getDisponibilidad(estado.detalle1);
     const disp2 = getDisponibilidad(estado.detalle2);
-    const disponible = disp1.disponibles.has(ramo.codigo) || disp2.disponibles.has(ramo.codigo);
+    const disponible = disp1.disponibles.has(codigoActual) || disp2.disponibles.has(codigoActual);
     const opciones = getOpciones();
 
     if (!actual && !disponible && !opciones.permitirSeleccionarBloqueados) {
@@ -617,19 +1628,20 @@ function toggleSeleccionRamo(ramo) {
     }
 
     if (!actual) {
-        estado.seleccionados.set(ramo.codigo, {
-            codigo: ramo.codigo,
-            nombre: ramo.nombre,
-            creditos: Number(ramo.creditos || 0),
+        estado.seleccionados.set(codigoActual, {
+            codigo: codigoActual,
+            nombre: nombreActual,
+            creditos: creditosActuales,
             semestre: estado.semestreActual
         });
     } else if (actual.semestre > estado.semestreActual) {
         actual.semestre = estado.semestreActual;
     } else {
-        estado.seleccionados.delete(ramo.codigo);
+        estado.seleccionados.delete(codigoActual);
     }
 
     renderEstadoSeleccion();
+    tryAutoGuardarMultimalla();
 }
 
 function crearModalInfoMultimalla() {
@@ -782,6 +1794,7 @@ function abrirModalSemestres() {
                 estado.semestreActual = sem;
                 cerrarModalSemestres();
                 renderEstadoSeleccion();
+                tryAutoGuardarMultimalla();
             });
             listaSemestres.appendChild(btn);
         });
@@ -799,13 +1812,45 @@ function cerrarModalSemestres() {
     modalSemestres.setAttribute('aria-hidden', 'true');
 }
 
+function evaluarDisponibilidadChip(disp, chip, estadoAlumno) {
+    const codigo = chip.dataset.codigo;
+
+    if (disp.disponibles.has(codigo)) {
+        return 'disponible';
+    }
+    if (disp.bloqueados.has(codigo)) {
+        return 'bloqueado';
+    }
+
+    const esElectivoSeleccionado =
+        chip.dataset.esElectivo === 'true' &&
+        !!chip.dataset.ramoSeleccionado &&
+        chip.dataset.ramoSeleccionado === codigo;
+
+    if (!esElectivoSeleccionado) {
+        return '';
+    }
+
+    const requisitos = chip.dataset.requisitos || '';
+    const estadoReq = {
+        ramos_aprobados: new Set(estadoAlumno.aprobados || []),
+        creditos: Number(estadoAlumno.creditos || 0)
+    };
+
+    return cumpleRequisito(requisitos, estadoReq) ? 'disponible' : 'bloqueado';
+}
+
 function renderEstadoSeleccion() {
     const disp1 = getDisponibilidad(estado.detalle1);
     const disp2 = getDisponibilidad(estado.detalle2);
+    const estadoAlumno = calcularEstadoAlumno();
 
     for (const chip of document.querySelectorAll('.ramo-chip')) {
         const codigo = chip.dataset.codigo;
         const seleccionado = estado.seleccionados.get(codigo);
+        const enIzq = chip.dataset.lado === 'c1';
+        const disp = enIzq ? disp1 : disp2;
+        const disponibilidad = evaluarDisponibilidadChip(disp, chip, estadoAlumno);
 
         chip.classList.remove('selected', 'tomado', 'disponible', 'bloqueado');
 
@@ -813,19 +1858,20 @@ function renderEstadoSeleccion() {
             if (seleccionado.semestre < estado.semestreActual) {
                 chip.classList.add('tomado');
             } else if (seleccionado.semestre === estado.semestreActual) {
-                chip.classList.add('selected');
+                if (disponibilidad === 'disponible') {
+                    chip.classList.add('selected');
+                } else {
+                    chip.classList.add('bloqueado');
+                }
             } else {
                 chip.classList.add('disponible');
             }
             continue;
         }
 
-        const enIzq = chip.dataset.lado === 'c1';
-        const disp = enIzq ? disp1 : disp2;
-
-        if (disp.disponibles.has(codigo)) {
+        if (disponibilidad === 'disponible') {
             chip.classList.add('disponible');
-        } else if (disp.bloqueados.has(codigo)) {
+        } else if (disponibilidad === 'bloqueado') {
             chip.classList.add('bloqueado');
         }
     }
@@ -912,17 +1958,23 @@ function initSplitDrag() {
     }
 
     let dragging = false;
+    let splitCambio = false;
 
     const mover = (clientX) => {
         const rect = splitContainer.getBoundingClientRect();
         if (!rect.width) return;
         const relativo = clientX - rect.left;
         const porcentaje = (relativo / rect.width) * 100;
+        const previo = estado.split;
         aplicarSplit(porcentaje);
+        if (Math.abs((estado.split || 0) - (previo || 0)) > 0.01) {
+            splitCambio = true;
+        }
     };
 
     splitDivider.addEventListener('pointerdown', (e) => {
         dragging = true;
+        splitCambio = false;
         splitDivider.setPointerCapture(e.pointerId);
         mover(e.clientX);
     });
@@ -939,6 +1991,9 @@ function initSplitDrag() {
             splitDivider.releasePointerCapture(e.pointerId);
         } catch {
         }
+        if (splitCambio) {
+            tryAutoGuardarMultimalla();
+        }
     };
 
     splitDivider.addEventListener('pointerup', detener);
@@ -947,7 +2002,30 @@ function initSplitDrag() {
 
 function getConfigsGuardadas() {
     try {
-        return JSON.parse(localStorage.getItem(CONFIGS_KEY) || '[]');
+        const configs = JSON.parse(localStorage.getItem(CONFIGS_KEY) || '[]');
+        if (!Array.isArray(configs)) {
+            return [];
+        }
+
+        return configs.map((config) => {
+            const split = Math.max(30, Math.min(70, Number(config?.split) || 50));
+            const semestreActual = Math.max(1, Number(config?.semestreActual) || 1);
+            const seleccionados = Array.isArray(config?.seleccionados) ? config.seleccionados : [];
+            const electivosSeleccionados = config?.electivosSeleccionados && typeof config.electivosSeleccionados === 'object'
+                ? {
+                    c1: config.electivosSeleccionados.c1 || {},
+                    c2: config.electivosSeleccionados.c2 || {}
+                }
+                : { c1: {}, c2: {} };
+
+            return {
+                ...config,
+                split,
+                semestreActual,
+                seleccionados,
+                electivosSeleccionados
+            };
+        });
     } catch {
         return [];
     }
@@ -957,24 +2035,55 @@ function setConfigsGuardadas(configs) {
     localStorage.setItem(CONFIGS_KEY, JSON.stringify(configs));
 }
 
-function guardarConfiguracionActual() {
+async function guardarConfiguracionActual(opciones = {}) {
+    const { silencioso = false } = opciones;
+
     if (!estado.primera || !estado.segunda) {
-        return;
+        return false;
     }
 
+    const tituloDefault = `${estado.primera.nombre} + ${estado.segunda.nombre}`;
+    let tituloFinal = estado.configActualTitulo || tituloDefault;
+    let idFinal = estado.configActualId || '';
+    const configs = getConfigsGuardadas();
+
+    const esPrimeraVez = !idFinal;
+
+    if (esPrimeraVez) {
+        if (silencioso) {
+            return false;
+        }
+
+        const mostrarAutoGuardado = localStorage.getItem(MULTIMALLA_AUTO_GUARDADO_KEY) === null;
+        const tituloSugerido = generarTituloUnico(tituloDefault, configs, idFinal);
+        const decision = await preguntarPrimerGuardadoPersonalizado(tituloSugerido, mostrarAutoGuardado);
+        if (decision.cancelado) {
+            return false;
+        }
+
+        tituloFinal = decision.titulo;
+        if (decision.configurarAutoGuardado) {
+            setAutoGuardadoMultimalla(decision.activarAutoGuardado);
+        }
+
+        idFinal = String(Date.now());
+    }
+
+    const tituloUnico = generarTituloUnico(tituloFinal, configs, idFinal);
+
     const config = {
-        id: String(Date.now()),
-        titulo: `${estado.primera.nombre} + ${estado.segunda.nombre}`,
+        id: idFinal,
+        titulo: tituloUnico,
         carrera1: estado.primera.carr_codigo,
         carrera2: estado.segunda.carr_codigo,
         split: estado.split,
         semestreActual: estado.semestreActual,
         seleccionados: [...estado.seleccionados.values()],
+        electivosSeleccionados: JSON.parse(JSON.stringify(estado.electivosSeleccionados || { c1: {}, c2: {} })),
         actualizadoEn: new Date().toISOString()
     };
 
-    const configs = getConfigsGuardadas();
-    const idx = configs.findIndex((c) => c.titulo === config.titulo);
+    const idx = configs.findIndex((c) => c.id === config.id);
     if (idx >= 0) {
         configs[idx] = config;
     } else {
@@ -982,7 +2091,14 @@ function guardarConfiguracionActual() {
     }
 
     setConfigsGuardadas(configs);
-    statusMsg.textContent = `Configuración guardada: ${config.titulo}`;
+    estado.configActualId = config.id;
+    estado.configActualTitulo = config.titulo;
+
+    if (!silencioso) {
+        statusMsg.textContent = `Configuración guardada: ${config.titulo}`;
+    }
+
+    return true;
 }
 
 function abrirModalCargar() {
@@ -1039,7 +2155,35 @@ function renderListaConfigs() {
             irPaso2(config.id);
         });
 
+        const btnEliminar = document.createElement('button');
+        btnEliminar.type = 'button';
+        btnEliminar.className = 'btn-eliminar-config';
+        btnEliminar.title = 'Eliminar configuración';
+        btnEliminar.setAttribute('aria-label', `Eliminar configuración ${config.titulo}`);
+        btnEliminar.textContent = '🗑';
+        btnEliminar.addEventListener('click', async () => {
+            const confirmar = await preguntarConfirmacionSimple({
+                titulo: 'Eliminar configuración',
+                mensaje: `¿Seguro que quieres eliminar la configuración "${config.titulo}"?`
+            });
+            if (!confirmar) {
+                return;
+            }
+
+            const restantes = getConfigsGuardadas().filter((c) => c.id !== config.id);
+            setConfigsGuardadas(restantes);
+
+            if (estado.configActualId === config.id) {
+                estado.configActualId = '';
+                estado.configActualTitulo = '';
+            }
+
+            statusMsg.textContent = `Configuración eliminada: ${config.titulo}`;
+            renderListaConfigs();
+        });
+
         acciones.appendChild(btnCargar);
+        acciones.appendChild(btnEliminar);
         item.append(titulo, acciones);
         listaConfigs.appendChild(item);
     }
@@ -1084,7 +2228,10 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
     const semestres = obtenerSemestres(estado.detalle1, estado.detalle2);
     estado.maxSemestre = semestres[semestres.length - 1] || 1;
     estado.semestreActual = 1;
+    estado.configActualId = '';
+    estado.configActualTitulo = '';
     estado.seleccionados = new Map();
+    estado.electivosSeleccionados = { c1: {}, c2: {} };
 
     menuView.classList.add('hidden');
     paso2View.classList.remove('hidden');
@@ -1100,13 +2247,17 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
     if (configId) {
         const config = getConfigsGuardadas().find((c) => c.id === configId);
         if (config && config.carrera1 === carrera1.carr_codigo && config.carrera2 === carrera2.carr_codigo) {
+            estado.configActualId = config.id;
+            estado.configActualTitulo = config.titulo || '';
             estado.split = Number(config.split || 50);
             estado.semestreActual = Number(config.semestreActual || 1);
             estado.seleccionados = new Map((config.seleccionados || []).map((s) => [s.codigo, s]));
+            estado.electivosSeleccionados = config.electivosSeleccionados || { c1: {}, c2: {} };
             aplicarSplit(estado.split);
         }
     }
 
+    restaurarElectivosConfigurados();
     renderEstadoSeleccion();
     requestAnimationFrame(alinearFilasSemestres);
 }
@@ -1129,6 +2280,7 @@ function bindEventos() {
     generadorAnterior?.addEventListener('click', () => {
         estado.semestreActual = Math.max(1, estado.semestreActual - 1);
         renderEstadoSeleccion();
+        tryAutoGuardarMultimalla();
     });
 
     generadorCentro?.addEventListener('click', abrirModalSemestres);
@@ -1136,6 +2288,7 @@ function bindEventos() {
     generadorSiguiente?.addEventListener('click', () => {
         estado.semestreActual = Math.min(estado.maxSemestre, estado.semestreActual + 1);
         renderEstadoSeleccion();
+        tryAutoGuardarMultimalla();
     });
 
     cerrarModalSemestresBtn?.addEventListener('click', cerrarModalSemestres);
@@ -1151,8 +2304,13 @@ function bindEventos() {
 
     resetearConfigBtn?.addEventListener('click', () => {
         estado.seleccionados.clear();
+        estado.electivosSeleccionados = { c1: {}, c2: {} };
         estado.semestreActual = 1;
+        document.querySelectorAll('.ramo-chip[data-es-electivo="true"]').forEach((chip) => {
+            restaurarPlantillaElectivoEnChip(chip);
+        });
         renderEstadoSeleccion();
+        tryAutoGuardarMultimalla();
     });
 
     toggleInfoBtn?.addEventListener('click', toggleModoInfo);
@@ -1164,7 +2322,9 @@ function bindEventos() {
 
 async function init() {
     try {
+        initMenuNavegacion();
         initMenuOpciones();
+        initOpcionesMultimalla();
 
         estado.carreras = await cargarCarrerasPorCategoria();
 

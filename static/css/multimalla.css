@@ -99,6 +99,65 @@ p,
     gap: 8px;
 }
 
+.nav-toggle {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 1004;
+    border: 1px solid var(--toggle-border);
+    background: var(--toggle-bg);
+    color: var(--toggle-text);
+    border-radius: 999px;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+}
+
+.nav-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.15);
+    z-index: 1001;
+}
+
+.nav-menu {
+    position: fixed;
+    top: 66px;
+    left: 16px;
+    z-index: 1002;
+    width: min(260px, calc(100vw - 32px));
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--card-text);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-weight: 650;
+}
+
+.nav-menu a:hover {
+    background: var(--panel-bg);
+    border-color: var(--card-border);
+}
+
+.nav-menu a[aria-current="page"] {
+    background: var(--selected-bg);
+    border-color: var(--selected-border);
+}
+
 .top-controls .theme-toggle {
     position: static;
     top: auto;
@@ -569,6 +628,37 @@ p {
     opacity: 1;
 }
 
+.btn-config-electivo {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.88);
+    color: #7e2020;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    z-index: 2;
+}
+
+.ramo-chip:hover .btn-config-electivo,
+.btn-config-electivo:focus {
+    opacity: 1;
+}
+
+.btn-config-electivo:hover {
+    background: #ffffff;
+    transform: scale(1.08);
+}
+
 .ramo-simbolos {
     position: absolute;
     top: 5px;
@@ -884,6 +974,178 @@ p {
     display: none !important;
 }
 
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1002;
+}
+
+.modal-contenido {
+    background: var(--card-bg);
+    color: var(--card-text);
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    padding: 16px;
+    width: min(560px, calc(100vw - 24px));
+    max-height: 82vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-electivos-contenido-mm {
+    width: min(640px, calc(100vw - 24px));
+}
+
+.electivos-busca {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    background: var(--panel-bg);
+    color: var(--card-text);
+}
+
+.electivos-filtros-mm {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: var(--panel-muted);
+}
+
+.electivos-filtros-mm label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.electivos-opciones-intersect-mm {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 10px;
+    background: color-mix(in srgb, var(--panel-bg) 80%, #ffffff);
+}
+
+.electivos-opciones-intersect-mm.deshabilitado {
+    opacity: 0.55;
+}
+
+.electivos-select-label-mm {
+    margin-top: 4px;
+    font-weight: 700;
+}
+
+.electivos-select-mm {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--card-border);
+    background: var(--panel-bg);
+    color: var(--card-text);
+    font-size: 0.88rem;
+}
+
+.electivos-select-mm:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.electivos-lista {
+    flex: 1;
+    overflow-y: auto;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: var(--card-bg);
+}
+
+.electivo-item {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--card-border);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    align-items: center;
+}
+
+.electivo-item:hover {
+    background: var(--selected-bg);
+}
+
+.electivo-item strong {
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+.electivo-item p {
+    margin: 0;
+    grid-column: 1 / 2;
+    font-size: 0.82rem;
+    color: var(--panel-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.electivo-item .creditos {
+    font-size: 0.75rem;
+    color: var(--panel-muted);
+    white-space: nowrap;
+}
+
+.electivo-item.sin-seleccion {
+    background: var(--panel-bg);
+    border-left: 4px solid var(--card-border);
+}
+
+.electivo-item.sin-seleccion strong,
+.electivo-item.sin-seleccion p {
+    color: var(--card-text);
+}
+
+.electivo-item.no-seleccionable {
+    opacity: 0.7;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--panel-bg) 70%, #f5f5f5);
+    border-left: 4px solid var(--panel-border);
+}
+
+.electivo-item.no-seleccionable strong,
+.electivo-item.no-seleccionable p,
+.electivo-item.no-seleccionable .creditos {
+    text-decoration: line-through;
+}
+
+.electivo-item.seleccionado {
+    background: color-mix(in srgb, var(--selected-bg) 72%, #d9ffe9);
+    border-left: 4px solid var(--selected-border);
+}
+
+.electivo-badge-mm {
+    justify-self: end;
+    grid-column: 2 / 3;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, #31a878 30%, var(--card-bg));
+    color: #176349;
+    border: 1px solid color-mix(in srgb, #2f8f67 40%, var(--card-border));
+}
+
 .modal-semestres-contenido-mm {
     background: var(--card-bg);
     padding: 20px;
@@ -1042,6 +1304,111 @@ p {
     cursor: pointer;
 }
 
+.config-item .btn-eliminar-config {
+    margin-left: auto;
+    min-width: 34px;
+    padding: 6px 8px;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.modal-par-repetido-contenido {
+    width: min(520px, calc(100vw - 24px));
+}
+
+.modal-par-repetido-texto {
+    margin: 4px 0 10px;
+    color: var(--card-text);
+}
+
+.modal-par-repetido-check {
+    margin: 8px 0 12px;
+}
+
+.modal-par-repetido-acciones {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.modal-par-repetido-acciones button {
+    border: 1px solid var(--card-border);
+    background: var(--panel-bg);
+    color: var(--card-text);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.modal-primer-guardado-contenido {
+    width: min(560px, calc(100vw - 24px));
+}
+
+.modal-primer-guardado-input {
+    width: 100%;
+    max-width: 280px;
+    border: 1px solid var(--card-border);
+    background: var(--panel-bg);
+    color: var(--card-text);
+    border-radius: 8px;
+    padding: 6px 8px;
+}
+
+.modal-primer-guardado-auto {
+    margin: 8px 0 12px;
+}
+
+.modal-primer-guardado-acciones {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.modal-primer-guardado-acciones button {
+    border: 1px solid var(--card-border);
+    background: var(--panel-bg);
+    color: var(--card-text);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.modal-confirmacion-simple-contenido {
+    width: min(500px, calc(100vw - 24px));
+}
+
+.modal-confirmacion-simple-texto {
+    margin: 4px 0 12px;
+    color: var(--card-text);
+}
+
+.modal-confirmacion-simple-acciones {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.modal-confirmacion-simple-acciones button {
+    border: 1px solid var(--card-border);
+    background: var(--panel-bg);
+    color: var(--card-text);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+html[data-theme="dark"] .modal-primer-guardado-input {
+    background: #2d1c1c;
+    border-color: #6f4848;
+    color: #ffe9e9;
+}
+
 .hidden {
     display: none !important;
 }
@@ -1106,6 +1473,15 @@ html[data-theme="dark"] .ramo-chip {
 
 html[data-theme="dark"] .ramo-chip .codigo {
     color: #caa4a4;
+}
+
+html[data-theme="dark"] .btn-config-electivo {
+    background: rgba(40, 25, 25, 0.92);
+    color: #ffdede;
+}
+
+html[data-theme="dark"] .btn-config-electivo:hover {
+    background: rgba(58, 36, 36, 0.96);
 }
 
 html[data-theme="dark"] .semestre-row-header:hover {
@@ -1250,6 +1626,63 @@ html[data-theme="dark"] .modal-cerrar {
 
 html[data-theme="dark"] .modal-cerrar:hover {
     color: #ffe6e6;
+}
+
+html[data-theme="dark"] .electivos-busca {
+    background: #2d1c1c;
+    border-color: #6f4848;
+    color: #ffe9e9;
+}
+
+html[data-theme="dark"] .electivos-opciones-intersect-mm {
+    border-color: #6f4848;
+    background: rgba(45, 28, 28, 0.58);
+}
+
+html[data-theme="dark"] .electivos-select-mm {
+    background: #2d1c1c;
+    border-color: #6f4848;
+    color: #ffe9e9;
+}
+
+html[data-theme="dark"] .electivos-lista {
+    background: #1f1212;
+    border-color: #6f4848;
+}
+
+html[data-theme="dark"] .electivo-item {
+    border-bottom-color: #5b3b3b;
+}
+
+html[data-theme="dark"] .electivo-item:hover {
+    background: #4a2e2e;
+}
+
+html[data-theme="dark"] .electivo-item strong,
+html[data-theme="dark"] .electivo-item p,
+html[data-theme="dark"] .electivo-item .creditos {
+    color: #ffe9e9;
+}
+
+html[data-theme="dark"] .electivo-item.sin-seleccion {
+    background: #2a1919;
+    border-left-color: #7a4f4f;
+}
+
+html[data-theme="dark"] .electivo-item.no-seleccionable {
+    background: #2c1f1f;
+    border-left-color: #7a4f4f;
+}
+
+html[data-theme="dark"] .electivo-item.seleccionado {
+    background: #4a2f2f;
+    border-left-color: #d08a8a;
+}
+
+html[data-theme="dark"] .electivo-badge-mm {
+    background: rgba(104, 200, 129, 0.22);
+    color: #bff4ce;
+    border-color: rgba(104, 200, 129, 0.42);
 }
 
 html[data-theme="dark"] .info-fila {

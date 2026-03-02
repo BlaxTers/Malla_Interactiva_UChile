@@ -95,7 +95,7 @@ export function initMenuOpciones() {
     menu.className = 'options-menu hidden';
     menu.setAttribute('aria-hidden', 'true');
     menu.innerHTML = `
-        <h3>Opciones</h3>
+        <h3>Opciones Generales</h3>
         <label class="option-item">
             <input type="checkbox" id="opt-ignorar-autor">
             <span>No considerar AUTOR en requisitos</span>
