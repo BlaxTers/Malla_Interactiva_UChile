@@ -712,6 +712,44 @@ function pintarSeleccionCarreras() {
     }
 }
 
+function normalizarCategoriaParaRuta(categoria) {
+    return String(categoria || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/\s+/g, '_');
+}
+
+async function filtrarCarrerasConRamos(carrerasPorCategoria) {
+    const resultado = {};
+
+    for (const categoria in carrerasPorCategoria) {
+        const lista = Array.isArray(carrerasPorCategoria[categoria]) ? carrerasPorCategoria[categoria] : [];
+        const categoriaNorm = normalizarCategoriaParaRuta(categoria);
+
+        const checks = await Promise.all(
+            lista.map(async (carrera) => {
+                const codigo = String(carrera?.codigo || '').toLowerCase();
+                if (!codigo) {
+                    return false;
+                }
+
+                const ruta = `./data/carreras/${categoriaNorm}/${codigo}/ramos.json`;
+                try {
+                    const response = await fetch(ruta);
+                    return response.ok;
+                } catch {
+                    return false;
+                }
+            })
+        );
+
+        resultado[categoria] = lista.filter((_, index) => checks[index]);
+    }
+
+    return resultado;
+}
+
 function renderCarreras() {
     carrerasContainer.innerHTML = '';
 
@@ -2327,6 +2365,7 @@ async function init() {
         initOpcionesMultimalla();
 
         estado.carreras = await cargarCarrerasPorCategoria();
+        estado.carreras = await filtrarCarrerasConRamos(estado.carreras);
 
         for (const categoria in estado.carreras) {
             for (const carrera of estado.carreras[categoria]) {
