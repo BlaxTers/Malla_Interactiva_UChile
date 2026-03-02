@@ -132,6 +132,70 @@ body {
     box-shadow: var(--color-shadow);
 }
 
+.nav-toggle {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 1004;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-dark);
+    border-radius: 999px;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--color-shadow);
+}
+
+.nav-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.15);
+    z-index: 1001;
+}
+
+.nav-menu {
+    position: fixed;
+    top: 64px;
+    left: 14px;
+    z-index: 1002;
+    width: min(260px, calc(100vw - 28px));
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: var(--color-shadow);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-menu[hidden],
+.nav-backdrop[hidden] {
+    display: none !important;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--color-text-dark);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-weight: 650;
+}
+
+.nav-menu a:hover {
+    background: var(--color-control-hover);
+    border-color: var(--color-border);
+}
+
+.nav-menu a[aria-current="page"] {
+    background: var(--color-control-bg);
+    border-color: var(--color-border);
+}
+
 .top-controls {
     position: fixed;
     top: 14px;
@@ -209,6 +273,18 @@ body {
 
 .option-item.disabled {
     opacity: 0.65;
+}
+
+.option-help {
+    margin-left: auto;
+    font-size: 0.85rem;
+    opacity: 0.8;
+    cursor: help;
+    user-select: none;
+}
+
+.option-help:hover {
+    opacity: 1;
 }
 
 /* Contenedor principal para layout horizontal */
