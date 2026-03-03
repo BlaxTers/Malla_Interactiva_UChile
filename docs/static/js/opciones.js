@@ -4,7 +4,7 @@ const OPCIONES_POR_DEFECTO = {
     ignorarAutorEnRequisitos: false,
     considerarEquivalentesAprobados: true,
     autoAprobarPlantillasCortas: true,
-    maxRamosAutoAprobadosPlantilla: 3,
+    maxRamosAutoAprobadosPlantilla: 5,
     permitirSeleccionarBloqueados: true,
     mostrarRamosQueAbre: false,
     mostrarFlechasRequisitosYApertura: false

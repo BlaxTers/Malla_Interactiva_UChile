@@ -149,6 +149,90 @@ p,
     transform: translateY(-1px);
 }
 
+.top-controls {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1005;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.top-controls .theme-toggle {
+    position: static;
+}
+
+.options-toggle {
+    border: 1px solid var(--toggle-border);
+    background: var(--toggle-bg);
+    color: var(--toggle-text);
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+}
+
+.options-menu {
+    position: absolute;
+    top: 48px;
+    right: 0;
+    width: min(340px, calc(100vw - 28px));
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    box-shadow: var(--card-shadow);
+    padding: 12px;
+    display: grid;
+    gap: 10px;
+}
+
+.options-menu.hidden {
+    display: none;
+}
+
+.options-menu h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--title);
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+}
+
+.option-item input[type="checkbox"] {
+    accent-color: var(--card-hover-border);
+}
+
+.option-item.option-inline {
+    justify-content: space-between;
+}
+
+.option-item.option-inline input[type="number"] {
+    width: 68px;
+    border: 1px solid var(--toggle-border);
+    border-radius: 8px;
+    background: var(--toggle-bg);
+    color: var(--toggle-text);
+    padding: 4px 8px;
+}
+
+.option-item.disabled {
+    opacity: 0.65;
+}
+
+.option-help {
+    opacity: 0.8;
+    cursor: help;
+}
+
 h1 {
     margin: 24px auto 12px;
     text-align: center;
@@ -210,6 +294,18 @@ p {
 @media (max-width: 640px) {
     body {
         padding: 20px 14px 30px;
+    }
+
+    .top-controls {
+        top: 12px;
+        right: 12px;
+        gap: 6px;
+    }
+
+    .options-toggle,
+    .top-controls .theme-toggle {
+        padding: 7px 10px;
+        font-size: 0.84rem;
     }
 
     h1 {

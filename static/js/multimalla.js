@@ -61,6 +61,8 @@ const generadorMallaPanel = document.getElementById('generador-malla-mm');
 const guardarConfigBtn = document.getElementById('guardar-config-btn');
 const resetearConfigBtn = document.getElementById('resetear-config-btn');
 const toggleInfoBtn = document.getElementById('toggle-ramo-info');
+const swapMallasBtn = document.getElementById('swap-mallas-btn');
+const syncScrollBtn = document.getElementById('sync-scroll-btn');
 const modalSemestres = document.getElementById('modal-semestres-mm');
 const listaSemestres = document.getElementById('lista-semestres-mm');
 const cerrarModalSemestresBtn = document.getElementById('cerrar-modal-semestres-mm');
@@ -69,6 +71,9 @@ const navMenu = document.getElementById('nav-menu');
 const navBackdrop = document.getElementById('nav-backdrop');
 
 let modoInfoActivo = false;
+let movimientoSincronizado = true;
+let sincronizandoScroll = false;
+let swapAnimacionTimeout = null;
 
 function initMenuNavegacion() {
     if (!navToggleBtn || !navMenu || !navBackdrop) {
@@ -784,10 +789,9 @@ async function irPaso2(configId = '') {
     window.location.search = params.toString();
 }
 
-function obtenerSemestres(detalle1, detalle2) {
+function obtenerSemestres(detalle) {
     const semestres = new Set();
-    detalle1.ramos.forEach((r) => semestres.add(Number(r.semestre || 1)));
-    detalle2.ramos.forEach((r) => semestres.add(Number(r.semestre || 1)));
+    detalle.ramos.forEach((r) => semestres.add(Number(r.semestre || 1)));
     return [...semestres].sort((a, b) => a - b);
 }
 
@@ -812,12 +816,6 @@ function renderMalla(container, detalle, lado, semestres) {
         ramosRow.className = 'ramos-row';
 
         const ramosSem = detalle.ramos.filter((r) => Number(r.semestre) === semestre);
-        if (!ramosSem.length) {
-            const vacio = document.createElement('span');
-            vacio.className = 'slot-titulo';
-            vacio.textContent = 'Sin ramos en este semestre';
-            ramosRow.appendChild(vacio);
-        }
 
         for (const ramo of ramosSem) {
             const chip = document.createElement('button');
@@ -1939,17 +1937,149 @@ function alinearFilasSemestres() {
         tituloDer.style.minHeight = `${maxTitulo}px`;
     }
 
-    const n = Math.max(filasIzq.length, filasDer.length);
-    for (let i = 0; i < n; i++) {
-        const izq = filasIzq[i];
-        const der = filasDer[i];
-        if (!izq || !der) continue;
-        izq.style.minHeight = '0px';
-        der.style.minHeight = '0px';
-        const maxH = Math.max(izq.offsetHeight, der.offsetHeight);
-        izq.style.minHeight = `${maxH}px`;
-        der.style.minHeight = `${maxH}px`;
+    filasIzq.forEach((fila) => {
+        fila.style.minHeight = '0px';
+    });
+
+    filasDer.forEach((fila) => {
+        fila.style.minHeight = '0px';
+    });
+}
+
+function actualizarEstadoBotonSync() {
+    if (!syncScrollBtn) {
+        return;
     }
+
+    syncScrollBtn.classList.toggle('activo', movimientoSincronizado);
+    syncScrollBtn.setAttribute('aria-pressed', movimientoSincronizado ? 'true' : 'false');
+    syncScrollBtn.setAttribute('aria-label', movimientoSincronizado ? 'Desactivar movimiento sincronizado' : 'Activar movimiento sincronizado');
+    syncScrollBtn.textContent = movimientoSincronizado ? '🔗 Movimiento sincronizado' : '🔓 Movimiento independiente';
+}
+
+function sincronizarScroll(origen, destino) {
+    if (!movimientoSincronizado || sincronizandoScroll) {
+        return;
+    }
+
+    const maxOrigen = Math.max(0, origen.scrollHeight - origen.clientHeight);
+    const maxDestino = Math.max(0, destino.scrollHeight - destino.clientHeight);
+    const progreso = maxOrigen > 0 ? origen.scrollTop / maxOrigen : 0;
+    const scrollObjetivo = Math.max(0, Math.min(maxDestino, progreso * maxDestino));
+
+    if (Math.abs(destino.scrollTop - scrollObjetivo) < 1) {
+        return;
+    }
+
+    sincronizandoScroll = true;
+    destino.scrollTop = scrollObjetivo;
+    requestAnimationFrame(() => {
+        sincronizandoScroll = false;
+    });
+}
+
+function initSincronizacionScroll() {
+    if (!mallaIzquierda || !mallaDerecha) {
+        return;
+    }
+
+    mallaIzquierda.addEventListener('scroll', () => sincronizarScroll(mallaIzquierda, mallaDerecha), { passive: true });
+    mallaDerecha.addEventListener('scroll', () => sincronizarScroll(mallaDerecha, mallaIzquierda), { passive: true });
+    actualizarEstadoBotonSync();
+}
+
+function renderizarPanelesMallas() {
+    if (!estado.detalle1 || !estado.detalle2) {
+        return;
+    }
+
+    const semestres1 = obtenerSemestres(estado.detalle1);
+    const semestres2 = obtenerSemestres(estado.detalle2);
+
+    mallaIzquierdaTitulo.textContent = estado.detalle1.carrera.nombre;
+    mallaDerechaTitulo.textContent = estado.detalle2.carrera.nombre;
+
+    renderMalla(mallaIzquierda, estado.detalle1, 'c1', semestres1);
+    renderMalla(mallaDerecha, estado.detalle2, 'c2', semestres2);
+
+    const max1 = semestres1[semestres1.length - 1] || 1;
+    const max2 = semestres2[semestres2.length - 1] || 1;
+    estado.maxSemestre = Math.max(1, max1, max2);
+    estado.semestreActual = Math.min(estado.semestreActual, estado.maxSemestre);
+
+    restaurarElectivosConfigurados();
+    renderEstadoSeleccion();
+
+    requestAnimationFrame(() => {
+        alinearFilasSemestres();
+        if (movimientoSincronizado) {
+            const maxDerecha = Math.max(0, mallaDerecha.scrollHeight - mallaDerecha.clientHeight);
+            mallaDerecha.scrollTop = Math.min(mallaIzquierda.scrollTop, maxDerecha);
+        }
+    });
+}
+
+function intercambiarMallas() {
+    if (!estado.detalle1 || !estado.detalle2) {
+        return;
+    }
+
+    const primeraPrev = estado.primera;
+    const detallePrev = estado.detalle1;
+    const electivosPrev = estado.electivosSeleccionados.c1 || {};
+
+    estado.primera = estado.segunda;
+    estado.segunda = primeraPrev;
+    estado.detalle1 = estado.detalle2;
+    estado.detalle2 = detallePrev;
+    estado.electivosSeleccionados.c1 = estado.electivosSeleccionados.c2 || {};
+    estado.electivosSeleccionados.c2 = electivosPrev;
+
+    if (swapAnimacionTimeout) {
+        clearTimeout(swapAnimacionTimeout);
+    }
+    splitContainer.classList.add('is-swapping');
+    swapAnimacionTimeout = setTimeout(() => {
+        splitContainer.classList.remove('is-swapping');
+        swapAnimacionTimeout = null;
+    }, 260);
+
+    renderizarPanelesMallas();
+    tryAutoGuardarMultimalla();
+}
+
+function toggleMovimientoSincronizado() {
+    movimientoSincronizado = !movimientoSincronizado;
+    actualizarEstadoBotonSync();
+
+    if (movimientoSincronizado) {
+        const maxDerecha = Math.max(0, mallaDerecha.scrollHeight - mallaDerecha.clientHeight);
+        mallaDerecha.scrollTop = Math.min(mallaIzquierda.scrollTop, maxDerecha);
+    }
+}
+
+function resetearSeleccionMultimalla() {
+    estado.seleccionados.clear();
+    estado.electivosSeleccionados = { c1: {}, c2: {} };
+    estado.semestreActual = 1;
+    document.querySelectorAll('.ramo-chip[data-es-electivo="true"]').forEach((chip) => {
+        restaurarPlantillaElectivoEnChip(chip);
+    });
+    renderEstadoSeleccion();
+    tryAutoGuardarMultimalla();
+}
+
+async function confirmarResetMultimalla() {
+    const confirmado = await preguntarConfirmacionSimple({
+        titulo: 'Resetear Mi Malla',
+        mensaje: '¿Seguro que quieres resetear el generador? Se eliminarán todos los ramos seleccionados.'
+    });
+
+    if (!confirmado) {
+        return;
+    }
+
+    resetearSeleccionMultimalla();
 }
 
 function initSplitDrag() {
@@ -2225,8 +2355,11 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
 
     estado.catalogoEquivalentes = datos1.catalogoEquivalentes || datos2.catalogoEquivalentes || {};
 
-    const semestres = obtenerSemestres(estado.detalle1, estado.detalle2);
-    estado.maxSemestre = semestres[semestres.length - 1] || 1;
+    const semestres1 = obtenerSemestres(estado.detalle1);
+    const semestres2 = obtenerSemestres(estado.detalle2);
+    const max1 = semestres1[semestres1.length - 1] || 1;
+    const max2 = semestres2[semestres2.length - 1] || 1;
+    estado.maxSemestre = Math.max(1, max1, max2);
     estado.semestreActual = 1;
     estado.configActualId = '';
     estado.configActualTitulo = '';
@@ -2235,12 +2368,6 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
 
     menuView.classList.add('hidden');
     paso2View.classList.remove('hidden');
-
-    mallaIzquierdaTitulo.textContent = estado.detalle1.carrera.nombre;
-    mallaDerechaTitulo.textContent = estado.detalle2.carrera.nombre;
-
-    renderMalla(mallaIzquierda, estado.detalle1, 'c1', semestres);
-    renderMalla(mallaDerecha, estado.detalle2, 'c2', semestres);
 
     aplicarSplit(50);
 
@@ -2257,9 +2384,7 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
         }
     }
 
-    restaurarElectivosConfigurados();
-    renderEstadoSeleccion();
-    requestAnimationFrame(alinearFilasSemestres);
+    renderizarPanelesMallas();
 }
 
 function bindEventos() {
@@ -2302,22 +2427,18 @@ function bindEventos() {
 
     guardarConfigBtn?.addEventListener('click', guardarConfiguracionActual);
 
-    resetearConfigBtn?.addEventListener('click', () => {
-        estado.seleccionados.clear();
-        estado.electivosSeleccionados = { c1: {}, c2: {} };
-        estado.semestreActual = 1;
-        document.querySelectorAll('.ramo-chip[data-es-electivo="true"]').forEach((chip) => {
-            restaurarPlantillaElectivoEnChip(chip);
-        });
-        renderEstadoSeleccion();
-        tryAutoGuardarMultimalla();
-    });
+    resetearConfigBtn?.addEventListener('click', confirmarResetMultimalla);
+
+    swapMallasBtn?.addEventListener('click', intercambiarMallas);
+    syncScrollBtn?.addEventListener('click', toggleMovimientoSincronizado);
 
     toggleInfoBtn?.addEventListener('click', toggleModoInfo);
 
     window.addEventListener('resize', () => {
         alinearFilasSemestres();
     });
+
+    initSincronizacionScroll();
 }
 
 async function init() {

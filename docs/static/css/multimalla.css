@@ -42,25 +42,26 @@ html[data-theme="dark"] {
     --toggle-border: #7d4d4d;
 }
 
+html {
+    background-image: var(--overlay), var(--bg-gradient);
+    background-repeat: no-repeat, no-repeat;
+    background-size: cover, cover;
+    background-attachment: fixed, fixed;
+    min-height: 100%;
+}
+
 body {
     margin: 0;
     padding: 28px 18px 34px;
     font-family: apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-    background: var(--bg-gradient);
+    background: transparent;
     color: var(--text-main);
     min-height: 100vh;
     box-sizing: border-box;
 }
 
 body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    background: var(--overlay);
+    content: none;
 }
 
 h1,
@@ -412,9 +413,16 @@ p {
 .mallas-split {
     --left-width: 50%;
     display: grid;
-    grid-template-columns: var(--left-width) 12px calc(100% - var(--left-width));
+    grid-template-columns: minmax(0, var(--left-width)) 12px minmax(0, calc(100% - var(--left-width) - 12px));
     gap: 0;
     align-items: stretch;
+    height: clamp(430px, calc(100vh - 250px), 980px);
+}
+
+.mallas-split.is-swapping .malla-panel {
+    opacity: 0.92;
+    transform: translateY(-2px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
 .split-divider {
@@ -474,6 +482,9 @@ p {
     color: var(--card-text);
     box-shadow: var(--card-shadow);
     overflow: hidden;
+    min-width: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
 }
 
 .malla-panel h2 {
@@ -487,9 +498,36 @@ p {
 
 .malla-rows {
     padding: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    display: block;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--card-hover-border) transparent;
+}
+
+.malla-rows .semestre-row + .semestre-row {
+    margin-top: 8px;
+}
+
+.malla-rows::-webkit-scrollbar {
+    width: 10px;
+}
+
+.malla-rows::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 999px;
+}
+
+.malla-rows::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--card-hover-border), var(--selected-border));
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.malla-rows::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--selected-border), var(--card-hover-border));
+    background-clip: padding-box;
 }
 
 .semestre-row {
@@ -538,7 +576,7 @@ p {
 }
 
 .btn-info-leyenda {
-    margin-left: auto;
+    margin-left: 0;
     padding: 7px 12px;
     border: 1px solid var(--card-border);
     border-radius: 8px;
@@ -548,6 +586,16 @@ p {
     font-weight: 700;
     cursor: pointer;
     transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.controles-mallas {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#toggle-ramo-info.btn-info-leyenda {
+    margin-left: auto;
 }
 
 .btn-info-leyenda:hover {
@@ -1705,6 +1753,10 @@ html[data-theme="dark"] .info-valor {
     .multimalla-generador-contenedor {
         position: static;
     }
+
+    .mallas-split {
+        height: clamp(380px, 58vh, 760px);
+    }
 }
 
 @media (max-width: 760px) {
@@ -1727,9 +1779,34 @@ html[data-theme="dark"] .info-valor {
 
     .mallas-split {
         grid-template-columns: 1fr;
+        height: auto;
     }
 
     .split-divider {
         display: none;
+    }
+
+    .mini-leyenda {
+        gap: 8px;
+    }
+
+    .controles-mallas {
+        width: 100%;
+        flex-wrap: wrap;
+        order: 4;
+    }
+
+    .btn-info-leyenda {
+        width: 100%;
+        text-align: center;
+    }
+
+    #toggle-ramo-info.btn-info-leyenda {
+        margin-left: 0;
+    }
+
+    .malla-rows {
+        max-height: 52vh;
+        overflow-y: auto;
     }
 }

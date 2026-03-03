@@ -4,6 +4,7 @@
 
 import { cargarCarrerasPorCategoria } from './dataLoader.js';
 import { precalentarFiltroCarrerasConRamos } from './dataLoader.js';
+import { initMenuOpciones } from './opciones.js';
 
 function renderizarCategorias(contenedor, carreras) {
     contenedor.innerHTML = '';
@@ -35,6 +36,7 @@ function renderizarCategorias(contenedor, carreras) {
  */
 async function renderizarPortada() {
     try {
+        initMenuOpciones();
         const carreras = await cargarCarrerasPorCategoria();
         const contenedor = document.getElementById('carreras-contenedor');
         

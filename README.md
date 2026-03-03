@@ -39,8 +39,6 @@ Y se debe ingresar a http://localhost:8000 para ver la página web
 # Multimalla
 - Agregar una forma de guardar la configuración hecha en multimalla cuando se termine de hacerla (algo así como un botón de guardar y que luego en el menu inicial de multimalla salga un botón para cargar multimallas creadas)
 
-- Agregar un botón de basura al lado de cada configuración de multimalla guardada en el menú de cargar.
-- Agregar algún indicador visual de que se guardó correctamente la multimalla
 - Agregar algún indicador visual de que reseteó la multimalla como en malla interactiva.
 - Corregir un poco donde está centrada la multimalla (la malla derecha choca con el borde en vez de tener el espacio que tiene a la izquierda)
 - Configurar los electivos
