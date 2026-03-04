@@ -1213,22 +1213,38 @@ html.opt-permitir-bloqueados .pool-item-mm.bloqueado:hover {
     cursor: default;
 }
 
+.semestre-ramos,
+.pool-fuera-lista-mm,
+.catalogo-fuera-lista-mm {
+    scrollbar-width: thin;
+    scrollbar-color: var(--card-border) var(--panel-bg);
+}
+
+.semestre-ramos::-webkit-scrollbar,
 .pool-fuera-lista-mm::-webkit-scrollbar,
 .catalogo-fuera-lista-mm::-webkit-scrollbar {
     width: 10px;
 }
 
+.semestre-ramos::-webkit-scrollbar-track,
 .pool-fuera-lista-mm::-webkit-scrollbar-track,
 .catalogo-fuera-lista-mm::-webkit-scrollbar-track {
     background: var(--panel-bg);
     border-radius: 999px;
 }
 
+.semestre-ramos::-webkit-scrollbar-thumb,
 .pool-fuera-lista-mm::-webkit-scrollbar-thumb,
 .catalogo-fuera-lista-mm::-webkit-scrollbar-thumb {
     background: var(--card-border);
     border-radius: 999px;
     border: 2px solid var(--panel-bg);
+}
+
+.semestre-ramos::-webkit-scrollbar-thumb:hover,
+.pool-fuera-lista-mm::-webkit-scrollbar-thumb:hover,
+.catalogo-fuera-lista-mm::-webkit-scrollbar-thumb:hover {
+    background: var(--card-hover-border);
 }
 
 html[data-theme="dark"] .pool-fuera-malla-mm {

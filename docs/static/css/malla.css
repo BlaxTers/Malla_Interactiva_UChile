@@ -989,22 +989,43 @@ html.opt-permitir-bloqueados .ramo-bloque.bloqueado:hover {
     cursor: default;
 }
 
+.semestre-ramos,
+.electivos-lista,
+.pool-fuera-lista,
+.catalogo-fuera-lista {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) var(--color-surface);
+}
+
+.semestre-ramos::-webkit-scrollbar,
+.electivos-lista::-webkit-scrollbar,
 .pool-fuera-lista::-webkit-scrollbar,
 .catalogo-fuera-lista::-webkit-scrollbar {
     width: 10px;
 }
 
+.semestre-ramos::-webkit-scrollbar-track,
+.electivos-lista::-webkit-scrollbar-track,
 .pool-fuera-lista::-webkit-scrollbar-track,
 .catalogo-fuera-lista::-webkit-scrollbar-track {
-    background: var(--color-bg);
+    background: var(--color-surface);
     border-radius: 999px;
 }
 
+.semestre-ramos::-webkit-scrollbar-thumb,
+.electivos-lista::-webkit-scrollbar-thumb,
 .pool-fuera-lista::-webkit-scrollbar-thumb,
 .catalogo-fuera-lista::-webkit-scrollbar-thumb {
     background: var(--color-border);
     border-radius: 999px;
-    border: 2px solid var(--color-bg);
+    border: 2px solid var(--color-surface);
+}
+
+.semestre-ramos::-webkit-scrollbar-thumb:hover,
+.electivos-lista::-webkit-scrollbar-thumb:hover,
+.pool-fuera-lista::-webkit-scrollbar-thumb:hover,
+.catalogo-fuera-lista::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--color-header) 40%, var(--color-border));
 }
 
 html[data-theme="dark"] .pool-fuera-malla {
