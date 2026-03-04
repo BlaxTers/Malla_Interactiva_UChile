@@ -1,4 +1,4 @@
-import { estadoGlobal, guardarRamosElectivos, guardarRamosEnGenerador, guardarSemestreActual } from './estado.js';
+import { estadoGlobal, guardarRamosElectivos, guardarRamosEnGenerador, guardarSemestreActual, guardarRamosFueraMalla } from './estado.js';
 import { cargarRamosEnGenerador } from './generador.js';
 import { actualizarEstadosRamos } from './seleccion.js';
 import { verificarRequisitos } from './requisitos.js';
@@ -20,7 +20,8 @@ export const actualizarCreditosSemestre = () => {
         .reduce((acc, r) => {
             const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${r.codigo}"]`);
             const creditos = ramoDiv?.dataset?.creditos;
-            return acc + (parseInt(creditos, 10) || 0);
+            const creditosPool = estadoGlobal.ramosFueraMalla?.find((item) => item.codigo === r.codigo)?.creditos;
+            return acc + (parseInt(creditos, 10) || parseInt(r.creditos, 10) || parseInt(creditosPool, 10) || 0);
         }, 0);
 
     creditosEl.textContent = `Créditos del semestre: ${total}`;
@@ -96,9 +97,11 @@ export const resetearGenerador = () => {
         estadoGlobal.ramosEnGenerador = [];
         estadoGlobal.ramosSeleccionados = [];
         estadoGlobal.ramosElectivos = {};
+        estadoGlobal.ramosFueraMalla = [];
         estadoGlobal.semestreActual = 1;
         guardarSemestreActual();
         guardarRamosEnGenerador();
+        guardarRamosFueraMalla();
         actualizarTextoSemestre();
         cargarRamosEnGenerador();
         actualizarEstadosRamos();
@@ -123,9 +126,10 @@ export const limpiarYReordenarGenerador = () => {
     let creditos = 0;
     ramosAprobados.forEach(codigo => {
         const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
-        if (ramoDiv && ramoDiv.dataset.creditos) {
-            creditos += parseInt(ramoDiv.dataset.creditos) || 0;
-        }
+        const creditosDom = ramoDiv?.dataset?.creditos;
+        const creditosGenerador = estadoGlobal.ramosEnGenerador.find((r) => r.codigo === codigo)?.creditos;
+        const creditosPool = estadoGlobal.ramosFueraMalla?.find((r) => r.codigo === codigo)?.creditos;
+        creditos += parseInt(creditosDom, 10) || parseInt(creditosGenerador, 10) || parseInt(creditosPool, 10) || 0;
     });
     // Obtener todos los ramos del DOM
     const todosLosRamos = {};
@@ -201,5 +205,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (btnResetear) {
         btnResetear.addEventListener("click", resetearGenerador);
+    }
+
+    const btnAgregarFuera = document.getElementById('agregar-ramo-fuera');
+    if (btnAgregarFuera) {
+        btnAgregarFuera.addEventListener('click', async () => {
+            const { abrirModalAgregarRamoFueraMalla } = await import('./generador.js');
+            abrirModalAgregarRamoFueraMalla();
+        });
     }
 });

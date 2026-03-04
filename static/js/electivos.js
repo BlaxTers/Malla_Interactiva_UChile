@@ -2,6 +2,7 @@ import { estadoGlobal, guardarRamosElectivos, guardarRamosSeleccionados, guardar
 import { actualizarEstadosRamos, agregarListenerAElementoRamo } from './seleccion.js';
 import { agregarInfoARamo, actualizarSimbolosDeRamo } from './ramoInfo.js';
 import { quitarTildes } from './utils.js';
+import { consumirRamoFueraMallaPorElectivo } from './generador.js';
 
 export function initElectivos() {
   // Leer código de carrera directo de la URL
@@ -624,6 +625,8 @@ function seleccionarDeseleccionarRamo(bloqueEl, plantillaCodigo, plantillaCredit
     // Seleccionar: agregar a la lista
     resultado = actualizarElectivos(bloqueId, plantillaCodigo, plantillaCreditos, ramo);
     resultado.seleccionado = true;
+
+    consumirRamoFueraMallaPorElectivo(ramo.codigo);
 
     // Siempre mostrar el PRIMER ramo en la plantilla
     const primerRamo = ramosElectivos[bloqueId][plantillaCodigo][0];

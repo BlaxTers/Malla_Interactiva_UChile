@@ -43,9 +43,10 @@ const calcularEstadoAlumno = () => {
     let creditos = 0;
     ramosAprobados.forEach(codigo => {
         const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
-        if (ramoDiv && ramoDiv.dataset.creditos) {
-            creditos += parseInt(ramoDiv.dataset.creditos) || 0;
-        }
+        const creditosDom = ramoDiv?.dataset?.creditos;
+        const creditosGenerador = estadoGlobal.ramosEnGenerador.find((r) => r.codigo === codigo)?.creditos;
+        const creditosPool = estadoGlobal.ramosFueraMalla?.find((r) => r.codigo === codigo)?.creditos;
+        creditos += parseInt(creditosDom, 10) || parseInt(creditosGenerador, 10) || parseInt(creditosPool, 10) || 0;
     });
     
     return {
@@ -210,7 +211,12 @@ export const agregarListenerAElementoRamo = (ramo) => {
                 estadoGlobal.ramosSeleccionados.push({ nombre, codigo });
             }
             if (!ramoEnGenerador) {
-                estadoGlobal.ramosEnGenerador.push({ nombre, codigo, semestre: estadoGlobal.semestreActual });
+                estadoGlobal.ramosEnGenerador.push({
+                    nombre,
+                    codigo,
+                    semestre: estadoGlobal.semestreActual,
+                    creditos: Number(ramo.dataset.creditos || 0)
+                });
             }
             else if (ramoEnGenerador.semestre > estadoGlobal.semestreActual) {
                 // Actualizar semestre si estaba en un semestre futuro
@@ -323,7 +329,12 @@ export const toggleSeleccionSemestre = async (semestre) => {
             if (ramo.classList.contains('bloqueado') && !opciones.permitirSeleccionarBloqueados) return;
             const existente = ramosEnGenerador.find(r => r.codigo === codigo);
             if (existente) return;
-            ramosEnGenerador.push({ nombre, codigo, semestre: estadoGlobal.semestreActual });
+            ramosEnGenerador.push({
+                nombre,
+                codigo,
+                semestre: estadoGlobal.semestreActual,
+                creditos: Number(ramo.dataset.creditos || 0)
+            });
         });
     } else {
         // Deseleccionar todos los ramos del semestre clickeado que están en el semestre actual

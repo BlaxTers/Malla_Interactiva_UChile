@@ -2,7 +2,8 @@ export const estadoGlobal = {
     semestreActual: cargarSemestreActual(),
     ramosSeleccionados: JSON.parse(localStorage.getItem(getKey("ramosSeleccionados")) || "[]"),
     ramosEnGenerador: JSON.parse(localStorage.getItem(getKey("ramosEnGenerador")) || "[]"),
-    ramosElectivos: JSON.parse(localStorage.getItem(getKey("ramosElectivos")) || "{}")
+    ramosElectivos: JSON.parse(localStorage.getItem(getKey("ramosElectivos")) || "{}"),
+    ramosFueraMalla: JSON.parse(localStorage.getItem(getKey("ramosFueraMalla")) || "[]")
 }
 
 // Funciones para guardar los ramos seleccionados y en el generador en el localStorage
@@ -19,6 +20,10 @@ export const guardarRamosEnGenerador = async () => {
 
 export const guardarRamosElectivos = () => {
     localStorage.setItem(getKey("ramosElectivos"), JSON.stringify(estadoGlobal.ramosElectivos));
+};
+
+export const guardarRamosFueraMalla = () => {
+    localStorage.setItem(getKey("ramosFueraMalla"), JSON.stringify(estadoGlobal.ramosFueraMalla));
 };
 
 export const guardarSemestreActual = () => {

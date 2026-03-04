@@ -21,6 +21,7 @@ const estado = {
     configActualId: '',
     configActualTitulo: '',
     seleccionados: new Map(),
+    ramosFueraMalla: [],
     electivosSeleccionados: {
         c1: {},
         c2: {}
@@ -59,6 +60,8 @@ const generadorCentro = document.getElementById('generador-centro');
 const generadorSiguiente = document.getElementById('generador-siguiente');
 const toggleGeneradorBtn = document.getElementById('toggle-generador');
 const generadorMallaPanel = document.getElementById('generador-malla-mm');
+const agregarRamoFueraBtn = document.getElementById('agregar-ramo-fuera-mm');
+const poolRamosFueraLista = document.getElementById('pool-ramos-fuera-lista-mm');
 const guardarConfigBtn = document.getElementById('guardar-config-btn');
 const resetearConfigBtn = document.getElementById('resetear-config-btn');
 const toggleInfoBtn = document.getElementById('toggle-ramo-info');
@@ -534,6 +537,7 @@ function guardarBorradorMultimalla() {
         split: estado.split,
         semestreActual: estado.semestreActual,
         seleccionados: [...estado.seleccionados.values()],
+        ramosFueraMalla: [...(estado.ramosFueraMalla || [])],
         electivosSeleccionados: JSON.parse(JSON.stringify(estado.electivosSeleccionados || { c1: {}, c2: {} })),
         actualizadoEn: new Date().toISOString()
     };
@@ -560,6 +564,7 @@ function cargarBorradorMultimalla(codigo1, codigo2) {
             split: Math.max(30, Math.min(70, Number(borrador.split) || 50)),
             semestreActual: Math.max(1, Number(borrador.semestreActual) || 1),
             seleccionados: Array.isArray(borrador.seleccionados) ? borrador.seleccionados : [],
+            ramosFueraMalla: Array.isArray(borrador.ramosFueraMalla) ? borrador.ramosFueraMalla : [],
             electivosSeleccionados: borrador.electivosSeleccionados && typeof borrador.electivosSeleccionados === 'object'
                 ? {
                     c1: borrador.electivosSeleccionados.c1 || {},
@@ -570,6 +575,309 @@ function cargarBorradorMultimalla(codigo1, codigo2) {
     } catch {
         return null;
     }
+}
+
+function obtenerCatalogoMultimalla() {
+    return estado.detalle1?.datosCarrera?.catalogo || estado.detalle2?.datosCarrera?.catalogo || {};
+}
+
+function codigoExisteEnMallaMultimalla(codigo) {
+    if (!codigo) {
+        return false;
+    }
+
+    return Array.from(document.querySelectorAll('.ramo-chip')).some((chip) => (chip.dataset.codigo || '') === codigo);
+}
+
+function obtenerRamosFueraMallaOrdenados() {
+    return [...(estado.ramosFueraMalla || [])].sort((a, b) => String(a.codigo || '').localeCompare(String(b.codigo || '')));
+}
+
+function eliminarRamoFueraMalla(codigo, opciones = {}) {
+    const { quitarSeleccion = true, mostrarMensaje = false } = opciones;
+
+    const indice = (estado.ramosFueraMalla || []).findIndex((ramo) => ramo.codigo === codigo);
+    if (indice < 0) {
+        return false;
+    }
+
+    estado.ramosFueraMalla.splice(indice, 1);
+
+    const eliminadoSeleccionado = quitarSeleccion ? estado.seleccionados.get(codigo) : null;
+    if (quitarSeleccion) {
+        estado.seleccionados.delete(codigo);
+    }
+
+    if (eliminadoSeleccionado && Number(eliminadoSeleccionado.semestre || 0) < estado.semestreActual) {
+        limpiarYReordenarSeleccionMultimalla();
+    } else {
+        renderEstadoSeleccion();
+    }
+    tryAutoGuardarMultimalla();
+
+    if (mostrarMensaje) {
+        statusMsg.textContent = `Se quitó ${codigo} del pool fuera de malla.`;
+    }
+
+    return true;
+}
+
+function consumirRamoFueraMallaPorElectivo(codigo) {
+    const removido = eliminarRamoFueraMalla(codigo, { quitarSeleccion: true, mostrarMensaje: false });
+    if (removido) {
+        statusMsg.textContent = `Se removió ${codigo} del pool fuera de malla al seleccionarlo como electivo.`;
+    }
+}
+
+function agregarRamoFueraMallaDesdeCatalogo(codigo) {
+    const catalogo = obtenerCatalogoMultimalla();
+    const info = catalogo?.[codigo];
+    if (!info) {
+        statusMsg.textContent = 'No se encontró ese ramo en el catálogo.';
+        return false;
+    }
+
+    if (codigoExisteEnMallaMultimalla(codigo)) {
+        statusMsg.textContent = `El ramo ${codigo} ya existe en la malla.`;
+        return false;
+    }
+
+    if ((estado.ramosFueraMalla || []).some((ramo) => ramo.codigo === codigo)) {
+        statusMsg.textContent = `El ramo ${codigo} ya está en el pool fuera de malla.`;
+        return false;
+    }
+
+    estado.ramosFueraMalla.push({
+        codigo,
+        nombre: info.nombre || codigo,
+        creditos: Number(info.creditos || 0),
+        requisitos: info.requisitos || '',
+        equivalencias: info.equivalencias || '',
+        estaciones: Array.isArray(info.estaciones) ? info.estaciones : [],
+        ultimo_anio: Number(info.ultimo_anio || 0),
+        nota: info.nota || ''
+    });
+
+    renderEstadoSeleccion();
+    tryAutoGuardarMultimalla();
+    statusMsg.textContent = `Se agregó ${codigo} al pool fuera de malla.`;
+    return true;
+}
+
+function agregarRamoFueraPoolASemestreActual(codigo) {
+    const ramo = (estado.ramosFueraMalla || []).find((item) => item.codigo === codigo);
+    if (!ramo) {
+        return;
+    }
+
+    estado.seleccionados.set(codigo, {
+        codigo,
+        nombre: ramo.nombre || codigo,
+        creditos: Number(ramo.creditos || 0),
+        semestre: estado.semestreActual,
+        fueraMalla: true
+    });
+
+    renderEstadoSeleccion();
+    tryAutoGuardarMultimalla();
+    statusMsg.textContent = `Se agregó ${codigo} al semestre ${estado.semestreActual}.`;
+}
+
+function renderPoolRamosFueraMalla() {
+    if (!poolRamosFueraLista) {
+        return;
+    }
+
+    poolRamosFueraLista.innerHTML = '';
+    const items = obtenerRamosFueraMallaOrdenados();
+
+    if (!items.length) {
+        const vacio = document.createElement('p');
+        vacio.className = 'pool-vacio-mm';
+        vacio.textContent = 'No hay ramos fuera de malla agregados.';
+        poolRamosFueraLista.appendChild(vacio);
+        return;
+    }
+
+    items.forEach((item) => {
+        const fila = document.createElement('div');
+        fila.className = 'pool-item-mm';
+
+        const main = document.createElement('div');
+        main.className = 'pool-item-main-mm';
+        main.innerHTML = `<strong>${item.codigo}</strong><p>${item.nombre}</p><span class="creditos">${Number(item.creditos || 0)} cr</span>`;
+
+        const acciones = document.createElement('div');
+        acciones.className = 'pool-acciones-mm';
+
+        const btnAgregarSem = document.createElement('button');
+        btnAgregarSem.type = 'button';
+        btnAgregarSem.className = 'btn-agregar-pool-mm';
+        btnAgregarSem.innerHTML = '<span class="btn-plus">+</span>';
+        btnAgregarSem.title = 'Agregar al semestre actual';
+        btnAgregarSem.setAttribute('aria-label', 'Agregar al semestre actual');
+        btnAgregarSem.addEventListener('click', () => agregarRamoFueraPoolASemestreActual(item.codigo));
+
+        const btnQuitar = document.createElement('button');
+        btnQuitar.type = 'button';
+        btnQuitar.textContent = 'Quitar';
+        btnQuitar.addEventListener('click', () => eliminarRamoFueraMalla(item.codigo, { quitarSeleccion: true, mostrarMensaje: true }));
+
+        acciones.append(btnAgregarSem, btnQuitar);
+        fila.append(main, acciones);
+        poolRamosFueraLista.appendChild(fila);
+    });
+}
+
+function abrirModalAgregarRamoFueraMalla() {
+    const anterior = document.getElementById('modal-catalogo-fuera-mm');
+    if (anterior) {
+        anterior.remove();
+    }
+
+    const modal = document.createElement('div');
+    modal.id = 'modal-catalogo-fuera-mm';
+    modal.className = 'modal-overlay';
+    modal.innerHTML = `
+        <div class="modal-contenido modal-catalogo-fuera-mm">
+            <div class="modal-header">
+                <h3>Agregar ramo fuera de malla</h3>
+                <button class="modal-cerrar" aria-label="Cerrar">✕</button>
+            </div>
+            <input type="text" class="electivos-busca" placeholder="Busca por código o nombre...">
+            <div class="electivos-filtros-mm">
+                <label id="filtro-no-disponibles-pool-mm"><input type="checkbox" id="chk-no-disponibles-pool-mm"> Ocultar ramos no disponibles</label>
+                <label id="filtro-descontinuados-pool-mm"><input type="checkbox" id="chk-descontinuados-pool-mm"> Ocultar ramos descontinuados y cursos validados</label>
+            </div>
+            <div class="catalogo-fuera-lista-mm electivos-lista"></div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+
+    const input = modal.querySelector('.electivos-busca');
+    const lista = modal.querySelector('.catalogo-fuera-lista-mm');
+    const chkNoDisponibles = modal.querySelector('#chk-no-disponibles-pool-mm');
+    const chkDescontinuados = modal.querySelector('#chk-descontinuados-pool-mm');
+    const filtroNoDisponibles = modal.querySelector('#filtro-no-disponibles-pool-mm');
+    const filtroDescontinuados = modal.querySelector('#filtro-descontinuados-pool-mm');
+    const catalogo = obtenerCatalogoMultimalla();
+    const entradas = Object.entries(catalogo || {}).map(([codigo, info]) => ({
+        codigo,
+        nombre: info?.nombre || codigo,
+        creditos: Number(info?.creditos || 0),
+        ultimoAnio: Number(info?.ultimo_anio || 0)
+    })).sort((a, b) => a.codigo.localeCompare(b.codigo));
+
+    const mostrarTooltip = (elemento, texto) => {
+        let tooltip = document.getElementById('electivos-tooltip');
+        if (!tooltip) {
+            tooltip = document.createElement('div');
+            tooltip.id = 'electivos-tooltip';
+            document.body.appendChild(tooltip);
+        }
+        tooltip.textContent = texto;
+        const rect = elemento.getBoundingClientRect();
+        tooltip.style.top = `${rect.bottom + 8}px`;
+        tooltip.style.left = `${rect.left + window.scrollX}px`;
+        tooltip.style.display = 'block';
+    };
+
+    const ocultarTooltip = () => {
+        const tooltip = document.getElementById('electivos-tooltip');
+        if (tooltip) {
+            tooltip.style.display = 'none';
+        }
+    };
+
+    const render = () => {
+        const anioActual = new Date().getFullYear();
+        const termino = quitarTildes((input?.value || '').trim().toLowerCase());
+        const base = entradas.filter((item) => {
+            const enMalla = codigoExisteEnMallaMultimalla(item.codigo);
+            const enPool = (estado.ramosFueraMalla || []).some((ramo) => ramo.codigo === item.codigo);
+            const noDisponible = enMalla || enPool;
+            const descontinuado = !item.ultimoAnio || (anioActual - item.ultimoAnio > 2);
+
+            if (!termino) {
+                if (chkNoDisponibles.checked && noDisponible) return false;
+                if (chkDescontinuados.checked && descontinuado) return false;
+                return true;
+            }
+            const codigo = quitarTildes(item.codigo.toLowerCase());
+            const nombre = quitarTildes(item.nombre.toLowerCase());
+            if (!(codigo.includes(termino) || nombre.includes(termino))) return false;
+            if (chkNoDisponibles.checked && noDisponible) return false;
+            if (chkDescontinuados.checked && descontinuado) return false;
+            return true;
+        });
+
+        const visibles = base;
+        lista.innerHTML = '';
+
+        if (!visibles.length) {
+            const vacio = document.createElement('p');
+            vacio.className = 'pool-vacio-mm';
+            vacio.textContent = 'No se encontraron ramos para ese filtro.';
+            lista.appendChild(vacio);
+            return;
+        }
+
+        visibles.forEach((item) => {
+            const fila = document.createElement('div');
+            fila.className = 'electivo-item';
+
+            fila.innerHTML = `<strong>${item.codigo}</strong><p>${item.nombre}</p><span class="creditos">${item.creditos} cr</span>`;
+
+            const enMalla = codigoExisteEnMallaMultimalla(item.codigo);
+            const enPool = (estado.ramosFueraMalla || []).some((ramo) => ramo.codigo === item.codigo);
+
+            if (enMalla || enPool) {
+                fila.classList.add('no-seleccionable');
+            } else {
+                fila.addEventListener('click', () => {
+                    const agregado = agregarRamoFueraMallaDesdeCatalogo(item.codigo);
+                    if (agregado) {
+                        render();
+                    }
+                });
+            }
+            lista.appendChild(fila);
+        });
+    };
+
+    input.addEventListener('input', render);
+    chkNoDisponibles.addEventListener('change', render);
+    chkDescontinuados.addEventListener('change', render);
+
+    const tooltipMsgNoSel = 'Ramos no seleccionables: Son ramos que ya se encuentran en la malla o no son seleccionables por otras condiciones del bloque de electivos.';
+    const tooltipMsgDescontinuados = `Ramos descontinuados o validados: Son los ramos que no se han dictado desde ${new Date().getFullYear() - 2} o son cursos validados respectivamente.`;
+    let timeoutNoSel = null;
+    let timeoutDescontinuados = null;
+
+    filtroNoDisponibles.addEventListener('mouseenter', () => {
+        timeoutNoSel = setTimeout(() => mostrarTooltip(filtroNoDisponibles, tooltipMsgNoSel), 500);
+    });
+    filtroNoDisponibles.addEventListener('mouseleave', () => {
+        clearTimeout(timeoutNoSel);
+        ocultarTooltip();
+    });
+
+    filtroDescontinuados.addEventListener('mouseenter', () => {
+        timeoutDescontinuados = setTimeout(() => mostrarTooltip(filtroDescontinuados, tooltipMsgDescontinuados), 500);
+    });
+    filtroDescontinuados.addEventListener('mouseleave', () => {
+        clearTimeout(timeoutDescontinuados);
+        ocultarTooltip();
+    });
+
+    modal.querySelector('.modal-cerrar')?.addEventListener('click', () => modal.remove());
+    modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            modal.remove();
+        }
+    });
+
+    render();
 }
 
 function aRomano(numero) {
@@ -1345,6 +1653,9 @@ function aplicarSeleccionElectivoEnChip(chip, ramo, opciones = {}) {
     }
 
     const creditos = Number(ramo.creditos || 0);
+
+    consumirRamoFueraMallaPorElectivo(ramo.codigo);
+
     actualizarVisualChipElectivo(
         chip,
         ramo.codigo,
@@ -1537,7 +1848,7 @@ function abrirModalElectivoMultimalla(chip) {
     const contenedorIntersect = modal.querySelector('.electivos-opciones-intersect-mm');
 
     const contextoEspecial = obtenerContextoElectivosEspeciales(detalle, lado, bloqueId, plantillaCodigo);
-    const ramos = contextoEspecial?.ramos || obtenerRamosValidosElectivo(detalle, bloqueId);
+    const ramosBase = contextoEspecial?.ramos || obtenerRamosValidosElectivo(detalle, bloqueId);
     const bloquesOpuestos = obtenerBloquesElectivosLado(ladoOpuesto);
     const valorInicialBloque =
         bloquesOpuestos.find((b) => b.id === bloqueId)?.id ||
@@ -1578,6 +1889,20 @@ function abrirModalElectivoMultimalla(chip) {
 
     const anioActual = new Date().getFullYear();
     const codigoSeleccionado = estado.electivosSeleccionados[lado]?.[plantillaCodigo]?.codigo || '';
+    const codigosPoolFueraMalla = new Set((estado.ramosFueraMalla || []).map((ramo) => ramo.codigo));
+    const ramosOrdenados = [...ramosBase].sort((a, b) => {
+        const aPool = codigosPoolFueraMalla.has(a.codigo);
+        const bPool = codigosPoolFueraMalla.has(b.codigo);
+        if (aPool && !bPool) return -1;
+        if (!aPool && bPool) return 1;
+
+        const aSel = a.codigo === codigoSeleccionado;
+        const bSel = b.codigo === codigoSeleccionado;
+        if (aSel && !bSel) return -1;
+        if (!aSel && bSel) return 1;
+
+        return String(a.codigo || '').localeCompare(String(b.codigo || ''));
+    });
 
     const renderLista = () => {
         lista.innerHTML = '';
@@ -1603,9 +1928,9 @@ function abrirModalElectivoMultimalla(chip) {
         const interseccionActiva = chkIntersect.checked;
         const bloqueInterseccion = interseccionActiva ? (selectBloque.value || '') : '';
         const codigosComunes = interseccionActiva
-            ? obtenerCodigosComunesConOtraCarrera(lado, ramos.map((r) => r.codigo), bloqueInterseccion)
+            ? obtenerCodigosComunesConOtraCarrera(lado, ramosOrdenados.map((r) => r.codigo), bloqueInterseccion)
             : new Set();
-        const filtrados = ramos.filter((ramo) => {
+        const filtrados = ramosOrdenados.filter((ramo) => {
             const codigo = ramo.codigo || '';
             const nombre = ramo.nombre || '';
             const ultimoAnio = Number(ramo.ultimo_anio || 0);
@@ -1650,11 +1975,13 @@ function abrirModalElectivoMultimalla(chip) {
             }
 
             const badgeComun = (interseccionActiva && esComun) ? '<span class="electivo-badge-mm">Coincide</span>' : '';
+            const badgePool = codigosPoolFueraMalla.has(codigo) ? '<span class="electivo-badge-mm">En pool</span>' : '';
             item.innerHTML = `
                 <strong>${codigo}</strong>
                 <p>${nombre}</p>
                 <span class="creditos">${creditos} cr</span>
                 ${badgeComun}
+                ${badgePool}
             `;
 
             item.addEventListener('click', () => {
@@ -1976,7 +2303,14 @@ function evaluarDisponibilidadChip(disp, chip, estadoAlumno) {
         return 'bloqueado';
     }
 
-    return '';
+    const estadoReq = {
+        ramos_aprobados: new Set(estadoAlumno.aprobados || []),
+        creditos: Number(estadoAlumno.creditos || 0)
+    };
+
+    return cumpleRequisito(chip.dataset.requisitos || '', estadoReq)
+        ? 'disponible'
+        : 'bloqueado';
 }
 
 function renderEstadoSeleccion() {
@@ -2046,8 +2380,15 @@ function renderEstadoSeleccion() {
         row.textContent = item.nombre;
         row.title = `${item.nombre} (${item.codigo})`;
         row.addEventListener('click', () => {
+            if (item.semestre < estado.semestreActual) {
+                estado.seleccionados.delete(item.codigo);
+                limpiarYReordenarSeleccionMultimalla();
+                return;
+            }
+
             estado.seleccionados.delete(item.codigo);
             renderEstadoSeleccion();
+            tryAutoGuardarMultimalla();
         });
 
         contenedor.appendChild(row);
@@ -2055,6 +2396,90 @@ function renderEstadoSeleccion() {
     }
 
     generadorCreditos.textContent = `Créditos del semestre: ${creditos}`;
+    renderPoolRamosFueraMalla();
+}
+
+function obtenerTodosLosRamosParaVerificacionMultimalla() {
+    const todos = {
+        ...(estado.detalle1?.todosLosRamos || {}),
+        ...(estado.detalle2?.todosLosRamos || {})
+    };
+
+    const catalogo = obtenerCatalogoMultimalla();
+
+    for (const item of estado.seleccionados.values()) {
+        if (!todos[item.codigo]) {
+            const info = catalogo?.[item.codigo] || {};
+            todos[item.codigo] = {
+                nombre: item.nombre || info.nombre || item.codigo,
+                creditos: Number(item.creditos || info.creditos || 0),
+                requisitos: info.requisitos || '',
+                equivalencias: info.equivalencias || ''
+            };
+        }
+    }
+
+    return todos;
+}
+
+function limpiarYReordenarSeleccionMultimalla() {
+    const ramos = [...estado.seleccionados.values()];
+
+    let ramosAprobados = ramos
+        .filter((item) => Number(item.semestre || 0) <= estado.semestreActual)
+        .map((item) => item.codigo);
+
+    const expandidos1 = expandirRamosAprobadosConPlantillasEspeciales(
+        ramosAprobados,
+        {},
+        estado.detalle1?.datosCarrera
+    );
+    const expandidos2 = expandirRamosAprobadosConPlantillasEspeciales(
+        ramosAprobados,
+        {},
+        estado.detalle2?.datosCarrera
+    );
+    ramosAprobados = Array.from(new Set([...expandidos1, ...expandidos2]));
+
+    const todosLosRamos = obtenerTodosLosRamosParaVerificacionMultimalla();
+    const catalogoAplicado = getOpciones().considerarEquivalentesAprobados ? (estado.catalogoEquivalentes || {}) : {};
+
+    let creditos = 0;
+    ramosAprobados.forEach((codigo) => {
+        const creditosInfo = todosLosRamos[codigo]?.creditos;
+        const creditosSeleccion = estado.seleccionados.get(codigo)?.creditos;
+        creditos += Number(creditosInfo || creditosSeleccion || 0);
+    });
+
+    const datos = verificarRequisitos(ramosAprobados, creditos, todosLosRamos, catalogoAplicado);
+    const bloqueados = new Set(datos?.bloqueados || []);
+
+    let nuevosRamos = ramos.filter((item) => {
+        const semestre = Number(item.semestre || 0);
+        if (semestre > estado.semestreActual && bloqueados.has(item.codigo)) {
+            return false;
+        }
+        return true;
+    });
+
+    const ramosHastaActual = nuevosRamos.filter((item) => Number(item.semestre || 0) <= estado.semestreActual);
+    const ramosPosteriores = nuevosRamos.filter((item) => Number(item.semestre || 0) > estado.semestreActual);
+    const semestresPosteriores = [...new Set(ramosPosteriores.map((item) => Number(item.semestre || 0)))].sort((a, b) => a - b);
+    const mapaSemestres = {};
+    semestresPosteriores.forEach((semestre, idx) => {
+        mapaSemestres[semestre] = estado.semestreActual + 1 + idx;
+    });
+
+    const ramosPosterioresReordenados = ramosPosteriores.map((item) => ({
+        ...item,
+        semestre: mapaSemestres[Number(item.semestre || 0)]
+    }));
+
+    nuevosRamos = [...ramosHastaActual, ...ramosPosterioresReordenados];
+    estado.seleccionados = new Map(nuevosRamos.map((item) => [item.codigo, item]));
+
+    renderEstadoSeleccion();
+    tryAutoGuardarMultimalla();
 }
 
 function aplicarSplit(valor) {
@@ -2201,6 +2626,7 @@ function toggleMovimientoSincronizado() {
 
 function resetearSeleccionMultimalla() {
     estado.seleccionados.clear();
+    estado.ramosFueraMalla = [];
     estado.electivosSeleccionados = { c1: {}, c2: {} };
     estado.semestreActual = 1;
     document.querySelectorAll('.ramo-chip[data-es-electivo="true"]').forEach((chip) => {
@@ -2288,13 +2714,15 @@ function getConfigsGuardadas() {
                     c2: config.electivosSeleccionados.c2 || {}
                 }
                 : { c1: {}, c2: {} };
+            const ramosFueraMalla = Array.isArray(config?.ramosFueraMalla) ? config.ramosFueraMalla : [];
 
             return {
                 ...config,
                 split,
                 semestreActual,
                 seleccionados,
-                electivosSeleccionados
+                electivosSeleccionados,
+                ramosFueraMalla
             };
         });
     } catch {
@@ -2350,6 +2778,7 @@ async function guardarConfiguracionActual(opciones = {}) {
         split: estado.split,
         semestreActual: estado.semestreActual,
         seleccionados: [...estado.seleccionados.values()],
+        ramosFueraMalla: [...(estado.ramosFueraMalla || [])],
         electivosSeleccionados: JSON.parse(JSON.stringify(estado.electivosSeleccionados || { c1: {}, c2: {} })),
         actualizadoEn: new Date().toISOString()
     };
@@ -2507,6 +2936,7 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
     estado.configActualId = '';
     estado.configActualTitulo = '';
     estado.seleccionados = new Map();
+    estado.ramosFueraMalla = [];
     estado.electivosSeleccionados = { c1: {}, c2: {} };
 
     menuView.classList.add('hidden');
@@ -2522,6 +2952,7 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
             estado.split = Number(config.split || 50);
             estado.semestreActual = Number(config.semestreActual || 1);
             estado.seleccionados = new Map((config.seleccionados || []).map((s) => [s.codigo, s]));
+            estado.ramosFueraMalla = Array.isArray(config.ramosFueraMalla) ? config.ramosFueraMalla : [];
             estado.electivosSeleccionados = config.electivosSeleccionados || { c1: {}, c2: {} };
             aplicarSplit(estado.split);
         }
@@ -2531,6 +2962,7 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
             estado.split = borrador.split;
             estado.semestreActual = borrador.semestreActual;
             estado.seleccionados = new Map((borrador.seleccionados || []).map((s) => [s.codigo, s]));
+            estado.ramosFueraMalla = Array.isArray(borrador.ramosFueraMalla) ? borrador.ramosFueraMalla : [];
             estado.electivosSeleccionados = borrador.electivosSeleccionados || { c1: {}, c2: {} };
             aplicarSplit(estado.split);
             statusMsg.textContent = 'Se restauró automáticamente el último progreso de esta multimalla.';
@@ -2577,6 +3009,7 @@ function bindEventos() {
     });
 
     toggleGeneradorBtn?.addEventListener('click', toggleGenerador);
+    agregarRamoFueraBtn?.addEventListener('click', abrirModalAgregarRamoFueraMalla);
 
     guardarConfigBtn?.addEventListener('click', guardarConfiguracionActual);
 
