@@ -1219,6 +1219,27 @@ html:not([data-theme="dark"]) #resetear-generador:hover {
   gap: 18px;
   margin-bottom: 24px;
 }
+
+.electivos-filtros.is-collapsed {
+    display: none;
+}
+
+.filtros-toggle-btn {
+    align-self: flex-start;
+    margin-bottom: 10px;
+    padding: 6px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-card);
+    color: var(--color-text);
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.filtros-toggle-btn.activo {
+    border-color: var(--color-header);
+    color: var(--color-header);
+}
 .electivos-filtros label {
   font-size: 13px;
   text-align: left;

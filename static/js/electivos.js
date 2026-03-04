@@ -4,6 +4,28 @@ import { agregarInfoARamo, actualizarSimbolosDeRamo } from './ramoInfo.js';
 import { quitarTildes } from './utils.js';
 import { consumirRamoFueraMallaPorElectivo } from './generador.js';
 
+const FILTROS_GLOBALES_KEY = 'malla_filtros_global_v1';
+
+function getFiltrosGlobales() {
+  try {
+    const data = JSON.parse(localStorage.getItem(FILTROS_GLOBALES_KEY) || '{}');
+    return {
+      ocultarNoDisponibles: !!data.ocultarNoDisponibles,
+      ocultarDescontinuados: !!data.ocultarDescontinuados
+    };
+  } catch {
+    return {
+      ocultarNoDisponibles: false,
+      ocultarDescontinuados: false
+    };
+  }
+}
+
+function setFiltrosGlobales(parcial) {
+  const actual = getFiltrosGlobales();
+  localStorage.setItem(FILTROS_GLOBALES_KEY, JSON.stringify({ ...actual, ...parcial }));
+}
+
 export function initElectivos() {
   // Leer código de carrera directo de la URL
   const params = new URLSearchParams(window.location.search);
@@ -79,7 +101,30 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
 
   // Insertar filtros debajo del buscador
   const buscador = modal.querySelector('.electivos-busca');
-  buscador.parentNode.insertBefore(filtrosDiv, buscador.nextSibling);
+  const btnToggleFiltros = document.createElement('button');
+  btnToggleFiltros.type = 'button';
+  btnToggleFiltros.className = 'filtros-toggle-btn';
+  btnToggleFiltros.textContent = '⚙ Filtros';
+  btnToggleFiltros.setAttribute('aria-expanded', 'false');
+
+  const setFiltrosVisibles = (visible) => {
+    filtrosDiv.style.display = visible ? 'flex' : 'none';
+    btnToggleFiltros.setAttribute('aria-expanded', visible ? 'true' : 'false');
+    btnToggleFiltros.classList.toggle('activo', visible);
+  };
+
+  buscador.parentNode.insertBefore(btnToggleFiltros, buscador.nextSibling);
+  buscador.parentNode.insertBefore(filtrosDiv, btnToggleFiltros.nextSibling);
+  setFiltrosVisibles(false);
+
+  btnToggleFiltros.addEventListener('click', () => {
+    const visible = filtrosDiv.style.display === 'none';
+    setFiltrosVisibles(visible);
+  });
+
+  const filtrosGlobales = getFiltrosGlobales();
+  chkNoSeleccionables.checked = !!filtrosGlobales.ocultarNoDisponibles;
+  chkDescontinuados.checked = !!filtrosGlobales.ocultarDescontinuados;
 
   // Cargar ramos válidos desde datos locales
   const electivos = window.datosCarrera.electivos;
@@ -302,8 +347,14 @@ function abrirModalElectivo(carreraCodigo, bloqueEl, bloqueId, plantillaNombre, 
           item.style.display = visible ? '' : 'none';
         });
       }
-      chkNoSeleccionables.addEventListener('change', aplicarFiltrosElectivos);
-      chkDescontinuados.addEventListener('change', aplicarFiltrosElectivos);
+      chkNoSeleccionables.addEventListener('change', () => {
+        setFiltrosGlobales({ ocultarNoDisponibles: chkNoSeleccionables.checked });
+        aplicarFiltrosElectivos();
+      });
+      chkDescontinuados.addEventListener('change', () => {
+        setFiltrosGlobales({ ocultarDescontinuados: chkDescontinuados.checked });
+        aplicarFiltrosElectivos();
+      });
       aplicarFiltrosElectivos();
 
       // Búsqueda en tiempo real (código Y nombre)

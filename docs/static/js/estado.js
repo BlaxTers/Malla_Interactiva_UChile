@@ -3,8 +3,18 @@ export const estadoGlobal = {
     ramosSeleccionados: JSON.parse(localStorage.getItem(getKey("ramosSeleccionados")) || "[]"),
     ramosEnGenerador: JSON.parse(localStorage.getItem(getKey("ramosEnGenerador")) || "[]"),
     ramosElectivos: JSON.parse(localStorage.getItem(getKey("ramosElectivos")) || "{}"),
-    ramosFueraMalla: JSON.parse(localStorage.getItem(getKey("ramosFueraMalla")) || "[]")
+    ramosFueraMalla: JSON.parse(localStorage.getItem(getKey("ramosFueraMalla")) || "[]"),
+    semestresVeranoActivos: cargarSemestresVeranoActivos()
 }
+
+const semestresVeranoEnGenerador = estadoGlobal.ramosEnGenerador
+    .map((ramo) => Number(ramo?.semestre || 0))
+    .filter((semestre) => esSemestreVerano(semestre));
+
+estadoGlobal.semestresVeranoActivos = normalizarSemestresVeranoActivos([
+    ...(estadoGlobal.semestresVeranoActivos || []),
+    ...semestresVeranoEnGenerador
+]);
 
 // Funciones para guardar los ramos seleccionados y en el generador en el localStorage
 export const guardarRamosSeleccionados = () => {
@@ -30,6 +40,10 @@ export const guardarSemestreActual = () => {
     localStorage.setItem(getKey("semestreActual"), JSON.stringify(estadoGlobal.semestreActual));
 };
 
+export const guardarSemestresVeranoActivos = () => {
+    localStorage.setItem(getKey("semestresVeranoActivos"), JSON.stringify(estadoGlobal.semestresVeranoActivos || []));
+};
+
 // Obtener el código de carrera actual desde la URL
 function getCarreraCodigo() {
     const params = new URLSearchParams(window.location.search);
@@ -41,9 +55,37 @@ function getKey(base) {
 }
 
 function cargarSemestreActual() {
-    const guardado = Number.parseInt(localStorage.getItem(getKey("semestreActual")) || "1", 10);
+    const guardado = Number.parseFloat(localStorage.getItem(getKey("semestreActual")) || "1");
     if (!Number.isFinite(guardado) || guardado < 1) {
         return 1;
     }
     return guardado;
+}
+
+function esSemestreVerano(semestre) {
+    const valor = Number(semestre || 0);
+    return Number.isFinite(valor) && Math.abs((valor % 1) - 0.5) < 0.001;
+}
+
+function normalizarSemestresVeranoActivos(lista = []) {
+    const vistos = new Set();
+    for (const valor of lista) {
+        const semestre = Number(valor || 0);
+        if (esSemestreVerano(semestre)) {
+            vistos.add(Number(semestre.toFixed(1)));
+        }
+    }
+    return [...vistos].sort((a, b) => a - b);
+}
+
+function cargarSemestresVeranoActivos() {
+    try {
+        const data = JSON.parse(localStorage.getItem(getKey("semestresVeranoActivos")) || "[]");
+        if (!Array.isArray(data)) {
+            return [];
+        }
+        return normalizarSemestresVeranoActivos(data);
+    } catch {
+        return [];
+    }
 }

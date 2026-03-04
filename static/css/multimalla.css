@@ -765,6 +765,11 @@ p {
     border-width: 1px;
 }
 
+.ramo-chip.disponible:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 14px rgba(120, 20, 20, 0.16);
+}
+
 .ramo-chip.tomado {
     border-color: #4caf50;
     background-color: #c8e6c9;
@@ -777,6 +782,16 @@ p {
     cursor: not-allowed;
     border-style: dashed;
     background-color: #e0e0e0;
+}
+
+html.opt-permitir-bloqueados .ramo-chip.bloqueado {
+    cursor: pointer;
+    opacity: 0.78;
+}
+
+html.opt-permitir-bloqueados .ramo-chip.bloqueado:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 14px rgba(120, 20, 20, 0.16);
 }
 
 .generador-contenedor {
@@ -839,11 +854,17 @@ p {
     padding-bottom: 10px;
 }
 
-.generador-semestre-texto,
-.generador-creditos {
+.generador-semestre-texto {
     margin: 10px 0 8px;
     color: #333;
     font-weight: 700;
+    font-size: 14px;
+}
+
+.generador-creditos {
+    margin: 10px 0 8px;
+    color: #333;
+    font-weight: 400;
     font-size: 14px;
 }
 
@@ -906,6 +927,32 @@ p {
     line-height: 1;
 }
 
+#generador-verano {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 400;
+    white-space: normal;
+}
+
+#generador-verano:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.acciones-generador-mm {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    margin: 6px 0 8px;
+}
+
+.acciones-generador-mm #generador-verano {
+    justify-self: stretch;
+    min-width: 0;
+}
+
 .generador-malla button {
     width: 100%;
     padding: 10px;
@@ -958,6 +1005,10 @@ p {
 .pool-fuera-lista-mm {
     max-height: 160px;
     overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 2px;
 }
 
 .pool-vacio-mm {
@@ -971,11 +1022,66 @@ p {
     border: 1px solid var(--card-border);
     border-radius: 8px;
     background: var(--card-bg);
-    margin-bottom: 8px;
+    margin-bottom: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 4px 10px;
     align-items: center;
+}
+
+.pool-item-mm.disponible {
+    border-color: #58b36e;
+}
+
+.pool-item-mm.disponible:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 14px rgba(120, 20, 20, 0.16);
+}
+
+.pool-item-mm.bloqueado {
+    opacity: 0.55;
+    border-style: dashed;
+    background-color: #e0e0e0;
+    cursor: not-allowed;
+}
+
+html.opt-permitir-bloqueados .pool-item-mm.bloqueado {
+    cursor: pointer;
+    opacity: 0.78;
+}
+
+html.opt-permitir-bloqueados .pool-item-mm.bloqueado:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 14px rgba(120, 20, 20, 0.16);
+}
+
+.pool-item-mm.tomado {
+    border-color: #4caf50;
+    background-color: #c8e6c9;
+    opacity: 0.85;
+}
+
+.pool-item-mm.modo-info {
+    cursor: pointer;
+    border-style: solid;
+}
+
+.pool-item-mm.modo-info:hover {
+    box-shadow: 0 0 0 2px #4f8fe0;
+}
+
+.pool-item-mm.requerido {
+    border-color: #d8871a;
+    border-style: solid;
+    border-width: 2px;
+    background-color: #fff1dc;
+}
+
+.pool-item-mm.abre {
+    border-color: #00a9b8;
+    border-style: dashed;
+    border-width: 2px;
+    background-color: #e2f9fc;
 }
 
 .pool-item-mm:last-child {
@@ -1037,6 +1143,11 @@ p {
 
 .btn-agregar-pool-mm:hover {
     background: color-mix(in srgb, var(--selected-bg) 35%, var(--panel-bg));
+}
+
+.btn-agregar-pool-mm:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 .btn-plus {
@@ -1127,6 +1238,38 @@ html[data-theme="dark"] .pool-fuera-malla-mm {
 
 html[data-theme="dark"] .pool-item-mm {
     border-bottom-color: var(--card-border);
+}
+
+html[data-theme="dark"] .pool-item-mm.disponible:hover,
+html[data-theme="dark"].opt-permitir-bloqueados .pool-item-mm.bloqueado:hover {
+    box-shadow: 0 7px 14px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .pool-item-mm.bloqueado {
+    background-color: #3a2a2a;
+}
+
+html[data-theme="dark"] .pool-item-mm.tomado {
+    border-color: #67c36f;
+    background-color: #27452b;
+}
+
+html[data-theme="dark"] .pool-item-mm.modo-info:hover {
+    box-shadow: 0 0 0 2px #8ab7ff;
+}
+
+html[data-theme="dark"] .pool-item-mm.requerido {
+    border-color: #ffc36d;
+    border-style: solid;
+    border-width: 2px;
+    background-color: #5a4024;
+}
+
+html[data-theme="dark"] .pool-item-mm.abre {
+    border-color: #66e6ef;
+    border-style: dashed;
+    border-width: 2px;
+    background-color: #14444a;
 }
 
 html[data-theme="dark"] .pool-item-main-mm strong,
@@ -1290,6 +1433,27 @@ html[data-theme="dark"] .btn-agregar-pool-mm {
     margin-bottom: 12px;
     font-size: 0.9rem;
     color: var(--panel-muted);
+}
+
+.electivos-filtros-mm.is-collapsed {
+    display: none;
+}
+
+.filtros-toggle-btn-mm {
+    align-self: flex-start;
+    margin-bottom: 10px;
+    padding: 6px 10px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: var(--panel-bg);
+    color: var(--card-text);
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.filtros-toggle-btn-mm.activo {
+    border-color: var(--active-border);
+    color: var(--active-border);
 }
 
 .electivos-filtros-mm label {
@@ -1506,12 +1670,23 @@ html[data-theme="dark"] .btn-agregar-pool-mm {
 }
 
 .ramo-chip.modo-info {
-    outline: 2px dashed var(--card-hover-border);
+    cursor: pointer !important;
+    outline: none;
+    border-style: solid;
+}
+
+.ramo-chip.modo-info:hover {
+    box-shadow: 0 0 0 2px #4f8fe0;
+}
+
+.ramo-chip.modo-info.bloqueado {
+    cursor: pointer !important;
+    border-style: solid;
 }
 
 .ramo-chip.requerido {
     border-color: #d8871a;
-    border-style: dashed;
+    border-style: solid;
     border-width: 2px;
     background-color: #fff1dc;
     box-shadow: 0 0 0 1px rgba(216, 135, 26, 0.18);
@@ -1789,11 +1964,20 @@ html[data-theme="dark"] .ramo-chip.bloqueado {
 
 html[data-theme="dark"] .ramo-chip.requerido {
     border-color: #ffc36d;
-    border-style: dashed;
+    border-style: solid;
     border-width: 2px;
     background-color: #5a4024;
     box-shadow: 0 0 0 1px rgba(255, 195, 109, 0.24);
     transition: none;
+}
+
+html[data-theme="dark"] .ramo-chip.disponible:hover,
+html[data-theme="dark"].opt-permitir-bloqueados .ramo-chip.bloqueado:hover {
+    box-shadow: 0 7px 14px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .ramo-chip.modo-info:hover {
+    box-shadow: 0 0 0 2px #8ab7ff;
 }
 
 html[data-theme="dark"] .ramo-chip.abre {

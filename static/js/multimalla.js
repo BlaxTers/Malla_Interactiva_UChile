@@ -9,6 +9,8 @@ const ELECTIVOS_INTERSECT_KEY = 'multimalla_electivos_intersect_v1';
 const MULTIMALLA_AUTO_GUARDADO_KEY = 'multimalla_auto_guardado_v1';
 const MULTIMALLA_PREGUNTAR_REPETIDA_KEY = 'multimalla_preguntar_repetida_v1';
 const MULTIMALLA_BORRADOR_KEY = 'multimalla_borrador_v1';
+const MULTIMALLA_SYNC_SCROLL_KEY = 'multimalla_sync_scroll_v1';
+const FILTROS_GLOBALES_KEY = 'malla_filtros_global_v1';
 
 const estado = {
     primera: null,
@@ -21,6 +23,7 @@ const estado = {
     configActualId: '',
     configActualTitulo: '',
     seleccionados: new Map(),
+    semestresVeranoActivos: [],
     ramosFueraMalla: [],
     electivosSeleccionados: {
         c1: {},
@@ -58,6 +61,7 @@ const generadorCreditos = document.getElementById('generador-creditos');
 const generadorAnterior = document.getElementById('generador-anterior');
 const generadorCentro = document.getElementById('generador-centro');
 const generadorSiguiente = document.getElementById('generador-siguiente');
+const generadorVerano = document.getElementById('generador-verano');
 const toggleGeneradorBtn = document.getElementById('toggle-generador');
 const generadorMallaPanel = document.getElementById('generador-malla-mm');
 const agregarRamoFueraBtn = document.getElementById('agregar-ramo-fuera-mm');
@@ -75,9 +79,29 @@ const navMenu = document.getElementById('nav-menu');
 const navBackdrop = document.getElementById('nav-backdrop');
 
 let modoInfoActivo = false;
-let movimientoSincronizado = true;
+let movimientoSincronizado = localStorage.getItem(MULTIMALLA_SYNC_SCROLL_KEY) !== 'false';
 let sincronizandoScroll = false;
 let swapAnimacionTimeout = null;
+
+function getFiltrosGlobales() {
+    try {
+        const data = JSON.parse(localStorage.getItem(FILTROS_GLOBALES_KEY) || '{}');
+        return {
+            ocultarNoDisponibles: !!data.ocultarNoDisponibles,
+            ocultarDescontinuados: !!data.ocultarDescontinuados
+        };
+    } catch {
+        return {
+            ocultarNoDisponibles: false,
+            ocultarDescontinuados: false
+        };
+    }
+}
+
+function setFiltrosGlobales(parcial) {
+    const actual = getFiltrosGlobales();
+    localStorage.setItem(FILTROS_GLOBALES_KEY, JSON.stringify({ ...actual, ...parcial }));
+}
 
 function initMenuNavegacion() {
     if (!navToggleBtn || !navMenu || !navBackdrop) {
@@ -172,6 +196,10 @@ function getPreguntarRepetidaMultimalla() {
 
 function setPreguntarRepetidaMultimalla(activo) {
     localStorage.setItem(MULTIMALLA_PREGUNTAR_REPETIDA_KEY, activo ? 'true' : 'false');
+}
+
+function setMovimientoSincronizadoPersistente(activo) {
+    localStorage.setItem(MULTIMALLA_SYNC_SCROLL_KEY, activo ? 'true' : 'false');
 }
 
 function crearModalParRepetido() {
@@ -537,6 +565,7 @@ function guardarBorradorMultimalla() {
         split: estado.split,
         semestreActual: estado.semestreActual,
         seleccionados: [...estado.seleccionados.values()],
+        semestresVeranoActivos: [...(estado.semestresVeranoActivos || [])],
         ramosFueraMalla: [...(estado.ramosFueraMalla || [])],
         electivosSeleccionados: JSON.parse(JSON.stringify(estado.electivosSeleccionados || { c1: {}, c2: {} })),
         actualizadoEn: new Date().toISOString()
@@ -560,10 +589,19 @@ function cargarBorradorMultimalla(codigo1, codigo2) {
             return null;
         }
 
+        const seleccionados = Array.isArray(borrador.seleccionados) ? borrador.seleccionados : [];
+        const semestresVeranoDesdeSeleccion = seleccionados
+            .map((item) => Number(item?.semestre || 0))
+            .filter((sem) => esSemestreVerano(sem));
+
         return {
             split: Math.max(30, Math.min(70, Number(borrador.split) || 50)),
             semestreActual: Math.max(1, Number(borrador.semestreActual) || 1),
-            seleccionados: Array.isArray(borrador.seleccionados) ? borrador.seleccionados : [],
+            seleccionados,
+            semestresVeranoActivos: normalizarSemestresVeranoActivos([
+                ...(Array.isArray(borrador.semestresVeranoActivos) ? borrador.semestresVeranoActivos : []),
+                ...semestresVeranoDesdeSeleccion
+            ]),
             ramosFueraMalla: Array.isArray(borrador.ramosFueraMalla) ? borrador.ramosFueraMalla : [],
             electivosSeleccionados: borrador.electivosSeleccionados && typeof borrador.electivosSeleccionados === 'object'
                 ? {
@@ -615,18 +653,11 @@ function eliminarRamoFueraMalla(codigo, opciones = {}) {
     }
     tryAutoGuardarMultimalla();
 
-    if (mostrarMensaje) {
-        statusMsg.textContent = `Se quitó ${codigo} del pool fuera de malla.`;
-    }
-
     return true;
 }
 
 function consumirRamoFueraMallaPorElectivo(codigo) {
-    const removido = eliminarRamoFueraMalla(codigo, { quitarSeleccion: true, mostrarMensaje: false });
-    if (removido) {
-        statusMsg.textContent = `Se removió ${codigo} del pool fuera de malla al seleccionarlo como electivo.`;
-    }
+    eliminarRamoFueraMalla(codigo, { quitarSeleccion: true, mostrarMensaje: false });
 }
 
 function agregarRamoFueraMallaDesdeCatalogo(codigo) {
@@ -660,13 +691,36 @@ function agregarRamoFueraMallaDesdeCatalogo(codigo) {
 
     renderEstadoSeleccion();
     tryAutoGuardarMultimalla();
-    statusMsg.textContent = `Se agregó ${codigo} al pool fuera de malla.`;
     return true;
 }
 
 function agregarRamoFueraPoolASemestreActual(codigo) {
     const ramo = (estado.ramosFueraMalla || []).find((item) => item.codigo === codigo);
     if (!ramo) {
+        return;
+    }
+
+    if (estado.seleccionados.has(codigo)) {
+        statusMsg.textContent = `El ramo ${codigo} ya está agregado en un semestre.`;
+        return;
+    }
+
+    const opciones = getOpciones();
+    const disp1 = getDisponibilidad(estado.detalle1);
+    const disp2 = getDisponibilidad(estado.detalle2);
+    const estadoAlumno = calcularEstadoAlumno();
+    const estadoReq = {
+        ramos_aprobados: new Set(estadoAlumno.aprobados || []),
+        creditos: Number(estadoAlumno.creditos || 0)
+    };
+
+    const disponible =
+        disp1.disponibles.has(codigo) ||
+        disp2.disponibles.has(codigo) ||
+        (!disp1.bloqueados.has(codigo) && !disp2.bloqueados.has(codigo) && cumpleRequisito(ramo.requisitos || '', estadoReq));
+
+    if (!disponible && !opciones.permitirSeleccionarBloqueados) {
+        statusMsg.textContent = `El ramo ${codigo} no está disponible por requisitos en este semestre.`;
         return;
     }
 
@@ -680,7 +734,6 @@ function agregarRamoFueraPoolASemestreActual(codigo) {
 
     renderEstadoSeleccion();
     tryAutoGuardarMultimalla();
-    statusMsg.textContent = `Se agregó ${codigo} al semestre ${estado.semestreActual}.`;
 }
 
 function renderPoolRamosFueraMalla() {
@@ -699,13 +752,71 @@ function renderPoolRamosFueraMalla() {
         return;
     }
 
+    const disp1 = getDisponibilidad(estado.detalle1);
+    const disp2 = getDisponibilidad(estado.detalle2);
+    const estadoAlumno = calcularEstadoAlumno();
+    const estadoReq = {
+        ramos_aprobados: new Set(estadoAlumno.aprobados || []),
+        creditos: Number(estadoAlumno.creditos || 0)
+    };
+    const opciones = getOpciones();
+
     items.forEach((item) => {
+        const codigo = item.codigo;
+        const seleccionado = estado.seleccionados.get(codigo);
+        const yaAgregado = !!seleccionado;
+        const yaTomado = !!seleccionado && Number(seleccionado.semestre || 0) < Number(estado.semestreActual || 1);
+        const enBloqueados = disp1.bloqueados.has(codigo) || disp2.bloqueados.has(codigo);
+        const disponiblePorSets = disp1.disponibles.has(codigo) || disp2.disponibles.has(codigo);
+        const disponible = disponiblePorSets || (!enBloqueados && cumpleRequisito(item.requisitos || '', estadoReq));
+
         const fila = document.createElement('div');
         fila.className = 'pool-item-mm';
+        fila.dataset.codigo = codigo;
+        fila.dataset.nombre = item.nombre || codigo;
+        fila.dataset.creditos = String(Number(item.creditos || 0));
+        fila.dataset.requisitos = item.requisitos || '';
+        fila.dataset.equivalencias = item.equivalencias || '';
+        fila.dataset.nota = item.nota || '';
+
+        if (yaTomado) {
+            fila.classList.add('tomado');
+        } else if (disponible) {
+            fila.classList.add('disponible');
+        } else {
+            fila.classList.add('bloqueado');
+        }
+
+        fila.addEventListener('click', () => {
+            if (!modoInfoActivo) {
+                return;
+            }
+            abrirModalInfoMultimalla({
+                codigo,
+                nombre: item.nombre || codigo,
+                creditos: Number(item.creditos || 0),
+                requisitos: item.requisitos || '',
+                equivalencias: item.equivalencias || '',
+                nota: item.nota || ''
+            });
+        });
+
+        fila.addEventListener('mouseenter', () => {
+            if (!modoInfoActivo) {
+                return;
+            }
+            marcarRamosRequeridosDesdeInfo(codigo, item.requisitos || '');
+        });
+        fila.addEventListener('mouseleave', () => {
+            if (!modoInfoActivo) {
+                return;
+            }
+            limpiarRamosRequeridos();
+        });
 
         const main = document.createElement('div');
         main.className = 'pool-item-main-mm';
-        main.innerHTML = `<strong>${item.codigo}</strong><p>${item.nombre}</p><span class="creditos">${Number(item.creditos || 0)} cr</span>`;
+        main.innerHTML = `<strong>${codigo}</strong><p>${item.nombre}</p><span class="creditos">${Number(item.creditos || 0)} cr</span>`;
 
         const acciones = document.createElement('div');
         acciones.className = 'pool-acciones-mm';
@@ -716,12 +827,19 @@ function renderPoolRamosFueraMalla() {
         btnAgregarSem.innerHTML = '<span class="btn-plus">+</span>';
         btnAgregarSem.title = 'Agregar al semestre actual';
         btnAgregarSem.setAttribute('aria-label', 'Agregar al semestre actual');
-        btnAgregarSem.addEventListener('click', () => agregarRamoFueraPoolASemestreActual(item.codigo));
+        btnAgregarSem.disabled = yaAgregado || (!disponible && !opciones.permitirSeleccionarBloqueados);
+        btnAgregarSem.addEventListener('click', (event) => {
+            event.stopPropagation();
+            agregarRamoFueraPoolASemestreActual(codigo);
+        });
 
         const btnQuitar = document.createElement('button');
         btnQuitar.type = 'button';
         btnQuitar.textContent = 'Quitar';
-        btnQuitar.addEventListener('click', () => eliminarRamoFueraMalla(item.codigo, { quitarSeleccion: true, mostrarMensaje: true }));
+        btnQuitar.addEventListener('click', (event) => {
+            event.stopPropagation();
+            eliminarRamoFueraMalla(codigo, { quitarSeleccion: true, mostrarMensaje: true });
+        });
 
         acciones.append(btnAgregarSem, btnQuitar);
         fila.append(main, acciones);
@@ -745,6 +863,7 @@ function abrirModalAgregarRamoFueraMalla() {
                 <button class="modal-cerrar" aria-label="Cerrar">✕</button>
             </div>
             <input type="text" class="electivos-busca" placeholder="Busca por código o nombre...">
+            <button type="button" class="filtros-toggle-btn-mm" aria-expanded="false">⚙ Filtros</button>
             <div class="electivos-filtros-mm">
                 <label id="filtro-no-disponibles-pool-mm"><input type="checkbox" id="chk-no-disponibles-pool-mm"> Ocultar ramos no disponibles</label>
                 <label id="filtro-descontinuados-pool-mm"><input type="checkbox" id="chk-descontinuados-pool-mm"> Ocultar ramos descontinuados y cursos validados</label>
@@ -758,6 +877,8 @@ function abrirModalAgregarRamoFueraMalla() {
     const lista = modal.querySelector('.catalogo-fuera-lista-mm');
     const chkNoDisponibles = modal.querySelector('#chk-no-disponibles-pool-mm');
     const chkDescontinuados = modal.querySelector('#chk-descontinuados-pool-mm');
+    const btnToggleFiltros = modal.querySelector('.filtros-toggle-btn-mm');
+    const contenedorFiltros = modal.querySelector('.electivos-filtros-mm');
     const filtroNoDisponibles = modal.querySelector('#filtro-no-disponibles-pool-mm');
     const filtroDescontinuados = modal.querySelector('#filtro-descontinuados-pool-mm');
     const catalogo = obtenerCatalogoMultimalla();
@@ -788,6 +909,25 @@ function abrirModalAgregarRamoFueraMalla() {
             tooltip.style.display = 'none';
         }
     };
+
+    const setFiltrosVisibles = (visible) => {
+        if (!contenedorFiltros || !btnToggleFiltros) {
+            return;
+        }
+        contenedorFiltros.classList.toggle('is-collapsed', !visible);
+        btnToggleFiltros.setAttribute('aria-expanded', visible ? 'true' : 'false');
+        btnToggleFiltros.classList.toggle('activo', visible);
+    };
+
+    setFiltrosVisibles(false);
+    btnToggleFiltros?.addEventListener('click', () => {
+        const visible = contenedorFiltros?.classList.contains('is-collapsed');
+        setFiltrosVisibles(!!visible);
+    });
+
+    const filtrosGlobales = getFiltrosGlobales();
+    chkNoDisponibles.checked = !!filtrosGlobales.ocultarNoDisponibles;
+    chkDescontinuados.checked = !!filtrosGlobales.ocultarDescontinuados;
 
     const render = () => {
         const anioActual = new Date().getFullYear();
@@ -846,8 +986,14 @@ function abrirModalAgregarRamoFueraMalla() {
     };
 
     input.addEventListener('input', render);
-    chkNoDisponibles.addEventListener('change', render);
-    chkDescontinuados.addEventListener('change', render);
+    chkNoDisponibles.addEventListener('change', () => {
+        setFiltrosGlobales({ ocultarNoDisponibles: chkNoDisponibles.checked });
+        render();
+    });
+    chkDescontinuados.addEventListener('change', () => {
+        setFiltrosGlobales({ ocultarDescontinuados: chkDescontinuados.checked });
+        render();
+    });
 
     const tooltipMsgNoSel = 'Ramos no seleccionables: Son ramos que ya se encuentran en la malla o no son seleccionables por otras condiciones del bloque de electivos.';
     const tooltipMsgDescontinuados = `Ramos descontinuados o validados: Son los ramos que no se han dictado desde ${new Date().getFullYear() - 2} o son cursos validados respectivamente.`;
@@ -883,6 +1029,105 @@ function abrirModalAgregarRamoFueraMalla() {
 function aRomano(numero) {
     const romanos = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
     return romanos[numero] || String(numero);
+}
+
+function esSemestreVerano(semestre) {
+    const valor = Number(semestre || 0);
+    return Number.isFinite(valor) && Math.abs((valor % 1) - 0.5) < 0.001;
+}
+
+function obtenerSemestreBase(semestre) {
+    const valor = Number(semestre || 1);
+    return Math.max(1, Math.floor(valor));
+}
+
+function formatearSemestreEtiqueta(semestre) {
+    if (esSemestreVerano(semestre)) {
+        return `${obtenerSemestreBase(semestre)}-V`;
+    }
+    return String(Math.max(1, Number(semestre || 1)));
+}
+
+function esSemestreParRegular(semestre) {
+    const base = obtenerSemestreBase(semestre);
+    return !esSemestreVerano(semestre) && base % 2 === 0;
+}
+
+function tieneSemestreVeranoActivo(baseSemestre) {
+    const objetivo = Number(baseSemestre || 0) + 0.5;
+    return (estado.semestresVeranoActivos || []).some((sem) => Math.abs(Number(sem || 0) - objetivo) < 0.001);
+}
+
+function normalizarSemestresVeranoActivos(lista = []) {
+    const unicos = new Set();
+    for (const valor of lista) {
+        const sem = Number(valor || 0);
+        if (esSemestreVerano(sem)) {
+            unicos.add(sem);
+        }
+    }
+    return [...unicos].sort((a, b) => a - b);
+}
+
+function agregarSemestreVeranoActivo(semestreVerano) {
+    const lista = [...(estado.semestresVeranoActivos || []), Number(semestreVerano || 0)];
+    estado.semestresVeranoActivos = normalizarSemestresVeranoActivos(lista);
+}
+
+function quitarSemestreVeranoActivo(semestreVerano) {
+    const objetivo = Number(semestreVerano || 0);
+    estado.semestresVeranoActivos = normalizarSemestresVeranoActivos(
+        (estado.semestresVeranoActivos || []).filter((sem) => Math.abs(Number(sem || 0) - objetivo) >= 0.001)
+    );
+}
+
+function obtenerSemestreMaximoNavegable() {
+    return Number.POSITIVE_INFINITY;
+}
+
+function obtenerSemestreSiguiente(semestreActual) {
+    const actual = Number(semestreActual || 1);
+    if (esSemestreVerano(actual)) {
+        return obtenerSemestreBase(actual) + 1;
+    }
+
+    if (esSemestreParRegular(actual) && tieneSemestreVeranoActivo(actual)) {
+        return actual + 0.5;
+    }
+
+    return actual + 1;
+}
+
+function obtenerSemestreAnterior(semestreActual) {
+    const actual = Number(semestreActual || 1);
+    if (esSemestreVerano(actual)) {
+        return obtenerSemestreBase(actual);
+    }
+
+    const previo = Math.max(1, actual - 1);
+    if (esSemestreParRegular(previo) && tieneSemestreVeranoActivo(previo)) {
+        return previo + 0.5;
+    }
+
+    return previo;
+}
+
+function eliminarSemestreVeranoActual() {
+    if (!esSemestreVerano(estado.semestreActual)) {
+        return;
+    }
+
+    const semestreVerano = Number(estado.semestreActual || 0);
+    const codigos = [...estado.seleccionados.values()]
+        .filter((item) => Number(item.semestre || 0) === semestreVerano)
+        .map((item) => item.codigo);
+
+    codigos.forEach((codigo) => estado.seleccionados.delete(codigo));
+
+    quitarSemestreVeranoActivo(semestreVerano);
+
+    estado.semestreActual = obtenerSemestreSiguiente(semestreVerano);
+    limpiarYReordenarSeleccionMultimalla();
 }
 
 function obtenerPlantillasElectivos(configElectivos = {}) {
@@ -1501,13 +1746,13 @@ function obtenerRamosQueAbre(codigoRamo) {
     }
 
     const codigosAbiertos = new Set();
-    document.querySelectorAll('.ramo-chip').forEach((chip) => {
-        const codigoObjetivo = chip.dataset.codigo;
+    document.querySelectorAll('.ramo-chip, .pool-item-mm').forEach((itemEl) => {
+        const codigoObjetivo = itemEl.dataset.codigo;
         if (!codigoObjetivo || codigoObjetivo === codigoRamo) {
             return;
         }
 
-        const codigosReq = extraerCodigosRequisito(chip.dataset.requisitos || '');
+        const codigosReq = extraerCodigosRequisito(itemEl.dataset.requisitos || '');
         if (codigosReq.includes(codigoRamo)) {
             codigosAbiertos.add(codigoObjetivo);
         }
@@ -1516,8 +1761,16 @@ function obtenerRamosQueAbre(codigoRamo) {
     return codigosAbiertos;
 }
 
-function marcarRamosRequeridos(chip) {
-    const grupos = parsearRequisitosConEquivalencias(chip.dataset.requisitos || '');
+function marcarCodigosEnMallaYPool(codigos, clase) {
+    for (const codigo of codigos) {
+        document.querySelectorAll(`.ramo-chip[data-codigo="${codigo}"], .pool-item-mm[data-codigo="${codigo}"]`).forEach((el) => {
+            el.classList.add(clase);
+        });
+    }
+}
+
+function marcarRamosRequeridosDesdeInfo(codigoBase, requisitosTexto = '') {
+    const grupos = parsearRequisitosConEquivalencias(requisitosTexto);
     if (grupos.length) {
         const codigosParaMarcar = new Set();
 
@@ -1533,30 +1786,25 @@ function marcarRamosRequeridos(chip) {
             }
         }
 
-        for (const codigo of codigosParaMarcar) {
-            document.querySelectorAll(`.ramo-chip[data-codigo="${codigo}"]`).forEach((el) => {
-                el.classList.add('requerido');
-            });
-        }
+        marcarCodigosEnMallaYPool(codigosParaMarcar, 'requerido');
     }
 
     const opciones = getOpciones();
     if (opciones.mostrarRamosQueAbre) {
-        const codigoActual = chip.dataset.codigo;
-        const codigosQueAbre = obtenerRamosQueAbre(codigoActual);
-        for (const codigo of codigosQueAbre) {
-            document.querySelectorAll(`.ramo-chip[data-codigo="${codigo}"]`).forEach((el) => {
-                el.classList.add('abre');
-            });
-        }
+        const codigosQueAbre = obtenerRamosQueAbre(codigoBase);
+        marcarCodigosEnMallaYPool(codigosQueAbre, 'abre');
     }
 }
 
+function marcarRamosRequeridos(chip) {
+    marcarRamosRequeridosDesdeInfo(chip.dataset.codigo, chip.dataset.requisitos || '');
+}
+
 function limpiarRamosRequeridos() {
-    document.querySelectorAll('.ramo-chip.requerido').forEach((el) => {
+    document.querySelectorAll('.ramo-chip.requerido, .pool-item-mm.requerido').forEach((el) => {
         el.classList.remove('requerido');
     });
-    document.querySelectorAll('.ramo-chip.abre').forEach((el) => {
+    document.querySelectorAll('.ramo-chip.abre, .pool-item-mm.abre').forEach((el) => {
         el.classList.remove('abre');
     });
 }
@@ -1821,6 +2069,7 @@ function abrirModalElectivoMultimalla(chip) {
                 <button class="modal-cerrar" aria-label="Cerrar">✕</button>
             </div>
             <input type="text" class="electivos-busca" placeholder="Busca por código o nombre...">
+            <button type="button" class="filtros-toggle-btn-mm" aria-expanded="false">⚙ Filtros</button>
             <div class="electivos-filtros-mm">
                 <label><input type="checkbox" id="chk-no-sel-mm"> Ocultar ramos no disponibles</label>
                 <label><input type="checkbox" id="chk-descontinuados-mm"> Ocultar ramos descontinuados</label>
@@ -1845,6 +2094,8 @@ function abrirModalElectivoMultimalla(chip) {
     const chkComunes = modal.querySelector('#chk-comunes-mm');
     const chkAutoSync = modal.querySelector('#chk-auto-sync-mm');
     const selectBloque = modal.querySelector('#sel-bloque-coincide-mm');
+    const btnToggleFiltros = modal.querySelector('.filtros-toggle-btn-mm');
+    const contenedorFiltros = modal.querySelector('.electivos-filtros-mm');
     const contenedorIntersect = modal.querySelector('.electivos-opciones-intersect-mm');
 
     const contextoEspecial = obtenerContextoElectivosEspeciales(detalle, lado, bloqueId, plantillaCodigo);
@@ -1886,6 +2137,21 @@ function abrirModalElectivoMultimalla(chip) {
         }
     };
     actualizarEstadoInterseccion();
+
+    const setFiltrosVisibles = (visible) => {
+        if (!contenedorFiltros || !btnToggleFiltros) {
+            return;
+        }
+        contenedorFiltros.classList.toggle('is-collapsed', !visible);
+        btnToggleFiltros.setAttribute('aria-expanded', visible ? 'true' : 'false');
+        btnToggleFiltros.classList.toggle('activo', visible);
+    };
+
+    setFiltrosVisibles(false);
+    btnToggleFiltros?.addEventListener('click', () => {
+        const visible = contenedorFiltros?.classList.contains('is-collapsed');
+        setFiltrosVisibles(!!visible);
+    });
 
     const anioActual = new Date().getFullYear();
     const codigoSeleccionado = estado.electivosSeleccionados[lado]?.[plantillaCodigo]?.codigo || '';
@@ -2000,8 +2266,14 @@ function abrirModalElectivoMultimalla(chip) {
     };
 
     inputBusca.addEventListener('input', renderLista);
-    chkNoSel.addEventListener('change', renderLista);
-    chkDescontinuados.addEventListener('change', renderLista);
+    chkNoSel.addEventListener('change', () => {
+        setFiltrosGlobales({ ocultarNoDisponibles: chkNoSel.checked });
+        renderLista();
+    });
+    chkDescontinuados.addEventListener('change', () => {
+        setFiltrosGlobales({ ocultarDescontinuados: chkDescontinuados.checked });
+        renderLista();
+    });
     chkIntersect.addEventListener('change', () => {
         setIntersectElectivos(chkIntersect.checked);
         actualizarEstadoInterseccion();
@@ -2216,6 +2488,9 @@ function actualizarModoInfoVisual() {
     for (const chip of document.querySelectorAll('.ramo-chip')) {
         chip.classList.toggle('modo-info', modoInfoActivo);
     }
+    for (const item of document.querySelectorAll('.pool-item-mm')) {
+        item.classList.toggle('modo-info', modoInfoActivo);
+    }
 }
 
 function toggleModoInfo() {
@@ -2248,14 +2523,18 @@ function abrirModalSemestres() {
 
     listaSemestres.innerHTML = '';
 
-    const semestres = [...new Set([...estado.seleccionados.values()].map((r) => r.semestre))].sort((a, b) => a - b);
+    const semestres = [...new Set([
+        ...[...estado.seleccionados.values()].map((r) => Number(r.semestre || 1)),
+        ...(estado.semestresVeranoActivos || []),
+        Number(estado.semestreActual || 1)
+    ])].sort((a, b) => a - b);
     if (!semestres.length) {
         listaSemestres.innerHTML = '<p>No hay semestres con ramos.</p>';
     } else {
         semestres.forEach((sem) => {
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.textContent = `Semestre ${sem}`;
+            btn.textContent = `Semestre ${formatearSemestreEtiqueta(sem)}`;
             btn.addEventListener('click', () => {
                 estado.semestreActual = sem;
                 cerrarModalSemestres();
@@ -2349,10 +2628,19 @@ function renderEstadoSeleccion() {
         }
     }
 
-    generadorSemestreTexto.textContent = `Seleccione los ramos del semestre ${estado.semestreActual}:`;
+    generadorSemestreTexto.textContent = `Seleccione los ramos del semestre ${formatearSemestreEtiqueta(estado.semestreActual)}:`;
     if (generadorCentro) {
         generadorCentro.textContent = 'Seleccionar Semestre';
         generadorCentro.disabled = false;
+    }
+
+    if (generadorVerano) {
+        const semestre = Number(estado.semestreActual || 1);
+
+        generadorVerano.hidden = false;
+        generadorVerano.textContent = 'Agregar semestre de verano';
+
+        generadorVerano.disabled = !esSemestreVerano(semestre) && !esSemestreParRegular(semestre);
     }
 
     const seleccionSem = [...estado.seleccionados.values()]
@@ -2571,7 +2859,7 @@ function renderizarPanelesMallas() {
     const max1 = semestres1[semestres1.length - 1] || 1;
     const max2 = semestres2[semestres2.length - 1] || 1;
     estado.maxSemestre = Math.max(1, max1, max2);
-    estado.semestreActual = Math.min(estado.semestreActual, estado.maxSemestre);
+    estado.semestreActual = Math.max(1, Number(estado.semestreActual) || 1);
 
     restaurarElectivosConfigurados();
     renderEstadoSeleccion();
@@ -2616,6 +2904,7 @@ function intercambiarMallas() {
 
 function toggleMovimientoSincronizado() {
     movimientoSincronizado = !movimientoSincronizado;
+    setMovimientoSincronizadoPersistente(movimientoSincronizado);
     actualizarEstadoBotonSync();
 
     if (movimientoSincronizado) {
@@ -2626,6 +2915,7 @@ function toggleMovimientoSincronizado() {
 
 function resetearSeleccionMultimalla() {
     estado.seleccionados.clear();
+    estado.semestresVeranoActivos = [];
     estado.ramosFueraMalla = [];
     estado.electivosSeleccionados = { c1: {}, c2: {} };
     estado.semestreActual = 1;
@@ -2708,6 +2998,13 @@ function getConfigsGuardadas() {
             const split = Math.max(30, Math.min(70, Number(config?.split) || 50));
             const semestreActual = Math.max(1, Number(config?.semestreActual) || 1);
             const seleccionados = Array.isArray(config?.seleccionados) ? config.seleccionados : [];
+            const semestresVeranoDesdeSeleccion = seleccionados
+                .map((item) => Number(item?.semestre || 0))
+                .filter((sem) => esSemestreVerano(sem));
+            const semestresVeranoActivos = normalizarSemestresVeranoActivos([
+                ...(Array.isArray(config?.semestresVeranoActivos) ? config.semestresVeranoActivos : []),
+                ...semestresVeranoDesdeSeleccion
+            ]);
             const electivosSeleccionados = config?.electivosSeleccionados && typeof config.electivosSeleccionados === 'object'
                 ? {
                     c1: config.electivosSeleccionados.c1 || {},
@@ -2721,6 +3018,7 @@ function getConfigsGuardadas() {
                 split,
                 semestreActual,
                 seleccionados,
+                semestresVeranoActivos,
                 electivosSeleccionados,
                 ramosFueraMalla
             };
@@ -2778,6 +3076,7 @@ async function guardarConfiguracionActual(opciones = {}) {
         split: estado.split,
         semestreActual: estado.semestreActual,
         seleccionados: [...estado.seleccionados.values()],
+        semestresVeranoActivos: [...(estado.semestresVeranoActivos || [])],
         ramosFueraMalla: [...(estado.ramosFueraMalla || [])],
         electivosSeleccionados: JSON.parse(JSON.stringify(estado.electivosSeleccionados || { c1: {}, c2: {} })),
         actualizadoEn: new Date().toISOString()
@@ -2793,10 +3092,6 @@ async function guardarConfiguracionActual(opciones = {}) {
     setConfigsGuardadas(configs);
     estado.configActualId = config.id;
     estado.configActualTitulo = config.titulo;
-
-    if (!silencioso) {
-        statusMsg.textContent = `Configuración guardada: ${config.titulo}`;
-    }
 
     guardarBorradorMultimalla();
 
@@ -2936,6 +3231,7 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
     estado.configActualId = '';
     estado.configActualTitulo = '';
     estado.seleccionados = new Map();
+    estado.semestresVeranoActivos = [];
     estado.ramosFueraMalla = [];
     estado.electivosSeleccionados = { c1: {}, c2: {} };
 
@@ -2952,6 +3248,7 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
             estado.split = Number(config.split || 50);
             estado.semestreActual = Number(config.semestreActual || 1);
             estado.seleccionados = new Map((config.seleccionados || []).map((s) => [s.codigo, s]));
+            estado.semestresVeranoActivos = normalizarSemestresVeranoActivos(config.semestresVeranoActivos || []);
             estado.ramosFueraMalla = Array.isArray(config.ramosFueraMalla) ? config.ramosFueraMalla : [];
             estado.electivosSeleccionados = config.electivosSeleccionados || { c1: {}, c2: {} };
             aplicarSplit(estado.split);
@@ -2962,6 +3259,7 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
             estado.split = borrador.split;
             estado.semestreActual = borrador.semestreActual;
             estado.seleccionados = new Map((borrador.seleccionados || []).map((s) => [s.codigo, s]));
+            estado.semestresVeranoActivos = normalizarSemestresVeranoActivos(borrador.semestresVeranoActivos || []);
             estado.ramosFueraMalla = Array.isArray(borrador.ramosFueraMalla) ? borrador.ramosFueraMalla : [];
             estado.electivosSeleccionados = borrador.electivosSeleccionados || { c1: {}, c2: {} };
             aplicarSplit(estado.split);
@@ -2988,7 +3286,7 @@ function bindEventos() {
     });
 
     generadorAnterior?.addEventListener('click', () => {
-        estado.semestreActual = Math.max(1, estado.semestreActual - 1);
+        estado.semestreActual = Math.max(1, obtenerSemestreAnterior(estado.semestreActual));
         renderEstadoSeleccion();
         tryAutoGuardarMultimalla();
     });
@@ -2996,7 +3294,26 @@ function bindEventos() {
     generadorCentro?.addEventListener('click', abrirModalSemestres);
 
     generadorSiguiente?.addEventListener('click', () => {
-        estado.semestreActual = Math.min(estado.maxSemestre, estado.semestreActual + 1);
+        estado.semestreActual = Math.min(obtenerSemestreMaximoNavegable(), obtenerSemestreSiguiente(estado.semestreActual));
+        renderEstadoSeleccion();
+        tryAutoGuardarMultimalla();
+    });
+
+    generadorVerano?.addEventListener('click', () => {
+        const semestre = Number(estado.semestreActual || 1);
+
+        if (esSemestreVerano(semestre)) {
+            eliminarSemestreVeranoActual();
+            return;
+        }
+
+        if (!esSemestreParRegular(semestre)) {
+            return;
+        }
+
+        const verano = semestre + 0.5;
+        agregarSemestreVeranoActivo(verano);
+        estado.semestreActual = verano;
         renderEstadoSeleccion();
         tryAutoGuardarMultimalla();
     });

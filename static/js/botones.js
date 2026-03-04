@@ -1,4 +1,4 @@
-import { estadoGlobal, guardarRamosElectivos, guardarRamosEnGenerador, guardarSemestreActual, guardarRamosFueraMalla } from './estado.js';
+import { estadoGlobal, guardarRamosElectivos, guardarRamosEnGenerador, guardarSemestreActual, guardarRamosFueraMalla, guardarSemestresVeranoActivos } from './estado.js';
 import { cargarRamosEnGenerador } from './generador.js';
 import { actualizarEstadosRamos } from './seleccion.js';
 import { verificarRequisitos } from './requisitos.js';
@@ -6,9 +6,10 @@ import { expandirRamosAprobadosConPlantillasEspeciales } from './utils.js';
 
 
 export const actualizarTextoSemestre = () => {
-    const texto = `Seleccione los ramos del semestre ${estadoGlobal.semestreActual}:`;
+    const texto = `Seleccione los ramos del semestre ${formatearSemestreEtiqueta(estadoGlobal.semestreActual)}:`;
     document.querySelector("#semestre-actual").textContent = texto;
     actualizarCreditosSemestre();
+    actualizarBotonVerano();
 };
 
 export const actualizarCreditosSemestre = () => {
@@ -28,10 +29,7 @@ export const actualizarCreditosSemestre = () => {
 };
 
 export const siguienteSemestre = async () => {
-    if (estadoGlobal.semestreActual >= 99) {
-        return;
-    }
-    estadoGlobal.semestreActual++;
+    estadoGlobal.semestreActual = obtenerSemestreSiguiente(estadoGlobal.semestreActual);
     guardarSemestreActual();
     actualizarTextoSemestre();
     cargarRamosEnGenerador();
@@ -43,7 +41,7 @@ export const anteriorSemestre = async () => {
     if (estadoGlobal.semestreActual <= 1) {
         return;
     }
-    estadoGlobal.semestreActual--;
+    estadoGlobal.semestreActual = obtenerSemestreAnterior(estadoGlobal.semestreActual);
     guardarSemestreActual();
     actualizarTextoSemestre();
     cargarRamosEnGenerador();
@@ -70,13 +68,19 @@ export const mostrarModalSemestres = () => {
     const lista = document.getElementById("lista-semestres");
     lista.innerHTML = "";
     // Obtener los semestres únicos con ramos en el generador
-    const semestres = [...new Set(estadoGlobal.ramosEnGenerador.map(r => r.semestre))].sort((a,b) => a-b);
+    const semestres = [...new Set([
+        ...estadoGlobal.ramosEnGenerador.map(r => Number(r.semestre || 0)),
+        ...(estadoGlobal.semestresVeranoActivos || []),
+        Number(estadoGlobal.semestreActual || 1)
+    ])]
+        .filter((semestre) => Number.isFinite(semestre) && semestre >= 1)
+        .sort((a,b) => a-b);
     if (semestres.length === 0) {
         lista.innerHTML = "<p>No hay semestres con ramos.</p>";
     } else {
         semestres.forEach(sem => {
             const btn = document.createElement("button");
-            btn.textContent = `Semestre ${sem}`;
+            btn.textContent = `Semestre ${formatearSemestreEtiqueta(sem)}`;
             btn.onclick = () => {
                 estadoGlobal.semestreActual = sem;
                 guardarSemestreActual();
@@ -91,6 +95,127 @@ export const mostrarModalSemestres = () => {
     modal.classList.remove("oculto");
 }
 
+function esSemestreVerano(semestre) {
+    const valor = Number(semestre || 0);
+    return Number.isFinite(valor) && Math.abs((valor % 1) - 0.5) < 0.001;
+}
+
+function obtenerSemestreBase(semestre) {
+    const valor = Number(semestre || 1);
+    return Math.max(1, Math.floor(valor));
+}
+
+function formatearSemestreEtiqueta(semestre) {
+    if (esSemestreVerano(semestre)) {
+        return `${obtenerSemestreBase(semestre)}-V`;
+    }
+    return String(Math.max(1, Number(semestre || 1)));
+}
+
+function esSemestreParRegular(semestre) {
+    const base = obtenerSemestreBase(semestre);
+    return !esSemestreVerano(semestre) && base % 2 === 0;
+}
+
+function normalizarSemestresVeranoActivos(lista = []) {
+    const vistos = new Set();
+    for (const valor of lista) {
+        const semestre = Number(valor || 0);
+        if (esSemestreVerano(semestre)) {
+            vistos.add(Number(semestre.toFixed(1)));
+        }
+    }
+    return [...vistos].sort((a, b) => a - b);
+}
+
+function tieneSemestreVeranoActivo(baseSemestre) {
+    const objetivo = Number(baseSemestre || 0) + 0.5;
+    return (estadoGlobal.semestresVeranoActivos || []).some((sem) => Math.abs(Number(sem || 0) - objetivo) < 0.001);
+}
+
+function agregarSemestreVeranoActivo(semestreVerano) {
+    const lista = [...(estadoGlobal.semestresVeranoActivos || []), Number(semestreVerano || 0)];
+    estadoGlobal.semestresVeranoActivos = normalizarSemestresVeranoActivos(lista);
+    guardarSemestresVeranoActivos();
+}
+
+function quitarSemestreVeranoActivo(semestreVerano) {
+    const objetivo = Number(semestreVerano || 0);
+    estadoGlobal.semestresVeranoActivos = normalizarSemestresVeranoActivos(
+        (estadoGlobal.semestresVeranoActivos || []).filter((sem) => Math.abs(Number(sem || 0) - objetivo) >= 0.001)
+    );
+    guardarSemestresVeranoActivos();
+}
+
+function obtenerSemestreSiguiente(semestreActual) {
+    const actual = Number(semestreActual || 1);
+    if (esSemestreVerano(actual)) {
+        return obtenerSemestreBase(actual) + 1;
+    }
+    if (esSemestreParRegular(actual) && tieneSemestreVeranoActivo(actual)) {
+        return actual + 0.5;
+    }
+    return actual + 1;
+}
+
+function obtenerSemestreAnterior(semestreActual) {
+    const actual = Number(semestreActual || 1);
+    if (esSemestreVerano(actual)) {
+        return obtenerSemestreBase(actual);
+    }
+    const previo = Math.max(1, actual - 1);
+    if (esSemestreParRegular(previo) && tieneSemestreVeranoActivo(previo)) {
+        return previo + 0.5;
+    }
+    return previo;
+}
+
+function actualizarBotonVerano() {
+    const boton = document.getElementById('agregar-verano');
+    if (!boton) return;
+
+    boton.textContent = 'Agregar semestre de verano';
+    const actual = Number(estadoGlobal.semestreActual || 1);
+    const habilitado = esSemestreParRegular(actual) || esSemestreVerano(actual);
+    boton.disabled = !habilitado;
+}
+
+function manejarSemestreVerano() {
+    const actual = Number(estadoGlobal.semestreActual || 1);
+    if (esSemestreVerano(actual)) {
+        const codigosVeranoActual = estadoGlobal.ramosEnGenerador
+            .filter((item) => Number(item.semestre || 0) === actual)
+            .map((item) => item.codigo);
+
+        if (codigosVeranoActual.length) {
+            estadoGlobal.ramosEnGenerador = estadoGlobal.ramosEnGenerador
+                .filter((item) => Number(item.semestre || 0) !== actual);
+            estadoGlobal.ramosSeleccionados = estadoGlobal.ramosSeleccionados
+                .filter((item) => !codigosVeranoActual.includes(item.codigo));
+        }
+
+        quitarSemestreVeranoActivo(actual);
+        estadoGlobal.semestreActual = obtenerSemestreSiguiente(actual);
+        guardarSemestreActual();
+        guardarRamosEnGenerador();
+        actualizarTextoSemestre();
+        actualizarEstadosRamos();
+        return;
+    }
+
+    if (!esSemestreParRegular(actual)) {
+        return;
+    }
+
+    const semestreVerano = actual + 0.5;
+    agregarSemestreVeranoActivo(semestreVerano);
+    estadoGlobal.semestreActual = semestreVerano;
+    guardarSemestreActual();
+    actualizarTextoSemestre();
+    cargarRamosEnGenerador();
+    actualizarEstadosRamos();
+}
+
 
 export const resetearGenerador = () => {
     if (confirm("¿Seguro que quieres resetear el generador? Se eliminarán todos los ramos seleccionados.")) {
@@ -98,8 +223,10 @@ export const resetearGenerador = () => {
         estadoGlobal.ramosSeleccionados = [];
         estadoGlobal.ramosElectivos = {};
         estadoGlobal.ramosFueraMalla = [];
+        estadoGlobal.semestresVeranoActivos = [];
         estadoGlobal.semestreActual = 1;
         guardarSemestreActual();
+        guardarSemestresVeranoActivos();
         guardarRamosEnGenerador();
         guardarRamosFueraMalla();
         actualizarTextoSemestre();
@@ -159,10 +286,12 @@ export const limpiarYReordenarGenerador = () => {
         const ramosPosteriores = nuevosRamos.filter(r => r.semestre > estadoGlobal.semestreActual);
         
         // Reordenar solo los semestres posteriores, comenzando desde (semestreActual + 1)
-        const semestresPosteriores = [...new Set(ramosPosteriores.map(r => r.semestre))].sort((a,b) => a-b);
+        const semestresPosteriores = [...new Set(ramosPosteriores.map(r => Number(r.semestre || 0)))].sort((a,b) => a-b);
         let mapSemestresPosteriores = {};
-        semestresPosteriores.forEach((sem, idx) => { 
-            mapSemestresPosteriores[sem] = estadoGlobal.semestreActual + 1 + idx; 
+        let semestreObjetivo = Number(estadoGlobal.semestreActual || 1);
+        semestresPosteriores.forEach((sem) => {
+            semestreObjetivo = obtenerSemestreSiguiente(semestreObjetivo);
+            mapSemestresPosteriores[sem] = semestreObjetivo;
         });
         
         // Aplicar el mapeo solo a los ramos posteriores
@@ -188,6 +317,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const modal = document.getElementById("modal-semestres");
     const btnCerrarModal = document.getElementById("cerrar-modal-semestres");
     const btnResetear = document.getElementById("resetear-generador");
+    const btnVerano = document.getElementById('agregar-verano');
     if (btnSeleccionarSemestre) {
         btnSeleccionarSemestre.addEventListener("click", mostrarModalSemestres);
     }
@@ -206,6 +336,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (btnResetear) {
         btnResetear.addEventListener("click", resetearGenerador);
     }
+    if (btnVerano) {
+        btnVerano.addEventListener('click', manejarSemestreVerano);
+    }
 
     const btnAgregarFuera = document.getElementById('agregar-ramo-fuera');
     if (btnAgregarFuera) {
@@ -214,4 +347,6 @@ document.addEventListener("DOMContentLoaded", () => {
             abrirModalAgregarRamoFueraMalla();
         });
     }
+
+    actualizarBotonVerano();
 });

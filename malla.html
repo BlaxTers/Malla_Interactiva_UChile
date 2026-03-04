@@ -41,6 +41,13 @@
                 <!-- Aquí se mostrarán los ramos seleccionados para el semestre actual -->
             </div>
                 <div id="creditos-semestre-actual">Créditos del semestre: 0</div>
+                <div class="navegacion-semestres">
+                    <button id="anterior-semestre" class="btn-navegacion">←</button>
+                    <button id="seleccionar-semestre">Seleccionar Semestre</button>
+                    <button id="siguiente-semestre" class="btn-navegacion">→</button>
+                </div>
+                <button id="agregar-verano" type="button">Agregar semestre de verano</button>
+                <button id="resetear-generador" style="margin-top:10px;">Resetear Mi Malla</button>
                     <div class="pool-fuera-malla">
                         <div class="pool-fuera-header">
                             <strong>Ramos no usados</strong>
@@ -48,12 +55,6 @@
                         </div>
                         <div id="pool-ramos-fuera-lista" class="pool-fuera-lista"></div>
                     </div>
-                <div class="navegacion-semestres">
-                    <button id="anterior-semestre" class="btn-navegacion">←</button>
-                    <button id="seleccionar-semestre">Seleccionar Semestre</button>
-                    <button id="siguiente-semestre" class="btn-navegacion">→</button>
-                </div>
-                <button id="resetear-generador" style="margin-top:10px;">Resetear Mi Malla</button>
                 <div id="modal-semestres" class="modal-semestres oculto">
                     <div class="modal-contenido">
                         <h3>Selecciona un semestre</h3>

@@ -3,6 +3,28 @@ import { actualizarEstadosRamos } from './seleccion.js';
 import { limpiarYReordenarGenerador, actualizarCreditosSemestre } from './botones.js';
 import { quitarTildes } from './utils.js';
 
+const FILTROS_GLOBALES_KEY = 'malla_filtros_global_v1';
+
+function getFiltrosGlobales() {
+    try {
+        const data = JSON.parse(localStorage.getItem(FILTROS_GLOBALES_KEY) || '{}');
+        return {
+            ocultarNoDisponibles: !!data.ocultarNoDisponibles,
+            ocultarDescontinuados: !!data.ocultarDescontinuados
+        };
+    } catch {
+        return {
+            ocultarNoDisponibles: false,
+            ocultarDescontinuados: false
+        };
+    }
+}
+
+function setFiltrosGlobales(parcial) {
+    const actual = getFiltrosGlobales();
+    localStorage.setItem(FILTROS_GLOBALES_KEY, JSON.stringify({ ...actual, ...parcial }));
+}
+
 // Crea un ramo en el generador
 export const crearRamoGenerador = (nombre, codigo, onEliminar) => {
     const contenedor = document.createElement("div");
@@ -219,6 +241,7 @@ export function abrirModalAgregarRamoFueraMalla() {
           <button class="modal-cerrar" aria-label="Cerrar">✕</button>
         </div>
         <input type="text" class="electivos-busca" placeholder="Busca por código o nombre...">
+                <button type="button" class="filtros-toggle-btn" aria-expanded="false">⚙ Filtros</button>
         <div class="electivos-filtros">
           <label id="filtro-no-disponibles-pool"><input type="checkbox" id="chk-no-disponibles-pool"> Ocultar ramos no disponibles</label>
           <label id="filtro-descontinuados-pool"><input type="checkbox" id="chk-descontinuados-pool"> Ocultar ramos descontinuados y cursos validados</label>
@@ -232,6 +255,8 @@ export function abrirModalAgregarRamoFueraMalla() {
     const lista = modal.querySelector('.catalogo-fuera-lista');
     const chkNoDisponibles = modal.querySelector('#chk-no-disponibles-pool');
     const chkDescontinuados = modal.querySelector('#chk-descontinuados-pool');
+    const btnToggleFiltros = modal.querySelector('.filtros-toggle-btn');
+    const contenedorFiltros = modal.querySelector('.electivos-filtros');
     const filtroNoDisponibles = modal.querySelector('#filtro-no-disponibles-pool');
     const filtroDescontinuados = modal.querySelector('#filtro-descontinuados-pool');
     const catalogo = window.datosCarrera?.catalogo || {};
@@ -262,6 +287,25 @@ export function abrirModalAgregarRamoFueraMalla() {
             tooltip.style.display = 'none';
         }
     };
+
+    const setFiltrosVisibles = (visible) => {
+        if (!contenedorFiltros || !btnToggleFiltros) {
+            return;
+        }
+        contenedorFiltros.classList.toggle('is-collapsed', !visible);
+        btnToggleFiltros.setAttribute('aria-expanded', visible ? 'true' : 'false');
+        btnToggleFiltros.classList.toggle('activo', visible);
+    };
+
+    setFiltrosVisibles(false);
+    btnToggleFiltros?.addEventListener('click', () => {
+        const visible = contenedorFiltros?.classList.contains('is-collapsed');
+        setFiltrosVisibles(!!visible);
+    });
+
+    const filtrosGlobales = getFiltrosGlobales();
+    chkNoDisponibles.checked = !!filtrosGlobales.ocultarNoDisponibles;
+    chkDescontinuados.checked = !!filtrosGlobales.ocultarDescontinuados;
 
     const render = () => {
         const anioActual = new Date().getFullYear();
@@ -318,8 +362,14 @@ export function abrirModalAgregarRamoFueraMalla() {
     };
 
     input.addEventListener('input', render);
-    chkNoDisponibles.addEventListener('change', render);
-    chkDescontinuados.addEventListener('change', render);
+    chkNoDisponibles.addEventListener('change', () => {
+        setFiltrosGlobales({ ocultarNoDisponibles: chkNoDisponibles.checked });
+        render();
+    });
+    chkDescontinuados.addEventListener('change', () => {
+        setFiltrosGlobales({ ocultarDescontinuados: chkDescontinuados.checked });
+        render();
+    });
 
     const tooltipMsgNoSel = 'Ramos no seleccionables: Son ramos que ya se encuentran en la malla o no son seleccionables por otras condiciones del bloque de electivos.';
     const tooltipMsgDescontinuados = `Ramos descontinuados o validados: Son los ramos que no se han dictado desde ${new Date().getFullYear() - 2} o son cursos validados respectivamente.`;
