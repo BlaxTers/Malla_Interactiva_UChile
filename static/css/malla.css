@@ -1,13 +1,16 @@
 /* Navegación de semestres */
 .navegacion-semestres {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
     margin: 15px 0;
 }
 
 .navegacion-semestres button {
+    width: 100%;
+    box-sizing: border-box;
     padding: 8px 16px;
     border: 1px solid #ccc;
     border-radius: 5px;
@@ -24,16 +27,17 @@
 
 .navegacion-semestres .btn-navegacion {
     font-size: 20px;
-    padding: 8px 8px;
+    padding: 0;
     font-weight: bold;
-    min-width: 35px;
-    max-width: 45px;
-    flex-shrink: 0;
+    min-width: 0;
+    max-width: none;
+    min-height: 40px;
+    line-height: 1;
 }
 
 .navegacion-semestres #seleccionar-semestre {
-    flex: 1;
-    min-width: 200px;
+    width: 100%;
+    min-width: 0;
     max-width: none;
 }
 
@@ -58,11 +62,27 @@
     padding: 20px;
     border-radius: 8px;
     min-width: 220px;
+    width: min(420px, calc(100vw - 24px));
+    max-height: min(84vh, calc(100vh - 24px));
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     text-align: center;
 }
+#lista-semestres {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    max-height: min(60vh, 420px);
+    overflow: auto;
+    min-height: 0;
+    padding-right: 2px;
+}
 #lista-semestres button {
-    margin: 5px 8px;
+    margin: 0;
+    width: 100%;
     padding: 6px 14px;
     border-radius: 5px;
     border: 1px solid #bbb;
@@ -992,7 +1012,8 @@ html.opt-permitir-bloqueados .ramo-bloque.bloqueado:hover {
 .semestre-ramos,
 .electivos-lista,
 .pool-fuera-lista,
-.catalogo-fuera-lista {
+.catalogo-fuera-lista,
+#lista-semestres {
     scrollbar-width: thin;
     scrollbar-color: var(--color-border) var(--color-surface);
 }
@@ -1000,14 +1021,16 @@ html.opt-permitir-bloqueados .ramo-bloque.bloqueado:hover {
 .semestre-ramos::-webkit-scrollbar,
 .electivos-lista::-webkit-scrollbar,
 .pool-fuera-lista::-webkit-scrollbar,
-.catalogo-fuera-lista::-webkit-scrollbar {
+.catalogo-fuera-lista::-webkit-scrollbar,
+#lista-semestres::-webkit-scrollbar {
     width: 10px;
 }
 
 .semestre-ramos::-webkit-scrollbar-track,
 .electivos-lista::-webkit-scrollbar-track,
 .pool-fuera-lista::-webkit-scrollbar-track,
-.catalogo-fuera-lista::-webkit-scrollbar-track {
+.catalogo-fuera-lista::-webkit-scrollbar-track,
+#lista-semestres::-webkit-scrollbar-track {
     background: var(--color-surface);
     border-radius: 999px;
 }
@@ -1015,7 +1038,8 @@ html.opt-permitir-bloqueados .ramo-bloque.bloqueado:hover {
 .semestre-ramos::-webkit-scrollbar-thumb,
 .electivos-lista::-webkit-scrollbar-thumb,
 .pool-fuera-lista::-webkit-scrollbar-thumb,
-.catalogo-fuera-lista::-webkit-scrollbar-thumb {
+.catalogo-fuera-lista::-webkit-scrollbar-thumb,
+#lista-semestres::-webkit-scrollbar-thumb {
     background: var(--color-border);
     border-radius: 999px;
     border: 2px solid var(--color-surface);
@@ -1024,7 +1048,8 @@ html.opt-permitir-bloqueados .ramo-bloque.bloqueado:hover {
 .semestre-ramos::-webkit-scrollbar-thumb:hover,
 .electivos-lista::-webkit-scrollbar-thumb:hover,
 .pool-fuera-lista::-webkit-scrollbar-thumb:hover,
-.catalogo-fuera-lista::-webkit-scrollbar-thumb:hover {
+.catalogo-fuera-lista::-webkit-scrollbar-thumb:hover,
+#lista-semestres::-webkit-scrollbar-thumb:hover {
     background: color-mix(in srgb, var(--color-header) 40%, var(--color-border));
 }
 
@@ -1056,12 +1081,14 @@ html[data-theme="dark"] .btn-plus {
 }
 
 html[data-theme="dark"] .pool-fuera-lista::-webkit-scrollbar-track,
-html[data-theme="dark"] .catalogo-fuera-lista::-webkit-scrollbar-track {
+html[data-theme="dark"] .catalogo-fuera-lista::-webkit-scrollbar-track,
+html[data-theme="dark"] #lista-semestres::-webkit-scrollbar-track {
     background: var(--color-panel-bg);
 }
 
 html[data-theme="dark"] .pool-fuera-lista::-webkit-scrollbar-thumb,
-html[data-theme="dark"] .catalogo-fuera-lista::-webkit-scrollbar-thumb {
+html[data-theme="dark"] .catalogo-fuera-lista::-webkit-scrollbar-thumb,
+html[data-theme="dark"] #lista-semestres::-webkit-scrollbar-thumb {
     background: var(--color-border);
     border-color: var(--color-panel-bg);
 }
@@ -1625,6 +1652,114 @@ html[data-theme="dark"] .ramo-bloque.tomado { background-color: #2a4a34; border-
 html[data-theme="dark"] .ramo-bloque-extra { background-color: #3d3148; border-color: #b18cd1; }
 html[data-theme="dark"] .ramo-en-generador { background-color: #2a3d57; border-color: #4f79ad; color: #eaf2ff; }
 html[data-theme="dark"] .ramo-en-generador:hover { background-color: #334c6d; border-color: #68a0e3; }
+
+@media (max-width: 1500px) {
+    body {
+        font-size: clamp(13px, 0.95vw, 16px);
+        padding-left: clamp(10px, 1.1vw, 14px);
+        padding-right: clamp(10px, 1.1vw, 14px);
+    }
+
+    .top-controls {
+        top: clamp(10px, 1vw, 14px);
+        right: clamp(10px, 1vw, 14px);
+        gap: clamp(6px, 0.6vw, 8px);
+    }
+
+    .nav-toggle {
+        width: clamp(36px, 2.9vw, 42px);
+        height: clamp(36px, 2.9vw, 42px);
+        font-size: clamp(16px, 1.2vw, 20px);
+    }
+
+    .theme-toggle,
+    .options-toggle {
+        padding: clamp(6px, 0.65vw, 8px) clamp(10px, 0.95vw, 14px);
+        font-size: clamp(0.84rem, 0.85vw, 0.95rem);
+        max-width: min(46vw, 240px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        box-sizing: border-box;
+    }
+
+    .nav-menu {
+        top: clamp(56px, 4.8vw, 64px);
+        width: min(240px, calc(100vw - 24px));
+    }
+
+    .options-menu {
+        width: min(340px, calc(100vw - 24px));
+    }
+
+    .malla-y-generador {
+        gap: clamp(12px, 1.4vw, 20px);
+    }
+
+    .mini-leyenda,
+    .botones {
+        font-size: clamp(0.76rem, 0.78vw, 0.82rem);
+        gap: clamp(8px, 0.8vw, 10px);
+    }
+
+    .btn-info-leyenda,
+    .botones button,
+    .navegacion-semestres button {
+        font-size: clamp(0.78rem, 0.82vw, 0.9rem);
+    }
+
+    .btn-info-leyenda,
+    .botones button,
+    .generador-malla button,
+    #lista-semestres button {
+        max-width: 100%;
+        box-sizing: border-box;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .malla-header,
+    .malla-grid {
+        --header-col-width: clamp(100px, 8vw, 110px);
+        --header-gap: clamp(6px, 0.7vw, 8px);
+    }
+
+    .ramo-bloque {
+        height: clamp(88px, 7.4vw, var(--ramo-height));
+        padding: clamp(18px, 1.8vw, 24px) clamp(6px, 0.7vw, 8px) clamp(14px, 1.4vw, 18px);
+        font-size: clamp(11px, 0.82vw, 12px);
+    }
+
+    .btn-toggle-generador {
+        width: clamp(34px, 3vw, 40px);
+        height: clamp(34px, 3vw, 40px);
+        min-width: clamp(34px, 3vw, 40px);
+        font-size: clamp(15px, 1.2vw, 18px);
+    }
+
+    .generador-malla {
+        width: clamp(250px, 25vw, 300px);
+        min-width: clamp(250px, 25vw, 300px);
+        padding: clamp(14px, 1.3vw, 20px);
+    }
+
+    .generador-malla h2 {
+        font-size: clamp(1rem, 1.2vw, 1.125rem);
+    }
+
+    .modal-contenido {
+        padding: clamp(14px, 1.25vw, 20px);
+        width: min(420px, calc(100vw - 20px));
+    }
+
+    #lista-semestres button {
+        font-size: clamp(0.8rem, 0.8vw, 0.92rem);
+    }
+
+    .navegacion-semestres button {
+        padding: clamp(6px, 0.6vw, 8px) clamp(10px, 1vw, 16px);
+    }
+}
 
 @media (max-width: 1400px) and (min-width: 901px) and (max-height: 820px) {
     body {

@@ -1215,27 +1215,31 @@ html.opt-permitir-bloqueados .pool-item-mm.bloqueado:hover {
 
 .semestre-ramos,
 .pool-fuera-lista-mm,
-.catalogo-fuera-lista-mm {
+.catalogo-fuera-lista-mm,
+#lista-semestres-mm {
     scrollbar-width: thin;
     scrollbar-color: var(--card-border) var(--panel-bg);
 }
 
 .semestre-ramos::-webkit-scrollbar,
 .pool-fuera-lista-mm::-webkit-scrollbar,
-.catalogo-fuera-lista-mm::-webkit-scrollbar {
+.catalogo-fuera-lista-mm::-webkit-scrollbar,
+#lista-semestres-mm::-webkit-scrollbar {
     width: 10px;
 }
 
 .semestre-ramos::-webkit-scrollbar-track,
 .pool-fuera-lista-mm::-webkit-scrollbar-track,
-.catalogo-fuera-lista-mm::-webkit-scrollbar-track {
+.catalogo-fuera-lista-mm::-webkit-scrollbar-track,
+#lista-semestres-mm::-webkit-scrollbar-track {
     background: var(--panel-bg);
     border-radius: 999px;
 }
 
 .semestre-ramos::-webkit-scrollbar-thumb,
 .pool-fuera-lista-mm::-webkit-scrollbar-thumb,
-.catalogo-fuera-lista-mm::-webkit-scrollbar-thumb {
+.catalogo-fuera-lista-mm::-webkit-scrollbar-thumb,
+#lista-semestres-mm::-webkit-scrollbar-thumb {
     background: var(--card-border);
     border-radius: 999px;
     border: 2px solid var(--panel-bg);
@@ -1243,7 +1247,8 @@ html.opt-permitir-bloqueados .pool-item-mm.bloqueado:hover {
 
 .semestre-ramos::-webkit-scrollbar-thumb:hover,
 .pool-fuera-lista-mm::-webkit-scrollbar-thumb:hover,
-.catalogo-fuera-lista-mm::-webkit-scrollbar-thumb:hover {
+.catalogo-fuera-lista-mm::-webkit-scrollbar-thumb:hover,
+#lista-semestres-mm::-webkit-scrollbar-thumb:hover {
     background: var(--card-hover-border);
 }
 
@@ -1605,9 +1610,9 @@ html[data-theme="dark"] .btn-agregar-pool-mm {
     padding: 20px;
     border-radius: 8px;
     min-width: 220px;
-    width: 90%;
-    max-width: 500px;
-    max-height: 80vh;
+    width: min(500px, calc(100vw - 24px));
+    max-height: min(84vh, calc(100vh - 24px));
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
@@ -1619,12 +1624,17 @@ html[data-theme="dark"] .btn-agregar-pool-mm {
     display: flex;
     flex-direction: column;
     align-items: stretch;
+    gap: 6px;
+    overflow: auto;
+    min-height: 0;
+    flex: 1;
+    padding-right: 2px;
 }
 
 #lista-semestres-mm button {
     display: block;
     width: 100%;
-    margin: 5px 0;
+    margin: 0;
     padding: 6px 14px;
     border-radius: 5px;
     border: 1px solid var(--card-border);
@@ -2169,6 +2179,126 @@ html[data-theme="dark"] .info-label {
 
 html[data-theme="dark"] .info-valor {
     color: #ffe9e9;
+}
+
+@media (max-width: 1500px) {
+    body {
+        font-size: clamp(13px, 0.95vw, 16px);
+        padding: clamp(14px, 1.5vw, 28px) clamp(10px, 1.2vw, 18px) clamp(18px, 2vw, 34px);
+    }
+
+    .top-controls {
+        top: clamp(10px, 1vw, 16px);
+        right: clamp(10px, 1vw, 16px);
+        gap: clamp(6px, 0.6vw, 8px);
+    }
+
+    .nav-toggle {
+        top: clamp(10px, 1vw, 16px);
+        left: clamp(10px, 1vw, 16px);
+        width: clamp(36px, 2.9vw, 42px);
+        height: clamp(36px, 2.9vw, 42px);
+        font-size: clamp(16px, 1.2vw, 20px);
+    }
+
+    .theme-toggle,
+    .options-toggle {
+        padding: clamp(6px, 0.65vw, 8px) clamp(10px, 0.95vw, 14px);
+        font-size: clamp(0.84rem, 0.85vw, 0.95rem);
+        max-width: min(46vw, 240px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        font-size: clamp(1.9rem, 2.2vw, 2.3rem);
+        margin-top: clamp(18px, 2vw, 24px);
+    }
+
+    p {
+        font-size: clamp(0.94rem, 1vw, 1.06rem);
+        margin-bottom: clamp(18px, 2vw, 24px);
+    }
+
+    .panel-seleccion {
+        padding: clamp(12px, 1.2vw, 16px);
+    }
+
+    .continuar-btn,
+    .btn-cargar,
+    .btn-info-leyenda {
+        font-size: clamp(0.82rem, 0.84vw, 1rem);
+    }
+
+    .continuar-btn,
+    .btn-cargar,
+    .btn-info-leyenda,
+    .botones button,
+    .generador-malla button,
+    #lista-semestres-mm button {
+        max-width: 100%;
+        box-sizing: border-box;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .slots {
+        gap: clamp(8px, 0.9vw, 12px);
+    }
+
+    .slot-btn {
+        min-height: clamp(56px, 5.5vw, 64px);
+        padding: clamp(10px, 1vw, 12px);
+    }
+
+    .carreras {
+        gap: clamp(10px, 1vw, 14px);
+    }
+
+    .carrera-btn {
+        min-height: clamp(68px, 6.2vw, 78px);
+        font-size: clamp(0.9rem, 0.95vw, 1rem);
+    }
+
+    .malla-panel h2 {
+        font-size: clamp(0.9rem, 0.95vw, 1rem);
+    }
+
+    .malla-rows {
+        padding: clamp(6px, 0.7vw, 8px);
+    }
+
+    .semestre-row {
+        padding: clamp(6px, 0.7vw, 8px);
+    }
+
+    .ramo-chip {
+        width: clamp(122px, 10.6vw, 146px);
+        height: clamp(88px, 7.2vw, 98px);
+        padding: clamp(20px, 1.8vw, 24px) clamp(6px, 0.7vw, 8px) clamp(16px, 1.5vw, 20px);
+        font-size: clamp(11px, 0.82vw, 13px);
+    }
+
+    .btn-toggle-generador {
+        width: clamp(38px, 3.2vw, 44px);
+        height: clamp(38px, 3.2vw, 44px);
+        min-width: clamp(38px, 3.2vw, 44px);
+        font-size: clamp(16px, 1.3vw, 20px);
+    }
+
+    .generador-malla {
+        width: clamp(248px, 24vw, 300px);
+        min-width: clamp(248px, 24vw, 300px);
+        padding: clamp(14px, 1.3vw, 20px);
+    }
+
+    .modal-cargar-contenido,
+    .modal-contenido {
+        padding: clamp(12px, 1.15vw, 16px);
+        width: min(560px, calc(100vw - 20px));
+    }
 }
 
 @media (max-width: 1080px) {
