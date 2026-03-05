@@ -1837,6 +1837,45 @@ function actualizarVisualChipElectivo(chip, codigo, nombre, creditos, requisitos
     }
 
     chip.title = requisitos ? `Requisitos: ${requisitos}` : 'Sin requisitos';
+
+    actualizarSimbolosChip(chip, {
+        requisitos: requisitos || '',
+        estaciones: Array.isArray(estaciones) ? estaciones : []
+    });
+}
+
+function actualizarSimbolosChip(chip, ramo = {}) {
+    const simbolosPrevios = chip.querySelector('.ramo-simbolos');
+    if (simbolosPrevios) {
+        simbolosPrevios.remove();
+    }
+
+    const simbolos = obtenerSimbolosRamo({
+        requisitos: ramo.requisitos || '',
+        estaciones: Array.isArray(ramo.estaciones) ? ramo.estaciones : []
+    });
+
+    if (!simbolos.length) {
+        return;
+    }
+
+    const contenedorSimbolos = document.createElement('div');
+    contenedorSimbolos.className = 'ramo-simbolos';
+
+    for (const simbolo of simbolos) {
+        const span = document.createElement('span');
+        span.className = `ramo-simbolo ${simbolo.clase || ''}`.trim();
+        span.textContent = simbolo.texto;
+        span.title = simbolo.title;
+        contenedorSimbolos.appendChild(span);
+    }
+
+    const btnConfig = chip.querySelector('.btn-config-electivo');
+    if (btnConfig) {
+        chip.insertBefore(contenedorSimbolos, btnConfig);
+    } else {
+        chip.appendChild(contenedorSimbolos);
+    }
 }
 
 function ramoYaExisteEnPlan(lado, codigo, plantillaActual) {
@@ -2616,7 +2655,11 @@ function renderEstadoSeleccion() {
                     chip.classList.add('bloqueado');
                 }
             } else {
-                chip.classList.add('disponible');
+                if (disponibilidad === 'bloqueado') {
+                    chip.classList.add('bloqueado');
+                } else {
+                    chip.classList.add('disponible');
+                }
             }
             continue;
         }

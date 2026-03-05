@@ -1034,7 +1034,7 @@ html[data-theme="dark"] .pool-fuera-malla {
 }
 
 html[data-theme="dark"] .pool-item {
-    border-bottom-color: var(--color-border);
+    border-color: var(--color-border);
 }
 
 html[data-theme="dark"] .pool-item-main strong,

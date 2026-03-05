@@ -1253,7 +1253,11 @@ html[data-theme="dark"] .pool-fuera-malla-mm {
 }
 
 html[data-theme="dark"] .pool-item-mm {
-    border-bottom-color: var(--card-border);
+    border-color: var(--card-border);
+}
+
+html[data-theme="dark"] .pool-item-mm.disponible {
+    border-color: #68c881;
 }
 
 html[data-theme="dark"] .pool-item-mm.disponible:hover,
