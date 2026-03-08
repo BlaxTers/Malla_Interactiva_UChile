@@ -11,6 +11,7 @@ const MULTIMALLA_PREGUNTAR_REPETIDA_KEY = 'multimalla_preguntar_repetida_v1';
 const MULTIMALLA_BORRADOR_KEY = 'multimalla_borrador_v1';
 const MULTIMALLA_SYNC_SCROLL_KEY = 'multimalla_sync_scroll_v1';
 const FILTROS_GLOBALES_KEY = 'malla_filtros_global_v1';
+const FILTROS_GLOBALES_EVENT = 'malla:filtros-globales-actualizados';
 
 const estado = {
     primera: null,
@@ -38,7 +39,6 @@ const estado = {
 const slotsContainer = document.getElementById('slots-seleccion');
 const carrerasContainer = document.getElementById('carreras-contenedor');
 const continuarBtn = document.getElementById('continuar-btn');
-const statusMsg = document.getElementById('multimalla-status');
 const menuView = document.getElementById('menu-multimalla');
 const paso2View = document.getElementById('paso-2');
 const volverMenuBtn = document.getElementById('volver-menu-btn');
@@ -100,7 +100,74 @@ function getFiltrosGlobales() {
 
 function setFiltrosGlobales(parcial) {
     const actual = getFiltrosGlobales();
-    localStorage.setItem(FILTROS_GLOBALES_KEY, JSON.stringify({ ...actual, ...parcial }));
+    const siguiente = { ...actual, ...parcial };
+    localStorage.setItem(FILTROS_GLOBALES_KEY, JSON.stringify(siguiente));
+    window.dispatchEvent(new CustomEvent(FILTROS_GLOBALES_EVENT, { detail: siguiente }));
+    return siguiente;
+}
+
+function normalizarListaElectivo(lista = [], bloqueId = '', plantillaCodigo = '') {
+    if (Array.isArray(lista)) {
+        return lista
+            .filter((item) => item && item.codigo)
+            .map((item) => ({
+                ...item,
+                codigo: item.codigo,
+                nombre: item.nombre || item.codigo,
+                creditos: Number(item.creditos || 0),
+                bloqueId: item.bloqueId || bloqueId,
+                plantillaCodigo: item.plantillaCodigo || plantillaCodigo
+            }));
+    }
+
+    if (lista && typeof lista === 'object' && lista.codigo) {
+        return [{
+            ...lista,
+            codigo: lista.codigo,
+            nombre: lista.nombre || lista.codigo,
+            creditos: Number(lista.creditos || 0),
+            bloqueId: lista.bloqueId || bloqueId,
+            plantillaCodigo: lista.plantillaCodigo || plantillaCodigo
+        }];
+    }
+
+    return [];
+}
+
+function normalizarElectivosSeleccionados(raw = {}) {
+    const normalizarLado = (ladoRaw = {}) => {
+        const salida = {};
+        if (!ladoRaw || typeof ladoRaw !== 'object') {
+            return salida;
+        }
+
+        for (const [plantillaCodigo, valor] of Object.entries(ladoRaw)) {
+            const lista = normalizarListaElectivo(valor, '', plantillaCodigo);
+            if (lista.length) {
+                salida[plantillaCodigo] = lista;
+            }
+        }
+        return salida;
+    };
+
+    return {
+        c1: normalizarLado(raw.c1),
+        c2: normalizarLado(raw.c2)
+    };
+}
+
+function obtenerListaElectivoPlantilla(lado, plantillaCodigo) {
+    const valor = estado.electivosSeleccionados?.[lado]?.[plantillaCodigo];
+    return normalizarListaElectivo(valor, '', plantillaCodigo);
+}
+
+function setListaElectivoPlantilla(lado, plantillaCodigo, lista) {
+    const normalizada = normalizarListaElectivo(lista, '', plantillaCodigo);
+    if (!normalizada.length) {
+        delete estado.electivosSeleccionados[lado][plantillaCodigo];
+        return;
+    }
+    estado.electivosSeleccionados[lado][plantillaCodigo] = normalizada;
 }
 
 function initMenuNavegacion() {
@@ -603,12 +670,7 @@ function cargarBorradorMultimalla(codigo1, codigo2) {
                 ...semestresVeranoDesdeSeleccion
             ]),
             ramosFueraMalla: Array.isArray(borrador.ramosFueraMalla) ? borrador.ramosFueraMalla : [],
-            electivosSeleccionados: borrador.electivosSeleccionados && typeof borrador.electivosSeleccionados === 'object'
-                ? {
-                    c1: borrador.electivosSeleccionados.c1 || {},
-                    c2: borrador.electivosSeleccionados.c2 || {}
-                }
-                : { c1: {}, c2: {} }
+            electivosSeleccionados: normalizarElectivosSeleccionados(borrador.electivosSeleccionados || {})
         };
     } catch {
         return null;
@@ -664,17 +726,14 @@ function agregarRamoFueraMallaDesdeCatalogo(codigo) {
     const catalogo = obtenerCatalogoMultimalla();
     const info = catalogo?.[codigo];
     if (!info) {
-        statusMsg.textContent = 'No se encontró ese ramo en el catálogo.';
         return false;
     }
 
     if (codigoExisteEnMallaMultimalla(codigo)) {
-        statusMsg.textContent = `El ramo ${codigo} ya existe en la malla.`;
         return false;
     }
 
     if ((estado.ramosFueraMalla || []).some((ramo) => ramo.codigo === codigo)) {
-        statusMsg.textContent = `El ramo ${codigo} ya está en el pool fuera de malla.`;
         return false;
     }
 
@@ -701,7 +760,6 @@ function agregarRamoFueraPoolASemestreActual(codigo) {
     }
 
     if (estado.seleccionados.has(codigo)) {
-        statusMsg.textContent = `El ramo ${codigo} ya está agregado en un semestre.`;
         return;
     }
 
@@ -720,7 +778,6 @@ function agregarRamoFueraPoolASemestreActual(codigo) {
         (!disp1.bloqueados.has(codigo) && !disp2.bloqueados.has(codigo) && cumpleRequisito(ramo.requisitos || '', estadoReq));
 
     if (!disponible && !opciones.permitirSeleccionarBloqueados) {
-        statusMsg.textContent = `El ramo ${codigo} no está disponible por requisitos en este semestre.`;
         return;
     }
 
@@ -788,6 +845,10 @@ function renderPoolRamosFueraMalla() {
         }
 
         fila.addEventListener('click', () => {
+            if (!modoInfoActivo && !yaAgregado && (disponible || opciones.permitirSeleccionarBloqueados)) {
+                agregarRamoFueraPoolASemestreActual(codigo);
+                return;
+            }
             if (!modoInfoActivo) {
                 return;
             }
@@ -795,6 +856,7 @@ function renderPoolRamosFueraMalla() {
                 codigo,
                 nombre: item.nombre || codigo,
                 creditos: Number(item.creditos || 0),
+                estaciones: Array.isArray(item.estaciones) ? item.estaciones : [],
                 requisitos: item.requisitos || '',
                 equivalencias: item.equivalencias || '',
                 nota: item.nota || ''
@@ -821,27 +883,17 @@ function renderPoolRamosFueraMalla() {
         const acciones = document.createElement('div');
         acciones.className = 'pool-acciones-mm';
 
-        const btnAgregarSem = document.createElement('button');
-        btnAgregarSem.type = 'button';
-        btnAgregarSem.className = 'btn-agregar-pool-mm';
-        btnAgregarSem.innerHTML = '<span class="btn-plus">+</span>';
-        btnAgregarSem.title = 'Agregar al semestre actual';
-        btnAgregarSem.setAttribute('aria-label', 'Agregar al semestre actual');
-        btnAgregarSem.disabled = yaAgregado || (!disponible && !opciones.permitirSeleccionarBloqueados);
-        btnAgregarSem.addEventListener('click', (event) => {
-            event.stopPropagation();
-            agregarRamoFueraPoolASemestreActual(codigo);
-        });
-
         const btnQuitar = document.createElement('button');
         btnQuitar.type = 'button';
-        btnQuitar.textContent = 'Quitar';
+        btnQuitar.textContent = '🗑';
+        btnQuitar.title = 'Quitar del pool';
+        btnQuitar.setAttribute('aria-label', 'Quitar del pool');
         btnQuitar.addEventListener('click', (event) => {
             event.stopPropagation();
             eliminarRamoFueraMalla(codigo, { quitarSeleccion: true, mostrarMensaje: true });
         });
 
-        acciones.append(btnAgregarSem, btnQuitar);
+        acciones.append(btnQuitar);
         fila.append(main, acciones);
         poolRamosFueraLista.appendChild(fila);
     });
@@ -995,6 +1047,18 @@ function abrirModalAgregarRamoFueraMalla() {
         render();
     });
 
+    const onFiltrosGlobalesActualizados = (event) => {
+        const filtros = event.detail || getFiltrosGlobales();
+        chkNoDisponibles.checked = !!filtros.ocultarNoDisponibles;
+        chkDescontinuados.checked = !!filtros.ocultarDescontinuados;
+        render();
+    };
+
+    window.addEventListener(FILTROS_GLOBALES_EVENT, onFiltrosGlobalesActualizados);
+    const cleanupFiltros = () => {
+        window.removeEventListener(FILTROS_GLOBALES_EVENT, onFiltrosGlobalesActualizados);
+    };
+
     const tooltipMsgNoSel = 'Ramos no seleccionables: Son ramos que ya se encuentran en la malla o no son seleccionables por otras condiciones del bloque de electivos.';
     const tooltipMsgDescontinuados = `Ramos descontinuados o validados: Son los ramos que no se han dictado desde ${new Date().getFullYear() - 2} o son cursos validados respectivamente.`;
     let timeoutNoSel = null;
@@ -1016,9 +1080,13 @@ function abrirModalAgregarRamoFueraMalla() {
         ocultarTooltip();
     });
 
-    modal.querySelector('.modal-cerrar')?.addEventListener('click', () => modal.remove());
+    modal.querySelector('.modal-cerrar')?.addEventListener('click', () => {
+        cleanupFiltros();
+        modal.remove();
+    });
     modal.addEventListener('click', (event) => {
         if (event.target === modal) {
+            cleanupFiltros();
             modal.remove();
         }
     });
@@ -1270,11 +1338,10 @@ function obtenerContextoElectivosEspeciales(detalle, lado, bloqueId, plantillaCo
     const limiteCreditosOtras = Number(validaciones.creditos_otras_max || 0);
     let creditosOtrasBase = 0;
 
-    const seleccionadosLado = Object.values(estado.electivosSeleccionados[lado] || {});
+    const seleccionadosLado = Object.values(estado.electivosSeleccionados[lado] || {}).flatMap((valor) =>
+        normalizarListaElectivo(valor)
+    );
     for (const seleccionado of seleccionadosLado) {
-        if (!seleccionado?.codigo) {
-            continue;
-        }
         if ((seleccionado.bloqueId || '') !== bloquePrincipalId) {
             continue;
         }
@@ -1283,14 +1350,15 @@ function obtenerContextoElectivosEspeciales(detalle, lado, bloqueId, plantillaCo
         }
     }
 
-    const seleccionadoActual = estado.electivosSeleccionados[lado]?.[plantillaCodigo];
-    if (
-        seleccionadoActual?.codigo &&
-        (seleccionadoActual.bloqueId || '') === bloquePrincipalId &&
-        codigosOtrasEspecialidades.has(seleccionadoActual.codigo) &&
-        !codigosEspecialidad.has(seleccionadoActual.codigo)
-    ) {
-        creditosOtrasBase -= Number(seleccionadoActual.creditos || 0);
+    const seleccionadosActuales = obtenerListaElectivoPlantilla(lado, plantillaCodigo);
+    for (const seleccionadoActual of seleccionadosActuales) {
+        if (
+            (seleccionadoActual.bloqueId || '') === bloquePrincipalId &&
+            codigosOtrasEspecialidades.has(seleccionadoActual.codigo) &&
+            !codigosEspecialidad.has(seleccionadoActual.codigo)
+        ) {
+            creditosOtrasBase -= Number(seleccionadoActual.creditos || 0);
+        }
     }
 
     return {
@@ -1340,12 +1408,10 @@ function crearSlot(titulo, carrera, clave) {
 
     button.addEventListener('click', () => {
         if (!carrera) {
-            statusMsg.textContent = 'Selecciona una carrera desde el listado.';
             return;
         }
 
         estado[clave] = null;
-        statusMsg.textContent = `${titulo} deseleccionada.`;
         renderSeleccion();
         pintarSeleccionCarreras();
     });
@@ -1633,7 +1699,10 @@ function toggleSeleccionSemestrePanel(lado, semestre) {
                 codigo,
                 nombre: chip.dataset.nombre || codigo,
                 creditos: Number(chip.dataset.creditos || 0),
-                semestre: estado.semestreActual
+                semestre: estado.semestreActual,
+                lado: chip.dataset.lado || '',
+                plantillaCodigo: chip.dataset.plantillaCodigo || '',
+                esElectivo: chip.dataset.esElectivo === 'true'
             });
         });
     } else if (accion === 'deseleccionar') {
@@ -1878,18 +1947,165 @@ function actualizarSimbolosChip(chip, ramo = {}) {
     }
 }
 
-function ramoYaExisteEnPlan(lado, codigo, plantillaActual) {
-    return Array.from(document.querySelectorAll(`.ramo-chip[data-lado="${lado}"]`)).some((chip) => {
-        const esElectivo = chip.dataset.esElectivo === 'true';
-        if (esElectivo) {
-            const plantilla = chip.dataset.plantillaCodigo;
-            if (plantilla === plantillaActual) {
-                return false;
-            }
-            return chip.dataset.ramoSeleccionado === codigo;
+function obtenerSeleccionesElectivoEnGenerador(lado, plantillaCodigo) {
+    return [...estado.seleccionados.values()].filter((item) => {
+        if (!item || !item.esElectivo) {
+            return false;
         }
-        return chip.dataset.codigo === codigo;
+        return (item.lado || '') === lado && (item.plantillaCodigo || '') === plantillaCodigo;
     });
+}
+
+function limpiarChipsExtraElectivo(lado, plantillaCodigo) {
+    document.querySelectorAll(`.ramo-chip.ramo-chip-extra[data-lado="${lado}"][data-plantilla-codigo="${plantillaCodigo}"]`).forEach((chipExtra) => {
+        chipExtra.remove();
+    });
+}
+
+function crearChipElectivoExtra({ chipBase, lado, bloqueId, plantillaCodigo, plantillaNombre, plantillaCreditos, ramo }) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'ramo-chip ramo-chip-extra';
+    chip.dataset.codigo = ramo.codigo;
+    chip.dataset.lado = lado;
+    chip.dataset.semestre = chipBase.dataset.semestre || '1';
+    chip.dataset.nombre = ramo.nombre || ramo.codigo;
+    chip.dataset.creditos = String(Number(ramo.creditos || 0));
+    chip.dataset.requisitos = ramo.requisitos || '';
+    chip.dataset.equivalencias = ramo.equivalencias || '';
+    chip.dataset.estaciones = (ramo.estaciones || []).join(',');
+    chip.dataset.nota = ramo.nota || '';
+    chip.dataset.ultimoAnio = String(Number(ramo.ultimo_anio || 0));
+    chip.dataset.esElectivo = 'true';
+    chip.dataset.bloqueId = bloqueId;
+    chip.dataset.plantillaCodigo = plantillaCodigo;
+    chip.dataset.plantillaNombre = plantillaNombre;
+    chip.dataset.plantillaCreditos = String(Number(plantillaCreditos || 0));
+    chip.dataset.ramoSeleccionado = ramo.codigo;
+
+    const codigo = document.createElement('div');
+    codigo.className = 'codigo';
+    codigo.textContent = ramo.codigo;
+
+    const label = document.createElement('span');
+    label.className = 'ramo-label';
+    label.textContent = ramo.nombre || ramo.codigo;
+    label.title = ramo.nombre || ramo.codigo;
+
+    const meta = document.createElement('small');
+    meta.textContent = `${Number(ramo.creditos || 0)} créditos`;
+
+    chip.append(codigo, label, meta);
+    actualizarSimbolosChip(chip, {
+        requisitos: ramo.requisitos || '',
+        estaciones: Array.isArray(ramo.estaciones) ? ramo.estaciones : []
+    });
+
+    const btnConfig = document.createElement('button');
+    btnConfig.type = 'button';
+    btnConfig.className = 'btn-config-electivo';
+    btnConfig.setAttribute('aria-label', 'Configurar electivo');
+    btnConfig.title = 'Configurar electivo';
+    btnConfig.textContent = '⚙';
+    btnConfig.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        abrirModalElectivoMultimalla(chip);
+    });
+    chip.appendChild(btnConfig);
+
+    chip.addEventListener('click', (event) => toggleSeleccionRamo(ramo, chip, event));
+    chip.addEventListener('mouseenter', () => marcarRamosRequeridos(chip));
+    chip.addEventListener('mouseleave', limpiarRamosRequeridos);
+
+    return chip;
+}
+
+function renderizarChipsExtraElectivo(lado, plantillaCodigo) {
+    const chipBase = document.querySelector(`.ramo-chip[data-lado="${lado}"][data-plantilla-codigo="${plantillaCodigo}"]:not(.ramo-chip-extra)`);
+    if (!chipBase) {
+        return;
+    }
+
+    limpiarChipsExtraElectivo(lado, plantillaCodigo);
+
+    const lista = obtenerListaElectivoPlantilla(lado, plantillaCodigo);
+    if (lista.length <= 1) {
+        return;
+    }
+
+    const ramosRow = chipBase.closest('.ramos-row');
+    if (!ramosRow) {
+        return;
+    }
+
+    const bloqueId = chipBase.dataset.bloqueId || '';
+    const plantillaNombre = chipBase.dataset.plantillaNombre || chipBase.dataset.nombre || plantillaCodigo;
+    const plantillaCreditos = Number(chipBase.dataset.plantillaCreditos || chipBase.dataset.creditos || 0);
+
+    for (const ramo of lista.slice(1)) {
+        const chipExtra = crearChipElectivoExtra({
+            chipBase,
+            lado,
+            bloqueId,
+            plantillaCodigo,
+            plantillaNombre,
+            plantillaCreditos,
+            ramo
+        });
+        ramosRow.appendChild(chipExtra);
+    }
+}
+
+function sincronizarGeneradorElectivoConLista(lado, plantillaCodigo, listaNueva) {
+    const seleccionadosActuales = obtenerSeleccionesElectivoEnGenerador(lado, plantillaCodigo);
+    const mapActual = new Map(seleccionadosActuales.map((item) => [item.codigo, item]));
+    const codigosNuevos = new Set(listaNueva.map((ramo) => ramo.codigo));
+
+    const eliminados = seleccionadosActuales.filter((item) => !codigosNuevos.has(item.codigo));
+    const agregados = listaNueva.filter((ramo) => !mapActual.has(ramo.codigo));
+
+    eliminados.forEach((item) => {
+        estado.seleccionados.delete(item.codigo);
+    });
+
+    const esReemplazoDirecto = eliminados.length === 1 && agregados.length === 1;
+    if (esReemplazoDirecto) {
+        const referencia = eliminados[0];
+        const nuevo = agregados[0];
+        estado.seleccionados.set(nuevo.codigo, {
+            ...referencia,
+            codigo: nuevo.codigo,
+            nombre: nuevo.nombre || nuevo.codigo,
+            creditos: Number(nuevo.creditos || 0),
+            lado,
+            plantillaCodigo,
+            esElectivo: true
+        });
+    }
+}
+
+function ramoYaExisteEnPlan(lado, codigo, plantillaActual) {
+    const codigosNoElectivos = Array.from(document.querySelectorAll(`.ramo-chip[data-lado="${lado}"]`))
+        .filter((chip) => chip.dataset.esElectivo !== 'true')
+        .map((chip) => chip.dataset.codigo)
+        .filter(Boolean);
+
+    if (codigosNoElectivos.includes(codigo)) {
+        return true;
+    }
+
+    for (const [plantilla, valor] of Object.entries(estado.electivosSeleccionados[lado] || {})) {
+        if (plantilla === plantillaActual) {
+            continue;
+        }
+        const lista = normalizarListaElectivo(valor, '', plantilla);
+        if (lista.some((ramo) => ramo.codigo === codigo)) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 function obtenerCodigosElectivosLado(lado, bloqueId = '') {
@@ -1928,49 +2144,91 @@ function obtenerCodigosComunesConOtraCarrera(lado, codigosLocales, bloqueIdOtraC
     return new Set(codigosLocales.filter((codigo) => codigosOtroLado.has(codigo)));
 }
 
+function calcularCreditosListaElectivo(lista = []) {
+    return lista.reduce((acc, item) => acc + Number(item?.creditos || 0), 0);
+}
+
 function aplicarSeleccionElectivoEnChip(chip, ramo, opciones = {}) {
     const lado = chip.dataset.lado;
     const plantillaCodigo = chip.dataset.plantillaCodigo || chip.dataset.codigo;
     const bloqueId = chip.dataset.bloqueId || '';
-    const codigoAnterior = chip.dataset.codigo;
-    const seleccionadoAnterior = estado.seleccionados.get(codigoAnterior);
+    const capacidadPlantilla = Number(chip.dataset.plantillaCreditos || chip.dataset.creditos || 0);
+    const listaActual = obtenerListaElectivoPlantilla(lado, plantillaCodigo);
+    const yaSeleccionado = listaActual.some((item) => item.codigo === ramo.codigo);
 
-    if (seleccionadoAnterior) {
-        estado.seleccionados.delete(codigoAnterior);
+    let listaNueva = [];
+    if (yaSeleccionado) {
+        listaNueva = listaActual.filter((item) => item.codigo !== ramo.codigo);
+    } else {
+        if (ramoYaExisteEnPlan(lado, ramo.codigo, plantillaCodigo)) {
+            return;
+        }
+
+        consumirRamoFueraMallaPorElectivo(ramo.codigo);
+
+        const ramoNormalizado = {
+            ...ramo,
+            bloqueId,
+            plantillaCodigo,
+            nombre: ramo.nombre || ramo.codigo,
+            creditos: Number(ramo.creditos || 0)
+        };
+        const creditosActuales = calcularCreditosListaElectivo(listaActual);
+        if (capacidadPlantilla > 0 && creditosActuales >= capacidadPlantilla && Number(ramoNormalizado.creditos || 0) >= capacidadPlantilla) {
+            // Si la plantilla ya cumple el minimo y el nuevo ramo tambien lo cumple,
+            // permitir reemplazo directo sin forzar deseleccion manual.
+            listaNueva = [ramoNormalizado];
+        } else {
+        const provisional = [...listaActual, ramoNormalizado];
+        const creditosTotales = provisional.reduce((acc, item) => acc + Number(item.creditos || 0), 0);
+
+        if (capacidadPlantilla > 0 && creditosTotales >= capacidadPlantilla) {
+            const ordenadas = [...provisional].sort((a, b) => Number(b.creditos || 0) - Number(a.creditos || 0));
+            let acumulado = 0;
+            const candidatas = [];
+            for (const item of ordenadas) {
+                const creditosItem = Number(item.creditos || 0);
+                if (acumulado + creditosItem > capacidadPlantilla) {
+                    continue;
+                }
+                candidatas.push(item.codigo);
+                acumulado += creditosItem;
+            }
+
+            const setCandidatas = new Set(candidatas);
+            listaNueva = listaActual.filter((item) => setCandidatas.has(item.codigo));
+            if (setCandidatas.has(ramoNormalizado.codigo) && !listaNueva.some((item) => item.codigo === ramoNormalizado.codigo)) {
+                listaNueva.push(ramoNormalizado);
+            }
+        } else {
+            listaNueva = provisional;
+        }
+        }
     }
 
-    const creditos = Number(ramo.creditos || 0);
+    setListaElectivoPlantilla(lado, plantillaCodigo, listaNueva);
+    sincronizarGeneradorElectivoConLista(lado, plantillaCodigo, listaNueva);
 
-    consumirRamoFueraMallaPorElectivo(ramo.codigo);
-
-    actualizarVisualChipElectivo(
-        chip,
-        ramo.codigo,
-        ramo.nombre,
-        creditos,
-        ramo.requisitos || '',
-        ramo.equivalencias || '',
-        ramo.estaciones || [],
-        ramo.ultimo_anio || 0,
-        ramo.nota || '',
-        false
-    );
-
-    chip.dataset.ramoSeleccionado = ramo.codigo;
-    estado.electivosSeleccionados[lado][plantillaCodigo] = {
-        ...ramo,
-        bloqueId,
-        plantillaCodigo
-    };
-
-    if (seleccionadoAnterior) {
-        estado.seleccionados.set(ramo.codigo, {
-            ...seleccionadoAnterior,
-            codigo: ramo.codigo,
-            nombre: ramo.nombre,
-            creditos
-        });
+    if (listaNueva.length) {
+        const principal = listaNueva[0];
+        actualizarVisualChipElectivo(
+            chip,
+            principal.codigo,
+            principal.nombre || principal.codigo,
+            Number(principal.creditos || 0),
+            principal.requisitos || '',
+            principal.equivalencias || '',
+            principal.estaciones || [],
+            principal.ultimo_anio || 0,
+            principal.nota || '',
+            false
+        );
+        chip.dataset.ramoSeleccionado = principal.codigo;
+    } else {
+        restaurarPlantillaElectivoEnChip(chip, { evitarRender: true, evitarAutoGuardado: true });
     }
+
+    renderizarChipsExtraElectivo(lado, plantillaCodigo);
 
     if (opciones.sincronizar !== false) {
         sincronizarElectivoConOtraCarrera(lado, ramo, bloqueId, opciones.bloqueDestino || '');
@@ -1982,17 +2240,14 @@ function aplicarSeleccionElectivoEnChip(chip, ramo, opciones = {}) {
     }
 }
 
-function restaurarPlantillaElectivoEnChip(chip) {
+function restaurarPlantillaElectivoEnChip(chip, opciones = {}) {
+    const { evitarRender = false, evitarAutoGuardado = false } = opciones;
     const lado = chip.dataset.lado;
     const plantillaCodigo = chip.dataset.plantillaCodigo || chip.dataset.codigo;
     const plantillaNombre = chip.dataset.plantillaNombre || chip.dataset.nombre || plantillaCodigo;
     const plantillaCreditos = Number(chip.dataset.plantillaCreditos || chip.dataset.creditos || 0);
-    const codigoAnterior = chip.dataset.codigo;
-    const seleccionadoAnterior = estado.seleccionados.get(codigoAnterior);
 
-    if (seleccionadoAnterior) {
-        estado.seleccionados.delete(codigoAnterior);
-    }
+    sincronizarGeneradorElectivoConLista(lado, plantillaCodigo, []);
 
     actualizarVisualChipElectivo(
         chip,
@@ -2008,19 +2263,15 @@ function restaurarPlantillaElectivoEnChip(chip) {
     );
 
     chip.dataset.ramoSeleccionado = '';
-    delete estado.electivosSeleccionados[lado][plantillaCodigo];
+    setListaElectivoPlantilla(lado, plantillaCodigo, []);
+    limpiarChipsExtraElectivo(lado, plantillaCodigo);
 
-    if (seleccionadoAnterior) {
-        estado.seleccionados.set(plantillaCodigo, {
-            ...seleccionadoAnterior,
-            codigo: plantillaCodigo,
-            nombre: plantillaNombre,
-            creditos: plantillaCreditos
-        });
+    if (!evitarRender) {
+        renderEstadoSeleccion();
     }
-
-    renderEstadoSeleccion();
-    tryAutoGuardarMultimalla();
+    if (!evitarAutoGuardado) {
+        tryAutoGuardarMultimalla();
+    }
 }
 
 function sincronizarElectivoConOtraCarrera(ladoOrigen, ramo, bloquePreferido = '', bloqueDestinoPreferido = '') {
@@ -2057,13 +2308,11 @@ function sincronizarElectivoConOtraCarrera(ladoOrigen, ramo, bloquePreferido = '
         : candidatos;
 
     if (!candidatosDelBloque.length) {
-        statusMsg.textContent = 'No se pudo sincronizar el electivo en el bloque seleccionado de la otra malla.';
         return;
     }
 
     const candidato = candidatosDelBloque.find((chip) => !chip.dataset.ramoSeleccionado);
     if (!candidato) {
-        statusMsg.textContent = 'No se sincronizó el electivo: el bloque destino ya tiene todas sus plantillas ocupadas. Restaura una plantilla para continuar.';
         return;
     }
 
@@ -2138,7 +2387,7 @@ function abrirModalElectivoMultimalla(chip) {
     const contenedorIntersect = modal.querySelector('.electivos-opciones-intersect-mm');
 
     const contextoEspecial = obtenerContextoElectivosEspeciales(detalle, lado, bloqueId, plantillaCodigo);
-    const ramos = contextoEspecial?.ramos || obtenerRamosValidosElectivo(detalle, bloqueId);
+    const ramosBase = contextoEspecial?.ramos || obtenerRamosValidosElectivo(detalle, bloqueId);
     const bloquesOpuestos = obtenerBloquesElectivosLado(ladoOpuesto);
     const valorInicialBloque =
         bloquesOpuestos.find((b) => b.id === bloqueId)?.id ||
@@ -2164,6 +2413,9 @@ function abrirModalElectivoMultimalla(chip) {
 
     chkIntersect.checked = getIntersectElectivos();
     chkAutoSync.checked = getAutoSyncElectivos();
+    const filtrosGlobales = getFiltrosGlobales();
+    chkNoSel.checked = !!filtrosGlobales.ocultarNoDisponibles;
+    chkDescontinuados.checked = !!filtrosGlobales.ocultarDescontinuados;
 
     const actualizarEstadoInterseccion = () => {
         const activo = chkIntersect.checked;
@@ -2193,17 +2445,46 @@ function abrirModalElectivoMultimalla(chip) {
     });
 
     const anioActual = new Date().getFullYear();
-    const codigoSeleccionado = estado.electivosSeleccionados[lado]?.[plantillaCodigo]?.codigo || '';
+    const codigosPoolFueraMalla = new Set((estado.ramosFueraMalla || []).map((ramo) => ramo.codigo));
 
     const renderLista = () => {
         lista.innerHTML = '';
 
-        const calcularNoSeleccionable = (codigo, creditos) => {
-            const bloqueadoPorLimiteOtras = !!contextoEspecial &&
-                contextoEspecial.codigosOtrasEspecialidades.has(codigo) &&
-                !contextoEspecial.codigosEspecialidad.has(codigo) &&
-                (contextoEspecial.creditosOtrasBase + Number(creditos || 0) > contextoEspecial.limiteCreditosOtras);
-            return ramoYaExisteEnPlan(lado, codigo, plantillaCodigo) || bloqueadoPorLimiteOtras;
+        const seleccionadosActuales = obtenerListaElectivoPlantilla(lado, plantillaCodigo);
+        const setSeleccionados = new Set(seleccionadosActuales.map((item) => item.codigo));
+        const contextoEspecialActual = obtenerContextoElectivosEspeciales(detalle, lado, bloqueId, plantillaCodigo);
+        const ramosOrdenados = [...ramosBase].sort((a, b) => {
+            const aPool = codigosPoolFueraMalla.has(a.codigo);
+            const bPool = codigosPoolFueraMalla.has(b.codigo);
+            if (aPool && !bPool) return -1;
+            if (!aPool && bPool) return 1;
+
+            return String(a.codigo || '').localeCompare(String(b.codigo || ''));
+        });
+
+        const calcularBloqueosRamo = (codigo, creditos) => {
+            if (setSeleccionados.has(codigo)) {
+                return {
+                    noSeleccionable: false,
+                    bloqueadoPorCapacidad: false
+                };
+            }
+
+            const creditosActuales = calcularCreditosListaElectivo(seleccionadosActuales);
+            const bloqueadoPorCapacidad =
+                plantillaCreditos > 0 &&
+                creditosActuales >= plantillaCreditos &&
+                Number(creditos || 0) < plantillaCreditos;
+
+            const bloqueadoPorLimiteOtras = !!contextoEspecialActual &&
+                contextoEspecialActual.codigosOtrasEspecialidades.has(codigo) &&
+                !contextoEspecialActual.codigosEspecialidad.has(codigo) &&
+                (contextoEspecialActual.creditosOtrasBase + Number(creditos || 0) > contextoEspecialActual.limiteCreditosOtras);
+
+            return {
+                noSeleccionable: ramoYaExisteEnPlan(lado, codigo, plantillaCodigo) || bloqueadoPorLimiteOtras,
+                bloqueadoPorCapacidad
+            };
         };
 
         const sinSeleccion = document.createElement('div');
@@ -2219,14 +2500,14 @@ function abrirModalElectivoMultimalla(chip) {
         const interseccionActiva = chkIntersect.checked;
         const bloqueInterseccion = interseccionActiva ? (selectBloque.value || '') : '';
         const codigosComunes = interseccionActiva
-            ? obtenerCodigosComunesConOtraCarrera(lado, ramos.map((r) => r.codigo), bloqueInterseccion)
+            ? obtenerCodigosComunesConOtraCarrera(lado, ramosOrdenados.map((r) => r.codigo), bloqueInterseccion)
             : new Set();
-        const filtrados = ramos.filter((ramo) => {
+        const filtrados = ramosOrdenados.filter((ramo) => {
             const codigo = ramo.codigo || '';
             const nombre = ramo.nombre || '';
             const ultimoAnio = Number(ramo.ultimo_anio || 0);
             const descontinuado = !ultimoAnio || (anioActual - ultimoAnio > 2);
-            const noSeleccionable = calcularNoSeleccionable(codigo, ramo.creditos);
+            const { noSeleccionable, bloqueadoPorCapacidad } = calcularBloqueosRamo(codigo, ramo.creditos);
             const esComun = codigosComunes.has(codigo);
 
             if (
@@ -2239,7 +2520,7 @@ function abrirModalElectivoMultimalla(chip) {
             if (chkDescontinuados.checked && descontinuado) {
                 return false;
             }
-            if (chkNoSel.checked && noSeleccionable) {
+            if (chkNoSel.checked && (noSeleccionable || bloqueadoPorCapacidad)) {
                 return false;
             }
             if (interseccionActiva && chkComunes.checked && !esComun) {
@@ -2255,33 +2536,46 @@ function abrirModalElectivoMultimalla(chip) {
             const codigo = ramo.codigo || '';
             const nombre = ramo.nombre || '';
             const creditos = Number(ramo.creditos || 0);
-            const noSeleccionable = calcularNoSeleccionable(codigo, creditos);
+            const { noSeleccionable, bloqueadoPorCapacidad } = calcularBloqueosRamo(codigo, creditos);
             const esComun = codigosComunes.has(codigo);
 
             if (noSeleccionable) {
                 item.classList.add('no-seleccionable');
             }
-            if (codigo === codigoSeleccionado) {
+            if (bloqueadoPorCapacidad) {
+                item.classList.add('bloqueado-capacidad');
+            }
+            if (setSeleccionados.has(codigo)) {
                 item.classList.add('seleccionado');
             }
 
             const badgeComun = (interseccionActiva && esComun) ? '<span class="electivo-badge-mm">Coincide</span>' : '';
+            const badgePool = codigosPoolFueraMalla.has(codigo) ? '<span class="electivo-badge-mm">En pool</span>' : '';
             item.innerHTML = `
                 <strong>${codigo}</strong>
                 <p>${nombre}</p>
                 <span class="creditos">${creditos} cr</span>
                 ${badgeComun}
+                ${badgePool}
             `;
 
             item.addEventListener('click', () => {
-                if (noSeleccionable) {
+                if (noSeleccionable || bloqueadoPorCapacidad) {
                     return;
                 }
                 aplicarSeleccionElectivoEnChip(chip, ramo, {
                     sincronizar: interseccionActiva && chkAutoSync.checked,
                     bloqueDestino: interseccionActiva ? (selectBloque.value || '') : ''
                 });
-                modal.remove();
+
+                const creditosActuales = calcularCreditosListaElectivo(obtenerListaElectivoPlantilla(lado, plantillaCodigo));
+                if (plantillaCreditos > 0 && creditosActuales >= plantillaCreditos) {
+                    cleanupFiltros();
+                    modal.remove();
+                    return;
+                }
+
+                renderLista();
             });
 
             lista.appendChild(item);
@@ -2297,6 +2591,19 @@ function abrirModalElectivoMultimalla(chip) {
         setFiltrosGlobales({ ocultarDescontinuados: chkDescontinuados.checked });
         renderLista();
     });
+
+    const onFiltrosGlobalesActualizados = (event) => {
+        const filtros = event.detail || getFiltrosGlobales();
+        chkNoSel.checked = !!filtros.ocultarNoDisponibles;
+        chkDescontinuados.checked = !!filtros.ocultarDescontinuados;
+        renderLista();
+    };
+
+    window.addEventListener(FILTROS_GLOBALES_EVENT, onFiltrosGlobalesActualizados);
+    const cleanupFiltros = () => {
+        window.removeEventListener(FILTROS_GLOBALES_EVENT, onFiltrosGlobalesActualizados);
+    };
+
     chkIntersect.addEventListener('change', () => {
         setIntersectElectivos(chkIntersect.checked);
         actualizarEstadoInterseccion();
@@ -2306,9 +2613,13 @@ function abrirModalElectivoMultimalla(chip) {
     chkAutoSync.addEventListener('change', () => setAutoSyncElectivos(chkAutoSync.checked));
     selectBloque.addEventListener('change', renderLista);
 
-    modal.querySelector('.modal-cerrar')?.addEventListener('click', () => modal.remove());
+    modal.querySelector('.modal-cerrar')?.addEventListener('click', () => {
+        cleanupFiltros();
+        modal.remove();
+    });
     modal.addEventListener('click', (event) => {
         if (event.target === modal) {
+            cleanupFiltros();
             modal.remove();
         }
     });
@@ -2320,24 +2631,29 @@ function restaurarElectivosConfigurados() {
     const lados = ['c1', 'c2'];
     for (const lado of lados) {
         const configurados = estado.electivosSeleccionados[lado] || {};
-        for (const [plantillaCodigo, ramo] of Object.entries(configurados)) {
+        for (const [plantillaCodigo, valor] of Object.entries(configurados)) {
             const chip = obtenerChipElectivo(lado, plantillaCodigo);
-            if (!chip || !ramo?.codigo) {
+            const lista = normalizarListaElectivo(valor, '', plantillaCodigo);
+            if (!chip || !lista.length) {
+                limpiarChipsExtraElectivo(lado, plantillaCodigo);
                 continue;
             }
+
+            const principal = lista[0];
             actualizarVisualChipElectivo(
                 chip,
-                ramo.codigo,
-                ramo.nombre || ramo.codigo,
-                Number(ramo.creditos || 0),
-                ramo.requisitos || '',
-                ramo.equivalencias || '',
-                ramo.estaciones || [],
-                ramo.ultimo_anio || 0,
-                ramo.nota || '',
+                principal.codigo,
+                principal.nombre || principal.codigo,
+                Number(principal.creditos || 0),
+                principal.requisitos || '',
+                principal.equivalencias || '',
+                principal.estaciones || [],
+                principal.ultimo_anio || 0,
+                principal.nota || '',
                 false
             );
-            chip.dataset.ramoSeleccionado = ramo.codigo;
+            chip.dataset.ramoSeleccionado = principal.codigo;
+            renderizarChipsExtraElectivo(lado, plantillaCodigo);
         }
     }
 }
@@ -2393,7 +2709,10 @@ function toggleSeleccionRamo(ramo, chipEl = null, event = null) {
             codigo: codigoActual,
             nombre: nombreActual,
             creditos: creditosActuales,
-            semestre: estado.semestreActual
+            semestre: estado.semestreActual,
+            lado: chipEl?.dataset?.lado || '',
+            plantillaCodigo: chipEl?.dataset?.plantillaCodigo || '',
+            esElectivo: chipEl?.dataset?.esElectivo === 'true'
         });
     } else if (actual.semestre > estado.semestreActual) {
         actual.semestre = estado.semestreActual;
@@ -2424,6 +2743,7 @@ function crearModalInfoMultimalla() {
                 <div class="info-fila"><span class="info-label">Código:</span><span id="modal-info-mm-codigo" class="info-valor"></span></div>
                 <div class="info-fila"><span class="info-label">Nombre:</span><span id="modal-info-mm-nombre" class="info-valor"></span></div>
                 <div class="info-fila"><span class="info-label">Créditos:</span><span id="modal-info-mm-creditos" class="info-valor"></span></div>
+                <div class="info-fila" id="fila-info-mm-estaciones"><span class="info-label">Se dicta en:</span><span id="modal-info-mm-estaciones" class="info-valor"></span></div>
                 <div class="info-fila" id="fila-info-mm-requisitos"><span class="info-label">Requisitos:</span><span id="modal-info-mm-requisitos" class="info-valor"></span></div>
                 <div class="info-fila" id="fila-info-mm-equivalencias"><span class="info-label">Equivalencias:</span><span id="modal-info-mm-equivalencias" class="info-valor"></span></div>
                 <div class="info-fila" id="fila-info-mm-nota"><span class="info-label">Nota:</span><span id="modal-info-mm-nota" class="info-valor"></span></div>
@@ -2455,6 +2775,15 @@ function abrirModalInfoMultimalla(info) {
     const filaRequisitos = document.getElementById('fila-info-mm-requisitos');
     const filaEquivalencias = document.getElementById('fila-info-mm-equivalencias');
     const filaNota = document.getElementById('fila-info-mm-nota');
+    const filaEstaciones = document.getElementById('fila-info-mm-estaciones');
+
+    const estaciones = Array.isArray(info.estaciones) ? info.estaciones.filter(Boolean) : [];
+    if (estaciones.length) {
+        filaEstaciones.style.display = 'flex';
+        document.getElementById('modal-info-mm-estaciones').textContent = estaciones.join(', ');
+    } else {
+        filaEstaciones.style.display = 'none';
+    }
 
     if (info.requisitos) {
         filaRequisitos.style.display = 'flex';
@@ -2501,6 +2830,8 @@ function mostrarInfoRamoDesdeCodigo(codigo) {
         codigo: chip.dataset.codigo,
         nombre: chip.dataset.nombre,
         creditos: chip.dataset.creditos,
+        semestreMalla: Number(chip.dataset.semestre || 0),
+        estaciones: (chip.dataset.estaciones || '').split(',').map((s) => s.trim()).filter(Boolean),
         requisitos: chip.dataset.requisitos,
         equivalencias: chip.dataset.equivalencias,
         nota: chip.dataset.nota
@@ -2700,6 +3031,7 @@ function renderEstadoSeleccion() {
                 limpiarYReordenarSeleccionMultimalla();
                 return;
             }
+
             estado.seleccionados.delete(item.codigo);
             renderEstadoSeleccion();
             tryAutoGuardarMultimalla();
@@ -2711,6 +3043,89 @@ function renderEstadoSeleccion() {
 
     generadorCreditos.textContent = `Créditos del semestre: ${creditos}`;
     renderPoolRamosFueraMalla();
+}
+
+function obtenerTodosLosRamosParaVerificacionMultimalla() {
+    const todos = {
+        ...(estado.detalle1?.todosLosRamos || {}),
+        ...(estado.detalle2?.todosLosRamos || {})
+    };
+
+    const catalogo = obtenerCatalogoMultimalla();
+
+    for (const item of estado.seleccionados.values()) {
+        if (!todos[item.codigo]) {
+            const info = catalogo?.[item.codigo] || {};
+            todos[item.codigo] = {
+                nombre: item.nombre || info.nombre || item.codigo,
+                creditos: Number(item.creditos || info.creditos || 0),
+                requisitos: info.requisitos || '',
+                equivalencias: info.equivalencias || ''
+            };
+        }
+    }
+
+    return todos;
+}
+
+function limpiarYReordenarSeleccionMultimalla() {
+    const ramos = [...estado.seleccionados.values()];
+
+    let ramosAprobados = ramos
+        .filter((item) => Number(item.semestre || 0) <= estado.semestreActual)
+        .map((item) => item.codigo);
+
+    const expandidos1 = expandirRamosAprobadosConPlantillasEspeciales(
+        ramosAprobados,
+        {},
+        estado.detalle1?.datosCarrera
+    );
+    const expandidos2 = expandirRamosAprobadosConPlantillasEspeciales(
+        ramosAprobados,
+        {},
+        estado.detalle2?.datosCarrera
+    );
+    ramosAprobados = Array.from(new Set([...expandidos1, ...expandidos2]));
+
+    const todosLosRamos = obtenerTodosLosRamosParaVerificacionMultimalla();
+    const catalogoAplicado = getOpciones().considerarEquivalentesAprobados ? (estado.catalogoEquivalentes || {}) : {};
+
+    let creditos = 0;
+    ramosAprobados.forEach((codigo) => {
+        const creditosInfo = todosLosRamos[codigo]?.creditos;
+        const creditosSeleccion = estado.seleccionados.get(codigo)?.creditos;
+        creditos += Number(creditosInfo || creditosSeleccion || 0);
+    });
+
+    const datos = verificarRequisitos(ramosAprobados, creditos, todosLosRamos, catalogoAplicado);
+    const bloqueados = new Set(datos?.bloqueados || []);
+
+    let nuevosRamos = ramos.filter((item) => {
+        const semestre = Number(item.semestre || 0);
+        if (semestre > estado.semestreActual && bloqueados.has(item.codigo)) {
+            return false;
+        }
+        return true;
+    });
+
+    const ramosHastaActual = nuevosRamos.filter((item) => Number(item.semestre || 0) <= estado.semestreActual);
+    const ramosPosteriores = nuevosRamos.filter((item) => Number(item.semestre || 0) > estado.semestreActual);
+    const semestresPosteriores = [...new Set(ramosPosteriores.map((item) => Number(item.semestre || 0)))].sort((a, b) => a - b);
+    const mapaSemestres = {};
+    semestresPosteriores.forEach((semestre, idx) => {
+        mapaSemestres[semestre] = estado.semestreActual + 1 + idx;
+    });
+
+    const ramosPosterioresReordenados = ramosPosteriores.map((item) => ({
+        ...item,
+        semestre: mapaSemestres[Number(item.semestre || 0)]
+    }));
+
+    nuevosRamos = [...ramosHastaActual, ...ramosPosterioresReordenados];
+    estado.seleccionados = new Map(nuevosRamos.map((item) => [item.codigo, item]));
+
+    renderEstadoSeleccion();
+    tryAutoGuardarMultimalla();
 }
 
 function aplicarSplit(valor) {
@@ -2948,12 +3363,7 @@ function getConfigsGuardadas() {
                 ...(Array.isArray(config?.semestresVeranoActivos) ? config.semestresVeranoActivos : []),
                 ...semestresVeranoDesdeSeleccion
             ]);
-            const electivosSeleccionados = config?.electivosSeleccionados && typeof config.electivosSeleccionados === 'object'
-                ? {
-                    c1: config.electivosSeleccionados.c1 || {},
-                    c2: config.electivosSeleccionados.c2 || {}
-                }
-                : { c1: {}, c2: {} };
+            const electivosSeleccionados = normalizarElectivosSeleccionados(config?.electivosSeleccionados || {});
             const ramosFueraMalla = Array.isArray(config?.ramosFueraMalla) ? config.ramosFueraMalla : [];
 
             return {
@@ -3083,7 +3493,6 @@ function renderListaConfigs() {
             const carrera2 = estado.porCodigo.get(config.carrera2);
 
             if (!carrera1 || !carrera2) {
-                statusMsg.textContent = 'No se pudieron encontrar las carreras de esta configuración.';
                 return;
             }
 
@@ -3117,8 +3526,6 @@ function renderListaConfigs() {
                 estado.configActualId = '';
                 estado.configActualTitulo = '';
             }
-
-            statusMsg.textContent = `Configuración eliminada: ${config.titulo}`;
             renderListaConfigs();
         });
 
@@ -3134,7 +3541,6 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
     const carrera2 = estado.porCodigo.get(codigo2);
 
     if (!carrera1 || !carrera2) {
-        statusMsg.textContent = 'No se pudieron recuperar las carreras seleccionadas.';
         return;
     }
 
@@ -3193,7 +3599,7 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
             estado.seleccionados = new Map((config.seleccionados || []).map((s) => [s.codigo, s]));
             estado.semestresVeranoActivos = normalizarSemestresVeranoActivos(config.semestresVeranoActivos || []);
             estado.ramosFueraMalla = Array.isArray(config.ramosFueraMalla) ? config.ramosFueraMalla : [];
-            estado.electivosSeleccionados = config.electivosSeleccionados || { c1: {}, c2: {} };
+            estado.electivosSeleccionados = normalizarElectivosSeleccionados(config.electivosSeleccionados || {});
             aplicarSplit(estado.split);
         }
     } else {
@@ -3204,9 +3610,8 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
             estado.seleccionados = new Map((borrador.seleccionados || []).map((s) => [s.codigo, s]));
             estado.semestresVeranoActivos = normalizarSemestresVeranoActivos(borrador.semestresVeranoActivos || []);
             estado.ramosFueraMalla = Array.isArray(borrador.ramosFueraMalla) ? borrador.ramosFueraMalla : [];
-            estado.electivosSeleccionados = borrador.electivosSeleccionados || { c1: {}, c2: {} };
+            estado.electivosSeleccionados = normalizarElectivosSeleccionados(borrador.electivosSeleccionados || {});
             aplicarSplit(estado.split);
-            statusMsg.textContent = 'Se restauró automáticamente el último progreso de esta multimalla.';
         }
     }
 
@@ -3344,7 +3749,6 @@ async function init() {
         }
     } catch (error) {
         console.error(error);
-        statusMsg.textContent = 'Error al cargar la multi-malla. Recarga la página.';
     }
 }
 

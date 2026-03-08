@@ -17,49 +17,51 @@
         <a href="multimalla.html" data-nav-link>Multimalla</a>
     </nav>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false">🌙 Modo oscuro</button>
-    <h1 style="text-align: center;">Malla Interactiva</h1>
+    <h1 class="page-title">Malla Interactiva</h1>
 
-    <div class="mini-leyenda" aria-label="Leyenda de símbolos">
-        <span class="leyenda-item"><span class="simbolo simbolo-especial">⭐</span> AUTOR / Créditos</span>
-        <span class="leyenda-item"><span class="simbolo simbolo-estacion simbolo-otonio">O</span> Solo Otoño</span>
-        <span class="leyenda-item"><span class="simbolo simbolo-estacion simbolo-primavera">P</span> Solo Primavera</span>
-        <span class="leyenda-item"><span class="simbolo simbolo-estacion simbolo-verano">V</span> Verano</span>
-        <button id="toggle-ramo-info" class="btn-info-leyenda" type="button">Modo información</button>
-    </div>
-
-    <div class="malla-y-generador">
-        <div class="malla-container">
-            <!-- El contenido se generará dinámicamente con JavaScript -->
+    <div class="malla-area">
+        <div class="mini-leyenda" aria-label="Leyenda de símbolos">
+            <span class="leyenda-item"><span class="simbolo simbolo-especial">⭐</span> AUTOR / Créditos</span>
+            <span class="leyenda-item"><span class="simbolo simbolo-estacion simbolo-otonio">O</span> Solo Otoño</span>
+            <span class="leyenda-item"><span class="simbolo simbolo-estacion simbolo-primavera">P</span> Solo Primavera</span>
+            <span class="leyenda-item"><span class="simbolo simbolo-estacion simbolo-verano">V</span> Verano</span>
         </div>
 
-        <div class="generador-contenedor">
-            <button id="toggle-generador" class="btn-toggle-generador"><</button>
-            <div class="generador-malla">
-                <h2>Arma tu Malla</h2>
-            <p id="semestre-actual">Seleccione los ramos del semestre 1:</p>
-            <div class="semestre-ramos">
-                <!-- Aquí se mostrarán los ramos seleccionados para el semestre actual -->
+        <div class="malla-y-generador">
+            <div class="malla-container">
+                <!-- El contenido se generará dinámicamente con JavaScript -->
             </div>
-                <div id="creditos-semestre-actual">Créditos del semestre: 0</div>
-                <div class="navegacion-semestres">
-                    <button id="anterior-semestre" class="btn-navegacion">←</button>
-                    <button id="seleccionar-semestre">Seleccionar Semestre</button>
-                    <button id="siguiente-semestre" class="btn-navegacion">→</button>
+
+            <div class="generador-contenedor">
+                <button id="toggle-ramo-info" class="btn-info-leyenda btn-info-generador" type="button">Modo información</button>
+                <button id="toggle-generador" class="btn-toggle-generador"><</button>
+                <div class="generador-malla">
+                    <h2>Arma tu Malla</h2>
+                <p id="semestre-actual">Seleccione los ramos del semestre 1:</p>
+                <div class="semestre-ramos">
+                    <!-- Aquí se mostrarán los ramos seleccionados para el semestre actual -->
                 </div>
-                <button id="agregar-verano" type="button">Agregar semestre de verano</button>
-                <button id="resetear-generador" style="margin-top:10px;">Resetear Mi Malla</button>
-                    <div class="pool-fuera-malla">
-                        <div class="pool-fuera-header">
-                            <strong>Ramos no usados</strong>
-                            <button id="agregar-ramo-fuera" type="button">Agregar desde catálogo</button>
-                        </div>
-                        <div id="pool-ramos-fuera-lista" class="pool-fuera-lista"></div>
+                    <div id="creditos-semestre-actual">Créditos del semestre: 0</div>
+                    <div class="navegacion-semestres">
+                        <button id="anterior-semestre" class="btn-navegacion">←</button>
+                        <button id="seleccionar-semestre">Seleccionar Semestre</button>
+                        <button id="siguiente-semestre" class="btn-navegacion">→</button>
                     </div>
-                <div id="modal-semestres" class="modal-semestres oculto">
-                    <div class="modal-contenido">
-                        <h3>Selecciona un semestre</h3>
-                        <div id="lista-semestres"></div>
-                        <button id="cerrar-modal-semestres">Cerrar</button>
+                    <button id="agregar-verano" type="button">Agregar semestre de verano</button>
+                    <button id="resetear-generador" style="margin-top:10px;">Resetear Mi Malla</button>
+                        <div class="pool-fuera-malla">
+                            <div class="pool-fuera-header">
+                                <strong>Ramos no usados</strong>
+                                <button id="agregar-ramo-fuera" type="button">Agregar desde catálogo</button>
+                            </div>
+                            <div id="pool-ramos-fuera-lista" class="pool-fuera-lista"></div>
+                        </div>
+                    <div id="modal-semestres" class="modal-semestres oculto">
+                        <div class="modal-contenido">
+                            <h3>Selecciona un semestre</h3>
+                            <div id="lista-semestres"></div>
+                            <button id="cerrar-modal-semestres">Cerrar</button>
+                        </div>
                     </div>
                 </div>
             </div>

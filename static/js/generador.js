@@ -2,8 +2,13 @@ import { estadoGlobal, guardarRamosSeleccionados, guardarRamosEnGenerador, guard
 import { actualizarEstadosRamos } from './seleccion.js';
 import { limpiarYReordenarGenerador, actualizarCreditosSemestre } from './botones.js';
 import { quitarTildes } from './utils.js';
+import { isModoInfoActivo, mostrarInfoRamoDesdeDatos } from './ramoInfo.js';
+import { verificarRequisitos } from './requisitos.js';
+import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo } from './utils.js';
+import { getOpciones } from './opciones.js';
 
 const FILTROS_GLOBALES_KEY = 'malla_filtros_global_v1';
+const FILTROS_GLOBALES_EVENT = 'malla:filtros-globales-actualizados';
 
 function getFiltrosGlobales() {
     try {
@@ -22,7 +27,10 @@ function getFiltrosGlobales() {
 
 function setFiltrosGlobales(parcial) {
     const actual = getFiltrosGlobales();
-    localStorage.setItem(FILTROS_GLOBALES_KEY, JSON.stringify({ ...actual, ...parcial }));
+    const siguiente = { ...actual, ...parcial };
+    localStorage.setItem(FILTROS_GLOBALES_KEY, JSON.stringify(siguiente));
+    window.dispatchEvent(new CustomEvent(FILTROS_GLOBALES_EVENT, { detail: siguiente }));
+    return siguiente;
 }
 
 // Crea un ramo en el generador
@@ -99,6 +107,165 @@ function obtenerRamosFueraMallaOrdenados() {
     return [...(estadoGlobal.ramosFueraMalla || [])].sort((a, b) => String(a.codigo || '').localeCompare(String(b.codigo || '')));
 }
 
+function calcularEstadoAlumnoParaPool() {
+    let ramosAprobados = estadoGlobal.ramosEnGenerador
+        .filter((r) => Number(r.semestre) < Number(estadoGlobal.semestreActual))
+        .map((r) => r.codigo);
+
+    ramosAprobados = expandirRamosAprobadosConPlantillasEspeciales(
+        ramosAprobados,
+        estadoGlobal.ramosElectivos,
+        window.datosCarrera
+    );
+
+    let creditos = 0;
+    ramosAprobados.forEach((codigo) => {
+        const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
+        const creditosDom = ramoDiv?.dataset?.creditos;
+        const creditosGenerador = estadoGlobal.ramosEnGenerador.find((r) => r.codigo === codigo)?.creditos;
+        const creditosPool = estadoGlobal.ramosFueraMalla?.find((r) => r.codigo === codigo)?.creditos;
+        creditos += parseInt(creditosDom, 10) || parseInt(creditosGenerador, 10) || parseInt(creditosPool, 10) || 0;
+    });
+
+    return {
+        ramos_aprobados: ramosAprobados,
+        creditos
+    };
+}
+
+function obtenerTodosLosRamosParaDisponibilidadPool(items) {
+    const ramos = {};
+    document.querySelectorAll('.ramo-bloque').forEach((ramoDiv) => {
+        const codigo = ramoDiv.dataset.codigo;
+        if (!codigo) return;
+        ramos[codigo] = {
+            nombre: ramoDiv.dataset.nombre,
+            requisitos: ramoDiv.dataset.requisitos || '',
+            equivalencias: ramoDiv.dataset.equivalencias || ''
+        };
+    });
+
+    items.forEach((item) => {
+        const codigo = item.codigo;
+        if (!codigo) return;
+        ramos[codigo] = {
+            nombre: item.nombre || codigo,
+            requisitos: item.requisitos || '',
+            equivalencias: item.equivalencias || ''
+        };
+    });
+
+    return ramos;
+}
+
+function obtenerDisponibilidadPool(items) {
+    try {
+        const estado = calcularEstadoAlumnoParaPool();
+        const ramos = obtenerTodosLosRamosParaDisponibilidadPool(items);
+        const opciones = getOpciones();
+        const catalogoEquivalentes = opciones.considerarEquivalentesAprobados ? (window.datosCarrera?.catalogoEquivalentes || {}) : {};
+        const datos = verificarRequisitos(estado.ramos_aprobados, estado.creditos, ramos, catalogoEquivalentes);
+        return {
+            disponibles: new Set(datos?.disponibles || []),
+            bloqueados: new Set(datos?.bloqueados || [])
+        };
+    } catch (error) {
+        console.error('Error al calcular disponibilidad del pool:', error);
+        return {
+            disponibles: new Set(),
+            bloqueados: new Set()
+        };
+    }
+}
+
+function parsearRequisitosConEquivalencias(textoRequisitos) {
+    if (!textoRequisitos || !textoRequisitos.trim()) {
+        return [];
+    }
+
+    const texto = textoRequisitos.replace(/[()]/g, '');
+    const elementos = texto.split(/[,/]/).map((e) => e.trim()).filter(Boolean);
+    const codigos = elementos.filter((elem) => elem !== 'AUTOR' && !elem.startsWith('CR'));
+    const opciones = getOpciones();
+    const catalogoEquivalentes = opciones.considerarEquivalentesAprobados ? (window.datosCarrera?.catalogoEquivalentes || {}) : {};
+
+    return codigos.map((codigo) => {
+        const equivalentes = catalogoEquivalentes[codigo] || [];
+        return Array.from(new Set([codigo, ...equivalentes])).filter(Boolean);
+    });
+}
+
+function extraerCodigosRequisito(textoRequisitos) {
+    if (!textoRequisitos || !textoRequisitos.trim()) {
+        return [];
+    }
+
+    const texto = textoRequisitos.replace(/[()]/g, '');
+    const elementos = texto.split(/[,/]/).map((e) => e.trim()).filter(Boolean);
+    return elementos.filter((elem) => elem !== 'AUTOR' && !elem.startsWith('CR'));
+}
+
+function obtenerRamosQueAbre(codigoRamo) {
+    if (!codigoRamo) {
+        return new Set();
+    }
+
+    const codigosAbiertos = new Set();
+    document.querySelectorAll('.ramo-bloque, .pool-item').forEach((itemEl) => {
+        const codigoObjetivo = itemEl.dataset.codigo;
+        if (!codigoObjetivo || codigoObjetivo === codigoRamo) {
+            return;
+        }
+
+        const codigosReq = extraerCodigosRequisito(itemEl.dataset.requisitos || '');
+        if (codigosReq.includes(codigoRamo)) {
+            codigosAbiertos.add(codigoObjetivo);
+        }
+    });
+
+    return codigosAbiertos;
+}
+
+function marcarCodigosEnMallaYPool(codigos, clase) {
+    codigos.forEach((codigo) => {
+        document.querySelectorAll(`.ramo-bloque[data-codigo="${codigo}"], .pool-item[data-codigo="${codigo}"]`).forEach((el) => {
+            el.classList.add(clase);
+        });
+    });
+}
+
+function marcarRamosRequeridosDesdeInfo(codigoBase, requisitosTexto = '') {
+    const grupos = parsearRequisitosConEquivalencias(requisitosTexto);
+    if (grupos.length) {
+        const codigosParaMarcar = new Set();
+
+        grupos.forEach((grupo) => {
+            grupo.forEach((codigo) => {
+                codigosParaMarcar.add(codigo);
+                const plantillas = encontrarPlantillasConRamo(codigo, estadoGlobal.ramosElectivos, window.datosCarrera);
+                plantillas.forEach((codigoPlantilla) => codigosParaMarcar.add(codigoPlantilla));
+            });
+        });
+
+        marcarCodigosEnMallaYPool(codigosParaMarcar, 'requerido');
+    }
+
+    const opciones = getOpciones();
+    if (opciones.mostrarRamosQueAbre) {
+        const codigosQueAbre = obtenerRamosQueAbre(codigoBase);
+        marcarCodigosEnMallaYPool(codigosQueAbre, 'abre');
+    }
+}
+
+function limpiarRamosRequeridos() {
+    document.querySelectorAll('.ramo-bloque.requerido, .pool-item.requerido').forEach((el) => {
+        el.classList.remove('requerido');
+    });
+    document.querySelectorAll('.ramo-bloque.abre, .pool-item.abre').forEach((el) => {
+        el.classList.remove('abre');
+    });
+}
+
 function renderPoolRamosFueraMalla() {
     const contenedor = document.getElementById('pool-ramos-fuera-lista');
     if (!contenedor) return;
@@ -114,9 +281,62 @@ function renderPoolRamosFueraMalla() {
         return;
     }
 
+    const disponibilidad = obtenerDisponibilidadPool(items);
+    const opciones = getOpciones();
+
     items.forEach((item) => {
+        const codigo = item.codigo;
+        const enGenerador = estadoGlobal.ramosEnGenerador.find((r) => r.codigo === codigo);
+        const yaTomado = !!enGenerador && Number(enGenerador.semestre || 0) < Number(estadoGlobal.semestreActual || 1);
+        const disponible = disponibilidad.disponibles.has(codigo) || !disponibilidad.bloqueados.has(codigo);
+
         const fila = document.createElement('div');
         fila.className = 'pool-item';
+        fila.dataset.codigo = codigo;
+        fila.dataset.nombre = item.nombre || codigo;
+        fila.dataset.creditos = String(Number(item.creditos || 0));
+        fila.dataset.requisitos = item.requisitos || '';
+        fila.dataset.equivalencias = item.equivalencias || '';
+        fila.dataset.nota = item.nota || '';
+
+        if (isModoInfoActivo()) {
+            fila.classList.add('modo-info');
+        }
+
+        if (yaTomado) {
+            fila.classList.add('tomado');
+        } else if (disponible) {
+            fila.classList.add('disponible');
+        } else {
+            fila.classList.add('bloqueado');
+        }
+
+        fila.addEventListener('click', () => {
+            if (isModoInfoActivo()) {
+                mostrarInfoRamoDesdeDatos(item);
+                return;
+            }
+
+            if (!enGenerador && !disponible && !opciones.permitirSeleccionarBloqueados) {
+                return;
+            }
+
+            agregarRamoFueraMallaASemestreActual(item.codigo);
+        });
+
+        fila.addEventListener('mouseenter', () => {
+            if (!isModoInfoActivo()) {
+                return;
+            }
+            marcarRamosRequeridosDesdeInfo(codigo, item.requisitos || '');
+        });
+
+        fila.addEventListener('mouseleave', () => {
+            if (!isModoInfoActivo()) {
+                return;
+            }
+            limpiarRamosRequeridos();
+        });
 
         const main = document.createElement('div');
         main.className = 'pool-item-main';
@@ -125,22 +345,17 @@ function renderPoolRamosFueraMalla() {
         const acciones = document.createElement('div');
         acciones.className = 'pool-acciones';
 
-        const btnAgregar = document.createElement('button');
-        btnAgregar.type = 'button';
-        btnAgregar.className = 'btn-agregar-pool';
-        btnAgregar.innerHTML = '<span class="btn-plus">+</span>';
-        btnAgregar.title = 'Agregar al semestre actual';
-        btnAgregar.setAttribute('aria-label', 'Agregar al semestre actual');
-        btnAgregar.addEventListener('click', () => agregarRamoFueraMallaASemestreActual(item.codigo));
-
         const btnQuitar = document.createElement('button');
         btnQuitar.type = 'button';
-        btnQuitar.textContent = 'Quitar';
-        btnQuitar.addEventListener('click', () => {
+        btnQuitar.textContent = '🗑';
+        btnQuitar.title = 'Quitar del pool';
+        btnQuitar.setAttribute('aria-label', 'Quitar del pool');
+        btnQuitar.addEventListener('click', (event) => {
+            event.stopPropagation();
             quitarRamoFueraMalla(item.codigo, { quitarDelGenerador: true });
         });
 
-        acciones.append(btnAgregar, btnQuitar);
+        acciones.append(btnQuitar);
         fila.append(main, acciones);
         contenedor.appendChild(fila);
     });
@@ -371,6 +586,18 @@ export function abrirModalAgregarRamoFueraMalla() {
         render();
     });
 
+    const onFiltrosGlobalesActualizados = (event) => {
+        const filtros = event.detail || getFiltrosGlobales();
+        chkNoDisponibles.checked = !!filtros.ocultarNoDisponibles;
+        chkDescontinuados.checked = !!filtros.ocultarDescontinuados;
+        render();
+    };
+
+    window.addEventListener(FILTROS_GLOBALES_EVENT, onFiltrosGlobalesActualizados);
+    const cleanupFiltros = () => {
+        window.removeEventListener(FILTROS_GLOBALES_EVENT, onFiltrosGlobalesActualizados);
+    };
+
     const tooltipMsgNoSel = 'Ramos no seleccionables: Son ramos que ya se encuentran en la malla o no son seleccionables por otras condiciones del bloque de electivos.';
     const tooltipMsgDescontinuados = `Ramos descontinuados o validados: Son los ramos que no se han dictado desde ${new Date().getFullYear() - 2} o son cursos validados respectivamente.`;
     let timeoutNoSel = null;
@@ -392,9 +619,13 @@ export function abrirModalAgregarRamoFueraMalla() {
         ocultarTooltip();
     });
 
-    modal.querySelector('.modal-cerrar')?.addEventListener('click', () => modal.remove());
+    modal.querySelector('.modal-cerrar')?.addEventListener('click', () => {
+        cleanupFiltros();
+        modal.remove();
+    });
     modal.addEventListener('click', (event) => {
         if (event.target === modal) {
+            cleanupFiltros();
             modal.remove();
         }
     });

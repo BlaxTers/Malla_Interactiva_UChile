@@ -40,6 +40,24 @@ export const actualizarSimbolosDeRamo = (ramo) => {
 // Función exportada para saber si el modo info está activo (bloquea selección)
 export const isModoInfoActivo = () => modoInfoActivo;
 
+export const mostrarInfoRamoDesdeDatos = (datos = {}) => {
+    if (!document.querySelector("#modal-info-ramo")) {
+        crearModalInfo();
+    }
+
+    mostrarInfoConDatos({
+        nombre: datos.nombre || "Sin nombre",
+        codigo: datos.codigo || "",
+        creditos: datos.creditos || "0",
+        requisitos: datos.requisitos || "",
+        equivalencias: datos.equivalencias || "",
+        urlPrograma: datos.urlPrograma || datos.url_programa || "",
+        ultimoAnio: datos.ultimoAnio || datos.ultimo_anio || 0,
+        estaciones: datos.estaciones || [],
+        nota: datos.nota || ""
+    });
+};
+
 // Alterna el modo de información
 const toggleModoInfo = () => {
     modoInfoActivo = !modoInfoActivo;
@@ -52,12 +70,18 @@ const toggleModoInfo = () => {
             ramo.classList.add("modo-info");
             ramo.addEventListener("click", mostrarInfoRamo);
         });
+        document.querySelectorAll(".pool-item").forEach((item) => {
+            item.classList.add("modo-info");
+        });
     } else {
         btn.textContent = "Modo información";
         btn.classList.remove("activo");
         document.querySelectorAll(".ramo-bloque").forEach(ramo => {
             ramo.classList.remove("modo-info");
             ramo.removeEventListener("click", mostrarInfoRamo);
+        });
+        document.querySelectorAll(".pool-item").forEach((item) => {
+            item.classList.remove("modo-info");
         });
     }
 };
@@ -101,7 +125,7 @@ const crearModalInfo = () => {
                 </div>
                 <div class="info-fila" id="fila-estaciones">
                     <span class="info-label">Se dicta en:</span>
-                    <ul id="modal-info-estaciones" class="info-estaciones"></ul>
+                    <span id="modal-info-estaciones" class="info-valor"></span>
                 </div>
                 <div class="info-fila" id="fila-nota">
                     <span class="info-label">Nota:</span>
@@ -127,25 +151,38 @@ const mostrarInfoRamo = (e) => {
     e.stopPropagation();
     
     const ramo = e.currentTarget;
+    mostrarInfoConDatos({
+        nombre: ramo.dataset.nombre || "Sin nombre",
+        codigo: ramo.dataset.codigo || "",
+        creditos: ramo.dataset.creditos || "0",
+        requisitos: ramo.dataset.requisitos || "",
+        equivalencias: ramo.dataset.equivalencias || "",
+        urlPrograma: ramo.dataset.urlPrograma || "",
+        ultimoAnio: parseInt(ramo.dataset.ultimoAnio) || 0,
+        estaciones: ramo.dataset.estaciones ? ramo.dataset.estaciones.split(",") : [],
+        nota: ramo.dataset.nota || ""
+    });
+};
+
+const mostrarInfoConDatos = (datos) => {
     const modal = document.querySelector("#modal-info-ramo");
-    
-    // Obtener datos del ramo
-    const nombre = ramo.dataset.nombre || "Sin nombre";
-    const codigo = ramo.dataset.codigo || "";
-    const creditos = ramo.dataset.creditos || "0";
-    const requisitos = ramo.dataset.requisitos || "";
-    const equivalencias = ramo.dataset.equivalencias || "";
-    const urlPrograma = ramo.dataset.urlPrograma || "";
-    const ultimoAnio = parseInt(ramo.dataset.ultimoAnio) || 0;
-    const estaciones = ramo.dataset.estaciones ? ramo.dataset.estaciones.split(",") : [];
-    const nota = ramo.dataset.nota || "";
-    
-    // Llenar el modal
+    if (!modal) return;
+
+    const nombre = datos.nombre || "Sin nombre";
+    const codigo = datos.codigo || "";
+    const creditos = datos.creditos || "0";
+    const requisitos = datos.requisitos || "";
+    const equivalencias = datos.equivalencias || "";
+    const urlPrograma = datos.urlPrograma || "";
+    const ultimoAnio = parseInt(datos.ultimoAnio) || 0;
+    const estacionesEntrada = Array.isArray(datos.estaciones) ? datos.estaciones : String(datos.estaciones || "").split(",");
+    const estaciones = estacionesEntrada.map(estacion => String(estacion).trim()).filter(Boolean);
+    const nota = datos.nota || "";
+
     document.querySelector("#modal-info-nombre").textContent = nombre;
     document.querySelector("#modal-info-codigo").textContent = codigo;
-    document.querySelector("#modal-info-creditos").textContent = creditos + " créditos";
-    
-    // Requisitos
+    document.querySelector("#modal-info-creditos").textContent = `${creditos} créditos`;
+
     const filaRequisitos = document.querySelector("#fila-requisitos");
     if (requisitos) {
         filaRequisitos.style.display = "flex";
@@ -153,8 +190,7 @@ const mostrarInfoRamo = (e) => {
     } else {
         filaRequisitos.style.display = "none";
     }
-    
-    // Equivalencias
+
     const filaEquivalencias = document.querySelector("#fila-equivalencias");
     if (equivalencias) {
         filaEquivalencias.style.display = "flex";
@@ -162,8 +198,7 @@ const mostrarInfoRamo = (e) => {
     } else {
         filaEquivalencias.style.display = "none";
     }
-    
-    // URL del programa
+
     const filaPrograma = document.querySelector("#fila-programa");
     if (urlPrograma) {
         filaPrograma.style.display = "flex";
@@ -171,8 +206,7 @@ const mostrarInfoRamo = (e) => {
     } else {
         filaPrograma.style.display = "none";
     }
-    
-    // Último año dictado
+
     const filaUltimoAnio = document.querySelector("#fila-ultimo-anio");
     if (ultimoAnio > 0) {
         filaUltimoAnio.style.display = "flex";
@@ -180,24 +214,17 @@ const mostrarInfoRamo = (e) => {
     } else {
         filaUltimoAnio.style.display = "none";
     }
-    
-    // Estaciones
+
     const filaEstaciones = document.querySelector("#fila-estaciones");
-    const listaEstaciones = document.querySelector("#modal-info-estaciones");
-    listaEstaciones.innerHTML = "";
-    
-    if (estaciones.length > 0 && estaciones[0] !== "") {
+    const valorEstaciones = document.querySelector("#modal-info-estaciones");
+    if (estaciones.length > 0) {
         filaEstaciones.style.display = "flex";
-        filaEstaciones.style.alignItems = "flex-start";
-        estaciones.forEach(estacion => {
-            const li = document.createElement("li");
-            li.textContent = estacion.trim();
-            listaEstaciones.appendChild(li);
-        });
+        valorEstaciones.textContent = estaciones.join(", ");
     } else {
         filaEstaciones.style.display = "none";
+        valorEstaciones.textContent = "";
     }
-    // Nota
+
     const filaNota = document.querySelector("#fila-nota");
     if (nota) {
         filaNota.style.display = "flex";
@@ -205,8 +232,7 @@ const mostrarInfoRamo = (e) => {
     } else {
         filaNota.style.display = "none";
     }
-    
-    // Mostrar modal
+
     modal.style.display = "flex";
 };
 
