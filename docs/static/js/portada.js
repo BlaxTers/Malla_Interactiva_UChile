@@ -2,9 +2,9 @@
  * portada.js - Renderiza la página de portada cargando y mostrando las carreras
  */
 
-import { cargarCarrerasPorCategoria } from './dataLoader.js';
-import { precalentarFiltroCarrerasConRamos } from './dataLoader.js';
-import { initMenuOpciones } from './opciones.js';
+import { cargarCarrerasPorCategoria } from './dataLoader.js?v=af02b3c1';
+import { precalentarFiltroCarrerasConRamos } from './dataLoader.js?v=af02b3c1';
+import { initMenuOpciones } from './opciones.js?v=af02b3c1';
 
 function renderizarCategorias(contenedor, carreras) {
     contenedor.innerHTML = '';

@@ -1,8 +1,8 @@
-import { estadoGlobal, guardarRamosElectivos, guardarRamosSeleccionados, guardarRamosEnGenerador } from './estado.js';
-import { actualizarEstadosRamos, agregarListenerAElementoRamo } from './seleccion.js';
-import { agregarInfoARamo, actualizarSimbolosDeRamo } from './ramoInfo.js';
-import { quitarTildes } from './utils.js';
-import { cargarRamosEnGenerador, consumirRamoFueraMallaPorElectivo } from './generador.js';
+import { estadoGlobal, guardarRamosElectivos, guardarRamosSeleccionados, guardarRamosEnGenerador } from './estado.js?v=af02b3c1';
+import { actualizarEstadosRamos, agregarListenerAElementoRamo } from './seleccion.js?v=af02b3c1';
+import { agregarInfoARamo, actualizarSimbolosDeRamo } from './ramoInfo.js?v=af02b3c1';
+import { quitarTildes } from './utils.js?v=af02b3c1';
+import { cargarRamosEnGenerador, consumirRamoFueraMallaPorElectivo } from './generador.js?v=af02b3c1';
 
 const FILTROS_GLOBALES_KEY = 'malla_filtros_global_v1';
 const FILTROS_GLOBALES_EVENT = 'malla:filtros-globales-actualizados';

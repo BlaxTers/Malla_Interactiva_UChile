@@ -24,7 +24,7 @@ export const guardarRamosSeleccionados = () => {
 export const guardarRamosEnGenerador = async () => {
     localStorage.setItem(getKey("ramosEnGenerador"), JSON.stringify(estadoGlobal.ramosEnGenerador));
     // Importación dinámica para evitar dependencia circular
-    const { cargarRamosEnGenerador } = await import('./generador.js');
+    const { cargarRamosEnGenerador } = await import('./generador.js?v=af02b3c1');
     cargarRamosEnGenerador();
 };
 

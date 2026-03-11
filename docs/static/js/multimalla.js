@@ -1,7 +1,7 @@
-import { cargarCarrerasPorCategoria, cargarDatosCarrera, precalentarFiltroCarrerasConRamos } from './dataLoader.js';
-import { cumpleRequisito, verificarRequisitos } from './requisitos.js';
-import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo, quitarTildes } from './utils.js';
-import { getOpciones, initMenuOpciones } from './opciones.js';
+import { cargarCarrerasPorCategoria, cargarDatosCarrera, precalentarFiltroCarrerasConRamos } from './dataLoader.js?v=af02b3c1';
+import { cumpleRequisito, verificarRequisitos } from './requisitos.js?v=af02b3c1';
+import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo, quitarTildes } from './utils.js?v=af02b3c1';
+import { getOpciones, initMenuOpciones } from './opciones.js?v=af02b3c1';
 
 const CONFIGS_KEY = 'multimalla_configs_v1';
 const ELECTIVOS_AUTO_SYNC_KEY = 'multimalla_electivos_auto_sync_v1';

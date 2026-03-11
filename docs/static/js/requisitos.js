@@ -2,7 +2,7 @@
  * requisitos.js - Lógica de verificación de requisitos portada desde requisitos.py
  */
 
-import { getOpciones } from './opciones.js';
+import { getOpciones } from './opciones.js?v=af02b3c1';
 
 function split(texto, separador) {
     const partes = [];

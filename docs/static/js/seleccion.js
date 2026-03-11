@@ -1,10 +1,10 @@
-import { guardarRamosSeleccionados, guardarRamosEnGenerador, estadoGlobal } from './estado.js';
-import { isModoInfoActivo } from './ramoInfo.js';
-import { limpiarYReordenarGenerador, actualizarTextoSemestre, actualizarCreditosSemestre } from './botones.js';
-import { verificarRequisitos } from './requisitos.js';
-import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo } from './utils.js';
-import { cargarRamosEnGenerador } from './generador.js';
-import { getOpciones } from './opciones.js';
+import { guardarRamosSeleccionados, guardarRamosEnGenerador, estadoGlobal } from './estado.js?v=af02b3c1';
+import { isModoInfoActivo } from './ramoInfo.js?v=af02b3c1';
+import { limpiarYReordenarGenerador, actualizarTextoSemestre, actualizarCreditosSemestre } from './botones.js?v=af02b3c1';
+import { verificarRequisitos } from './requisitos.js?v=af02b3c1';
+import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo } from './utils.js?v=af02b3c1';
+import { cargarRamosEnGenerador } from './generador.js?v=af02b3c1';
+import { getOpciones } from './opciones.js?v=af02b3c1';
 
 // Función para cargar el catálogo de equivalencias transitivas
 const cargarCatalogoEquivalentes = () => {

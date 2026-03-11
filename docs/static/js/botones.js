@@ -1,8 +1,8 @@
-import { estadoGlobal, guardarRamosElectivos, guardarRamosEnGenerador, guardarSemestreActual, guardarRamosFueraMalla, guardarSemestresVeranoActivos } from './estado.js';
-import { cargarRamosEnGenerador } from './generador.js';
-import { actualizarEstadosRamos } from './seleccion.js';
-import { verificarRequisitos } from './requisitos.js';
-import { expandirRamosAprobadosConPlantillasEspeciales } from './utils.js';
+import { estadoGlobal, guardarRamosElectivos, guardarRamosEnGenerador, guardarSemestreActual, guardarRamosFueraMalla, guardarSemestresVeranoActivos } from './estado.js?v=af02b3c1';
+import { cargarRamosEnGenerador } from './generador.js?v=af02b3c1';
+import { actualizarEstadosRamos } from './seleccion.js?v=af02b3c1';
+import { verificarRequisitos } from './requisitos.js?v=af02b3c1';
+import { expandirRamosAprobadosConPlantillasEspeciales } from './utils.js?v=af02b3c1';
 
 
 export const actualizarTextoSemestre = () => {
@@ -343,7 +343,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnAgregarFuera = document.getElementById('agregar-ramo-fuera');
     if (btnAgregarFuera) {
         btnAgregarFuera.addEventListener('click', async () => {
-            const { abrirModalAgregarRamoFueraMalla } = await import('./generador.js');
+            const { abrirModalAgregarRamoFueraMalla } = await import('./generador.js?v=af02b3c1');
             abrirModalAgregarRamoFueraMalla();
         });
     }

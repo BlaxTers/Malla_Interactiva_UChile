@@ -1,4 +1,4 @@
-import { construirCatalogoEquivalencias, quitarTildes } from './utils.js';
+import { construirCatalogoEquivalencias, quitarTildes } from './utils.js?v=af02b3c1';
 
 const JSON_SESSION_PREFIX = 'json-cache-v1:';
 const RAMOS_DISPONIBLES_CACHE_KEY = 'ramos-disponibles-v1';

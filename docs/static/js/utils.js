@@ -2,7 +2,7 @@
  * utils.js - Funciones de utilidad portadas desde utils.py
  */
 
-import { getOpciones } from './opciones.js';
+import { getOpciones } from './opciones.js?v=af02b3c1';
 
 function cumpleReglaPlantillaCorta(cantidadRamos) {
     const opciones = getOpciones();

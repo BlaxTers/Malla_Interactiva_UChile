@@ -1,11 +1,11 @@
-import { renderizarMalla } from './mallaRenderer.js';
-import { posicionarRamosPorSemestre } from './ramosGrid.js';
-import { initRamoInfo } from './ramoInfo.js';
-import { agregarListenersDeRamo, actualizarEstadosRamos } from './seleccion.js';
-import { cargarRamosEnGenerador } from './generador.js';
-import { actualizarTextoSemestre, siguienteSemestre, anteriorSemestre, toggleGenerador } from './botones.js';
-import { initElectivos } from './electivos.js';
-import { initMenuOpciones } from './opciones.js';
+import { renderizarMalla } from './mallaRenderer.js?v=af02b3c1';
+import { posicionarRamosPorSemestre } from './ramosGrid.js?v=af02b3c1';
+import { initRamoInfo } from './ramoInfo.js?v=af02b3c1';
+import { agregarListenersDeRamo, actualizarEstadosRamos } from './seleccion.js?v=af02b3c1';
+import { cargarRamosEnGenerador } from './generador.js?v=af02b3c1';
+import { actualizarTextoSemestre, siguienteSemestre, anteriorSemestre, toggleGenerador } from './botones.js?v=af02b3c1';
+import { initElectivos } from './electivos.js?v=af02b3c1';
+import { initMenuOpciones } from './opciones.js?v=af02b3c1';
 
 async function inicializarMalla() {
     initMenuOpciones();

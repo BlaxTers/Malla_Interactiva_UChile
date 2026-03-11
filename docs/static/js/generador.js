@@ -1,11 +1,11 @@
-import { estadoGlobal, guardarRamosSeleccionados, guardarRamosEnGenerador, guardarRamosFueraMalla } from './estado.js';
-import { actualizarEstadosRamos } from './seleccion.js';
-import { limpiarYReordenarGenerador, actualizarCreditosSemestre } from './botones.js';
-import { quitarTildes } from './utils.js';
-import { isModoInfoActivo, mostrarInfoRamoDesdeDatos } from './ramoInfo.js';
-import { verificarRequisitos } from './requisitos.js';
-import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo } from './utils.js';
-import { getOpciones } from './opciones.js';
+import { estadoGlobal, guardarRamosSeleccionados, guardarRamosEnGenerador, guardarRamosFueraMalla } from './estado.js?v=af02b3c1';
+import { actualizarEstadosRamos } from './seleccion.js?v=af02b3c1';
+import { limpiarYReordenarGenerador, actualizarCreditosSemestre } from './botones.js?v=af02b3c1';
+import { quitarTildes } from './utils.js?v=af02b3c1';
+import { isModoInfoActivo, mostrarInfoRamoDesdeDatos } from './ramoInfo.js?v=af02b3c1';
+import { verificarRequisitos } from './requisitos.js?v=af02b3c1';
+import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo } from './utils.js?v=af02b3c1';
+import { getOpciones } from './opciones.js?v=af02b3c1';
 
 const FILTROS_GLOBALES_KEY = 'malla_filtros_global_v1';
 const FILTROS_GLOBALES_EVENT = 'malla:filtros-globales-actualizados';

@@ -2,9 +2,9 @@
  * mallaRenderer.js - Renderiza la página de malla curricular
  */
 
-import { cargarDatosCarrera } from './dataLoader.js';
-import { agruparYOrdenar, aRomano } from './utils.js';
-import { toggleSeleccionSemestre } from './seleccion.js';
+import { cargarDatosCarrera } from './dataLoader.js?v=af02b3c1';
+import { agruparYOrdenar, aRomano } from './utils.js?v=af02b3c1';
+import { toggleSeleccionSemestre } from './seleccion.js?v=af02b3c1';
 
 /**
  * Renderiza la malla curricular completa
