@@ -79,7 +79,7 @@ const navMenu = document.getElementById('nav-menu');
 const navBackdrop = document.getElementById('nav-backdrop');
 
 let modoInfoActivo = false;
-let movimientoSincronizado = localStorage.getItem(MULTIMALLA_SYNC_SCROLL_KEY) !== 'false';
+let movimientoSincronizado = localStorage.getItem(MULTIMALLA_SYNC_SCROLL_KEY) === 'true';
 let sincronizandoScroll = false;
 let swapAnimacionTimeout = null;
 
@@ -834,6 +834,7 @@ function renderPoolRamosFueraMalla() {
         fila.dataset.creditos = String(Number(item.creditos || 0));
         fila.dataset.requisitos = item.requisitos || '';
         fila.dataset.equivalencias = item.equivalencias || '';
+        fila.dataset.urlPrograma = item.url_programa || '';
         fila.dataset.nota = item.nota || '';
 
         if (yaTomado) {
@@ -856,7 +857,9 @@ function renderPoolRamosFueraMalla() {
                 codigo,
                 nombre: item.nombre || codigo,
                 creditos: Number(item.creditos || 0),
+                urlPrograma: item.url_programa || '',
                 estaciones: Array.isArray(item.estaciones) ? item.estaciones : [],
+                ultimoAnio: Number(item.ultimo_anio || 0),
                 requisitos: item.requisitos || '',
                 equivalencias: item.equivalencias || '',
                 nota: item.nota || ''
@@ -1231,6 +1234,7 @@ function obtenerPlantillasElectivos(configElectivos = {}) {
             plantilla_creditos: Number(info.creditos || 0),
             requisitos: '',
             equivalencias: '',
+            url_programa: '',
             estaciones: [],
             ultimo_anio: 0,
             es_electivo: true,
@@ -1249,6 +1253,7 @@ function normalizarRamos(ramos = {}, configElectivos = {}) {
         semestre: Number(ramo.semestre || 1),
         requisitos: ramo.requisitos || '',
         equivalencias: ramo.equivalencias || '',
+        url_programa: ramo.url_programa || '',
         estaciones: Array.isArray(ramo.estaciones) ? ramo.estaciones : [],
         ultimo_anio: Number(ramo.ultimo_anio || 0),
         es_electivo: false,
@@ -1280,6 +1285,7 @@ function obtenerRamoDesdeCatalogo(detalle, codigo) {
         creditos: Number(info.creditos || 0),
         requisitos: info.requisitos || '',
         equivalencias: info.equivalencias || '',
+        url_programa: info.url_programa || '',
         estaciones: Array.isArray(info.estaciones) ? info.estaciones : [],
         ultimo_anio: Number(info.ultimo_anio || 0),
         nota: info.nota || ''
@@ -1565,6 +1571,7 @@ function renderMalla(container, detalle, lado, semestres) {
             chip.dataset.creditos = String(ramo.creditos || 0);
             chip.dataset.requisitos = ramo.requisitos || '';
             chip.dataset.equivalencias = ramo.equivalencias || '';
+            chip.dataset.urlPrograma = ramo.url_programa || '';
             chip.dataset.estaciones = (ramo.estaciones || []).join(',');
             chip.dataset.nota = ramo.nota || '';
             chip.dataset.ultimoAnio = String(ramo.ultimo_anio || 0);
@@ -1878,12 +1885,13 @@ function limpiarRamosRequeridos() {
     });
 }
 
-function actualizarVisualChipElectivo(chip, codigo, nombre, creditos, requisitos, equivalencias, estaciones, ultimoAnio, nota, esPlantilla) {
+function actualizarVisualChipElectivo(chip, codigo, nombre, creditos, requisitos, equivalencias, urlPrograma, estaciones, ultimoAnio, nota, esPlantilla) {
     chip.dataset.codigo = codigo;
     chip.dataset.nombre = nombre;
     chip.dataset.creditos = String(creditos);
     chip.dataset.requisitos = requisitos || '';
     chip.dataset.equivalencias = equivalencias || '';
+    chip.dataset.urlPrograma = urlPrograma || '';
     chip.dataset.estaciones = (estaciones || []).join(',');
     chip.dataset.ultimoAnio = String(ultimoAnio || 0);
     chip.dataset.nota = nota || '';
@@ -1973,6 +1981,7 @@ function crearChipElectivoExtra({ chipBase, lado, bloqueId, plantillaCodigo, pla
     chip.dataset.creditos = String(Number(ramo.creditos || 0));
     chip.dataset.requisitos = ramo.requisitos || '';
     chip.dataset.equivalencias = ramo.equivalencias || '';
+    chip.dataset.urlPrograma = ramo.url_programa || '';
     chip.dataset.estaciones = (ramo.estaciones || []).join(',');
     chip.dataset.nota = ramo.nota || '';
     chip.dataset.ultimoAnio = String(Number(ramo.ultimo_anio || 0));
@@ -2218,6 +2227,7 @@ function aplicarSeleccionElectivoEnChip(chip, ramo, opciones = {}) {
             Number(principal.creditos || 0),
             principal.requisitos || '',
             principal.equivalencias || '',
+            principal.url_programa || '',
             principal.estaciones || [],
             principal.ultimo_anio || 0,
             principal.nota || '',
@@ -2254,6 +2264,7 @@ function restaurarPlantillaElectivoEnChip(chip, opciones = {}) {
         plantillaCodigo,
         plantillaNombre,
         plantillaCreditos,
+        '',
         '',
         '',
         [],
@@ -2647,6 +2658,7 @@ function restaurarElectivosConfigurados() {
                 Number(principal.creditos || 0),
                 principal.requisitos || '',
                 principal.equivalencias || '',
+                principal.url_programa || '',
                 principal.estaciones || [],
                 principal.ultimo_anio || 0,
                 principal.nota || '',
@@ -2741,11 +2753,12 @@ function crearModalInfoMultimalla() {
             </div>
             <div class="modal-info-body">
                 <div class="info-fila"><span class="info-label">Código:</span><span id="modal-info-mm-codigo" class="info-valor"></span></div>
-                <div class="info-fila"><span class="info-label">Nombre:</span><span id="modal-info-mm-nombre" class="info-valor"></span></div>
                 <div class="info-fila"><span class="info-label">Créditos:</span><span id="modal-info-mm-creditos" class="info-valor"></span></div>
-                <div class="info-fila" id="fila-info-mm-estaciones"><span class="info-label">Se dicta en:</span><span id="modal-info-mm-estaciones" class="info-valor"></span></div>
                 <div class="info-fila" id="fila-info-mm-requisitos"><span class="info-label">Requisitos:</span><span id="modal-info-mm-requisitos" class="info-valor"></span></div>
                 <div class="info-fila" id="fila-info-mm-equivalencias"><span class="info-label">Equivalencias:</span><span id="modal-info-mm-equivalencias" class="info-valor"></span></div>
+                <div class="info-fila" id="fila-info-mm-programa"><span class="info-label">Programa:</span><a id="modal-info-mm-url" class="info-valor info-link" href="#" target="_blank" rel="noopener noreferrer">Ver programa</a></div>
+                <div class="info-fila" id="fila-info-mm-ultimo-anio"><span class="info-label">Último año dictado:</span><span id="modal-info-mm-ultimo-anio" class="info-valor"></span></div>
+                <div class="info-fila" id="fila-info-mm-estaciones"><span class="info-label">Se dicta en:</span><span id="modal-info-mm-estaciones" class="info-valor"></span></div>
                 <div class="info-fila" id="fila-info-mm-nota"><span class="info-label">Nota:</span><span id="modal-info-mm-nota" class="info-valor"></span></div>
             </div>
         </div>
@@ -2768,14 +2781,23 @@ function abrirModalInfoMultimalla(info) {
         return;
     }
 
-    document.getElementById('modal-info-mm-codigo').textContent = info.codigo || '-';
-    document.getElementById('modal-info-mm-nombre').textContent = info.nombre || '-';
-    document.getElementById('modal-info-mm-creditos').textContent = `${info.creditos || 0} créditos`;
+    const nombre = info.nombre || 'Sin nombre';
+    const codigo = info.codigo || '-';
+    const creditos = Number(info.creditos || 0);
+    const urlPrograma = info.urlPrograma || info.url_programa || '';
+    const ultimoAnio = Number(info.ultimoAnio || info.ultimo_anio || 0);
+
+    document.getElementById('modal-info-mm-titulo').textContent = nombre;
+    document.getElementById('modal-info-mm-codigo').textContent = codigo;
+    document.getElementById('modal-info-mm-creditos').textContent = `${creditos} créditos`;
 
     const filaRequisitos = document.getElementById('fila-info-mm-requisitos');
     const filaEquivalencias = document.getElementById('fila-info-mm-equivalencias');
+    const filaPrograma = document.getElementById('fila-info-mm-programa');
+    const filaUltimoAnio = document.getElementById('fila-info-mm-ultimo-anio');
     const filaNota = document.getElementById('fila-info-mm-nota');
     const filaEstaciones = document.getElementById('fila-info-mm-estaciones');
+    const linkPrograma = document.getElementById('modal-info-mm-url');
 
     const estaciones = Array.isArray(info.estaciones) ? info.estaciones.filter(Boolean) : [];
     if (estaciones.length) {
@@ -2783,6 +2805,21 @@ function abrirModalInfoMultimalla(info) {
         document.getElementById('modal-info-mm-estaciones').textContent = estaciones.join(', ');
     } else {
         filaEstaciones.style.display = 'none';
+    }
+
+    if (urlPrograma) {
+        filaPrograma.style.display = 'flex';
+        linkPrograma.href = urlPrograma;
+    } else {
+        filaPrograma.style.display = 'none';
+        linkPrograma.removeAttribute('href');
+    }
+
+    if (ultimoAnio > 0) {
+        filaUltimoAnio.style.display = 'flex';
+        document.getElementById('modal-info-mm-ultimo-anio').textContent = String(ultimoAnio);
+    } else {
+        filaUltimoAnio.style.display = 'none';
     }
 
     if (info.requisitos) {
@@ -2831,7 +2868,9 @@ function mostrarInfoRamoDesdeCodigo(codigo) {
         nombre: chip.dataset.nombre,
         creditos: chip.dataset.creditos,
         semestreMalla: Number(chip.dataset.semestre || 0),
+        urlPrograma: chip.dataset.urlPrograma || '',
         estaciones: (chip.dataset.estaciones || '').split(',').map((s) => s.trim()).filter(Boolean),
+        ultimoAnio: Number(chip.dataset.ultimoAnio || 0),
         requisitos: chip.dataset.requisitos,
         equivalencias: chip.dataset.equivalencias,
         nota: chip.dataset.nota

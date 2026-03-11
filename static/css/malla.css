@@ -400,14 +400,14 @@ html:not([data-theme="dark"]) .semestre-header:hover {
 .ramo-bloque {
     position: relative;
     background-color: #f9f9f9;
-    border: 1px solid #ccc;
+    border: 2px solid #ccc;
     border-radius: 8px;
     padding: 30px 10px 25px;
     font-size: 13px;
     height: 110px;
     box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.1);
     text-align: center;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
     overflow-wrap: break-word;
     word-wrap: break-word;
     hyphens: auto;
@@ -485,26 +485,27 @@ html.opt-permitir-bloqueados .ramo-bloque.bloqueado:hover {
 .ramo-bloque.seleccionado {
     border-color: #007bff;
     background-color: #e3f2fd;
-    border-width: 2px;
     cursor: pointer;
 }
 
 .ramo-bloque.tomado {
     border-color: #4caf50;
     background-color: #c8e6c9;
-    border-width: 2px;
     cursor: not-allowed;
     opacity: 0.85;
 }
 
 .ramo-bloque.requerido {
     border-color: #ff9800;
-    border-width: 2px;
+}
+
+.ramo-bloque.tomado.requerido {
+    background-color: #fff1dc;
+    box-shadow: 0 0 0 1px rgba(255, 152, 0, 0.2);
 }
 
 .ramo-bloque.abre {
     border-color: #00a9b8;
-    border-width: 2px;
     border-style: dashed;
     background-color: #e2f9fc;
 }
@@ -1781,6 +1782,8 @@ html[data-theme="dark"] .electivo-item.seleccionado .creditos {
 html[data-theme="dark"] .ramo-bloque.bloqueado { background-color: #2d3642; }
 html[data-theme="dark"] .ramo-bloque.seleccionado { background-color: #233651; border-color: #69a7ff; }
 html[data-theme="dark"] .ramo-bloque.tomado { background-color: #2a4a34; border-color: #5ec67f; }
+html[data-theme="dark"] .ramo-bloque.requerido { border-color: #ffc36d; }
+html[data-theme="dark"] .ramo-bloque.tomado.requerido { background-color: #5a4024; box-shadow: 0 0 0 1px rgba(255, 195, 109, 0.24); }
 html[data-theme="dark"] .ramo-bloque-extra { background-color: #3d3148; border-color: #b18cd1; }
 html[data-theme="dark"] .ramo-en-generador { background-color: #2a3d57; border-color: #4f79ad; color: #eaf2ff; }
 html[data-theme="dark"] .ramo-en-generador:hover { background-color: #334c6d; border-color: #68a0e3; }

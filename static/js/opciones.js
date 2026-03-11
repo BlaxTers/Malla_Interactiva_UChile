@@ -6,7 +6,7 @@ const OPCIONES_POR_DEFECTO = {
     autoAprobarPlantillasCortas: true,
     maxRamosAutoAprobadosPlantilla: 5,
     permitirSeleccionarBloqueados: true,
-    mostrarRamosQueAbre: false,
+    mostrarRamosQueAbre: true,
     mostrarFlechasRequisitosYApertura: false
 };
 
