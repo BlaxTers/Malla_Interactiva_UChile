@@ -915,7 +915,8 @@ function renderPoolRamosFueraMalla() {
             fila.classList.add('bloqueado');
         }
 
-        fila.addEventListener('click', () => {
+        fila.addEventListener('click', (event) => {
+            if (event.target.closest('.ramo-info-touch-btn-mm')) return;
             if (!modoInfoActivo && !yaAgregado && (disponible || opciones.permitirSeleccionarBloqueados)) {
                 agregarRamoFueraPoolASemestreActual(codigo);
                 return;
@@ -2803,6 +2804,10 @@ function getDisponibilidad(detalle) {
 
 function toggleSeleccionRamo(ramo, chipEl = null, event = null) {
     if (event?.target?.closest('.btn-config-electivo')) {
+        return;
+    }
+
+    if (event?.target?.closest('.ramo-info-touch-btn-mm')) {
         return;
     }
 

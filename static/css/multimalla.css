@@ -2396,6 +2396,14 @@ html[data-theme="dark"] .info-valor {
         padding: clamp(12px, 1.15vw, 16px);
         width: min(560px, calc(100vw - 20px));
     }
+
+    .ramo-info-touch-btn-mm {
+        width: clamp(12px, 1.3vw, 18px);
+        height: clamp(12px, 1.3vw, 18px);
+        left: clamp(4px, 0.5vw, 7px);
+        bottom: clamp(3px, 0.4vw, 5px);
+        font-size: clamp(7px, 0.65vw, 10px);
+    }
 }
 
 @media (max-width: 1080px) {

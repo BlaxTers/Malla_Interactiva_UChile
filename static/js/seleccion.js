@@ -274,7 +274,8 @@ export const agregarListenerAElementoRamo = (ramo) => {
 
     agregarBotonInfoTouch(ramo);
 
-    ramo.addEventListener("click", () => {
+    ramo.addEventListener("click", (event) => {
+        if (event.target.closest('.ramo-info-touch-btn')) return;
         // Prevenir acción si el modo info está activo
         if (isModoInfoActivo()) {
             return;
