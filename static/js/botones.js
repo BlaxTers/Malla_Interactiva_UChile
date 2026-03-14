@@ -312,7 +312,16 @@ export const limpiarYReordenarGenerador = () => {
     }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+export function initBotonesMalla() {
+    if (document.body?.dataset?.botonesMallaInit === 'true') {
+        actualizarBotonVerano();
+        return;
+    }
+
+    if (document.body) {
+        document.body.dataset.botonesMallaInit = 'true';
+    }
+
     const btnSeleccionarSemestre = document.getElementById("seleccionar-semestre");
     const modal = document.getElementById("modal-semestres");
     const btnCerrarModal = document.getElementById("cerrar-modal-semestres");
@@ -349,4 +358,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     actualizarBotonVerano();
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBotonesMalla);
+} else {
+    initBotonesMalla();
+}

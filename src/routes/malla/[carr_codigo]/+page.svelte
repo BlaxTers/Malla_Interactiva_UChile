@@ -63,6 +63,7 @@
             seleccion.agregarListenersDeRamo();
             generador.cargarRamosEnGenerador();
             botones.actualizarTextoSemestre();
+            botones.initBotonesMalla?.();
             electivos.initElectivos();
             ramoInfo.initRamoInfo();
 
