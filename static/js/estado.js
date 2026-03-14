@@ -1,3 +1,5 @@
+import { getCarreraCodigoActual } from './carreraActual.js';
+
 export const estadoGlobal = {
     semestreActual: cargarSemestreActual(),
     ramosSeleccionados: JSON.parse(localStorage.getItem(getKey("ramosSeleccionados")) || "[]"),
@@ -46,8 +48,7 @@ export const guardarSemestresVeranoActivos = () => {
 
 // Obtener el código de carrera actual desde la URL
 function getCarreraCodigo() {
-    const params = new URLSearchParams(window.location.search);
-    return params.get('carrera') || 'default';
+    return getCarreraCodigoActual() || 'default';
 }
 
 function getKey(base) {

@@ -497,6 +497,7 @@ html.opt-permitir-bloqueados .ramo-bloque.bloqueado:hover {
 
 .ramo-bloque.requerido {
     border-color: #ff9800;
+    background-color: #fff1dc;
 }
 
 .ramo-bloque.tomado.requerido {
@@ -1782,11 +1783,12 @@ html[data-theme="dark"] .electivo-item.seleccionado .creditos {
 html[data-theme="dark"] .ramo-bloque.bloqueado { background-color: #2d3642; }
 html[data-theme="dark"] .ramo-bloque.seleccionado { background-color: #233651; border-color: #69a7ff; }
 html[data-theme="dark"] .ramo-bloque.tomado { background-color: #2a4a34; border-color: #5ec67f; }
-html[data-theme="dark"] .ramo-bloque.requerido { border-color: #ffc36d; }
+html[data-theme="dark"] .ramo-bloque.requerido { background-color: #5a4024; border-color: #ffc36d; }
 html[data-theme="dark"] .ramo-bloque.tomado.requerido { background-color: #5a4024; box-shadow: 0 0 0 1px rgba(255, 195, 109, 0.24); }
 html[data-theme="dark"] .ramo-bloque-extra { background-color: #3d3148; border-color: #b18cd1; }
 html[data-theme="dark"] .ramo-en-generador { background-color: #2a3d57; border-color: #4f79ad; color: #eaf2ff; }
 html[data-theme="dark"] .ramo-en-generador:hover { background-color: #334c6d; border-color: #68a0e3; }
+html[data-theme="dark"] .ramo-bloque.abre { background: #14444a; border-color: #66e6ef; }
 
 @media (max-width: 1500px) {
     body {

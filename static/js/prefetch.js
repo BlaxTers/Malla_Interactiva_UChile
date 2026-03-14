@@ -20,7 +20,6 @@
             './listado.html',
             './malla.html',
             './multimalla.html',
-            './data/data_bundle.json',
             './data/carreras.json',
             './data/catalogo.json',
             './static/css/listado.css',

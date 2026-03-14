@@ -3,6 +3,7 @@ import { actualizarEstadosRamos, agregarListenerAElementoRamo } from './seleccio
 import { agregarInfoARamo, actualizarSimbolosDeRamo } from './ramoInfo.js';
 import { quitarTildes } from './utils.js';
 import { cargarRamosEnGenerador, consumirRamoFueraMallaPorElectivo } from './generador.js';
+import { getCarreraCodigoActual } from './carreraActual.js';
 
 const FILTROS_GLOBALES_KEY = 'malla_filtros_global_v1';
 const FILTROS_GLOBALES_EVENT = 'malla:filtros-globales-actualizados';
@@ -45,8 +46,7 @@ function crearDatoElectivo(ramo) {
 
 export function initElectivos() {
   // Leer código de carrera directo de la URL
-  const params = new URLSearchParams(window.location.search);
-  const carreraCodigo = params.get('carrera');
+  const carreraCodigo = getCarreraCodigoActual();
 
   if (!carreraCodigo) {
     console.warn('No se encontró parámetro carrera en la URL');
@@ -806,7 +806,7 @@ function seleccionarDeseleccionarRamo(bloqueEl, plantillaCodigo, plantillaCredit
 function crearBloqueExtras(bloqueOriginal, listaRamos) {
   const semestre = bloqueOriginal.dataset.semestre;
   const plantillaCodigo = bloqueOriginal.dataset.plantillaCodigo;
-  const carreraCodigo = new URLSearchParams(window.location.search).get('carrera');
+  const carreraCodigo = getCarreraCodigoActual();
   const bloqueId = bloqueOriginal.dataset.bloqueId;
   const plantillaNombre = bloqueOriginal.dataset.plantillaNombre;
   const plantillaCreditos = parseInt(bloqueOriginal.dataset.plantillaCreditos);

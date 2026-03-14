@@ -8,3 +8,11 @@ venv/
 CONVERSION_A_ESTATICO.md
 run_local.py
 .gitignore
+
+# Node.js / SvelteKit
+node_modules/
+.svelte-kit/
+.env
+.env.*
+!.env.example
+vite.config.js.timestamp-*

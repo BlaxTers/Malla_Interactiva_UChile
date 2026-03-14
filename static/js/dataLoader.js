@@ -2,12 +2,9 @@ import { construirCatalogoEquivalencias, quitarTildes } from './utils.js';
 
 const JSON_SESSION_PREFIX = 'json-cache-v1:';
 const RAMOS_DISPONIBLES_CACHE_KEY = 'ramos-disponibles-v1';
-const DATA_BUNDLE_PATH = './data/data_bundle.json';
 
 // Cache para datos cargados
 const cache = {
-    bundleData: null,
-    bundleIntentado: false,
     catalogo: null,
     catalogoEquivalentes: null,
     carrerasRaw: null,
@@ -22,27 +19,11 @@ const cache = {
 };
 
 async function cargarBundleData() {
-    if (cache.bundleIntentado) {
-        return cache.bundleData;
-    }
-
-    cache.bundleIntentado = true;
-    try {
-        cache.bundleData = await fetchJsonConCache(DATA_BUNDLE_PATH, 'data_bundle.json');
-    } catch {
-        cache.bundleData = null;
-    }
-
-    return cache.bundleData;
+    return null;
 }
 
 function obtenerDetalleBundlePorCarrera(carrCodigo) {
-    const detallePorCarrera = cache.bundleData?.detalle_por_carrera;
-    if (!detallePorCarrera || typeof detallePorCarrera !== 'object') {
-        return null;
-    }
-
-    return detallePorCarrera[String(carrCodigo)] || null;
+    return null;
 }
 
 function generarSignatureCarreras(data) {

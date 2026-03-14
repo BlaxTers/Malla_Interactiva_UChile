@@ -1,0 +1,1 @@
+import{A as y,B as u,aq as _,ar as o,C as t,N as g,ab as i,K as l,E as r,M as p,F as m}from"./c9YmC6RK.js";function C(d,n){let a=null,E=t;var s;if(t){a=p;for(var e=m(document.head);e!==null&&(e.nodeType!==g||e.data!==d);)e=i(e);if(e===null)l(!1);else{var f=i(e);e.remove(),r(f)}}t||(s=document.head.appendChild(y()));try{u(()=>n(s),_|o)}finally{E&&(l(!0),r(a))}}export{C as h};

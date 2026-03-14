@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es-CL">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script>
+			(() => {
+				const STORAGE_KEY = 'site-theme';
+				const DARK_THEME = 'dark';
+
+				try {
+					const guardado = localStorage.getItem(STORAGE_KEY);
+					if (guardado === DARK_THEME) {
+						document.documentElement.setAttribute('data-theme', DARK_THEME);
+					} else {
+						document.documentElement.removeAttribute('data-theme');
+					}
+				} catch {
+					document.documentElement.removeAttribute('data-theme');
+				}
+			})();
+		</script>
+		<link href="/_app/immutable/entry/start.BBfmR_Qx.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DqbuI_km.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/c9YmC6RK.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/TMcu2B2g.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.DdaHFOZg.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/C1FmrZbK.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/C4QsWDqT.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/K_W4sgsq.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Cim-z-xd.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BXcjBUJN.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Beo-4fB0.js" rel="modulepreload">
+		
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">
+			<script>
+				{
+					__sveltekit_ocxfq0 = {
+						base: ""
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("/_app/immutable/entry/start.BBfmR_Qx.js"),
+						import("/_app/immutable/entry/app.DdaHFOZg.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element);
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>

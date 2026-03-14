@@ -1,0 +1,131 @@
+<script>
+    import { base } from '$app/paths';
+    import { page } from '$app/stores';
+    import { onMount } from 'svelte';
+
+    let menuAbierto = false;
+    let temaOscuro = false;
+
+    const links = [
+        { href: `${base}/`, label: 'Inicio' },
+        { href: `${base}/listado`, label: 'Malla Interactiva' },
+        { href: `${base}/multimalla`, label: 'Multimalla' }
+    ];
+
+    function normalizarRuta(pathname) {
+        if (!base) {
+            return pathname || '/';
+        }
+
+        if (pathname.startsWith(base)) {
+            const sinBase = pathname.slice(base.length);
+            return sinBase || '/';
+        }
+
+        return pathname || '/';
+    }
+
+    function esRutaActual(href) {
+        const rutaActual = normalizarRuta($page.url.pathname);
+        const rutaLink = normalizarRuta(href);
+        return rutaActual === rutaLink;
+    }
+
+    function cerrarMenu() {
+        menuAbierto = false;
+    }
+
+    function alternarMenu() {
+        menuAbierto = !menuAbierto;
+    }
+
+    function aplicarTema() {
+        if (typeof document === 'undefined') {
+            return;
+        }
+
+        if (temaOscuro) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+    }
+
+    function alternarTema() {
+        temaOscuro = !temaOscuro;
+        localStorage.setItem('site-theme', temaOscuro ? 'dark' : 'light');
+        aplicarTema();
+    }
+
+    onMount(() => {
+        try {
+            temaOscuro = localStorage.getItem('site-theme') === 'dark';
+        } catch {
+            temaOscuro = false;
+        }
+
+        aplicarTema();
+
+        const onKeyDown = (event) => {
+            if (event.key === 'Escape' && menuAbierto) {
+                cerrarMenu();
+            }
+        };
+
+        document.addEventListener('keydown', onKeyDown);
+        return () => document.removeEventListener('keydown', onKeyDown);
+    });
+
+    $: if (typeof document !== 'undefined') {
+        aplicarTema();
+    }
+
+    $: $page.url.pathname, cerrarMenu();
+</script>
+
+<button
+    id="nav-toggle"
+    class="nav-toggle"
+    type="button"
+    aria-label="Abrir menú de navegación"
+    aria-expanded={menuAbierto}
+    aria-controls="nav-menu"
+    on:click={alternarMenu}
+>
+    ☰
+</button>
+
+<div
+    id="nav-backdrop"
+    class="nav-backdrop"
+    aria-hidden={!menuAbierto}
+    hidden={!menuAbierto}
+    on:click={cerrarMenu}
+></div>
+
+<nav
+    id="nav-menu"
+    class="nav-menu"
+    aria-hidden={!menuAbierto}
+    aria-label="Navegación principal"
+    hidden={!menuAbierto}
+>
+    {#each links as link}
+        <a href={link.href} data-nav-link aria-current={esRutaActual(link.href) ? 'page' : undefined} on:click={cerrarMenu}>
+            {link.label}
+        </a>
+    {/each}
+</nav>
+
+<button
+    id="theme-toggle"
+    class="theme-toggle"
+    type="button"
+    aria-label="Alternar tema"
+    aria-pressed={temaOscuro}
+    on:click={alternarTema}
+>
+    {temaOscuro ? '☀️ Modo claro' : '🌙 Modo oscuro'}
+</button>
+
+<slot />

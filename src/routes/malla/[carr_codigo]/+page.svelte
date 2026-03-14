@@ -1,0 +1,224 @@
+<svelte:head>
+    <title>{data.carrera.nombre} | Malla Interactiva UChile</title>
+    <link rel="stylesheet" href={`${base}/css/malla.css`} />
+</svelte:head>
+
+<script>
+    import { base } from '$app/paths';
+    import { onMount } from 'svelte';
+    import { aRomano, obtenerSimbolosRamo } from '$lib/utils/malla.js';
+
+    export let data;
+
+    const leyenda = [
+        { clase: 'simbolo simbolo-especial', texto: '⭐', label: 'AUTOR / Creditos' },
+        { clase: 'simbolo simbolo-estacion simbolo-otonio', texto: 'O', label: 'Solo Otono' },
+        { clase: 'simbolo simbolo-estacion simbolo-primavera', texto: 'P', label: 'Solo Primavera' },
+        { clase: 'simbolo simbolo-estacion simbolo-verano', texto: 'V', label: 'Verano' }
+    ];
+
+    function tituloSemestre(semestre) {
+        const numero = Number.parseInt(semestre, 10);
+        return Number.isFinite(numero) ? aRomano(numero) : semestre;
+    }
+
+    function serializarDatosCarrera() {
+        return {
+            carrera: data.carrera,
+            ramos: data.ramos,
+            electivos: data.electivos,
+            configElectivos: data.configElectivos,
+            catalogo: data.catalogo,
+            catalogoEquivalentes: data.catalogoEquivalentes
+        };
+    }
+
+    onMount(() => {
+        let teardown = () => {};
+
+        async function activarInteractividad() {
+            window.datosCarrera = serializarDatosCarrera();
+
+            const [
+                ramosGrid,
+                ramoInfo,
+                seleccion,
+                generador,
+                botones,
+                electivos,
+                opciones
+            ] = await Promise.all([
+                import(`${base}/js/ramosGrid.js`),
+                import(`${base}/js/ramoInfo.js`),
+                import(`${base}/js/seleccion.js`),
+                import(`${base}/js/generador.js`),
+                import(`${base}/js/botones.js`),
+                import(`${base}/js/electivos.js`),
+                import(`${base}/js/opciones.js`)
+            ]);
+
+            opciones.initMenuOpciones();
+            ramosGrid.posicionarRamosPorSemestre();
+            await seleccion.actualizarEstadosRamos();
+            seleccion.agregarListenersDeRamo();
+            generador.cargarRamosEnGenerador();
+            botones.actualizarTextoSemestre();
+            electivos.initElectivos();
+            ramoInfo.initRamoInfo();
+
+            const btnSiguiente = document.querySelector('#siguiente-semestre');
+            const btnAnterior = document.querySelector('#anterior-semestre');
+            const btnToggleGenerador = document.querySelector('#toggle-generador');
+
+            if (btnSiguiente) {
+                btnSiguiente.addEventListener('click', botones.siguienteSemestre);
+            }
+            if (btnAnterior) {
+                btnAnterior.addEventListener('click', botones.anteriorSemestre);
+            }
+            if (btnToggleGenerador) {
+                btnToggleGenerador.addEventListener('click', botones.toggleGenerador);
+            }
+
+            const onOpciones = async () => {
+                await seleccion.actualizarEstadosRamos();
+                generador.cargarRamosEnGenerador();
+                botones.actualizarTextoSemestre();
+            };
+            window.addEventListener('app-opciones-cambiadas', onOpciones);
+
+            teardown = () => {
+                if (btnSiguiente) {
+                    btnSiguiente.removeEventListener('click', botones.siguienteSemestre);
+                }
+                if (btnAnterior) {
+                    btnAnterior.removeEventListener('click', botones.anteriorSemestre);
+                }
+                if (btnToggleGenerador) {
+                    btnToggleGenerador.removeEventListener('click', botones.toggleGenerador);
+                }
+                window.removeEventListener('app-opciones-cambiadas', onOpciones);
+            };
+        }
+
+        activarInteractividad().catch((error) => {
+            console.error('Error activando interactividad de malla:', error);
+        });
+
+        return () => teardown();
+    });
+</script>
+
+<h1 class="page-title">Malla Interactiva de {data.carrera.nombre}</h1>
+
+<div class="malla-area">
+    <div class="mini-leyenda" aria-label="Leyenda de simbolos">
+        {#each leyenda as item}
+            <span class="leyenda-item"><span class={item.clase}>{item.texto}</span> {item.label}</span>
+        {/each}
+    </div>
+
+    <div class="malla-y-generador">
+        <div class="malla-container">
+            <div class="malla-header" style={`--num-cols: ${data.ramosAgrupados.length};`}>
+                {#each data.ramosAgrupados as grupo}
+                    <div class="semestre-header" data-semestre={grupo.semestre}>
+                        {tituloSemestre(grupo.semestre)}
+                    </div>
+                {/each}
+            </div>
+
+            <div class="malla-grid" style={`--num-cols: ${data.ramosAgrupados.length};`}>
+                {#each data.ramosAgrupados as grupo}
+                    {#each grupo.ramos as ramo}
+                        <div
+                            class="ramo-bloque"
+                            style={`grid-column-start: ${grupo.columnIndex + 1}; grid-row-start: ${ramo.rowIndex + 1};`}
+                            data-semestre={grupo.semestre}
+                            data-nombre={ramo.nombre}
+                            data-codigo={ramo.codigo}
+                            data-creditos={ramo.creditos}
+                            data-requisitos={ramo.requisitos || ''}
+                            data-equivalencias={ramo.equivalencias || ''}
+                            data-url-programa={ramo.url_programa || ''}
+                            data-estaciones={Array.isArray(ramo.estaciones) ? ramo.estaciones.join(',') : ''}
+                            data-ultimo-anio={ramo.ultimo_anio || ''}
+                            data-es-electivo={ramo.es_electivo ? 'true' : undefined}
+                            data-bloque-id={ramo.bloque_id || undefined}
+                            data-plantilla-codigo={ramo.es_electivo ? ramo.codigo : undefined}
+                            data-plantilla-nombre={ramo.es_electivo ? ramo.nombre : undefined}
+                            data-plantilla-creditos={ramo.es_electivo ? ramo.creditos : undefined}
+                            data-ramo-seleccionado={ramo.es_electivo ? '' : undefined}
+                            data-nota={ramo.nota || undefined}
+                        >
+                            {#if obtenerSimbolosRamo(ramo).length > 0}
+                                <div class="ramo-simbolos">
+                                    {#each obtenerSimbolosRamo(ramo) as simbolo}
+                                        <span class={simbolo.clase} title={simbolo.titulo}>{simbolo.texto}</span>
+                                    {/each}
+                                </div>
+                            {/if}
+
+                            <div class="codigo" title={ramo.es_electivo ? '' : ramo.codigo}>
+                                {ramo.es_electivo ? '' : ramo.codigo}
+                            </div>
+                            <div class="nombre" title={ramo.nombre}>{ramo.nombre}</div>
+                            <div class="creditos" title={`${ramo.creditos} creditos`}>{ramo.creditos} creditos</div>
+
+                            {#if ramo.es_electivo}
+                                <button
+                                    class="btn-config-electivo"
+                                    type="button"
+                                    title="Configurar electivo"
+                                    aria-label="Configurar electivo"
+                                    data-bloque-id={ramo.bloque_id || undefined}
+                                    data-plantilla-codigo={ramo.codigo}
+                                    data-plantilla-nombre={ramo.nombre}
+                                    data-plantilla-creditos={ramo.creditos}
+                                >
+                                    ⚙
+                                </button>
+                            {/if}
+                        </div>
+                    {/each}
+                {/each}
+            </div>
+        </div>
+
+        <div class="generador-contenedor">
+            <button id="toggle-ramo-info" class="btn-info-leyenda btn-info-generador" type="button">
+                Modo informacion
+            </button>
+            <button id="toggle-generador" class="btn-toggle-generador" type="button">&lt;</button>
+
+            <div class="generador-malla">
+                <h2>Arma tu Malla</h2>
+                <p id="semestre-actual">Seleccione los ramos del semestre 1:</p>
+                <div class="semestre-ramos"></div>
+                <div id="creditos-semestre-actual">Creditos del semestre: 0</div>
+                <div class="navegacion-semestres">
+                    <button id="anterior-semestre" class="btn-navegacion" type="button">←</button>
+                    <button id="seleccionar-semestre" type="button">Seleccionar Semestre</button>
+                    <button id="siguiente-semestre" class="btn-navegacion" type="button">→</button>
+                </div>
+                <button id="agregar-verano" type="button">Agregar semestre de verano</button>
+                <button id="resetear-generador" type="button" style="margin-top:10px;">Resetear Mi Malla</button>
+                <div class="pool-fuera-malla">
+                    <div class="pool-fuera-header">
+                        <strong>Ramos no usados</strong>
+                        <button id="agregar-ramo-fuera" type="button">Agregar desde catalogo</button>
+                    </div>
+                    <div id="pool-ramos-fuera-lista" class="pool-fuera-lista"></div>
+                </div>
+                <div id="modal-semestres" class="modal-semestres oculto">
+                    <div class="modal-contenido">
+                        <h3>Selecciona un semestre</h3>
+                        <div id="lista-semestres"></div>
+                        <button id="cerrar-modal-semestres" type="button">Cerrar</button>
+                    </div>
+                </div>
+                <a class="carrera-btn" href={`${base}/listado`}>Volver al listado</a>
+            </div>
+        </div>
+    </div>
+</div>
