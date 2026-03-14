@@ -1,4 +1,4 @@
-import { cargarCarrerasPorCategoria, cargarDatosCarrera, precalentarFiltroCarrerasConRamos } from './dataLoader.js';
+import { cargarCarrerasPorCategoria, cargarDatosCarrera } from './dataLoader.js';
 import { cumpleRequisito, verificarRequisitos } from './requisitos.js';
 import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo, quitarTildes } from './utils.js';
 import { getOpciones, initMenuOpciones } from './opciones.js';
@@ -172,6 +172,11 @@ function setListaElectivoPlantilla(lado, plantillaCodigo, lista) {
 
 function initMenuNavegacion() {
     if (!navToggleBtn || !navMenu || !navBackdrop) {
+        return;
+    }
+
+    // En SvelteKit el layout global ya controla el menu de navegacion.
+    if (navMenu.hasAttribute('hidden') || navBackdrop.hasAttribute('hidden')) {
         return;
     }
 
@@ -3747,25 +3752,6 @@ async function init() {
 
         renderSeleccion();
         renderCarreras();
-
-        precalentarFiltroCarrerasConRamos()
-            .then(async (actualizoFiltro) => {
-                if (!actualizoFiltro || menuView.classList.contains('hidden')) {
-                    return;
-                }
-
-                estado.carreras = await cargarCarrerasPorCategoria({ forceRefresh: true });
-                estado.porCodigo.clear();
-
-                for (const categoria in estado.carreras) {
-                    for (const carrera of estado.carreras[categoria]) {
-                        estado.porCodigo.set(carrera.carr_codigo, carrera);
-                    }
-                }
-
-                renderCarreras();
-            })
-            .catch(() => {});
 
         crearModalInfoMultimalla();
         initSplitDrag();

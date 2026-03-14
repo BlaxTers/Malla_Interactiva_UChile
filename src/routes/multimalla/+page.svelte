@@ -7,8 +7,14 @@
     import { base } from '$app/paths';
     import { onMount } from 'svelte';
 
+    export let data;
+
     onMount(() => {
         let activa = true;
+
+        if (data?.carrerasFiltradas && typeof data.carrerasFiltradas === 'object') {
+            window.__CARRERAS_FILTRADAS__ = data.carrerasFiltradas;
+        }
 
         import(`${base}/js/multimalla.js`).catch((error) => {
             if (activa) {

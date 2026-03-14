@@ -139,6 +139,11 @@ p,
     gap: 6px;
 }
 
+.nav-menu[hidden],
+.nav-backdrop[hidden] {
+    display: none !important;
+}
+
 .nav-menu a {
     text-decoration: none;
     color: var(--card-text);

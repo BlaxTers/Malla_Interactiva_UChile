@@ -35,15 +35,26 @@ export function obtenerSimbolosRamo(ramo) {
         });
     }
 
-    if (estaciones.includes('Otoño')) {
+    const normalizar = (s) =>
+        String(s || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase();
+
+    const estacionesNorm = new Set(estaciones.map(normalizar));
+    const tieneOtonio = estacionesNorm.has('otono');
+    const tienePrimavera = estacionesNorm.has('primavera');
+    const tieneVerano = estacionesNorm.has('verano');
+
+    if (tieneOtonio && !tienePrimavera) {
         simbolos.push({
             clase: 'simbolo simbolo-estacion simbolo-otonio',
             texto: 'O',
-            titulo: 'Disponible en Otono'
+            titulo: 'Disponible en Otoño'
         });
     }
 
-    if (estaciones.includes('Primavera')) {
+    if (tienePrimavera && !tieneOtonio) {
         simbolos.push({
             clase: 'simbolo simbolo-estacion simbolo-primavera',
             texto: 'P',
@@ -51,7 +62,7 @@ export function obtenerSimbolosRamo(ramo) {
         });
     }
 
-    if (estaciones.includes('Verano')) {
+    if (tieneVerano) {
         simbolos.push({
             clase: 'simbolo simbolo-estacion simbolo-verano',
             texto: 'V',

@@ -48,13 +48,13 @@
                 electivos,
                 opciones
             ] = await Promise.all([
-                import(`${base}/js/ramosGrid.js`),
-                import(`${base}/js/ramoInfo.js`),
-                import(`${base}/js/seleccion.js`),
-                import(`${base}/js/generador.js`),
-                import(`${base}/js/botones.js`),
-                import(`${base}/js/electivos.js`),
-                import(`${base}/js/opciones.js`)
+                import(/* @vite-ignore */ `${base}/js/ramosGrid.js`),
+                import(/* @vite-ignore */ `${base}/js/ramoInfo.js`),
+                import(/* @vite-ignore */ `${base}/js/seleccion.js`),
+                import(/* @vite-ignore */ `${base}/js/generador.js`),
+                import(/* @vite-ignore */ `${base}/js/botones.js`),
+                import(/* @vite-ignore */ `${base}/js/electivos.js`),
+                import(/* @vite-ignore */ `${base}/js/opciones.js`)
             ]);
 
             opciones.initMenuOpciones();

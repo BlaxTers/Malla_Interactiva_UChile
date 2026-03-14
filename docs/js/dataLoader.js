@@ -1,13 +1,15 @@
 import { construirCatalogoEquivalencias, quitarTildes } from './utils.js';
 
 const JSON_SESSION_PREFIX = 'json-cache-v1:';
-const RAMOS_DISPONIBLES_CACHE_KEY = 'ramos-disponibles-v1';
+const RAMOS_DISPONIBLES_CACHE_KEY = 'mallas-disponibles-v2';
+const FILTRO_DISPONIBILIDAD_VERSION = 'ramos-electivos-presencia-v1';
 
 // Cache para datos cargados
 const cache = {
     catalogo: null,
     catalogoEquivalentes: null,
     carrerasRaw: null,
+    carrerasRawInyectadas: false,
     carreras: null,
     carrerasPorCategoria: null,
     signatureCarreras: null,
@@ -20,6 +22,23 @@ const cache = {
 
 async function cargarBundleData() {
     return null;
+}
+
+function obtenerCarrerasFiltradasInyectadas() {
+    try {
+        if (typeof window === 'undefined') {
+            return null;
+        }
+
+        const data = window.__CARRERAS_FILTRADAS__;
+        if (!data || typeof data !== 'object') {
+            return null;
+        }
+
+        return data;
+    } catch {
+        return null;
+    }
 }
 
 function obtenerDetalleBundlePorCarrera(carrCodigo) {
@@ -52,12 +71,15 @@ function leerCacheRamosDisponibles() {
 
 function guardarCacheRamosDisponibles(payload) {
     try {
-        localStorage.setItem(RAMOS_DISPONIBLES_CACHE_KEY, JSON.stringify(payload));
+        localStorage.setItem(RAMOS_DISPONIBLES_CACHE_KEY, JSON.stringify({
+            version: FILTRO_DISPONIBILIDAD_VERSION,
+            ...payload
+        }));
     } catch {
     }
 }
 
-async function existeRamosJson(ruta) {
+async function existeJson(ruta) {
     try {
         const response = await fetch(ruta, { method: 'HEAD', cache: 'force-cache' });
         if (response.ok) {
@@ -85,10 +107,12 @@ async function crearMapaRamosDisponibles(carrerasRaw) {
             if (!codigoLower) {
                 continue;
             }
-            const ruta = `./data/carreras/${categoriaNorm}/${codigoLower}/ramos.json`;
+            const rutaRamos = `./data/carreras/${categoriaNorm}/${codigoLower}/ramos.json`;
+            const rutaElectivos = `./data/carreras/${categoriaNorm}/${codigoLower}/electivos.json`;
             checks.push({
                 key: `${categoriaNorm}|${codigoLower}`,
-                ruta
+                rutaRamos,
+                rutaElectivos
             });
         }
     }
@@ -99,7 +123,10 @@ async function crearMapaRamosDisponibles(carrerasRaw) {
     for (let index = 0; index < checks.length; index += chunkSize) {
         const chunk = checks.slice(index, index + chunkSize);
         const resultados = await Promise.all(
-            chunk.map(async ({ key, ruta }) => ({ key, ok: await existeRamosJson(ruta) }))
+            chunk.map(async ({ key, rutaRamos, rutaElectivos }) => ({
+                key,
+                ok: await existeJson(rutaRamos) && await existeJson(rutaElectivos)
+            }))
         );
 
         for (const resultado of resultados) {
@@ -175,6 +202,16 @@ async function cargarCarrerasRaw() {
         return cache.carrerasRaw;
     }
 
+    const inyectadas = obtenerCarrerasFiltradasInyectadas();
+    if (inyectadas) {
+        cache.carrerasRaw = inyectadas;
+        cache.carrerasRawInyectadas = true;
+        cache.signatureCarreras = generarSignatureCarreras(cache.carrerasRaw);
+        return cache.carrerasRaw;
+    }
+
+    cache.carrerasRawInyectadas = false;
+
     const bundle = await cargarBundleData();
     if (bundle?.carreras && typeof bundle.carreras === 'object') {
         cache.carrerasRaw = bundle.carreras;
@@ -203,7 +240,12 @@ export async function precalentarFiltroCarrerasConRamos() {
         const signature = cache.signatureCarreras || generarSignatureCarreras(carrerasRaw);
         const persisted = leerCacheRamosDisponibles();
 
-        if (persisted?.signature === signature && persisted?.mapa && typeof persisted.mapa === 'object') {
+        if (
+            persisted?.version === FILTRO_DISPONIBILIDAD_VERSION &&
+            persisted?.signature === signature &&
+            persisted?.mapa &&
+            typeof persisted.mapa === 'object'
+        ) {
             cache.ramosDisponiblesMap = persisted.mapa;
             return false;
         }
@@ -294,6 +336,19 @@ export async function cargarCarrerasPorCategoria(options = {}) {
 
     const data = await cargarCarrerasRaw();
 
+    // Si las carreras ya vienen filtradas desde el servidor (SvelteKit load),
+    // no aplicar un segundo filtro por disponibilidad en cliente.
+    if (cache.carrerasRawInyectadas) {
+        const resultadoInyectado = {};
+        for (const categoria in data) {
+            resultadoInyectado[categoria] = Array.isArray(data[categoria])
+                ? data[categoria].map((carrera) => ({ ...carrera }))
+                : [];
+        }
+        cache.carrerasPorCategoria = resultadoInyectado;
+        return resultadoInyectado;
+    }
+
     const bundle = await cargarBundleData();
     if (bundle?.disponibilidad_ramos && typeof bundle.disponibilidad_ramos === 'object') {
         cache.ramosDisponiblesMap = bundle.disponibilidad_ramos;
@@ -301,7 +356,12 @@ export async function cargarCarrerasPorCategoria(options = {}) {
 
     if (!cache.ramosDisponiblesMap) {
         const persisted = leerCacheRamosDisponibles();
-        if (persisted?.signature === cache.signatureCarreras && persisted?.mapa && typeof persisted.mapa === 'object') {
+        if (
+            persisted?.version === FILTRO_DISPONIBILIDAD_VERSION &&
+            persisted?.signature === cache.signatureCarreras &&
+            persisted?.mapa &&
+            typeof persisted.mapa === 'object'
+        ) {
             cache.ramosDisponiblesMap = persisted.mapa;
         }
     }
