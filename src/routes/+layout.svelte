@@ -129,3 +129,14 @@
 </button>
 
 <slot />
+
+<style>
+    :global(html) {
+        background-color: var(--overscroll-bg, #eef5ff);
+        overscroll-behavior-y: none;
+    }
+
+    :global(body) {
+        min-height: 100dvh;
+    }
+</style>

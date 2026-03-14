@@ -1,4 +1,5 @@
 :root {
+    --overscroll-bg: #ffecec;
     --bg-gradient: linear-gradient(to bottom right, #fff6f6, #ffecec);
     --text-main: #3f1111;
     --title: #8c1c1c;
@@ -21,6 +22,7 @@
 }
 
 html[data-theme="dark"] {
+    --overscroll-bg: #2a1818;
     --bg-gradient: linear-gradient(to bottom right, #1f1111, #2a1818);
     --text-main: #ffe9e9;
     --title: #ffd3d3;
