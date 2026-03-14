@@ -7,10 +7,22 @@ import { cargarRamosEnGenerador } from './generador.js';
 import { getOpciones } from './opciones.js';
 
 const esDispositivoTouch = () => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    if (typeof window === 'undefined') {
         return false;
     }
-    return window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+    const tieneTouchNativo = ('ontouchstart' in window)
+        || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
+
+    const tienePunteroCoarse = typeof window.matchMedia === 'function'
+        ? window.matchMedia('(any-pointer: coarse)').matches
+        : false;
+
+    const sinHover = typeof window.matchMedia === 'function'
+        ? window.matchMedia('(any-hover: none)').matches
+        : false;
+
+    return tieneTouchNativo || tienePunteroCoarse || sinHover;
 };
 
 const agregarBotonInfoTouch = (ramo) => {
@@ -27,7 +39,7 @@ const agregarBotonInfoTouch = (ramo) => {
     botonInfo.className = 'ramo-info-touch-btn';
     botonInfo.setAttribute('aria-label', 'Ver informacion del ramo');
     botonInfo.title = 'Ver informacion';
-    botonInfo.textContent = 'i';
+    botonInfo.textContent = '';
 
     botonInfo.addEventListener('click', (event) => {
         event.preventDefault();

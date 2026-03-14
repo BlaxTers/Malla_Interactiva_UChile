@@ -466,21 +466,21 @@ html:not([data-theme="dark"]) .semestre-header:hover {
 
 .ramo-info-touch-btn {
     position: absolute;
-    left: 8px;
-    bottom: 6px;
-    width: 24px;
-    height: 24px;
+    left: 7px;
+    bottom: 5px;
+    width: 18px;
+    height: 18px;
     border: none;
     border-radius: 999px;
-    display: none;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
+    font-size: 10px;
     font-weight: 700;
     line-height: 1;
     color: var(--color-touch-info-text);
     background: var(--color-touch-info-bg);
-    box-shadow: 0 0 0 2px var(--color-touch-info-ring), 0 3px 8px rgba(0, 0, 0, 0.24);
+    box-shadow: 0 0 0 1px var(--color-touch-info-ring), 0 2px 5px rgba(0, 0, 0, 0.2);
     cursor: pointer;
     z-index: 3;
     -webkit-tap-highlight-color: transparent;
@@ -489,18 +489,12 @@ html:not([data-theme="dark"]) .semestre-header:hover {
 
 .ramo-info-touch-btn:active {
     background: var(--color-touch-info-bg-hover);
-    transform: scale(0.96);
+    transform: scale(0.94);
 }
 
 .ramo-info-touch-btn:focus-visible {
     outline: 2px solid color-mix(in srgb, var(--color-touch-info-bg) 65%, #000000);
     outline-offset: 2px;
-}
-
-@media (hover: none) and (pointer: coarse) {
-    .ramo-info-touch-btn {
-        display: inline-flex;
-    }
 }
 
 /* Estilo visual que se implementará más adelante */

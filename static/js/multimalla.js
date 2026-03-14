@@ -84,10 +84,22 @@ let sincronizandoScroll = false;
 let swapAnimacionTimeout = null;
 
 const esDispositivoTouch = () => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    if (typeof window === 'undefined') {
         return false;
     }
-    return window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+    const tieneTouchNativo = ('ontouchstart' in window)
+        || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
+
+    const tienePunteroCoarse = typeof window.matchMedia === 'function'
+        ? window.matchMedia('(any-pointer: coarse)').matches
+        : false;
+
+    const sinHover = typeof window.matchMedia === 'function'
+        ? window.matchMedia('(any-hover: none)').matches
+        : false;
+
+    return tieneTouchNativo || tienePunteroCoarse || sinHover;
 };
 
 function agregarBotonInfoTouchMultimalla(contenedor, obtenerInfo) {
@@ -104,7 +116,7 @@ function agregarBotonInfoTouchMultimalla(contenedor, obtenerInfo) {
     boton.className = 'ramo-info-touch-btn-mm';
     boton.setAttribute('aria-label', 'Ver informacion del ramo');
     boton.title = 'Ver informacion';
-    boton.textContent = 'i';
+    boton.textContent = '';
 
     boton.addEventListener('click', (event) => {
         event.preventDefault();
@@ -113,6 +125,7 @@ function agregarBotonInfoTouchMultimalla(contenedor, obtenerInfo) {
     });
 
     contenedor.appendChild(boton);
+    contenedor.classList.add('tiene-info-touch-mm');
 }
 
 function getFiltrosGlobales() {

@@ -722,22 +722,22 @@ p {
 
 .ramo-info-touch-btn-mm {
     position: absolute;
-    left: 8px;
-    bottom: 6px;
-    width: 24px;
-    height: 24px;
+    left: 7px;
+    bottom: 5px;
+    width: 18px;
+    height: 18px;
     border: none;
     border-radius: 999px;
-    display: none;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 0;
-    font-size: 13px;
+    font-size: 10px;
     font-weight: 700;
     line-height: 1;
     color: var(--touch-info-text);
     background: var(--touch-info-bg);
-    box-shadow: 0 0 0 2px var(--touch-info-ring), 0 3px 8px rgba(0, 0, 0, 0.24);
+    box-shadow: 0 0 0 1px var(--touch-info-ring), 0 2px 5px rgba(0, 0, 0, 0.2);
     cursor: pointer;
     z-index: 3;
     -webkit-tap-highlight-color: transparent;
@@ -746,7 +746,7 @@ p {
 
 .ramo-info-touch-btn-mm:active {
     background: var(--touch-info-bg-hover);
-    transform: scale(0.96);
+    transform: scale(0.94);
 }
 
 .ramo-info-touch-btn-mm:focus-visible {
@@ -1090,15 +1090,9 @@ html.opt-permitir-bloqueados .ramo-chip.bloqueado:hover {
     transition: transform 0.12s ease;
 }
 
-@media (hover: none) and (pointer: coarse) {
-    .ramo-info-touch-btn-mm {
-        display: inline-flex;
-    }
-
-    .pool-item-mm {
-        position: relative;
-        padding-left: 40px;
-    }
+.pool-item-mm.tiene-info-touch-mm {
+    position: relative;
+    padding-left: 32px;
 }
 
 .pool-item-mm.disponible {
