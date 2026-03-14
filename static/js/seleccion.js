@@ -1,5 +1,5 @@
 import { guardarRamosSeleccionados, guardarRamosEnGenerador, estadoGlobal } from './estado.js';
-import { isModoInfoActivo, mostrarInfoRamoDesdeDatos } from './ramoInfo.js';
+import { isModoInfoActivo } from './ramoInfo.js';
 import { limpiarYReordenarGenerador, actualizarTextoSemestre, actualizarCreditosSemestre } from './botones.js';
 import { verificarRequisitos } from './requisitos.js';
 import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo } from './utils.js';
@@ -25,6 +25,8 @@ const esDispositivoTouch = () => {
     return tieneTouchNativo || tienePunteroCoarse || sinHover;
 };
 
+let ramoConRequisitosVisibles = null;
+
 const agregarBotonInfoTouch = (ramo) => {
     if (!esDispositivoTouch()) {
         return;
@@ -37,24 +39,53 @@ const agregarBotonInfoTouch = (ramo) => {
     const botonInfo = document.createElement('button');
     botonInfo.type = 'button';
     botonInfo.className = 'ramo-info-touch-btn';
-    botonInfo.setAttribute('aria-label', 'Ver informacion del ramo');
-    botonInfo.title = 'Ver informacion';
+    botonInfo.setAttribute('aria-label', 'Mostrar requisitos');
+    botonInfo.title = 'Mostrar requisitos';
     botonInfo.textContent = '';
 
-    botonInfo.addEventListener('click', (event) => {
+    botonInfo.addEventListener('click', async (event) => {
         event.preventDefault();
         event.stopPropagation();
-        mostrarInfoRamoDesdeDatos({
-            nombre: ramo.dataset.nombre || 'Sin nombre',
-            codigo: ramo.dataset.codigo || '',
-            creditos: ramo.dataset.creditos || '0',
-            requisitos: ramo.dataset.requisitos || '',
-            equivalencias: ramo.dataset.equivalencias || '',
-            urlPrograma: ramo.dataset.urlPrograma || '',
-            ultimoAnio: parseInt(ramo.dataset.ultimoAnio || '0', 10) || 0,
-            estaciones: ramo.dataset.estaciones ? ramo.dataset.estaciones.split(',') : [],
-            nota: ramo.dataset.nota || ''
+
+        if (ramoConRequisitosVisibles === ramo) {
+            document.querySelectorAll('.ramo-bloque.requerido').forEach(r => r.classList.remove('requerido'));
+            document.querySelectorAll('.ramo-bloque.abre').forEach(r => r.classList.remove('abre'));
+            botonInfo.classList.remove('activo');
+            ramoConRequisitosVisibles = null;
+            return;
+        }
+
+        if (ramoConRequisitosVisibles) {
+            document.querySelectorAll('.ramo-bloque.requerido').forEach(r => r.classList.remove('requerido'));
+            document.querySelectorAll('.ramo-bloque.abre').forEach(r => r.classList.remove('abre'));
+            const prevBtn = ramoConRequisitosVisibles.querySelector('.ramo-info-touch-btn');
+            if (prevBtn) prevBtn.classList.remove('activo');
+        }
+
+        ramoConRequisitosVisibles = ramo;
+        botonInfo.classList.add('activo');
+
+        const grupos = await parsearRequisitos(ramo.dataset.requisitos);
+        grupos.forEach(grupo => {
+            grupo.forEach(codigo => {
+                const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
+                if (ramoDiv) ramoDiv.classList.add('requerido');
+                const plantillas = encontrarPlantillasConRamo(codigo, estadoGlobal.ramosElectivos, window.datosCarrera);
+                plantillas.forEach(codigoPlantilla => {
+                    const plantillaDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigoPlantilla}"]`);
+                    if (plantillaDiv) plantillaDiv.classList.add('requerido');
+                });
+            });
         });
+
+        const opciones = getOpciones();
+        if (opciones.mostrarRamosQueAbre) {
+            obtenerRamosQueAbre(ramo.dataset.codigo).forEach(codigo => {
+                document.querySelectorAll(`.ramo-bloque[data-codigo="${codigo}"]`).forEach(ramoAbierto => {
+                    ramoAbierto.classList.add('abre');
+                });
+            });
+        }
     });
 
     ramo.appendChild(botonInfo);

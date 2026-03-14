@@ -492,6 +492,11 @@ html:not([data-theme="dark"]) .semestre-header:hover {
     transform: scale(0.94);
 }
 
+.ramo-info-touch-btn.activo {
+    background: var(--color-touch-info-bg-hover);
+    box-shadow: 0 0 0 2px var(--color-touch-info-ring), 0 0 6px var(--color-touch-info-bg);
+}
+
 .ramo-info-touch-btn:focus-visible {
     outline: 2px solid color-mix(in srgb, var(--color-touch-info-bg) 65%, #000000);
     outline-offset: 2px;

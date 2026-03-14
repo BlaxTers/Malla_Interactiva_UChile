@@ -102,8 +102,10 @@ const esDispositivoTouch = () => {
     return tieneTouchNativo || tienePunteroCoarse || sinHover;
 };
 
-function agregarBotonInfoTouchMultimalla(contenedor, obtenerInfo) {
-    if (!esDispositivoTouch() || !contenedor || typeof obtenerInfo !== 'function') {
+let chipConRequisitosVisibles = null;
+
+function agregarBotonInfoTouchMultimalla(contenedor) {
+    if (!esDispositivoTouch() || !contenedor) {
         return;
     }
 
@@ -114,14 +116,32 @@ function agregarBotonInfoTouchMultimalla(contenedor, obtenerInfo) {
     const boton = document.createElement('button');
     boton.type = 'button';
     boton.className = 'ramo-info-touch-btn-mm';
-    boton.setAttribute('aria-label', 'Ver informacion del ramo');
-    boton.title = 'Ver informacion';
+    boton.setAttribute('aria-label', 'Mostrar requisitos');
+    boton.title = 'Mostrar requisitos';
     boton.textContent = '';
 
     boton.addEventListener('click', (event) => {
         event.preventDefault();
         event.stopPropagation();
-        abrirModalInfoMultimalla(obtenerInfo());
+
+        if (chipConRequisitosVisibles === contenedor) {
+            document.querySelectorAll('.ramo-chip.requerido, .pool-item-mm.requerido').forEach(el => el.classList.remove('requerido'));
+            document.querySelectorAll('.ramo-chip.abre, .pool-item-mm.abre').forEach(el => el.classList.remove('abre'));
+            boton.classList.remove('activo');
+            chipConRequisitosVisibles = null;
+            return;
+        }
+
+        if (chipConRequisitosVisibles) {
+            document.querySelectorAll('.ramo-chip.requerido, .pool-item-mm.requerido').forEach(el => el.classList.remove('requerido'));
+            document.querySelectorAll('.ramo-chip.abre, .pool-item-mm.abre').forEach(el => el.classList.remove('abre'));
+            const prevBtn = chipConRequisitosVisibles.querySelector('.ramo-info-touch-btn-mm');
+            if (prevBtn) prevBtn.classList.remove('activo');
+        }
+
+        chipConRequisitosVisibles = contenedor;
+        boton.classList.add('activo');
+        marcarRamosRequeridosDesdeInfo(contenedor.dataset.codigo, contenedor.dataset.requisitos || '');
     });
 
     contenedor.appendChild(boton);

@@ -749,6 +749,11 @@ p {
     transform: scale(0.94);
 }
 
+.ramo-info-touch-btn-mm.activo {
+    background: var(--touch-info-bg-hover);
+    box-shadow: 0 0 0 2px var(--touch-info-ring), 0 0 6px var(--touch-info-bg);
+}
+
 .ramo-info-touch-btn-mm:focus-visible {
     outline: 2px solid color-mix(in srgb, var(--touch-info-bg) 65%, #000000);
     outline-offset: 2px;
