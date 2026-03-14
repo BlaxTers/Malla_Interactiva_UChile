@@ -218,7 +218,6 @@
                         <button id="cerrar-modal-semestres" type="button">Cerrar</button>
                     </div>
                 </div>
-                <a class="carrera-btn" href={`${base}/listado`}>Volver al listado</a>
             </div>
         </div>
     </div>

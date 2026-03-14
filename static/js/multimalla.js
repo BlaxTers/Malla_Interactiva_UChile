@@ -83,6 +83,38 @@ let movimientoSincronizado = localStorage.getItem(MULTIMALLA_SYNC_SCROLL_KEY) ==
 let sincronizandoScroll = false;
 let swapAnimacionTimeout = null;
 
+const esDispositivoTouch = () => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+        return false;
+    }
+    return window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+};
+
+function agregarBotonInfoTouchMultimalla(contenedor, obtenerInfo) {
+    if (!esDispositivoTouch() || !contenedor || typeof obtenerInfo !== 'function') {
+        return;
+    }
+
+    if (contenedor.querySelector('.ramo-info-touch-btn-mm')) {
+        return;
+    }
+
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'ramo-info-touch-btn-mm';
+    boton.setAttribute('aria-label', 'Ver informacion del ramo');
+    boton.title = 'Ver informacion';
+    boton.textContent = 'i';
+
+    boton.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        abrirModalInfoMultimalla(obtenerInfo());
+    });
+
+    contenedor.appendChild(boton);
+}
+
 function getFiltrosGlobales() {
     try {
         const data = JSON.parse(localStorage.getItem(FILTROS_GLOBALES_KEY) || '{}');
@@ -884,6 +916,18 @@ function renderPoolRamosFueraMalla() {
             limpiarRamosRequeridos();
         });
 
+        agregarBotonInfoTouchMultimalla(fila, () => ({
+            codigo,
+            nombre: item.nombre || codigo,
+            creditos: Number(item.creditos || 0),
+            urlPrograma: item.url_programa || '',
+            estaciones: Array.isArray(item.estaciones) ? item.estaciones : [],
+            ultimoAnio: Number(item.ultimo_anio || 0),
+            requisitos: item.requisitos || '',
+            equivalencias: item.equivalencias || '',
+            nota: item.nota || ''
+        }));
+
         const main = document.createElement('div');
         main.className = 'pool-item-main-mm';
         main.innerHTML = `<strong>${codigo}</strong><p>${item.nombre}</p><span class="creditos">${Number(item.creditos || 0)} cr</span>`;
@@ -1634,6 +1678,18 @@ function renderMalla(container, detalle, lado, semestres) {
                 chip.appendChild(btnConfig);
             }
 
+            agregarBotonInfoTouchMultimalla(chip, () => ({
+                codigo: ramo.codigo,
+                nombre: ramo.nombre || ramo.codigo,
+                creditos: Number(ramo.creditos || 0),
+                urlPrograma: ramo.url_programa || '',
+                estaciones: Array.isArray(ramo.estaciones) ? ramo.estaciones : [],
+                ultimoAnio: Number(ramo.ultimo_anio || 0),
+                requisitos: ramo.requisitos || '',
+                equivalencias: ramo.equivalencias || '',
+                nota: ramo.nota || ''
+            }));
+
             chip.addEventListener('click', (event) => toggleSeleccionRamo(ramo, chip, event));
             chip.addEventListener('mouseenter', () => marcarRamosRequeridos(chip));
             chip.addEventListener('mouseleave', limpiarRamosRequeridos);
@@ -1878,10 +1934,18 @@ function marcarRamosRequeridosDesdeInfo(codigoBase, requisitosTexto = '') {
 }
 
 function marcarRamosRequeridos(chip) {
+    if (esDispositivoTouch()) {
+        return;
+    }
+
     marcarRamosRequeridosDesdeInfo(chip.dataset.codigo, chip.dataset.requisitos || '');
 }
 
 function limpiarRamosRequeridos() {
+    if (esDispositivoTouch()) {
+        return;
+    }
+
     document.querySelectorAll('.ramo-chip.requerido, .pool-item-mm.requerido').forEach((el) => {
         el.classList.remove('requerido');
     });
@@ -2027,6 +2091,18 @@ function crearChipElectivoExtra({ chipBase, lado, bloqueId, plantillaCodigo, pla
         abrirModalElectivoMultimalla(chip);
     });
     chip.appendChild(btnConfig);
+
+    agregarBotonInfoTouchMultimalla(chip, () => ({
+        codigo: ramo.codigo,
+        nombre: ramo.nombre || ramo.codigo,
+        creditos: Number(ramo.creditos || 0),
+        urlPrograma: ramo.url_programa || '',
+        estaciones: Array.isArray(ramo.estaciones) ? ramo.estaciones : [],
+        ultimoAnio: Number(ramo.ultimo_anio || 0),
+        requisitos: ramo.requisitos || '',
+        equivalencias: ramo.equivalencias || '',
+        nota: ramo.nota || ''
+    }));
 
     chip.addEventListener('click', (event) => toggleSeleccionRamo(ramo, chip, event));
     chip.addEventListener('mouseenter', () => marcarRamosRequeridos(chip));

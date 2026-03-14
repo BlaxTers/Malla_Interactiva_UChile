@@ -1,10 +1,52 @@
 import { guardarRamosSeleccionados, guardarRamosEnGenerador, estadoGlobal } from './estado.js';
-import { isModoInfoActivo } from './ramoInfo.js';
+import { isModoInfoActivo, mostrarInfoRamoDesdeDatos } from './ramoInfo.js';
 import { limpiarYReordenarGenerador, actualizarTextoSemestre, actualizarCreditosSemestre } from './botones.js';
 import { verificarRequisitos } from './requisitos.js';
 import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo } from './utils.js';
 import { cargarRamosEnGenerador } from './generador.js';
 import { getOpciones } from './opciones.js';
+
+const esDispositivoTouch = () => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+        return false;
+    }
+    return window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+};
+
+const agregarBotonInfoTouch = (ramo) => {
+    if (!esDispositivoTouch()) {
+        return;
+    }
+
+    if (ramo.querySelector('.ramo-info-touch-btn')) {
+        return;
+    }
+
+    const botonInfo = document.createElement('button');
+    botonInfo.type = 'button';
+    botonInfo.className = 'ramo-info-touch-btn';
+    botonInfo.setAttribute('aria-label', 'Ver informacion del ramo');
+    botonInfo.title = 'Ver informacion';
+    botonInfo.textContent = 'i';
+
+    botonInfo.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        mostrarInfoRamoDesdeDatos({
+            nombre: ramo.dataset.nombre || 'Sin nombre',
+            codigo: ramo.dataset.codigo || '',
+            creditos: ramo.dataset.creditos || '0',
+            requisitos: ramo.dataset.requisitos || '',
+            equivalencias: ramo.dataset.equivalencias || '',
+            urlPrograma: ramo.dataset.urlPrograma || '',
+            ultimoAnio: parseInt(ramo.dataset.ultimoAnio || '0', 10) || 0,
+            estaciones: ramo.dataset.estaciones ? ramo.dataset.estaciones.split(',') : [],
+            nota: ramo.dataset.nota || ''
+        });
+    });
+
+    ramo.appendChild(botonInfo);
+};
 
 // Función para cargar el catálogo de equivalencias transitivas
 const cargarCatalogoEquivalentes = () => {
@@ -187,6 +229,8 @@ export const agregarListenerAElementoRamo = (ramo) => {
     if (ramo.dataset.listenerAdjunto === 'true') return;
     ramo.dataset.listenerAdjunto = 'true';
 
+    agregarBotonInfoTouch(ramo);
+
     ramo.addEventListener("click", () => {
         // Prevenir acción si el modo info está activo
         if (isModoInfoActivo()) {
@@ -247,6 +291,10 @@ export const agregarListenerAElementoRamo = (ramo) => {
     });
 
     ramo.addEventListener("mouseover", async () => {
+        if (esDispositivoTouch()) {
+            return;
+        }
+
         // Parsear requisitos desde texto (ahora asíncrono)
         const textoRequisitos = ramo.dataset.requisitos;
         const grupos = await parsearRequisitos(textoRequisitos);
@@ -283,6 +331,10 @@ export const agregarListenerAElementoRamo = (ramo) => {
     });
     
     ramo.addEventListener("mouseout", () => {
+        if (esDispositivoTouch()) {
+            return;
+        }
+
         // Limpiar la clase "requerido" de todos los ramos
         document.querySelectorAll(".ramo-bloque.requerido").forEach(ramoRequerido => {
             ramoRequerido.classList.remove("requerido");

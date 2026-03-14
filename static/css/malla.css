@@ -98,6 +98,10 @@
 :root {
     --color-header: #2b3d63;
     --overscroll-bg: #edf4ff;
+    --color-touch-info-bg: #ff8f2b;
+    --color-touch-info-bg-hover: #f07f17;
+    --color-touch-info-text: #ffffff;
+    --color-touch-info-ring: rgba(255, 255, 255, 0.92);
     --color-text-dark: #222;
     --color-text-light: #777;
     --color-border: #ccc;
@@ -118,6 +122,10 @@
 html[data-theme="dark"] {
     --color-header: #5f83b8;
     --overscroll-bg: #1a273a;
+    --color-touch-info-bg: #ffc157;
+    --color-touch-info-bg-hover: #ffb23d;
+    --color-touch-info-text: #2f1b00;
+    --color-touch-info-ring: rgba(22, 30, 42, 0.9);
     --color-text-dark: #e6effc;
     --color-text-light: #b8c8e4;
     --color-border: #3d4f6b;
@@ -454,6 +462,45 @@ html:not([data-theme="dark"]) .semestre-header:hover {
     right: 10px;
     font-size: 11px;
     color: #777;
+}
+
+.ramo-info-touch-btn {
+    position: absolute;
+    left: 8px;
+    bottom: 6px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 999px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-touch-info-text);
+    background: var(--color-touch-info-bg);
+    box-shadow: 0 0 0 2px var(--color-touch-info-ring), 0 3px 8px rgba(0, 0, 0, 0.24);
+    cursor: pointer;
+    z-index: 3;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.ramo-info-touch-btn:active {
+    background: var(--color-touch-info-bg-hover);
+    transform: scale(0.96);
+}
+
+.ramo-info-touch-btn:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--color-touch-info-bg) 65%, #000000);
+    outline-offset: 2px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .ramo-info-touch-btn {
+        display: inline-flex;
+    }
 }
 
 /* Estilo visual que se implementará más adelante */
