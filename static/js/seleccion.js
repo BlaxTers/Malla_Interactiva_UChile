@@ -55,27 +55,6 @@ const asegurarLimpiezaGlobalTouch = () => {
             limpiarMarcadoRequisitos();
         }
     }, { passive: true, capture: true });
-
-    document.addEventListener('touchmove', (event) => {
-        if (!esDispositivoTouch() || !ramoPreviewTouchActivo) {
-            return;
-        }
-
-        const primerToque = event.touches?.[0];
-        if (!primerToque || typeof document.elementFromPoint !== 'function') {
-            return;
-        }
-
-        const elementoBajoDedo = document.elementFromPoint(primerToque.clientX, primerToque.clientY);
-        const ramoBajoDedo = elementoBajoDedo?.closest?.('.ramo-bloque');
-        if (!ramoBajoDedo || ramoBajoDedo === ramoPreviewTouchActivo) {
-            return;
-        }
-
-        ramoPreviewTouchActivo = ramoBajoDedo;
-        revisionPreviewTouch += 1;
-        void marcarRequisitosDeRamo(ramoBajoDedo, revisionPreviewTouch);
-    }, { passive: true, capture: true });
 };
 
 const marcarRequisitosDeRamo = async (ramo, revisionEsperada = null) => {

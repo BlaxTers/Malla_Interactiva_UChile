@@ -131,31 +131,6 @@ function asegurarLimpiezaGlobalTouchMultimalla() {
             limpiarRamosRequeridosVisual();
         }
     }, { passive: true, capture: true });
-
-    document.addEventListener('touchmove', (event) => {
-        if (!esDispositivoTouch() || !previewTouchActivoMultimalla) {
-            return;
-        }
-
-        const primerToque = event.touches?.[0];
-        if (!primerToque || typeof document.elementFromPoint !== 'function') {
-            return;
-        }
-
-        const elementoBajoDedo = document.elementFromPoint(primerToque.clientX, primerToque.clientY);
-        if (elementoBajoDedo?.closest?.('.btn-config-electivo')) {
-            return;
-        }
-
-        const itemBajoDedo = elementoBajoDedo?.closest?.('.ramo-chip, .pool-item-mm');
-        if (!itemBajoDedo || itemBajoDedo === previewTouchActivoMultimalla) {
-            return;
-        }
-
-        previewTouchActivoMultimalla = itemBajoDedo;
-        limpiarRamosRequeridosVisual();
-        marcarRamosRequeridosDesdeInfo(itemBajoDedo.dataset.codigo, itemBajoDedo.dataset.requisitos || '');
-    }, { passive: true, capture: true });
 }
 
 function registrarPreviewTouchRequisitos(contenedor) {
