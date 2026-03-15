@@ -25,70 +25,54 @@ const esDispositivoTouch = () => {
     return tieneTouchNativo || tienePunteroCoarse || sinHover;
 };
 
-let ramoConRequisitosVisibles = null;
+let tokenPreviewTouch = 0;
 
-const agregarBotonInfoTouch = (ramo) => {
-    if (!esDispositivoTouch()) {
+const limpiarMarcadoRequisitos = () => {
+    document.querySelectorAll('.ramo-bloque.requerido').forEach((ramoRequerido) => {
+        ramoRequerido.classList.remove('requerido');
+    });
+    document.querySelectorAll('.ramo-bloque.abre').forEach((ramoAbre) => {
+        ramoAbre.classList.remove('abre');
+    });
+};
+
+const marcarRequisitosDeRamo = async (ramo, tokenEsperado = null) => {
+    limpiarMarcadoRequisitos();
+
+    const textoRequisitos = ramo.dataset.requisitos;
+    const grupos = await parsearRequisitos(textoRequisitos);
+
+    if (tokenEsperado !== null && tokenEsperado !== tokenPreviewTouch) {
         return;
     }
 
-    if (ramo.querySelector('.ramo-info-touch-btn')) {
-        return;
-    }
+    grupos.forEach((grupo) => {
+        grupo.forEach((codigo) => {
+            const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
+            if (ramoDiv) {
+                ramoDiv.classList.add('requerido');
+            }
 
-    const botonInfo = document.createElement('button');
-    botonInfo.type = 'button';
-    botonInfo.className = 'ramo-info-touch-btn';
-    botonInfo.setAttribute('aria-label', 'Mostrar requisitos');
-    botonInfo.title = 'Mostrar requisitos';
-    botonInfo.textContent = '';
-
-    botonInfo.addEventListener('click', async (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-
-        if (ramoConRequisitosVisibles === ramo) {
-            document.querySelectorAll('.ramo-bloque.requerido').forEach(r => r.classList.remove('requerido'));
-            document.querySelectorAll('.ramo-bloque.abre').forEach(r => r.classList.remove('abre'));
-            botonInfo.classList.remove('activo');
-            ramoConRequisitosVisibles = null;
-            return;
-        }
-
-        if (ramoConRequisitosVisibles) {
-            document.querySelectorAll('.ramo-bloque.requerido').forEach(r => r.classList.remove('requerido'));
-            document.querySelectorAll('.ramo-bloque.abre').forEach(r => r.classList.remove('abre'));
-            const prevBtn = ramoConRequisitosVisibles.querySelector('.ramo-info-touch-btn');
-            if (prevBtn) prevBtn.classList.remove('activo');
-        }
-
-        ramoConRequisitosVisibles = ramo;
-        botonInfo.classList.add('activo');
-
-        const grupos = await parsearRequisitos(ramo.dataset.requisitos);
-        grupos.forEach(grupo => {
-            grupo.forEach(codigo => {
-                const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
-                if (ramoDiv) ramoDiv.classList.add('requerido');
-                const plantillas = encontrarPlantillasConRamo(codigo, estadoGlobal.ramosElectivos, window.datosCarrera);
-                plantillas.forEach(codigoPlantilla => {
-                    const plantillaDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigoPlantilla}"]`);
-                    if (plantillaDiv) plantillaDiv.classList.add('requerido');
-                });
+            const plantillas = encontrarPlantillasConRamo(codigo, estadoGlobal.ramosElectivos, window.datosCarrera);
+            plantillas.forEach((codigoPlantilla) => {
+                const plantillaDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigoPlantilla}"]`);
+                if (plantillaDiv) {
+                    plantillaDiv.classList.add('requerido');
+                }
             });
         });
-
-        const opciones = getOpciones();
-        if (opciones.mostrarRamosQueAbre) {
-            obtenerRamosQueAbre(ramo.dataset.codigo).forEach(codigo => {
-                document.querySelectorAll(`.ramo-bloque[data-codigo="${codigo}"]`).forEach(ramoAbierto => {
-                    ramoAbierto.classList.add('abre');
-                });
-            });
-        }
     });
 
-    ramo.appendChild(botonInfo);
+    const opciones = getOpciones();
+    if (opciones.mostrarRamosQueAbre) {
+        const codigoActual = ramo.dataset.codigo;
+        const codigosQueAbre = obtenerRamosQueAbre(codigoActual);
+        codigosQueAbre.forEach((codigo) => {
+            document.querySelectorAll(`.ramo-bloque[data-codigo="${codigo}"]`).forEach((ramoAbierto) => {
+                ramoAbierto.classList.add('abre');
+            });
+        });
+    }
 };
 
 // Función para cargar el catálogo de equivalencias transitivas
@@ -272,10 +256,7 @@ export const agregarListenerAElementoRamo = (ramo) => {
     if (ramo.dataset.listenerAdjunto === 'true') return;
     ramo.dataset.listenerAdjunto = 'true';
 
-    agregarBotonInfoTouch(ramo);
-
     ramo.addEventListener("click", (event) => {
-        if (event.target.closest('.ramo-info-touch-btn')) return;
         // Prevenir acción si el modo info está activo
         if (isModoInfoActivo()) {
             return;
@@ -339,39 +320,7 @@ export const agregarListenerAElementoRamo = (ramo) => {
             return;
         }
 
-        // Parsear requisitos desde texto (ahora asíncrono)
-        const textoRequisitos = ramo.dataset.requisitos;
-        const grupos = await parsearRequisitos(textoRequisitos);
-
-        // Marcar ramos requeridos de forma eficiente
-        grupos.forEach(grupo => {
-            grupo.forEach(codigo => {
-                const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
-                if (ramoDiv) {
-                    ramoDiv.classList.add("requerido");
-                }
-                
-                // Buscar plantillas que contengan este código como ramo válido
-                const plantillas = encontrarPlantillasConRamo(codigo, estadoGlobal.ramosElectivos, window.datosCarrera);
-                plantillas.forEach(codigoPlantilla => {
-                    const plantillaDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigoPlantilla}"]`);
-                    if (plantillaDiv) {
-                        plantillaDiv.classList.add("requerido");
-                    }
-                });
-            });
-        });
-
-        const opciones = getOpciones();
-        if (opciones.mostrarRamosQueAbre) {
-            const codigoActual = ramo.dataset.codigo;
-            const codigosQueAbre = obtenerRamosQueAbre(codigoActual);
-            codigosQueAbre.forEach((codigo) => {
-                document.querySelectorAll(`.ramo-bloque[data-codigo="${codigo}"]`).forEach((ramoAbierto) => {
-                    ramoAbierto.classList.add("abre");
-                });
-            });
-        }
+        await marcarRequisitosDeRamo(ramo);
     });
     
     ramo.addEventListener("mouseout", () => {
@@ -379,14 +328,29 @@ export const agregarListenerAElementoRamo = (ramo) => {
             return;
         }
 
-        // Limpiar la clase "requerido" de todos los ramos
-        document.querySelectorAll(".ramo-bloque.requerido").forEach(ramoRequerido => {
-            ramoRequerido.classList.remove("requerido");
-        });
-        document.querySelectorAll(".ramo-bloque.abre").forEach(ramoAbre => {
-            ramoAbre.classList.remove("abre");
-        });
+        limpiarMarcadoRequisitos();
     });
+
+    ramo.addEventListener('touchstart', async () => {
+        if (!esDispositivoTouch()) {
+            return;
+        }
+        tokenPreviewTouch += 1;
+        const tokenActual = tokenPreviewTouch;
+        await marcarRequisitosDeRamo(ramo, tokenActual);
+    }, { passive: true });
+
+    const limpiarPreviewTouch = () => {
+        if (!esDispositivoTouch()) {
+            return;
+        }
+        tokenPreviewTouch += 1;
+        limpiarMarcadoRequisitos();
+    };
+
+    ramo.addEventListener('touchend', limpiarPreviewTouch, { passive: true });
+    ramo.addEventListener('touchcancel', limpiarPreviewTouch, { passive: true });
+    ramo.addEventListener('touchmove', limpiarPreviewTouch, { passive: true });
 };
 
 export const agregarListenersDeRamo = () => {

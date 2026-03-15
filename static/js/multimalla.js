@@ -102,50 +102,42 @@ const esDispositivoTouch = () => {
     return tieneTouchNativo || tienePunteroCoarse || sinHover;
 };
 
-let chipConRequisitosVisibles = null;
+let tokenPreviewTouchMultimalla = 0;
 
-function agregarBotonInfoTouchMultimalla(contenedor) {
-    if (!esDispositivoTouch() || !contenedor) {
+function limpiarRamosRequeridosVisual() {
+    document.querySelectorAll('.ramo-chip.requerido, .pool-item-mm.requerido').forEach((el) => {
+        el.classList.remove('requerido');
+    });
+    document.querySelectorAll('.ramo-chip.abre, .pool-item-mm.abre').forEach((el) => {
+        el.classList.remove('abre');
+    });
+}
+
+function registrarPreviewTouchRequisitos(contenedor) {
+    if (!esDispositivoTouch() || !contenedor || contenedor.dataset.previewTouchAdjunto === 'true') {
         return;
     }
 
-    if (contenedor.querySelector('.ramo-info-touch-btn-mm')) {
-        return;
-    }
+    contenedor.dataset.previewTouchAdjunto = 'true';
 
-    const boton = document.createElement('button');
-    boton.type = 'button';
-    boton.className = 'ramo-info-touch-btn-mm';
-    boton.setAttribute('aria-label', 'Mostrar requisitos');
-    boton.title = 'Mostrar requisitos';
-    boton.textContent = '';
-
-    boton.addEventListener('click', (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-
-        if (chipConRequisitosVisibles === contenedor) {
-            document.querySelectorAll('.ramo-chip.requerido, .pool-item-mm.requerido').forEach(el => el.classList.remove('requerido'));
-            document.querySelectorAll('.ramo-chip.abre, .pool-item-mm.abre').forEach(el => el.classList.remove('abre'));
-            boton.classList.remove('activo');
-            chipConRequisitosVisibles = null;
+    contenedor.addEventListener('touchstart', (event) => {
+        if (event.target.closest('.btn-config-electivo')) {
             return;
         }
 
-        if (chipConRequisitosVisibles) {
-            document.querySelectorAll('.ramo-chip.requerido, .pool-item-mm.requerido').forEach(el => el.classList.remove('requerido'));
-            document.querySelectorAll('.ramo-chip.abre, .pool-item-mm.abre').forEach(el => el.classList.remove('abre'));
-            const prevBtn = chipConRequisitosVisibles.querySelector('.ramo-info-touch-btn-mm');
-            if (prevBtn) prevBtn.classList.remove('activo');
-        }
-
-        chipConRequisitosVisibles = contenedor;
-        boton.classList.add('activo');
+        tokenPreviewTouchMultimalla += 1;
+        limpiarRamosRequeridosVisual();
         marcarRamosRequeridosDesdeInfo(contenedor.dataset.codigo, contenedor.dataset.requisitos || '');
-    });
+    }, { passive: true });
 
-    contenedor.appendChild(boton);
-    contenedor.classList.add('tiene-info-touch-mm');
+    const limpiarPreviewTouch = () => {
+        tokenPreviewTouchMultimalla += 1;
+        limpiarRamosRequeridosVisual();
+    };
+
+    contenedor.addEventListener('touchend', limpiarPreviewTouch, { passive: true });
+    contenedor.addEventListener('touchcancel', limpiarPreviewTouch, { passive: true });
+    contenedor.addEventListener('touchmove', limpiarPreviewTouch, { passive: true });
 }
 
 function getFiltrosGlobales() {
@@ -916,7 +908,6 @@ function renderPoolRamosFueraMalla() {
         }
 
         fila.addEventListener('click', (event) => {
-            if (event.target.closest('.ramo-info-touch-btn-mm')) return;
             if (!modoInfoActivo && !yaAgregado && (disponible || opciones.permitirSeleccionarBloqueados)) {
                 agregarRamoFueraPoolASemestreActual(codigo);
                 return;
@@ -950,17 +941,7 @@ function renderPoolRamosFueraMalla() {
             limpiarRamosRequeridos();
         });
 
-        agregarBotonInfoTouchMultimalla(fila, () => ({
-            codigo,
-            nombre: item.nombre || codigo,
-            creditos: Number(item.creditos || 0),
-            urlPrograma: item.url_programa || '',
-            estaciones: Array.isArray(item.estaciones) ? item.estaciones : [],
-            ultimoAnio: Number(item.ultimo_anio || 0),
-            requisitos: item.requisitos || '',
-            equivalencias: item.equivalencias || '',
-            nota: item.nota || ''
-        }));
+        registrarPreviewTouchRequisitos(fila);
 
         const main = document.createElement('div');
         main.className = 'pool-item-main-mm';
@@ -1712,17 +1693,7 @@ function renderMalla(container, detalle, lado, semestres) {
                 chip.appendChild(btnConfig);
             }
 
-            agregarBotonInfoTouchMultimalla(chip, () => ({
-                codigo: ramo.codigo,
-                nombre: ramo.nombre || ramo.codigo,
-                creditos: Number(ramo.creditos || 0),
-                urlPrograma: ramo.url_programa || '',
-                estaciones: Array.isArray(ramo.estaciones) ? ramo.estaciones : [],
-                ultimoAnio: Number(ramo.ultimo_anio || 0),
-                requisitos: ramo.requisitos || '',
-                equivalencias: ramo.equivalencias || '',
-                nota: ramo.nota || ''
-            }));
+            registrarPreviewTouchRequisitos(chip);
 
             chip.addEventListener('click', (event) => toggleSeleccionRamo(ramo, chip, event));
             chip.addEventListener('mouseenter', () => marcarRamosRequeridos(chip));
@@ -1980,12 +1951,7 @@ function limpiarRamosRequeridos() {
         return;
     }
 
-    document.querySelectorAll('.ramo-chip.requerido, .pool-item-mm.requerido').forEach((el) => {
-        el.classList.remove('requerido');
-    });
-    document.querySelectorAll('.ramo-chip.abre, .pool-item-mm.abre').forEach((el) => {
-        el.classList.remove('abre');
-    });
+    limpiarRamosRequeridosVisual();
 }
 
 function actualizarVisualChipElectivo(chip, codigo, nombre, creditos, requisitos, equivalencias, urlPrograma, estaciones, ultimoAnio, nota, esPlantilla) {
@@ -2126,17 +2092,7 @@ function crearChipElectivoExtra({ chipBase, lado, bloqueId, plantillaCodigo, pla
     });
     chip.appendChild(btnConfig);
 
-    agregarBotonInfoTouchMultimalla(chip, () => ({
-        codigo: ramo.codigo,
-        nombre: ramo.nombre || ramo.codigo,
-        creditos: Number(ramo.creditos || 0),
-        urlPrograma: ramo.url_programa || '',
-        estaciones: Array.isArray(ramo.estaciones) ? ramo.estaciones : [],
-        ultimoAnio: Number(ramo.ultimo_anio || 0),
-        requisitos: ramo.requisitos || '',
-        equivalencias: ramo.equivalencias || '',
-        nota: ramo.nota || ''
-    }));
+    registrarPreviewTouchRequisitos(chip);
 
     chip.addEventListener('click', (event) => toggleSeleccionRamo(ramo, chip, event));
     chip.addEventListener('mouseenter', () => marcarRamosRequeridos(chip));
@@ -2804,10 +2760,6 @@ function getDisponibilidad(detalle) {
 
 function toggleSeleccionRamo(ramo, chipEl = null, event = null) {
     if (event?.target?.closest('.btn-config-electivo')) {
-        return;
-    }
-
-    if (event?.target?.closest('.ramo-info-touch-btn-mm')) {
         return;
     }
 
