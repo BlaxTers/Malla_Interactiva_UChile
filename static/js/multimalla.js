@@ -104,6 +104,8 @@ const esDispositivoTouch = () => {
 
 let previewTouchActivoMultimalla = null;
 let limpiezaGlobalTouchMultimallaRegistrada = false;
+let inicioTouchFueraMultimalla = null;
+let touchFueraMultimallaSeMovio = false;
 
 function limpiarRamosRequeridosVisual() {
     document.querySelectorAll('.ramo-chip.requerido, .pool-item-mm.requerido').forEach((el) => {
@@ -126,10 +128,56 @@ function asegurarLimpiezaGlobalTouchMultimalla() {
         }
 
         const dentroDeItem = event.target.closest('.ramo-chip, .pool-item-mm');
-        if (!dentroDeItem) {
+        if (dentroDeItem) {
+            inicioTouchFueraMultimalla = null;
+            touchFueraMultimallaSeMovio = false;
+            return;
+        }
+
+        if (!previewTouchActivoMultimalla) {
+            return;
+        }
+
+        const toque = event.touches?.[0];
+        inicioTouchFueraMultimalla = toque ? { x: toque.clientX, y: toque.clientY } : null;
+        touchFueraMultimallaSeMovio = false;
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchmove', (event) => {
+        if (!inicioTouchFueraMultimalla) {
+            return;
+        }
+
+        const toque = event.touches?.[0];
+        if (!toque) {
+            return;
+        }
+
+        const dx = Math.abs(toque.clientX - inicioTouchFueraMultimalla.x);
+        const dy = Math.abs(toque.clientY - inicioTouchFueraMultimalla.y);
+        if (dx > 8 || dy > 8) {
+            touchFueraMultimallaSeMovio = true;
+        }
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchend', () => {
+        if (!inicioTouchFueraMultimalla) {
+            return;
+        }
+
+        const fueTapFuera = !touchFueraMultimallaSeMovio;
+        inicioTouchFueraMultimalla = null;
+        touchFueraMultimallaSeMovio = false;
+
+        if (fueTapFuera) {
             previewTouchActivoMultimalla = null;
             limpiarRamosRequeridosVisual();
         }
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchcancel', () => {
+        inicioTouchFueraMultimalla = null;
+        touchFueraMultimallaSeMovio = false;
     }, { passive: true, capture: true });
 }
 
@@ -945,12 +993,18 @@ function renderPoolRamosFueraMalla() {
         });
 
         fila.addEventListener('mouseenter', () => {
+            if (esDispositivoTouch()) {
+                return;
+            }
             if (!modoInfoActivo) {
                 return;
             }
             marcarRamosRequeridosDesdeInfo(codigo, item.requisitos || '');
         });
         fila.addEventListener('mouseleave', () => {
+            if (esDispositivoTouch()) {
+                return;
+            }
             if (!modoInfoActivo) {
                 return;
             }

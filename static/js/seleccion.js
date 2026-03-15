@@ -28,6 +28,8 @@ const esDispositivoTouch = () => {
 let ramoPreviewTouchActivo = null;
 let limpiezaGlobalTouchRegistrada = false;
 let revisionPreviewTouch = 0;
+let inicioTouchFueraMalla = null;
+let touchFueraMallaSeMovio = false;
 
 const limpiarMarcadoRequisitos = () => {
     document.querySelectorAll('.ramo-bloque.requerido').forEach((ramoRequerido) => {
@@ -50,10 +52,56 @@ const asegurarLimpiezaGlobalTouch = () => {
         }
 
         const dentroDeRamo = event.target.closest('.ramo-bloque');
-        if (!dentroDeRamo) {
+        if (dentroDeRamo) {
+            inicioTouchFueraMalla = null;
+            touchFueraMallaSeMovio = false;
+            return;
+        }
+
+        if (!ramoPreviewTouchActivo) {
+            return;
+        }
+
+        const toque = event.touches?.[0];
+        inicioTouchFueraMalla = toque ? { x: toque.clientX, y: toque.clientY } : null;
+        touchFueraMallaSeMovio = false;
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchmove', (event) => {
+        if (!inicioTouchFueraMalla) {
+            return;
+        }
+
+        const toque = event.touches?.[0];
+        if (!toque) {
+            return;
+        }
+
+        const dx = Math.abs(toque.clientX - inicioTouchFueraMalla.x);
+        const dy = Math.abs(toque.clientY - inicioTouchFueraMalla.y);
+        if (dx > 8 || dy > 8) {
+            touchFueraMallaSeMovio = true;
+        }
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchend', () => {
+        if (!inicioTouchFueraMalla) {
+            return;
+        }
+
+        const fueTapFuera = !touchFueraMallaSeMovio;
+        inicioTouchFueraMalla = null;
+        touchFueraMallaSeMovio = false;
+
+        if (fueTapFuera) {
             ramoPreviewTouchActivo = null;
             limpiarMarcadoRequisitos();
         }
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchcancel', () => {
+        inicioTouchFueraMalla = null;
+        touchFueraMallaSeMovio = false;
     }, { passive: true, capture: true });
 };
 
