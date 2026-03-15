@@ -102,7 +102,8 @@ const esDispositivoTouch = () => {
     return tieneTouchNativo || tienePunteroCoarse || sinHover;
 };
 
-let tokenPreviewTouchMultimalla = 0;
+let previewTouchActivoMultimalla = null;
+let limpiezaGlobalTouchMultimallaRegistrada = false;
 
 function limpiarRamosRequeridosVisual() {
     document.querySelectorAll('.ramo-chip.requerido, .pool-item-mm.requerido').forEach((el) => {
@@ -113,11 +114,31 @@ function limpiarRamosRequeridosVisual() {
     });
 }
 
+function asegurarLimpiezaGlobalTouchMultimalla() {
+    if (limpiezaGlobalTouchMultimallaRegistrada || typeof document === 'undefined') {
+        return;
+    }
+
+    limpiezaGlobalTouchMultimallaRegistrada = true;
+    document.addEventListener('touchstart', (event) => {
+        if (!esDispositivoTouch()) {
+            return;
+        }
+
+        const dentroDeItem = event.target.closest('.ramo-chip, .pool-item-mm');
+        if (!dentroDeItem) {
+            previewTouchActivoMultimalla = null;
+            limpiarRamosRequeridosVisual();
+        }
+    }, { passive: true, capture: true });
+}
+
 function registrarPreviewTouchRequisitos(contenedor) {
     if (!esDispositivoTouch() || !contenedor || contenedor.dataset.previewTouchAdjunto === 'true') {
         return;
     }
 
+    asegurarLimpiezaGlobalTouchMultimalla();
     contenedor.dataset.previewTouchAdjunto = 'true';
 
     contenedor.addEventListener('touchstart', (event) => {
@@ -125,19 +146,14 @@ function registrarPreviewTouchRequisitos(contenedor) {
             return;
         }
 
-        tokenPreviewTouchMultimalla += 1;
+        if (previewTouchActivoMultimalla === contenedor) {
+            return;
+        }
+
+        previewTouchActivoMultimalla = contenedor;
         limpiarRamosRequeridosVisual();
         marcarRamosRequeridosDesdeInfo(contenedor.dataset.codigo, contenedor.dataset.requisitos || '');
     }, { passive: true });
-
-    const limpiarPreviewTouch = () => {
-        tokenPreviewTouchMultimalla += 1;
-        limpiarRamosRequeridosVisual();
-    };
-
-    contenedor.addEventListener('touchend', limpiarPreviewTouch, { passive: true });
-    contenedor.addEventListener('touchcancel', limpiarPreviewTouch, { passive: true });
-    contenedor.addEventListener('touchmove', limpiarPreviewTouch, { passive: true });
 }
 
 function getFiltrosGlobales() {

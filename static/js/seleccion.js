@@ -25,7 +25,8 @@ const esDispositivoTouch = () => {
     return tieneTouchNativo || tienePunteroCoarse || sinHover;
 };
 
-let tokenPreviewTouch = 0;
+let ramoPreviewTouchActivo = null;
+let limpiezaGlobalTouchRegistrada = false;
 
 const limpiarMarcadoRequisitos = () => {
     document.querySelectorAll('.ramo-bloque.requerido').forEach((ramoRequerido) => {
@@ -36,15 +37,30 @@ const limpiarMarcadoRequisitos = () => {
     });
 };
 
-const marcarRequisitosDeRamo = async (ramo, tokenEsperado = null) => {
+const asegurarLimpiezaGlobalTouch = () => {
+    if (limpiezaGlobalTouchRegistrada || typeof document === 'undefined') {
+        return;
+    }
+
+    limpiezaGlobalTouchRegistrada = true;
+    document.addEventListener('touchstart', (event) => {
+        if (!esDispositivoTouch()) {
+            return;
+        }
+
+        const dentroDeRamo = event.target.closest('.ramo-bloque');
+        if (!dentroDeRamo) {
+            ramoPreviewTouchActivo = null;
+            limpiarMarcadoRequisitos();
+        }
+    }, { passive: true, capture: true });
+};
+
+const marcarRequisitosDeRamo = async (ramo) => {
     limpiarMarcadoRequisitos();
 
     const textoRequisitos = ramo.dataset.requisitos;
     const grupos = await parsearRequisitos(textoRequisitos);
-
-    if (tokenEsperado !== null && tokenEsperado !== tokenPreviewTouch) {
-        return;
-    }
 
     grupos.forEach((grupo) => {
         grupo.forEach((codigo) => {
@@ -256,6 +272,8 @@ export const agregarListenerAElementoRamo = (ramo) => {
     if (ramo.dataset.listenerAdjunto === 'true') return;
     ramo.dataset.listenerAdjunto = 'true';
 
+    asegurarLimpiezaGlobalTouch();
+
     ramo.addEventListener("click", (event) => {
         // Prevenir acción si el modo info está activo
         if (isModoInfoActivo()) {
@@ -335,22 +353,12 @@ export const agregarListenerAElementoRamo = (ramo) => {
         if (!esDispositivoTouch()) {
             return;
         }
-        tokenPreviewTouch += 1;
-        const tokenActual = tokenPreviewTouch;
-        await marcarRequisitosDeRamo(ramo, tokenActual);
-    }, { passive: true });
-
-    const limpiarPreviewTouch = () => {
-        if (!esDispositivoTouch()) {
+        if (ramoPreviewTouchActivo === ramo) {
             return;
         }
-        tokenPreviewTouch += 1;
-        limpiarMarcadoRequisitos();
-    };
-
-    ramo.addEventListener('touchend', limpiarPreviewTouch, { passive: true });
-    ramo.addEventListener('touchcancel', limpiarPreviewTouch, { passive: true });
-    ramo.addEventListener('touchmove', limpiarPreviewTouch, { passive: true });
+        ramoPreviewTouchActivo = ramo;
+        await marcarRequisitosDeRamo(ramo);
+    }, { passive: true });
 };
 
 export const agregarListenersDeRamo = () => {

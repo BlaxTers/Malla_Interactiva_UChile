@@ -1,9 +1,5 @@
 :root {
     --overscroll-bg: #ffecec;
-    --touch-info-bg: #ff8f2b;
-    --touch-info-bg-hover: #f07f17;
-    --touch-info-text: #ffffff;
-    --touch-info-ring: rgba(255, 255, 255, 0.92);
     --bg-gradient: linear-gradient(to bottom right, #fff6f6, #ffecec);
     --text-main: #3f1111;
     --title: #8c1c1c;
@@ -27,10 +23,6 @@
 
 html[data-theme="dark"] {
     --overscroll-bg: #2a1818;
-    --touch-info-bg: #ffc157;
-    --touch-info-bg-hover: #ffb23d;
-    --touch-info-text: #2f1b00;
-    --touch-info-ring: rgba(22, 30, 42, 0.9);
     --bg-gradient: linear-gradient(to bottom right, #1f1111, #2a1818);
     --text-main: #ffe9e9;
     --title: #ffd3d3;
@@ -720,45 +712,6 @@ p {
     transform: scale(1.08);
 }
 
-.ramo-info-touch-btn-mm {
-    position: absolute;
-    left: 7px;
-    bottom: 5px;
-    width: 18px;
-    height: 18px;
-    border: none;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--touch-info-text);
-    background: var(--touch-info-bg);
-    box-shadow: 0 0 0 1px var(--touch-info-ring), 0 2px 5px rgba(0, 0, 0, 0.2);
-    cursor: pointer;
-    z-index: 3;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-}
-
-.ramo-info-touch-btn-mm:active {
-    background: var(--touch-info-bg-hover);
-    transform: scale(0.94);
-}
-
-.ramo-info-touch-btn-mm.activo {
-    background: var(--touch-info-bg-hover);
-    box-shadow: 0 0 0 2px var(--touch-info-ring), 0 0 6px var(--touch-info-bg);
-}
-
-.ramo-info-touch-btn-mm:focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--touch-info-bg) 65%, #000000);
-    outline-offset: 2px;
-}
-
 .ramo-simbolos {
     position: absolute;
     top: 5px;
@@ -1093,11 +1046,6 @@ html.opt-permitir-bloqueados .ramo-chip.bloqueado:hover {
     gap: 4px 10px;
     align-items: center;
     transition: transform 0.12s ease;
-}
-
-.pool-item-mm.tiene-info-touch-mm {
-    position: relative;
-    padding-left: 32px;
 }
 
 .pool-item-mm.disponible {
@@ -2397,13 +2345,6 @@ html[data-theme="dark"] .info-valor {
         width: min(560px, calc(100vw - 20px));
     }
 
-    .ramo-info-touch-btn-mm {
-        width: clamp(12px, 1.3vw, 18px);
-        height: clamp(12px, 1.3vw, 18px);
-        left: clamp(4px, 0.5vw, 7px);
-        bottom: clamp(3px, 0.4vw, 5px);
-        font-size: clamp(7px, 0.65vw, 10px);
-    }
 }
 
 @media (max-width: 1080px) {
