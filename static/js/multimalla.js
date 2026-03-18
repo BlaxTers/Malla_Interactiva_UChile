@@ -106,6 +106,7 @@ let previewTouchActivoMultimalla = null;
 let limpiezaGlobalTouchMultimallaRegistrada = false;
 let inicioTouchFueraMultimalla = null;
 let touchFueraMultimallaSeMovio = false;
+const RETARDO_PREVIEW_TOUCH_MS = 500;
 
 function limpiarRamosRequeridosVisual() {
     document.querySelectorAll('.ramo-chip.requerido, .pool-item-mm.requerido').forEach((el) => {
@@ -155,7 +156,7 @@ function asegurarLimpiezaGlobalTouchMultimalla() {
 
         const dx = Math.abs(toque.clientX - inicioTouchFueraMultimalla.x);
         const dy = Math.abs(toque.clientY - inicioTouchFueraMultimalla.y);
-        if (dx > 8 || dy > 8) {
+        if (dx > 12 || dy > 12) {
             touchFueraMultimallaSeMovio = true;
         }
     }, { passive: true, capture: true });
@@ -165,11 +166,11 @@ function asegurarLimpiezaGlobalTouchMultimalla() {
             return;
         }
 
-        const fueTapFuera = !touchFueraMultimallaSeMovio;
+        const fueTapReal = !touchFueraMultimallaSeMovio;
         inicioTouchFueraMultimalla = null;
         touchFueraMultimallaSeMovio = false;
 
-        if (fueTapFuera) {
+        if (fueTapReal && previewTouchActivoMultimalla) {
             previewTouchActivoMultimalla = null;
             limpiarRamosRequeridosVisual();
         }
@@ -188,20 +189,69 @@ function registrarPreviewTouchRequisitos(contenedor) {
 
     asegurarLimpiezaGlobalTouchMultimalla();
     contenedor.dataset.previewTouchAdjunto = 'true';
+    let previewPendiente = null;
+    let previewTimeoutId = null;
 
-    contenedor.addEventListener('touchstart', (event) => {
+    const cancelarPreviewPendiente = () => {
+        previewPendiente = null;
+        if (previewTimeoutId !== null) {
+            clearTimeout(previewTimeoutId);
+            previewTimeoutId = null;
+        }
+    };
+
+    contenedor.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'touch') {
+            return;
+        }
+
         if (event.target.closest('.btn-config-electivo')) {
             return;
         }
 
-        if (previewTouchActivoMultimalla === contenedor) {
+        cancelarPreviewPendiente();
+        previewPendiente = {
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY
+        };
+
+        previewTimeoutId = window.setTimeout(() => {
+            if (!previewPendiente || previewPendiente.pointerId !== event.pointerId) {
+                return;
+            }
+
+            previewPendiente = null;
+            previewTimeoutId = null;
+            previewTouchActivoMultimalla = contenedor;
+            limpiarRamosRequeridosVisual();
+            marcarRamosRequeridosDesdeInfo(contenedor.dataset.codigo, contenedor.dataset.requisitos || '');
+        }, RETARDO_PREVIEW_TOUCH_MS);
+    }, { passive: true });
+
+    contenedor.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'touch' || !previewPendiente || previewPendiente.pointerId !== event.pointerId) {
             return;
         }
 
-        previewTouchActivoMultimalla = contenedor;
-        limpiarRamosRequeridosVisual();
-        marcarRamosRequeridosDesdeInfo(contenedor.dataset.codigo, contenedor.dataset.requisitos || '');
+        const dx = Math.abs(event.clientX - previewPendiente.startX);
+        const dy = Math.abs(event.clientY - previewPendiente.startY);
+        if (dx > 8 || dy > 8) {
+            cancelarPreviewPendiente();
+        }
     }, { passive: true });
+
+    const cancelarPorPointer = (event) => {
+        if (event.pointerType !== 'touch' || !previewPendiente || previewPendiente.pointerId !== event.pointerId) {
+            return;
+        }
+
+        cancelarPreviewPendiente();
+    };
+
+    contenedor.addEventListener('pointerup', cancelarPorPointer, { passive: true });
+    contenedor.addEventListener('pointercancel', cancelarPorPointer, { passive: true });
+    contenedor.addEventListener('pointerleave', cancelarPorPointer, { passive: true });
 }
 
 function getFiltrosGlobales() {

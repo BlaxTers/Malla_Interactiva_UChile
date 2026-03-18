@@ -30,6 +30,17 @@ let limpiezaGlobalTouchRegistrada = false;
 let revisionPreviewTouch = 0;
 let inicioTouchFueraMalla = null;
 let touchFueraMallaSeMovio = false;
+const RETARDO_PREVIEW_TOUCH_MS = 500;
+let previewTouchPendiente = null;
+let previewTouchTimeoutId = null;
+
+const cancelarPreviewTouchPendiente = () => {
+    previewTouchPendiente = null;
+    if (previewTouchTimeoutId !== null) {
+        clearTimeout(previewTouchTimeoutId);
+        previewTouchTimeoutId = null;
+    }
+};
 
 const limpiarMarcadoRequisitos = () => {
     document.querySelectorAll('.ramo-bloque.requerido').forEach((ramoRequerido) => {
@@ -79,7 +90,7 @@ const asegurarLimpiezaGlobalTouch = () => {
 
         const dx = Math.abs(toque.clientX - inicioTouchFueraMalla.x);
         const dy = Math.abs(toque.clientY - inicioTouchFueraMalla.y);
-        if (dx > 8 || dy > 8) {
+        if (dx > 12 || dy > 12) {
             touchFueraMallaSeMovio = true;
         }
     }, { passive: true, capture: true });
@@ -89,11 +100,11 @@ const asegurarLimpiezaGlobalTouch = () => {
             return;
         }
 
-        const fueTapFuera = !touchFueraMallaSeMovio;
+        const fueTapReal = !touchFueraMallaSeMovio;
         inicioTouchFueraMalla = null;
         touchFueraMallaSeMovio = false;
 
-        if (fueTapFuera) {
+        if (fueTapReal && ramoPreviewTouchActivo) {
             ramoPreviewTouchActivo = null;
             limpiarMarcadoRequisitos();
         }
@@ -402,17 +413,64 @@ export const agregarListenerAElementoRamo = (ramo) => {
         limpiarMarcadoRequisitos();
     });
 
-    ramo.addEventListener('touchstart', async () => {
-        if (!esDispositivoTouch()) {
+    ramo.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'touch' || !esDispositivoTouch()) {
             return;
         }
-        if (ramoPreviewTouchActivo === ramo) {
-            return;
-        }
-        ramoPreviewTouchActivo = ramo;
-        revisionPreviewTouch += 1;
-        await marcarRequisitosDeRamo(ramo, revisionPreviewTouch);
+
+        cancelarPreviewTouchPendiente();
+
+        const revision = ++revisionPreviewTouch;
+        previewTouchPendiente = {
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY,
+            ramo,
+            revision
+        };
+
+        previewTouchTimeoutId = window.setTimeout(async () => {
+            const pendiente = previewTouchPendiente;
+            if (!pendiente || pendiente.ramo !== ramo || pendiente.pointerId !== event.pointerId) {
+                return;
+            }
+
+            previewTouchPendiente = null;
+            previewTouchTimeoutId = null;
+            ramoPreviewTouchActivo = ramo;
+            await marcarRequisitosDeRamo(ramo, revision);
+        }, RETARDO_PREVIEW_TOUCH_MS);
     }, { passive: true });
+
+    ramo.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'touch' || !previewTouchPendiente) {
+            return;
+        }
+
+        if (previewTouchPendiente.pointerId !== event.pointerId || previewTouchPendiente.ramo !== ramo) {
+            return;
+        }
+
+        const dx = Math.abs(event.clientX - previewTouchPendiente.startX);
+        const dy = Math.abs(event.clientY - previewTouchPendiente.startY);
+        if (dx > 8 || dy > 8) {
+            cancelarPreviewTouchPendiente();
+        }
+    }, { passive: true });
+
+    const cancelarPreviewPorPointer = (event) => {
+        if (event.pointerType !== 'touch' || !previewTouchPendiente) {
+            return;
+        }
+
+        if (previewTouchPendiente.pointerId === event.pointerId && previewTouchPendiente.ramo === ramo) {
+            cancelarPreviewTouchPendiente();
+        }
+    };
+
+    ramo.addEventListener('pointerup', cancelarPreviewPorPointer, { passive: true });
+    ramo.addEventListener('pointercancel', cancelarPreviewPorPointer, { passive: true });
+    ramo.addEventListener('pointerleave', cancelarPreviewPorPointer, { passive: true });
 };
 
 export const agregarListenersDeRamo = () => {
