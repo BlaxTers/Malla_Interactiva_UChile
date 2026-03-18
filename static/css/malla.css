@@ -750,7 +750,7 @@ html.opt-permitir-bloqueados .ramo-bloque.bloqueado:hover {
 .btn-info-leyenda:hover {
     border-color: color-mix(in srgb, var(--color-header) 55%, var(--color-border));
     background: var(--color-control-hover);
-    transform: translateY(-1px);
+    transform: none;
 }
 
 /* Contenedor del generador con botón toggle */
@@ -1460,7 +1460,6 @@ html:not([data-theme="dark"]) #resetear-generador:hover {
 .malla-y-generador {
     margin: 0;
     justify-content: flex-start;
-    width: 100%;
     box-sizing: border-box;
     padding: 0 0 8px;
     overflow-x: auto;
@@ -1946,8 +1945,7 @@ html[data-theme="dark"] .ramo-bloque.abre { background: #14444a; border-color: #
     }
 
     .generador-malla {
-        width: auto;
-        flex: 1 1 auto;
+        width: fit-content;
         min-width: 0;
         box-sizing: border-box;
     }

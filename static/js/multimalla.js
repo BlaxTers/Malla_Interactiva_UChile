@@ -3466,7 +3466,7 @@ function resetearSeleccionMultimalla() {
 
 async function confirmarResetMultimalla() {
     const confirmado = await preguntarConfirmacionSimple({
-        titulo: 'Resetear Mi Malla',
+        titulo: 'Resetear mi malla',
         mensaje: '¿Seguro que quieres resetear el generador? Se eliminarán todos los ramos seleccionados.'
     });
 

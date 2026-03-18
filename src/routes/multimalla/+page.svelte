@@ -94,7 +94,7 @@
                 <div class="acciones-generador-mm">
                     <button id="generador-verano" type="button" hidden>Agregar verano</button>
                     <button id="guardar-config-btn" type="button">Guardar configuracion</button>
-                    <button id="resetear-config-btn" type="button">Resetear Mi Malla</button>
+                    <button id="resetear-config-btn" type="button">Resetear mi malla</button>
                 </div>
 
                 <div class="pool-fuera-malla-mm">

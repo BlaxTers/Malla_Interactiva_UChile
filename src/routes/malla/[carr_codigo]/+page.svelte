@@ -203,7 +203,7 @@
                     <button id="siguiente-semestre" class="btn-navegacion" type="button">→</button>
                 </div>
                 <button id="agregar-verano" type="button">Agregar semestre de verano</button>
-                <button id="resetear-generador" type="button" style="margin-top:10px;">Resetear Mi Malla</button>
+                <button id="resetear-generador" type="button" style="margin-top:10px;">Resetear mi malla</button>
                 <div class="pool-fuera-malla">
                     <div class="pool-fuera-header">
                         <strong>Ramos no usados</strong>

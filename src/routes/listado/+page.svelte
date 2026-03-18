@@ -5,8 +5,19 @@
 
 <script>
     import { base } from '$app/paths';
+    import { onMount } from 'svelte';
 
     export let data;
+
+    onMount(() => {
+        import(/* @vite-ignore */ `${base}/js/opciones.js`)
+            .then((opciones) => {
+                opciones.initMenuOpciones?.();
+            })
+            .catch((error) => {
+                console.error('Error cargando opciones en listado:', error);
+            });
+    });
 </script>
 
 <h1>Malla Interactiva UChile</h1>

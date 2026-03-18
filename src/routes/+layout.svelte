@@ -4,7 +4,25 @@
     import { onMount } from 'svelte';
 
     let menuAbierto = false;
-    let temaOscuro = false;
+
+    function leerTemaInicial() {
+        if (typeof window === 'undefined' || typeof document === 'undefined') {
+            return false;
+        }
+
+        const temaEnHtml = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (temaEnHtml) {
+            return true;
+        }
+
+        try {
+            return localStorage.getItem('site-theme') === 'dark';
+        } catch {
+            return false;
+        }
+    }
+
+    let temaOscuro = leerTemaInicial();
 
     const links = [
         { href: `${base}/`, label: 'Inicio' },
@@ -58,11 +76,7 @@
     }
 
     onMount(() => {
-        try {
-            temaOscuro = localStorage.getItem('site-theme') === 'dark';
-        } catch {
-            temaOscuro = false;
-        }
+        temaOscuro = leerTemaInicial();
 
         aplicarTema();
 
@@ -125,7 +139,7 @@
     aria-pressed={temaOscuro}
     on:click={alternarTema}
 >
-    {temaOscuro ? '☀️ Modo claro' : '🌙 Modo oscuro'}
+    {temaOscuro ? '🌙 Modo oscuro' : '☀️ Modo claro'}
 </button>
 
 <slot />

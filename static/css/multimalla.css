@@ -606,7 +606,7 @@ p {
 .btn-info-leyenda:hover {
     border-color: var(--card-hover-border);
     background: var(--selected-bg);
-    transform: translateY(-1px);
+    transform: none;
 }
 
 .btn-info-leyenda.activo {
