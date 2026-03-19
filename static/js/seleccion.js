@@ -30,7 +30,7 @@ let limpiezaGlobalTouchRegistrada = false;
 let revisionPreviewTouch = 0;
 let inicioTouchFueraMalla = null;
 let touchFueraMallaSeMovio = false;
-const RETARDO_PREVIEW_TOUCH_MS = 500;
+const RETARDO_PREVIEW_TOUCH_MS = 250;
 let previewTouchPendiente = null;
 let previewTouchTimeoutId = null;
 

@@ -17,14 +17,87 @@
         <a href="multimalla.html" data-nav-link>Multimalla</a>
     </nav>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false">🌙 Modo oscuro</button>
+    <button id="home-info-btn" class="home-info-btn" type="button" aria-label="Información sobre la app">i Información</button>
     <h1>Malla Interactiva UChile</h1>
     <p>Selecciona el modo que deseas utilizar.</p>
     <div class="carreras">
         <a class="carrera-btn" href="listado.html">Malla Interactiva</a>
         <a class="carrera-btn" href="multimalla.html">Multi-malla</a>
     </div>
+
+    <div id="home-info-modal-overlay" class="home-info-modal-overlay" hidden>
+        <div class="home-info-modal" role="dialog" aria-modal="true" aria-labelledby="home-info-modal-title">
+            <div class="home-info-modal-header">
+                <h2 id="home-info-modal-title">Información de la app</h2>
+                <button id="home-info-close" class="home-info-close" type="button" aria-label="Cerrar información">×</button>
+            </div>
+            <div class="home-info-modal-body">
+                <p><strong>Malla interactiva:</strong></p>
+                <p>Puedes seleccionar licenciaturas, títulos profesionales, magísteres y próximamente minors. Entra en un plan y revisa sus requisitos poniendo el mouse encima de cada ramo.</p>
+                <p>También puedes revisar el listado de electivos disponibles apretando el botón de configuración en una de las plantillas de electivos y selecciona alguno para luego ver sus requisitos y otras informaciones. Puedes filtrar por los ramos electivos que puedas seleccionar o los ramos que no hayan sido descontinuados (que tengan datos en los últimos dos años).</p>
+
+                <p><strong>Multimalla:</strong></p>
+                <p>Arma tu malla a partir de dos carreras. Puedes configurar los electivos como en Malla interactiva, además de ver los ramos que sirven para electivos de ambas carreras seleccionando esa opción en los filtros. De esta forma, se verán los ramos que aparecen en ambas listas como "Coincide" y también se permite filtrar solo por esos ramos.</p>
+                <p>Además, puedes guardar tu configuración manualmente bajo un nombre para verla después o guardarla automáticamente luego del primer guardado manual.</p>
+
+                <p><strong>Modo información:</strong></p>
+                <p>Muestra detalles de cada ramo, como requisitos, equivalencias, semestres en los que se dictan, programa y otros datos útiles.</p>
+
+                <p><strong>Íconos:</strong></p>
+                <p>Muestran los semestres en los que el ramo está disponible: O (otoño), P (primavera) y V (verano). Estos datos se obtienen a partir de los dos últimos años, por lo que se recomienda revisar de todas formas la información oficial del ramo. También aparece una estrella (⭐) cuando el ramo tiene requisitos por créditos o AUTOR.</p>
+
+                <p><strong>Opciones:</strong></p>
+                <ul>
+                    <li><strong>No considerar AUTOR en requisitos:</strong> permite ignorar AUTOR para analizar más claramente los requisitos formales.</li>
+                    <li><strong>Considerar equivalentes como aprobados:</strong> si aprobaste un ramo, se consideran sus equivalentes como aprobados.</li>
+                    <li><strong>Auto-aprobar plantillas cortas:</strong> auto-selecciona ciertas plantillas de electivos con pocos ramos.</li>
+                    <li><strong>Permitir seleccionar ramos bloqueados por requisitos.</strong></li>
+                    <li><strong>Mostrar ramos que abre:</strong> marca los ramos que se habilitan al aprobar el ramo que estás mirando.</li>
+                </ul>
+
+                <p><strong>Detrás de esta app:</strong></p>
+                <p>Aquí el creador de la página. Este proyecto nació porque quería ver con mayor facilidad mi avance en la carrera. Como vi otras páginas que permitían hacer esto (no diré el nombre, pero empieza con F y termina con ederico Santa María dkdk), quise intentar crear algo similar con lo que aprendí en un curso.</p>
+                <p>Lo empecé en las vacaciones de invierno del año pasado y lo continué durante este verano. Al final, le puse tanto empeño que decidí extenderlo a más carreras. La información fue obtenida de fuentes públicas en línea, extrayéndola directamente del HTML con ayuda de Python para hacerlo más rápido.</p>
+                <p>En general, estos datos son referenciales, así que igual confirmen la información si algo no les cuadra (por la fuente de donde los extraje y por cómo lo hice debería estar bien, pero por si acaso). Además, pronto abriré algún medio para que puedan reportar errores o proponer ideas nuevas que se podrían implementar 😎.</p>
+                <p>Espero que esto le sirva a otras personas que también encuentran difícil visualizar su avance y quieran planificarse mejor para los próximos semestres, además de explorar opciones como una doble titulación con algún magíster (iré agregando los que faltan poco a poco, pero como ya empezó el semestre, puede que me demore).</p>
+            </div>
+        </div>
+    </div>
+
     <script src="static/js/navMenu.js"></script>
     <script src="static/js/themeToggle.js"></script>
     <script src="static/js/prefetch.js"></script>
+    <script>
+        (function () {
+            const btn = document.getElementById('home-info-btn');
+            const overlay = document.getElementById('home-info-modal-overlay');
+            const closeBtn = document.getElementById('home-info-close');
+
+            if (!btn || !overlay || !closeBtn) return;
+
+            const abrir = () => {
+                overlay.hidden = false;
+            };
+
+            const cerrar = () => {
+                overlay.hidden = true;
+            };
+
+            btn.addEventListener('click', abrir);
+            closeBtn.addEventListener('click', cerrar);
+
+            overlay.addEventListener('click', (event) => {
+                if (event.target === overlay) {
+                    cerrar();
+                }
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && !overlay.hidden) {
+                    cerrar();
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

@@ -106,7 +106,7 @@ let previewTouchActivoMultimalla = null;
 let limpiezaGlobalTouchMultimallaRegistrada = false;
 let inicioTouchFueraMultimalla = null;
 let touchFueraMultimallaSeMovio = false;
-const RETARDO_PREVIEW_TOUCH_MS = 500;
+const RETARDO_PREVIEW_TOUCH_MS = 250;
 
 function limpiarRamosRequeridosVisual() {
     document.querySelectorAll('.ramo-chip.requerido, .pool-item-mm.requerido').forEach((el) => {
