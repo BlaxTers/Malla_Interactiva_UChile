@@ -16,7 +16,7 @@
             window.__CARRERAS_FILTRADAS__ = data.carrerasFiltradas;
         }
 
-        import(`${base}/js/multimalla.js`).catch((error) => {
+        import(/* @vite-ignore */ `${base}/js/multimalla.js`).catch((error) => {
             if (activa) {
                 console.error('Error cargando multimalla.js:', error);
             }

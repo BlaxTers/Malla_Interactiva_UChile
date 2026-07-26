@@ -935,7 +935,15 @@ function agregarRamoFueraPoolASemestreActual(codigo) {
         return;
     }
 
-    if (estado.seleccionados.has(codigo)) {
+    const seleccionadoExistente = estado.seleccionados.get(codigo);
+    if (seleccionadoExistente && !seleccionadoExistente.esElectivo && !seleccionadoExistente.fueraMalla) {
+        return;
+    }
+
+    if (seleccionadoExistente) {
+        seleccionadoExistente.semestre = estado.semestreActual;
+        renderEstadoSeleccion();
+        tryAutoGuardarMultimalla();
         return;
     }
 
@@ -1021,8 +1029,16 @@ function renderPoolRamosFueraMalla() {
             fila.classList.add('bloqueado');
         }
 
+        if (yaAgregado) {
+            fila.classList.add('seleccionado');
+        }
+
         fila.addEventListener('click', (event) => {
             if (!modoInfoActivo && !yaAgregado && (disponible || opciones.permitirSeleccionarBloqueados)) {
+                agregarRamoFueraPoolASemestreActual(codigo);
+                return;
+            }
+            if (!modoInfoActivo && yaAgregado && (seleccionado?.esElectivo || seleccionado?.fueraMalla)) {
                 agregarRamoFueraPoolASemestreActual(codigo);
                 return;
             }
@@ -2738,6 +2754,7 @@ function abrirModalElectivoMultimalla(chip) {
             const codigo = ramo.codigo || '';
             const nombre = ramo.nombre || '';
             const creditos = Number(ramo.creditos || 0);
+            const seleccionadoGlobal = estado.seleccionados.get(codigo);
             const { noSeleccionable, bloqueadoPorCapacidad } = calcularBloqueosRamo(codigo, creditos);
             const esComun = codigosComunes.has(codigo);
 
@@ -2747,7 +2764,7 @@ function abrirModalElectivoMultimalla(chip) {
             if (bloqueadoPorCapacidad) {
                 item.classList.add('bloqueado-capacidad');
             }
-            if (setSeleccionados.has(codigo)) {
+            if (setSeleccionados.has(codigo) || !!seleccionadoGlobal?.fueraMalla) {
                 item.classList.add('seleccionado');
             }
 
@@ -2819,11 +2836,9 @@ function abrirModalElectivoMultimalla(chip) {
         cleanupFiltros();
         modal.remove();
     });
-    modal.addEventListener('click', (event) => {
-        if (event.target === modal) {
-            cleanupFiltros();
-            modal.remove();
-        }
+    engancharCierrePorFondo(modal, () => {
+        cleanupFiltros();
+        modal.remove();
     });
 
     renderLista();
@@ -2957,11 +2972,7 @@ function crearModalInfoMultimalla() {
 
     document.body.appendChild(modal);
 
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            cerrarModalInfoMultimalla();
-        }
-    });
+    engancharCierrePorFondo(modal, cerrarModalInfoMultimalla);
 
     document.getElementById('cerrar-modal-info-mm')?.addEventListener('click', cerrarModalInfoMultimalla);
 }
@@ -3046,6 +3057,21 @@ function cerrarModalInfoMultimalla() {
 
     modal.classList.add('hidden');
     modal.setAttribute('aria-hidden', 'true');
+}
+
+function engancharCierrePorFondo(modal, cerrar) {
+    let inicioEnFondo = false;
+
+    modal.addEventListener('pointerdown', (event) => {
+        inicioEnFondo = event.target === modal;
+    });
+
+    modal.addEventListener('click', (event) => {
+        if (inicioEnFondo && event.target === modal) {
+            cerrar();
+        }
+        inicioEnFondo = false;
+    });
 }
 
 function mostrarInfoRamoDesdeCodigo(codigo) {

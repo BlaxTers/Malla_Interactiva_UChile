@@ -1084,6 +1084,12 @@ html.opt-permitir-bloqueados .pool-item-mm.bloqueado:hover {
     opacity: 0.85;
 }
 
+.pool-item-mm.seleccionado {
+    border-color: #4f8fe0;
+    background-color: #dbeafe;
+    opacity: 0.95;
+}
+
 .pool-item-mm.modo-info {
     cursor: pointer;
     border-style: solid;
@@ -1316,6 +1322,11 @@ html[data-theme="dark"] .pool-item-mm.bloqueado {
 html[data-theme="dark"] .pool-item-mm.tomado {
     border-color: #67c36f;
     background-color: #27452b;
+}
+
+html[data-theme="dark"] .pool-item-mm.seleccionado {
+    border-color: #69a7ff;
+    background-color: #19324f;
 }
 
 html[data-theme="dark"] .pool-item-mm.modo-info:hover {
