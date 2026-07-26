@@ -35,6 +35,7 @@
 
     onMount(() => {
         let teardown = () => {};
+        const headerHandlers = [];
 
         async function activarInteractividad() {
             window.datosCarrera = serializarDatosCarrera();
@@ -70,6 +71,7 @@
             const btnSiguiente = document.querySelector('#siguiente-semestre');
             const btnAnterior = document.querySelector('#anterior-semestre');
             const btnToggleGenerador = document.querySelector('#toggle-generador');
+            const headersSemestre = Array.from(document.querySelectorAll('.semestre-header'));
 
             if (btnSiguiente) {
                 btnSiguiente.addEventListener('click', botones.siguienteSemestre);
@@ -80,6 +82,14 @@
             if (btnToggleGenerador) {
                 btnToggleGenerador.addEventListener('click', botones.toggleGenerador);
             }
+
+            headersSemestre.forEach((header) => {
+                const semestre = header.dataset.semestre;
+                if (!semestre) return;
+                const handler = () => seleccion.toggleSeleccionSemestre(semestre);
+                header.addEventListener('click', handler);
+                headerHandlers.push({ element: header, handler });
+            });
 
             const onOpciones = async () => {
                 await seleccion.actualizarEstadosRamos();
@@ -98,6 +108,9 @@
                 if (btnToggleGenerador) {
                     btnToggleGenerador.removeEventListener('click', botones.toggleGenerador);
                 }
+                headerHandlers.forEach(({ element, handler }) => {
+                    element.removeEventListener('click', handler);
+                });
                 window.removeEventListener('app-opciones-cambiadas', onOpciones);
             };
         }

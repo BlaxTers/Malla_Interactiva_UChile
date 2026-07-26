@@ -1,3 +1,7 @@
+:root {
+    --overscroll-bg: #0073e6;
+}
+
 body {
     margin: 0;
     padding: 0;

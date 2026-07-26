@@ -12,7 +12,7 @@ function aplicarTema(theme) {
 
     const boton = document.getElementById('theme-toggle');
     if (boton) {
-        boton.textContent = theme === DARK_THEME ? '🌙 Modo oscuro' : '☀️ Modo claro';
+        boton.textContent = theme === DARK_THEME ? '☀️ Modo claro' : '🌙 Modo oscuro';
         boton.setAttribute('aria-pressed', String(theme === DARK_THEME));
     }
 }

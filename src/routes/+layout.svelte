@@ -139,7 +139,7 @@
     aria-pressed={temaOscuro}
     on:click={alternarTema}
 >
-    {temaOscuro ? '🌙 Modo oscuro' : '☀️ Modo claro'}
+    {temaOscuro ? '☀️ Modo claro' : '🌙 Modo oscuro'}
 </button>
 
 <slot />

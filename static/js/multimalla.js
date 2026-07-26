@@ -3396,7 +3396,7 @@ function actualizarEstadoBotonSync() {
     syncScrollBtn.classList.toggle('activo', movimientoSincronizado);
     syncScrollBtn.setAttribute('aria-pressed', movimientoSincronizado ? 'true' : 'false');
     syncScrollBtn.setAttribute('aria-label', movimientoSincronizado ? 'Desactivar movimiento sincronizado' : 'Activar movimiento sincronizado');
-    syncScrollBtn.textContent = movimientoSincronizado ? '🔗 Movimiento sincronizado' : '🔓 Movimiento independiente';
+    syncScrollBtn.textContent = '🔗 Movimiento sincronizado';
 }
 
 function sincronizarScroll(origen, destino) {

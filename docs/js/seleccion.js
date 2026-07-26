@@ -6,6 +6,155 @@ import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRa
 import { cargarRamosEnGenerador } from './generador.js';
 import { getOpciones } from './opciones.js';
 
+const esDispositivoTouch = () => {
+    if (typeof window === 'undefined') {
+        return false;
+    }
+
+    const tieneTouchNativo = ('ontouchstart' in window)
+        || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
+
+    const tienePunteroCoarse = typeof window.matchMedia === 'function'
+        ? window.matchMedia('(any-pointer: coarse)').matches
+        : false;
+
+    const sinHover = typeof window.matchMedia === 'function'
+        ? window.matchMedia('(any-hover: none)').matches
+        : false;
+
+    return tieneTouchNativo || tienePunteroCoarse || sinHover;
+};
+
+let ramoPreviewTouchActivo = null;
+let limpiezaGlobalTouchRegistrada = false;
+let revisionPreviewTouch = 0;
+let inicioTouchFueraMalla = null;
+let touchFueraMallaSeMovio = false;
+const RETARDO_PREVIEW_TOUCH_MS = 250;
+let previewTouchPendiente = null;
+let previewTouchTimeoutId = null;
+
+const cancelarPreviewTouchPendiente = () => {
+    previewTouchPendiente = null;
+    if (previewTouchTimeoutId !== null) {
+        clearTimeout(previewTouchTimeoutId);
+        previewTouchTimeoutId = null;
+    }
+};
+
+const limpiarMarcadoRequisitos = () => {
+    document.querySelectorAll('.ramo-bloque.requerido').forEach((ramoRequerido) => {
+        ramoRequerido.classList.remove('requerido');
+    });
+    document.querySelectorAll('.ramo-bloque.abre').forEach((ramoAbre) => {
+        ramoAbre.classList.remove('abre');
+    });
+};
+
+const asegurarLimpiezaGlobalTouch = () => {
+    if (limpiezaGlobalTouchRegistrada || typeof document === 'undefined') {
+        return;
+    }
+
+    limpiezaGlobalTouchRegistrada = true;
+    document.addEventListener('touchstart', (event) => {
+        if (!esDispositivoTouch()) {
+            return;
+        }
+
+        const dentroDeRamo = event.target.closest('.ramo-bloque');
+        if (dentroDeRamo) {
+            inicioTouchFueraMalla = null;
+            touchFueraMallaSeMovio = false;
+            return;
+        }
+
+        if (!ramoPreviewTouchActivo) {
+            return;
+        }
+
+        const toque = event.touches?.[0];
+        inicioTouchFueraMalla = toque ? { x: toque.clientX, y: toque.clientY } : null;
+        touchFueraMallaSeMovio = false;
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchmove', (event) => {
+        if (!inicioTouchFueraMalla) {
+            return;
+        }
+
+        const toque = event.touches?.[0];
+        if (!toque) {
+            return;
+        }
+
+        const dx = Math.abs(toque.clientX - inicioTouchFueraMalla.x);
+        const dy = Math.abs(toque.clientY - inicioTouchFueraMalla.y);
+        if (dx > 12 || dy > 12) {
+            touchFueraMallaSeMovio = true;
+        }
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchend', () => {
+        if (!inicioTouchFueraMalla) {
+            return;
+        }
+
+        const fueTapReal = !touchFueraMallaSeMovio;
+        inicioTouchFueraMalla = null;
+        touchFueraMallaSeMovio = false;
+
+        if (fueTapReal && ramoPreviewTouchActivo) {
+            ramoPreviewTouchActivo = null;
+            limpiarMarcadoRequisitos();
+        }
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchcancel', () => {
+        inicioTouchFueraMalla = null;
+        touchFueraMallaSeMovio = false;
+    }, { passive: true, capture: true });
+};
+
+const marcarRequisitosDeRamo = async (ramo, revisionEsperada = null) => {
+    limpiarMarcadoRequisitos();
+
+    const textoRequisitos = ramo.dataset.requisitos;
+    const grupos = await parsearRequisitos(textoRequisitos);
+
+    if (revisionEsperada !== null && revisionEsperada !== revisionPreviewTouch) {
+        return;
+    }
+
+    grupos.forEach((grupo) => {
+        grupo.forEach((codigo) => {
+            const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
+            if (ramoDiv) {
+                ramoDiv.classList.add('requerido');
+            }
+
+            const plantillas = encontrarPlantillasConRamo(codigo, estadoGlobal.ramosElectivos, window.datosCarrera);
+            plantillas.forEach((codigoPlantilla) => {
+                const plantillaDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigoPlantilla}"]`);
+                if (plantillaDiv) {
+                    plantillaDiv.classList.add('requerido');
+                }
+            });
+        });
+    });
+
+    const opciones = getOpciones();
+    if (opciones.mostrarRamosQueAbre) {
+        const codigoActual = ramo.dataset.codigo;
+        const codigosQueAbre = obtenerRamosQueAbre(codigoActual);
+        codigosQueAbre.forEach((codigo) => {
+            document.querySelectorAll(`.ramo-bloque[data-codigo="${codigo}"]`).forEach((ramoAbierto) => {
+                ramoAbierto.classList.add('abre');
+            });
+        });
+    }
+};
+
 // Función para cargar el catálogo de equivalencias transitivas
 const cargarCatalogoEquivalentes = () => {
     const opciones = getOpciones();
@@ -187,7 +336,9 @@ export const agregarListenerAElementoRamo = (ramo) => {
     if (ramo.dataset.listenerAdjunto === 'true') return;
     ramo.dataset.listenerAdjunto = 'true';
 
-    ramo.addEventListener("click", () => {
+    asegurarLimpiezaGlobalTouch();
+
+    ramo.addEventListener("click", (event) => {
         // Prevenir acción si el modo info está activo
         if (isModoInfoActivo()) {
             return;
@@ -247,50 +398,79 @@ export const agregarListenerAElementoRamo = (ramo) => {
     });
 
     ramo.addEventListener("mouseover", async () => {
-        // Parsear requisitos desde texto (ahora asíncrono)
-        const textoRequisitos = ramo.dataset.requisitos;
-        const grupos = await parsearRequisitos(textoRequisitos);
-
-        // Marcar ramos requeridos de forma eficiente
-        grupos.forEach(grupo => {
-            grupo.forEach(codigo => {
-                const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
-                if (ramoDiv) {
-                    ramoDiv.classList.add("requerido");
-                }
-                
-                // Buscar plantillas que contengan este código como ramo válido
-                const plantillas = encontrarPlantillasConRamo(codigo, estadoGlobal.ramosElectivos, window.datosCarrera);
-                plantillas.forEach(codigoPlantilla => {
-                    const plantillaDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigoPlantilla}"]`);
-                    if (plantillaDiv) {
-                        plantillaDiv.classList.add("requerido");
-                    }
-                });
-            });
-        });
-
-        const opciones = getOpciones();
-        if (opciones.mostrarRamosQueAbre) {
-            const codigoActual = ramo.dataset.codigo;
-            const codigosQueAbre = obtenerRamosQueAbre(codigoActual);
-            codigosQueAbre.forEach((codigo) => {
-                document.querySelectorAll(`.ramo-bloque[data-codigo="${codigo}"]`).forEach((ramoAbierto) => {
-                    ramoAbierto.classList.add("abre");
-                });
-            });
+        if (esDispositivoTouch()) {
+            return;
         }
+
+        await marcarRequisitosDeRamo(ramo);
     });
     
     ramo.addEventListener("mouseout", () => {
-        // Limpiar la clase "requerido" de todos los ramos
-        document.querySelectorAll(".ramo-bloque.requerido").forEach(ramoRequerido => {
-            ramoRequerido.classList.remove("requerido");
-        });
-        document.querySelectorAll(".ramo-bloque.abre").forEach(ramoAbre => {
-            ramoAbre.classList.remove("abre");
-        });
+        if (esDispositivoTouch()) {
+            return;
+        }
+
+        limpiarMarcadoRequisitos();
     });
+
+    ramo.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'touch' || !esDispositivoTouch()) {
+            return;
+        }
+
+        cancelarPreviewTouchPendiente();
+
+        const revision = ++revisionPreviewTouch;
+        previewTouchPendiente = {
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY,
+            ramo,
+            revision
+        };
+
+        previewTouchTimeoutId = window.setTimeout(async () => {
+            const pendiente = previewTouchPendiente;
+            if (!pendiente || pendiente.ramo !== ramo || pendiente.pointerId !== event.pointerId) {
+                return;
+            }
+
+            previewTouchPendiente = null;
+            previewTouchTimeoutId = null;
+            ramoPreviewTouchActivo = ramo;
+            await marcarRequisitosDeRamo(ramo, revision);
+        }, RETARDO_PREVIEW_TOUCH_MS);
+    }, { passive: true });
+
+    ramo.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'touch' || !previewTouchPendiente) {
+            return;
+        }
+
+        if (previewTouchPendiente.pointerId !== event.pointerId || previewTouchPendiente.ramo !== ramo) {
+            return;
+        }
+
+        const dx = Math.abs(event.clientX - previewTouchPendiente.startX);
+        const dy = Math.abs(event.clientY - previewTouchPendiente.startY);
+        if (dx > 8 || dy > 8) {
+            cancelarPreviewTouchPendiente();
+        }
+    }, { passive: true });
+
+    const cancelarPreviewPorPointer = (event) => {
+        if (event.pointerType !== 'touch' || !previewTouchPendiente) {
+            return;
+        }
+
+        if (previewTouchPendiente.pointerId === event.pointerId && previewTouchPendiente.ramo === ramo) {
+            cancelarPreviewTouchPendiente();
+        }
+    };
+
+    ramo.addEventListener('pointerup', cancelarPreviewPorPointer, { passive: true });
+    ramo.addEventListener('pointercancel', cancelarPreviewPorPointer, { passive: true });
+    ramo.addEventListener('pointerleave', cancelarPreviewPorPointer, { passive: true });
 };
 
 export const agregarListenersDeRamo = () => {

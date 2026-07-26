@@ -83,6 +83,177 @@ let movimientoSincronizado = localStorage.getItem(MULTIMALLA_SYNC_SCROLL_KEY) ==
 let sincronizandoScroll = false;
 let swapAnimacionTimeout = null;
 
+const esDispositivoTouch = () => {
+    if (typeof window === 'undefined') {
+        return false;
+    }
+
+    const tieneTouchNativo = ('ontouchstart' in window)
+        || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
+
+    const tienePunteroCoarse = typeof window.matchMedia === 'function'
+        ? window.matchMedia('(any-pointer: coarse)').matches
+        : false;
+
+    const sinHover = typeof window.matchMedia === 'function'
+        ? window.matchMedia('(any-hover: none)').matches
+        : false;
+
+    return tieneTouchNativo || tienePunteroCoarse || sinHover;
+};
+
+let previewTouchActivoMultimalla = null;
+let limpiezaGlobalTouchMultimallaRegistrada = false;
+let inicioTouchFueraMultimalla = null;
+let touchFueraMultimallaSeMovio = false;
+const RETARDO_PREVIEW_TOUCH_MS = 250;
+
+function limpiarRamosRequeridosVisual() {
+    document.querySelectorAll('.ramo-chip.requerido, .pool-item-mm.requerido').forEach((el) => {
+        el.classList.remove('requerido');
+    });
+    document.querySelectorAll('.ramo-chip.abre, .pool-item-mm.abre').forEach((el) => {
+        el.classList.remove('abre');
+    });
+}
+
+function asegurarLimpiezaGlobalTouchMultimalla() {
+    if (limpiezaGlobalTouchMultimallaRegistrada || typeof document === 'undefined') {
+        return;
+    }
+
+    limpiezaGlobalTouchMultimallaRegistrada = true;
+    document.addEventListener('touchstart', (event) => {
+        if (!esDispositivoTouch()) {
+            return;
+        }
+
+        const dentroDeItem = event.target.closest('.ramo-chip, .pool-item-mm');
+        if (dentroDeItem) {
+            inicioTouchFueraMultimalla = null;
+            touchFueraMultimallaSeMovio = false;
+            return;
+        }
+
+        if (!previewTouchActivoMultimalla) {
+            return;
+        }
+
+        const toque = event.touches?.[0];
+        inicioTouchFueraMultimalla = toque ? { x: toque.clientX, y: toque.clientY } : null;
+        touchFueraMultimallaSeMovio = false;
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchmove', (event) => {
+        if (!inicioTouchFueraMultimalla) {
+            return;
+        }
+
+        const toque = event.touches?.[0];
+        if (!toque) {
+            return;
+        }
+
+        const dx = Math.abs(toque.clientX - inicioTouchFueraMultimalla.x);
+        const dy = Math.abs(toque.clientY - inicioTouchFueraMultimalla.y);
+        if (dx > 12 || dy > 12) {
+            touchFueraMultimallaSeMovio = true;
+        }
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchend', () => {
+        if (!inicioTouchFueraMultimalla) {
+            return;
+        }
+
+        const fueTapReal = !touchFueraMultimallaSeMovio;
+        inicioTouchFueraMultimalla = null;
+        touchFueraMultimallaSeMovio = false;
+
+        if (fueTapReal && previewTouchActivoMultimalla) {
+            previewTouchActivoMultimalla = null;
+            limpiarRamosRequeridosVisual();
+        }
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchcancel', () => {
+        inicioTouchFueraMultimalla = null;
+        touchFueraMultimallaSeMovio = false;
+    }, { passive: true, capture: true });
+}
+
+function registrarPreviewTouchRequisitos(contenedor) {
+    if (!esDispositivoTouch() || !contenedor || contenedor.dataset.previewTouchAdjunto === 'true') {
+        return;
+    }
+
+    asegurarLimpiezaGlobalTouchMultimalla();
+    contenedor.dataset.previewTouchAdjunto = 'true';
+    let previewPendiente = null;
+    let previewTimeoutId = null;
+
+    const cancelarPreviewPendiente = () => {
+        previewPendiente = null;
+        if (previewTimeoutId !== null) {
+            clearTimeout(previewTimeoutId);
+            previewTimeoutId = null;
+        }
+    };
+
+    contenedor.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'touch') {
+            return;
+        }
+
+        if (event.target.closest('.btn-config-electivo')) {
+            return;
+        }
+
+        cancelarPreviewPendiente();
+        previewPendiente = {
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY
+        };
+
+        previewTimeoutId = window.setTimeout(() => {
+            if (!previewPendiente || previewPendiente.pointerId !== event.pointerId) {
+                return;
+            }
+
+            previewPendiente = null;
+            previewTimeoutId = null;
+            previewTouchActivoMultimalla = contenedor;
+            limpiarRamosRequeridosVisual();
+            marcarRamosRequeridosDesdeInfo(contenedor.dataset.codigo, contenedor.dataset.requisitos || '');
+        }, RETARDO_PREVIEW_TOUCH_MS);
+    }, { passive: true });
+
+    contenedor.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'touch' || !previewPendiente || previewPendiente.pointerId !== event.pointerId) {
+            return;
+        }
+
+        const dx = Math.abs(event.clientX - previewPendiente.startX);
+        const dy = Math.abs(event.clientY - previewPendiente.startY);
+        if (dx > 8 || dy > 8) {
+            cancelarPreviewPendiente();
+        }
+    }, { passive: true });
+
+    const cancelarPorPointer = (event) => {
+        if (event.pointerType !== 'touch' || !previewPendiente || previewPendiente.pointerId !== event.pointerId) {
+            return;
+        }
+
+        cancelarPreviewPendiente();
+    };
+
+    contenedor.addEventListener('pointerup', cancelarPorPointer, { passive: true });
+    contenedor.addEventListener('pointercancel', cancelarPorPointer, { passive: true });
+    contenedor.addEventListener('pointerleave', cancelarPorPointer, { passive: true });
+}
+
 function getFiltrosGlobales() {
     try {
         const data = JSON.parse(localStorage.getItem(FILTROS_GLOBALES_KEY) || '{}');
@@ -850,7 +1021,7 @@ function renderPoolRamosFueraMalla() {
             fila.classList.add('bloqueado');
         }
 
-        fila.addEventListener('click', () => {
+        fila.addEventListener('click', (event) => {
             if (!modoInfoActivo && !yaAgregado && (disponible || opciones.permitirSeleccionarBloqueados)) {
                 agregarRamoFueraPoolASemestreActual(codigo);
                 return;
@@ -872,17 +1043,25 @@ function renderPoolRamosFueraMalla() {
         });
 
         fila.addEventListener('mouseenter', () => {
+            if (esDispositivoTouch()) {
+                return;
+            }
             if (!modoInfoActivo) {
                 return;
             }
             marcarRamosRequeridosDesdeInfo(codigo, item.requisitos || '');
         });
         fila.addEventListener('mouseleave', () => {
+            if (esDispositivoTouch()) {
+                return;
+            }
             if (!modoInfoActivo) {
                 return;
             }
             limpiarRamosRequeridos();
         });
+
+        registrarPreviewTouchRequisitos(fila);
 
         const main = document.createElement('div');
         main.className = 'pool-item-main-mm';
@@ -1634,6 +1813,8 @@ function renderMalla(container, detalle, lado, semestres) {
                 chip.appendChild(btnConfig);
             }
 
+            registrarPreviewTouchRequisitos(chip);
+
             chip.addEventListener('click', (event) => toggleSeleccionRamo(ramo, chip, event));
             chip.addEventListener('mouseenter', () => marcarRamosRequeridos(chip));
             chip.addEventListener('mouseleave', limpiarRamosRequeridos);
@@ -1878,16 +2059,19 @@ function marcarRamosRequeridosDesdeInfo(codigoBase, requisitosTexto = '') {
 }
 
 function marcarRamosRequeridos(chip) {
+    if (esDispositivoTouch()) {
+        return;
+    }
+
     marcarRamosRequeridosDesdeInfo(chip.dataset.codigo, chip.dataset.requisitos || '');
 }
 
 function limpiarRamosRequeridos() {
-    document.querySelectorAll('.ramo-chip.requerido, .pool-item-mm.requerido').forEach((el) => {
-        el.classList.remove('requerido');
-    });
-    document.querySelectorAll('.ramo-chip.abre, .pool-item-mm.abre').forEach((el) => {
-        el.classList.remove('abre');
-    });
+    if (esDispositivoTouch()) {
+        return;
+    }
+
+    limpiarRamosRequeridosVisual();
 }
 
 function actualizarVisualChipElectivo(chip, codigo, nombre, creditos, requisitos, equivalencias, urlPrograma, estaciones, ultimoAnio, nota, esPlantilla) {
@@ -2027,6 +2211,8 @@ function crearChipElectivoExtra({ chipBase, lado, bloqueId, plantillaCodigo, pla
         abrirModalElectivoMultimalla(chip);
     });
     chip.appendChild(btnConfig);
+
+    registrarPreviewTouchRequisitos(chip);
 
     chip.addEventListener('click', (event) => toggleSeleccionRamo(ramo, chip, event));
     chip.addEventListener('mouseenter', () => marcarRamosRequeridos(chip));
@@ -3210,7 +3396,7 @@ function actualizarEstadoBotonSync() {
     syncScrollBtn.classList.toggle('activo', movimientoSincronizado);
     syncScrollBtn.setAttribute('aria-pressed', movimientoSincronizado ? 'true' : 'false');
     syncScrollBtn.setAttribute('aria-label', movimientoSincronizado ? 'Desactivar movimiento sincronizado' : 'Activar movimiento sincronizado');
-    syncScrollBtn.textContent = movimientoSincronizado ? '🔗 Movimiento sincronizado' : '🔓 Movimiento independiente';
+    syncScrollBtn.textContent = '🔗 Movimiento sincronizado';
 }
 
 function sincronizarScroll(origen, destino) {
@@ -3330,7 +3516,7 @@ function resetearSeleccionMultimalla() {
 
 async function confirmarResetMultimalla() {
     const confirmado = await preguntarConfirmacionSimple({
-        titulo: 'Resetear Mi Malla',
+        titulo: 'Resetear mi malla',
         mensaje: '¿Seguro que quieres resetear el generador? Se eliminarán todos los ramos seleccionados.'
     });
 
