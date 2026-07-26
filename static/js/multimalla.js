@@ -786,14 +786,12 @@ function coincideParCarreras(config, codigo1, codigo2) {
 }
 
 function tryAutoGuardarMultimalla() {
-    guardarBorradorMultimalla();
+    if (estado.configActualId) {
+        guardarBorradorMultimalla();
+    }
 
-    if (!getAutoGuardadoMultimalla()) {
-        return;
-    }
-    if (!estado.configActualId) {
-        return;
-    }
+    if (!getAutoGuardadoMultimalla()) return;
+    if (!estado.configActualId) return;
     guardarConfiguracionActual({ silencioso: true });
 }
 
@@ -2880,10 +2878,24 @@ function getDisponibilidad(detalle) {
     const opciones = getOpciones();
     const catalogoAplicado = opciones.considerarEquivalentesAprobados ? (estado.catalogoEquivalentes || {}) : {};
     const estadoAlumno = calcularEstadoAlumno();
+
+    const todosLosRamos = { ...detalle.todosLosRamos };
+    const catalogo = detalle.datosCarrera?.catalogo || {};
+    for (const [codigo, info] of Object.entries(catalogo)) {
+        if (!todosLosRamos[codigo]) {
+            todosLosRamos[codigo] = {
+                nombre: info.nombre || codigo,
+                creditos: Number(info.creditos || 0),
+                requisitos: info.requisitos || '',
+                equivalencias: info.equivalencias || ''
+            };
+        }
+    }
+
     const { disponibles, bloqueados } = verificarRequisitos(
         estadoAlumno.aprobados,
         estadoAlumno.creditos,
-        detalle.todosLosRamos,
+        todosLosRamos,
         catalogoAplicado
     );
 
@@ -3856,17 +3868,6 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
             estado.semestresVeranoActivos = normalizarSemestresVeranoActivos(config.semestresVeranoActivos || []);
             estado.ramosFueraMalla = Array.isArray(config.ramosFueraMalla) ? config.ramosFueraMalla : [];
             estado.electivosSeleccionados = normalizarElectivosSeleccionados(config.electivosSeleccionados || {});
-            aplicarSplit(estado.split);
-        }
-    } else {
-        const borrador = cargarBorradorMultimalla(carrera1.carr_codigo, carrera2.carr_codigo);
-        if (borrador) {
-            estado.split = borrador.split;
-            estado.semestreActual = borrador.semestreActual;
-            estado.seleccionados = new Map((borrador.seleccionados || []).map((s) => [s.codigo, s]));
-            estado.semestresVeranoActivos = normalizarSemestresVeranoActivos(borrador.semestresVeranoActivos || []);
-            estado.ramosFueraMalla = Array.isArray(borrador.ramosFueraMalla) ? borrador.ramosFueraMalla : [];
-            estado.electivosSeleccionados = normalizarElectivosSeleccionados(borrador.electivosSeleccionados || {});
             aplicarSplit(estado.split);
         }
     }

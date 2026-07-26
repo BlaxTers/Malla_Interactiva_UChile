@@ -948,18 +948,13 @@ function agregarRamoFueraPoolASemestreActual(codigo) {
     }
 
     const opciones = getOpciones();
-    const disp1 = getDisponibilidad(estado.detalle1);
-    const disp2 = getDisponibilidad(estado.detalle2);
     const estadoAlumno = calcularEstadoAlumno();
     const estadoReq = {
         ramos_aprobados: new Set(estadoAlumno.aprobados || []),
         creditos: Number(estadoAlumno.creditos || 0)
     };
 
-    const disponible =
-        disp1.disponibles.has(codigo) ||
-        disp2.disponibles.has(codigo) ||
-        (!disp1.bloqueados.has(codigo) && !disp2.bloqueados.has(codigo) && cumpleRequisito(ramo.requisitos || '', estadoReq));
+    const disponible = cumpleRequisito(ramo.requisitos || '', estadoReq);
 
     if (!disponible && !opciones.permitirSeleccionarBloqueados) {
         return;
@@ -993,8 +988,6 @@ function renderPoolRamosFueraMalla() {
         return;
     }
 
-    const disp1 = getDisponibilidad(estado.detalle1);
-    const disp2 = getDisponibilidad(estado.detalle2);
     const estadoAlumno = calcularEstadoAlumno();
     const estadoReq = {
         ramos_aprobados: new Set(estadoAlumno.aprobados || []),
@@ -1007,9 +1000,7 @@ function renderPoolRamosFueraMalla() {
         const seleccionado = estado.seleccionados.get(codigo);
         const yaAgregado = !!seleccionado;
         const yaTomado = !!seleccionado && Number(seleccionado.semestre || 0) < Number(estado.semestreActual || 1);
-        const enBloqueados = disp1.bloqueados.has(codigo) || disp2.bloqueados.has(codigo);
-        const disponiblePorSets = disp1.disponibles.has(codigo) || disp2.disponibles.has(codigo);
-        const disponible = disponiblePorSets || (!enBloqueados && cumpleRequisito(item.requisitos || '', estadoReq));
+        const disponible = cumpleRequisito(item.requisitos || '', estadoReq);
 
         const fila = document.createElement('div');
         fila.className = 'pool-item-mm';
@@ -2285,15 +2276,15 @@ function sincronizarGeneradorElectivoConLista(lado, plantillaCodigo, listaNueva)
         estado.seleccionados.delete(item.codigo);
     });
 
-    const esReemplazoDirecto = eliminados.length === 1 && agregados.length === 1;
-    if (esReemplazoDirecto) {
-        const referencia = eliminados[0];
-        const nuevo = agregados[0];
-        estado.seleccionados.set(nuevo.codigo, {
-            ...referencia,
-            codigo: nuevo.codigo,
-            nombre: nuevo.nombre || nuevo.codigo,
-            creditos: Number(nuevo.creditos || 0),
+    for (const ramo of listaNueva) {
+        const previo = estado.seleccionados.get(ramo.codigo) || {};
+        estado.seleccionados.set(ramo.codigo, {
+            ...previo,
+            ...ramo,
+            codigo: ramo.codigo,
+            nombre: ramo.nombre || ramo.codigo,
+            creditos: Number(ramo.creditos || 0),
+            semestre: estado.semestreActual,
             lado,
             plantillaCodigo,
             esElectivo: true
@@ -2700,8 +2691,8 @@ function abrirModalElectivoMultimalla(chip) {
                 (contextoEspecialActual.creditosOtrasBase + Number(creditos || 0) > contextoEspecialActual.limiteCreditosOtras);
 
             return {
-                noSeleccionable: ramoYaExisteEnPlan(lado, codigo, plantillaCodigo) || bloqueadoPorLimiteOtras,
-                bloqueadoPorCapacidad
+                noSeleccionable: ramoYaExisteEnPlan(lado, codigo, plantillaCodigo),
+                bloqueadoPorCapacidad: bloqueadoPorCapacidad || bloqueadoPorLimiteOtras
             };
         };
 
@@ -2779,7 +2770,7 @@ function abrirModalElectivoMultimalla(chip) {
             `;
 
             item.addEventListener('click', () => {
-                if (noSeleccionable || bloqueadoPorCapacidad) {
+                if (noSeleccionable) {
                     return;
                 }
                 aplicarSeleccionElectivoEnChip(chip, ramo, {
@@ -2880,10 +2871,26 @@ function getDisponibilidad(detalle) {
     const opciones = getOpciones();
     const catalogoAplicado = opciones.considerarEquivalentesAprobados ? (estado.catalogoEquivalentes || {}) : {};
     const estadoAlumno = calcularEstadoAlumno();
+
+    // Mergear el catálogo completo para que electivos reales seleccionados
+    // también sean verificables por requisitos
+    const todosLosRamos = { ...detalle.todosLosRamos };
+    const catalogo = detalle.datosCarrera?.catalogo || {};
+    for (const [codigo, info] of Object.entries(catalogo)) {
+        if (!todosLosRamos[codigo]) {
+            todosLosRamos[codigo] = {
+                nombre: info.nombre || codigo,
+                creditos: Number(info.creditos || 0),
+                requisitos: info.requisitos || '',
+                equivalencias: info.equivalencias || ''
+            };
+        }
+    }
+
     const { disponibles, bloqueados } = verificarRequisitos(
         estadoAlumno.aprobados,
         estadoAlumno.creditos,
-        detalle.todosLosRamos,
+        todosLosRamos,
         catalogoAplicado
     );
 
