@@ -234,13 +234,21 @@ p,
     font-size: 0.98rem;
 }
 
-.home-info-modal-body ul {
+.home-info-modal-body h3 {
+    margin: 18px 0 8px;
+    color: var(--title);
+    font-size: 1.05rem;
+}
+
+.home-info-modal-body ul,
+.home-info-modal-body ol {
     margin: 0 0 12px;
     padding-left: 18px;
     color: var(--text-main);
 }
 
 .home-info-modal-body li {
+    font-size: 0.98rem;
     margin-bottom: 8px;
     line-height: 1.35;
 }
@@ -269,6 +277,7 @@ p {
 
 .carrera-btn {
     display: block;
+    box-sizing: border-box;
     width: 100%;
     text-align: center;
     text-decoration: none;

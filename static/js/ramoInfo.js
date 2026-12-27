@@ -1,6 +1,23 @@
 // Módulo para mostrar información detallada de los ramos
 
+import { pintarCodigos, urlHistorial, expandirRamosAprobadosConPlantillasEspeciales } from './utils.js';
+import { requisitosFueraDeMalla } from './requisitos.js';
+import { notaRequisitosFuera } from './avisos.js';
+
 let modoInfoActivo = false;
+
+const TEXTO_ACTIVAR = "Ver detalles de ramos";
+const TEXTO_SALIR = "Salir de ver detalles";
+
+export const nombreDeCodigo = (codigo) =>
+    window.datosCarrera?.ramos?.[codigo]?.nombre || window.datosCarrera?.catalogo?.[codigo]?.nombre;
+
+// Comentario cuando el ramo pide algo que hay que elegir aparte
+const comentarioRequisitos = (requisitos) => {
+    const enMalla = [...document.querySelectorAll(".ramo-bloque")].map(ramo => ramo.dataset.codigo);
+    const codigos = expandirRamosAprobadosConPlantillasEspeciales(enMalla, {}, window.datosCarrera);
+    return notaRequisitosFuera(requisitosFueraDeMalla(requisitos, codigos, window.datosCarrera), nombreDeCodigo);
+};
 
 // Inicializa el módulo de información de ramos
 export const initRamoInfo = () => {
@@ -10,7 +27,7 @@ export const initRamoInfo = () => {
     const btnToggleInfo = document.querySelector("#toggle-ramo-info");
     if (btnToggleInfo) {
         // Establecer texto inicial basado en el estado
-        btnToggleInfo.textContent = modoInfoActivo ? "Salir del modo información" : "Modo información";
+        btnToggleInfo.textContent = modoInfoActivo ? TEXTO_SALIR : TEXTO_ACTIVAR;
         btnToggleInfo.addEventListener("click", toggleModoInfo);
     }
 };
@@ -64,7 +81,7 @@ const toggleModoInfo = () => {
     const btn = document.querySelector("#toggle-ramo-info");
     
     if (modoInfoActivo) {
-        btn.textContent = "Salir del modo información";
+        btn.textContent = TEXTO_SALIR;
         btn.classList.add("activo");
         document.querySelectorAll(".ramo-bloque").forEach(ramo => {
             ramo.classList.add("modo-info");
@@ -74,7 +91,7 @@ const toggleModoInfo = () => {
             item.classList.add("modo-info");
         });
     } else {
-        btn.textContent = "Modo información";
+        btn.textContent = TEXTO_ACTIVAR;
         btn.classList.remove("activo");
         document.querySelectorAll(".ramo-bloque").forEach(ramo => {
             ramo.classList.remove("modo-info");
@@ -118,6 +135,10 @@ const crearModalInfo = () => {
                 <div class="info-fila" id="fila-programa">
                     <span class="info-label">Programa:</span>
                     <a id="modal-info-url" class="info-valor info-link" href="#" target="_blank">Ver programa</a>
+                </div>
+                <div class="info-fila" id="fila-historial">
+                    <span class="info-label">Historial:</span>
+                    <a id="modal-info-historial" class="info-valor info-link" href="#" target="_blank" rel="noopener noreferrer" title="Semestres en que se ha dictado. Necesitas tu cuenta de U-Cursos.">Ver en U-Cursos (con tu cuenta)</a>
                 </div>
                 <div class="info-fila" id="fila-ultimo-anio">
                     <span class="info-label">Último año dictado:</span>
@@ -177,7 +198,7 @@ const mostrarInfoConDatos = (datos) => {
     const ultimoAnio = parseInt(datos.ultimoAnio) || 0;
     const estacionesEntrada = Array.isArray(datos.estaciones) ? datos.estaciones : String(datos.estaciones || "").split(",");
     const estaciones = estacionesEntrada.map(estacion => String(estacion).trim()).filter(Boolean);
-    const nota = datos.nota || "";
+    const nota = [comentarioRequisitos(requisitos), datos.nota].filter(Boolean).join(" ");
 
     document.querySelector("#modal-info-nombre").textContent = nombre;
     document.querySelector("#modal-info-codigo").textContent = codigo;
@@ -186,7 +207,7 @@ const mostrarInfoConDatos = (datos) => {
     const filaRequisitos = document.querySelector("#fila-requisitos");
     if (requisitos) {
         filaRequisitos.style.display = "flex";
-        document.querySelector("#modal-info-requisitos").textContent = requisitos;
+        pintarCodigos(document.querySelector("#modal-info-requisitos"), requisitos, nombreDeCodigo);
     } else {
         filaRequisitos.style.display = "none";
     }
@@ -194,7 +215,7 @@ const mostrarInfoConDatos = (datos) => {
     const filaEquivalencias = document.querySelector("#fila-equivalencias");
     if (equivalencias) {
         filaEquivalencias.style.display = "flex";
-        document.querySelector("#modal-info-equivalencias").textContent = equivalencias;
+        pintarCodigos(document.querySelector("#modal-info-equivalencias"), equivalencias, nombreDeCodigo);
     } else {
         filaEquivalencias.style.display = "none";
     }
@@ -206,6 +227,10 @@ const mostrarInfoConDatos = (datos) => {
     } else {
         filaPrograma.style.display = "none";
     }
+
+    const historial = urlHistorial(codigo);
+    document.querySelector("#fila-historial").style.display = historial ? "flex" : "none";
+    document.querySelector("#modal-info-historial").href = historial || "#";
 
     const filaUltimoAnio = document.querySelector("#fila-ultimo-anio");
     if (ultimoAnio > 0) {

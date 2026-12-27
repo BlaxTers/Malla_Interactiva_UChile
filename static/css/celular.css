@@ -1,0 +1,321 @@
+/* Ficha al tocar un ramo, barra fija de semestre y malla en pantallas angostas.
+   Toma los colores de la página donde está (malla o multimalla). */
+.ficha-ramo,
+.barra-semestre {
+    --cel-fondo: var(--color-surface, var(--card-bg));
+    --cel-texto: var(--color-text-dark, var(--text-main));
+    --cel-borde: var(--color-border, var(--card-border));
+    --cel-acento: #2b3d63;
+    position: fixed;
+    box-sizing: border-box;
+    color: var(--cel-texto);
+    background: var(--cel-fondo);
+}
+
+body:has(#paso-2) :is(.ficha-ramo, .barra-semestre) {
+    --cel-acento: #8c1c1c;
+}
+
+.ficha-ramo {
+    left: 50%;
+    bottom: 12px;
+    z-index: 900;
+    width: min(460px, calc(100vw - 16px));
+    max-height: 56dvh;
+    overflow-y: auto;
+    padding: 14px 16px;
+    border: 1px solid var(--cel-borde);
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    transform: translateX(-50%);
+}
+
+.ficha-ramo :is(h3, p) {
+    margin: 0 0 6px;
+    padding: 0;
+    color: inherit;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    text-align: left;
+}
+
+.ficha-ramo h3 {
+    margin-right: 40px;
+    font-size: 1.1rem;
+}
+
+.ficha-ramo .ficha-datos,
+.ficha-ramo .ficha-mensaje {
+    opacity: 0.8;
+}
+
+.ficha-color {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    border: 2px solid;
+    border-radius: 4px;
+    vertical-align: -2px;
+}
+
+.ficha-color.requerido { border-color: #ff9800; background: #fff1dc; }
+.ficha-color.abre { border-color: #00a9b8; border-style: dashed; background: #e2f9fc; }
+
+.ficha-codigos {
+    line-height: 1.9;
+}
+
+/* En la ficha el nombre aparece en su propia línea, no flotando */
+.ficha-ramo .codigo-con-nombre::after {
+    content: none;
+}
+
+.ficha-ramo .codigo-con-nombre:focus {
+    outline: none;
+    background: #ffb300;
+    color: #1b1b1b;
+    border-radius: 3px;
+}
+
+.ficha-ramo .ficha-nombre {
+    font-weight: 600;
+}
+
+.ficha-cerrar {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1rem;
+}
+
+.ficha-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.ficha-botones button {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--cel-borde);
+    border-radius: 9px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 650;
+}
+
+.ficha-botones .principal {
+    border-color: transparent;
+    background: var(--cel-acento);
+    color: #fff;
+}
+
+html[data-theme="dark"] .ficha-botones .principal {
+    background: #ffb300;
+    color: #1b1b1b;
+}
+
+.ramo-tocado {
+    outline: 3px solid #ffb300;
+    outline-offset: 1px;
+}
+
+.barra-semestre {
+    display: none;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 800;
+    gap: 8px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--cel-borde);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.barra-semestre button {
+    min-width: 56px;
+    min-height: 44px;
+    border: 1px solid var(--cel-borde);
+    border-radius: 9px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1.1rem;
+}
+
+.barra-semestre .barra-centro {
+    flex: 1;
+    font-size: 0.95rem;
+    font-weight: 650;
+}
+
+.barra-semestre button:disabled {
+    opacity: 0.4;
+}
+
+.pestanas-mallas {
+    display: none;
+}
+
+/* Con el dedo no hay "pasar el mouse": el engranaje y los detalles están en la ficha */
+@media (hover: none) and (pointer: coarse) {
+    .btn-config-electivo,
+    #toggle-ramo-info {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    body:has(.barra-semestre) {
+        padding-bottom: 84px;
+    }
+
+    /* Espacio para que la guía pueda subir lo último de la página por sobre la barra */
+    body:has(.guia) {
+        padding-bottom: 60vh;
+    }
+
+    .barra-semestre {
+        display: flex;
+    }
+
+    .ficha-ramo,
+    .aviso-barra,
+    .guia-invitacion {
+        bottom: calc(72px + env(safe-area-inset-bottom));
+    }
+
+    .multimalla-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .multimalla-layout .generador-contenedor {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .multimalla-layout .generador-malla {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+}
+
+/* Una carrera a la vez */
+@media (max-width: 760px) {
+    .pestanas-mallas {
+        position: sticky;
+        top: 54px;
+        z-index: 5;
+        display: flex;
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+
+    body:has(.guia) .pestanas-mallas {
+        position: static;
+    }
+
+    .pestanas-mallas button {
+        flex: 1;
+        min-width: 0;
+        min-height: 44px;
+        padding: 6px 8px;
+        border: 1px solid var(--card-border);
+        border-radius: 9px;
+        background: var(--card-bg);
+        color: var(--card-text);
+        font: inherit;
+        font-size: 0.85rem;
+        font-weight: 650;
+        line-height: 1.2;
+    }
+
+    .pestanas-mallas button[aria-pressed="true"] {
+        border-color: transparent;
+        background: #8c1c1c;
+        color: #fff;
+    }
+
+    .controles-mallas,
+    .mallas-split .malla-panel > h2,
+    .mallas-split[data-visible="c1"] #malla-derecha-panel,
+    .mallas-split[data-visible="c2"] #malla-izquierda-panel {
+        display: none;
+    }
+
+    .mallas-y-split {
+        padding: 6px;
+    }
+
+    .mallas-split .malla-panel {
+        display: block;
+        margin: 0;
+        overflow: visible;
+    }
+
+    .mallas-split .malla-rows {
+        max-height: none;
+        overflow: visible;
+        padding: 6px;
+    }
+
+    .semestre-row {
+        padding: 6px;
+    }
+}
+
+/* Tarjetas simples: código para ubicarse y nombre. Los créditos y lo demás están en la ficha */
+@media (max-width: 640px) {
+    .options-menu {
+        box-sizing: border-box;
+    }
+
+    .malla-grid .ramo-bloque,
+    .ramos-row .ramo-chip {
+        height: 88px;
+        padding: 24px 5px 6px;
+    }
+
+    .ramos-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    :is(.ramo-bloque, .ramo-chip) .codigo {
+        top: 6px;
+        left: 7px;
+        font-size: 12px;
+    }
+
+    .ramo-bloque .nombre,
+    .ramo-chip .ramo-label {
+        font-size: 12px;
+        line-height: 1.2;
+    }
+
+    .ramo-bloque .creditos,
+    .ramo-chip > small {
+        display: none;
+    }
+
+    .ramos-row .ramo-chip {
+        height: 94px;
+    }
+
+    .ramo-chip .ramo-label {
+        line-clamp: 3;
+        -webkit-line-clamp: 3;
+    }
+}

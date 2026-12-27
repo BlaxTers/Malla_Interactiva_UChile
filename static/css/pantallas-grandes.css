@@ -1,0 +1,37 @@
+/* En monitores muy anchos (2K, 4K) la página se veía chica: se agranda un poco lo principal.
+   Los modales y la guía quedan igual, porque se ubican según la ventana. */
+:root {
+    --escala: 1;
+}
+
+@media (min-width: 2200px) {
+    :root {
+        --escala: 1.2;
+    }
+
+    .home-page,
+    .page-title,
+    .malla-area,
+    .page-wrap,
+    .top-controls,
+    :not(.top-controls) > .theme-toggle,
+    .nav-toggle,
+    body > div > :is(h1, p, #carreras-contenedor) {
+        zoom: var(--escala);
+    }
+
+    .malla-area .modal-semestres {
+        zoom: calc(1 / var(--escala));
+    }
+
+    /* vh no se achica con el zoom, así que se compensa */
+    .page-wrap .mallas-split {
+        height: clamp(520px, calc(100vh / var(--escala) - 220px), 1080px);
+    }
+}
+
+@media (min-width: 3200px) {
+    :root {
+        --escala: 1.45;
+    }
+}

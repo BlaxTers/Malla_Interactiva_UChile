@@ -403,12 +403,14 @@ p {
 }
 
 .multimalla-layout {
-    display: inline-flex;
+    display: flex;
     gap: 16px;
     align-items: start;
 }
 
 .mallas-y-split {
+    flex: 1;
+    min-width: 0;
     border: 1px solid var(--panel-border);
     background: var(--panel-bg);
     border-radius: 14px;
@@ -502,6 +504,7 @@ p {
 }
 
 .malla-rows {
+    position: relative;
     padding: 8px;
     display: block;
     min-height: 0;
@@ -558,9 +561,11 @@ p {
     background-color: rgba(140, 28, 28, 0.1);
 }
 
+/* Las tarjetas se estiran para llenar la fila: --ancho-chip es lo mínimo que mide cada una */
 .ramos-row {
-    display: flex;
-    flex-wrap: wrap;
+    --ancho-chip: 146px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--ancho-chip), 100%), 1fr));
     gap: 7px;
 }
 
@@ -622,7 +627,7 @@ p {
     color: #222;
     border-radius: 8px;
     padding: 24px 8px 20px;
-    width: 146px;
+    min-width: 0;
     height: 98px;
     box-sizing: border-box;
     display: flex;
@@ -1291,8 +1296,11 @@ html.opt-permitir-bloqueados .pool-item-mm.bloqueado:hover {
         height: clamp(520px, calc(100vh - 220px), 1080px);
     }
 
+    .ramos-row {
+        --ancho-chip: 156px;
+    }
+
     .ramo-chip {
-        width: 156px;
         height: 102px;
     }
 }
@@ -2330,8 +2338,11 @@ html[data-theme="dark"] .info-valor {
         padding: clamp(6px, 0.7vw, 8px);
     }
 
+    .ramos-row {
+        --ancho-chip: clamp(122px, 10.6vw, 146px);
+    }
+
     .ramo-chip {
-        width: clamp(122px, 10.6vw, 146px);
         height: clamp(88px, 7.2vw, 98px);
         padding: clamp(20px, 1.8vw, 24px) clamp(6px, 0.7vw, 8px) clamp(16px, 1.5vw, 20px);
         font-size: clamp(11px, 0.82vw, 13px);
@@ -2359,12 +2370,10 @@ html[data-theme="dark"] .info-valor {
 }
 
 @media (max-width: 1080px) {
-    .multimalla-layout {
-        grid-template-columns: 1fr;
-    }
-
+    /* relative y no static: "Ver detalles de ramos" se ubica respecto a este contenedor */
     .multimalla-generador-contenedor {
-        position: static;
+        position: relative;
+        top: auto;
     }
 
     .mallas-split {
@@ -2417,20 +2426,6 @@ html[data-theme="dark"] .info-valor {
         order: 4;
     }
 
-    .btn-info-leyenda {
-        width: 100%;
-        text-align: center;
-    }
-
-    #toggle-ramo-info.btn-info-leyenda {
-        margin-left: 0;
-        width: auto;
-    }
-
-    .malla-rows {
-        max-height: 52vh;
-        overflow-y: auto;
-    }
 }
 
 @media (max-width: 640px) {
@@ -2447,5 +2442,15 @@ html[data-theme="dark"] .info-valor {
     .nav-toggle {
         top: 10px;
         left: 10px;
+    }
+}
+
+/* Con el panel escondido, "Ver detalles" va parado debajo de la flecha para no taparla */
+@media (min-width: 901px) {
+    .generador-contenedor:has(.generador-malla.oculto) .btn-info-generador {
+        top: 92px;
+        padding: 12px 9px;
+        writing-mode: vertical-rl;
+        white-space: nowrap;
     }
 }

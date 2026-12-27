@@ -1,4 +1,5 @@
 import { getCarreraCodigoActual } from './carreraActual.js';
+import { ocultarAviso } from './avisos.js';
 
 export const estadoGlobal = {
     semestreActual: cargarSemestreActual(),
@@ -15,7 +16,8 @@ const semestresVeranoEnGenerador = estadoGlobal.ramosEnGenerador
 
 estadoGlobal.semestresVeranoActivos = normalizarSemestresVeranoActivos([
     ...(estadoGlobal.semestresVeranoActivos || []),
-    ...semestresVeranoEnGenerador
+    ...semestresVeranoEnGenerador,
+    estadoGlobal.semestreActual
 ]);
 
 // Funciones para guardar los ramos seleccionados y en el generador en el localStorage
@@ -24,6 +26,7 @@ export const guardarRamosSeleccionados = () => {
 };
 
 export const guardarRamosEnGenerador = async () => {
+    ocultarAviso();
     localStorage.setItem(getKey("ramosEnGenerador"), JSON.stringify(estadoGlobal.ramosEnGenerador));
     // Importación dinámica para evitar dependencia circular
     const { cargarRamosEnGenerador } = await import('./generador.js');
@@ -31,20 +34,33 @@ export const guardarRamosEnGenerador = async () => {
 };
 
 export const guardarRamosElectivos = () => {
+    ocultarAviso();
     localStorage.setItem(getKey("ramosElectivos"), JSON.stringify(estadoGlobal.ramosElectivos));
 };
 
 export const guardarRamosFueraMalla = () => {
+    ocultarAviso();
     localStorage.setItem(getKey("ramosFueraMalla"), JSON.stringify(estadoGlobal.ramosFueraMalla));
 };
 
 export const guardarSemestreActual = () => {
+    ocultarAviso();
     localStorage.setItem(getKey("semestreActual"), JSON.stringify(estadoGlobal.semestreActual));
 };
 
 export const guardarSemestresVeranoActivos = () => {
     localStorage.setItem(getKey("semestresVeranoActivos"), JSON.stringify(estadoGlobal.semestresVeranoActivos || []));
 };
+
+const PARTES_DEL_PLAN = ["ramosSeleccionados", "ramosEnGenerador", "ramosElectivos", "ramosFueraMalla", "semestreActual", "semestresVeranoActivos"];
+
+// Reemplaza el plan guardado de una malla. Para verlo hay que recargar la página o ir a esa malla.
+export const reemplazarPlanGuardado = (carrera, plan) => {
+    PARTES_DEL_PLAN.forEach((parte) => localStorage.setItem(`${parte}_${carrera}`, JSON.stringify(plan[parte])));
+};
+
+// Copia del plan completo, para poder deshacer
+export const copiarPlan = () => JSON.stringify(estadoGlobal);
 
 // Obtener el código de carrera actual desde la URL
 function getCarreraCodigo() {

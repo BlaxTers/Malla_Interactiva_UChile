@@ -1,8 +1,14 @@
-import { estadoGlobal, guardarRamosElectivos, guardarRamosEnGenerador, guardarSemestreActual, guardarRamosFueraMalla, guardarSemestresVeranoActivos } from './estado.js';
-import { cargarRamosEnGenerador } from './generador.js';
-import { actualizarEstadosRamos } from './seleccion.js';
-import { verificarRequisitos } from './requisitos.js';
-import { expandirRamosAprobadosConPlantillasEspeciales } from './utils.js';
+import { estadoGlobal, guardarRamosElectivos, guardarRamosSeleccionados, guardarRamosEnGenerador, guardarSemestreActual, guardarRamosFueraMalla, guardarSemestresVeranoActivos, copiarPlan, reemplazarPlanGuardado } from './estado.js';
+import { cargarRamosEnGenerador, anotarPlanSinAvisar } from './generador.js';
+import { actualizarEstadosRamos, calcularEstadoAlumno, obtenerTodosLosRamos } from './seleccion.js';
+import { restaurarTodasLasPlantillas, restaurarElectivosGuardados } from './electivos.js';
+import { crearEstadoAlumno } from './requisitos.js';
+import { avisarRamosQuitados, mostrarAviso } from './avisos.js';
+import { descargarPlan, elegirPlan } from './archivoPlan.js';
+import { getCarreraCodigoActual } from './carreraActual.js';
+import { limpiarPlan } from './limpieza.js';
+import { getOpciones } from './opciones.js';
+import { actualizarBarra } from './celular.js';
 
 
 export const actualizarTextoSemestre = () => {
@@ -26,6 +32,7 @@ export const actualizarCreditosSemestre = () => {
         }, 0);
 
     creditosEl.textContent = `Créditos del semestre: ${total}`;
+    actualizarBarra(formatearSemestreEtiqueta(estadoGlobal.semestreActual), total);
 };
 
 export const siguienteSemestre = async () => {
@@ -105,7 +112,7 @@ function obtenerSemestreBase(semestre) {
     return Math.max(1, Math.floor(valor));
 }
 
-function formatearSemestreEtiqueta(semestre) {
+export function formatearSemestreEtiqueta(semestre) {
     if (esSemestreVerano(semestre)) {
         return `${obtenerSemestreBase(semestre)}-V`;
     }
@@ -174,8 +181,8 @@ function actualizarBotonVerano() {
     const boton = document.getElementById('agregar-verano');
     if (!boton) return;
 
-    boton.textContent = 'Agregar semestre de verano';
     const actual = Number(estadoGlobal.semestreActual || 1);
+    boton.textContent = esSemestreVerano(actual) ? 'Quitar semestre de verano' : 'Agregar semestre de verano';
     const habilitado = esSemestreParRegular(actual) || esSemestreVerano(actual);
     boton.disabled = !habilitado;
 }
@@ -183,23 +190,15 @@ function actualizarBotonVerano() {
 function manejarSemestreVerano() {
     const actual = Number(estadoGlobal.semestreActual || 1);
     if (esSemestreVerano(actual)) {
+        const copia = copiarPlan();
         const codigosVeranoActual = estadoGlobal.ramosEnGenerador
             .filter((item) => Number(item.semestre || 0) === actual)
             .map((item) => item.codigo);
 
-        if (codigosVeranoActual.length) {
-            estadoGlobal.ramosEnGenerador = estadoGlobal.ramosEnGenerador
-                .filter((item) => Number(item.semestre || 0) !== actual);
-            estadoGlobal.ramosSeleccionados = estadoGlobal.ramosSeleccionados
-                .filter((item) => !codigosVeranoActual.includes(item.codigo));
-        }
-
         quitarSemestreVeranoActivo(actual);
         estadoGlobal.semestreActual = obtenerSemestreSiguiente(actual);
         guardarSemestreActual();
-        guardarRamosEnGenerador();
-        actualizarTextoSemestre();
-        actualizarEstadosRamos();
+        quitarRamosDelPlan(codigosVeranoActual, copia);
         return;
     }
 
@@ -217,14 +216,53 @@ function manejarSemestreVerano() {
 }
 
 
+const descargarPlanDeMalla = () => {
+    descargarPlan({
+        tipo: 'malla',
+        titulo: window.datosCarrera?.carrera?.nombre || 'Malla',
+        plan: { carrera: getCarreraCodigoActual(), ...JSON.parse(copiarPlan()) }
+    });
+};
+
+const cargarPlanDeMalla = () => elegirPlan({
+    tipo: 'malla',
+    alFallar: (texto) => mostrarAviso({ texto }),
+    alLeer: async ({ titulo, plan }) => {
+        const esEstaMalla = plan.carrera === getCarreraCodigoActual();
+        if (!esEstaMalla) {
+            const mallas = await fetch(new URL('../data/carreras.json', import.meta.url)).then((r) => r.json());
+            if (!Object.values(mallas).flat().some((malla) => String(malla.carr_codigo) === plan.carrera)) {
+                throw new Error('Este plan es de una malla que no está en la página.');
+            }
+        }
+
+        const pregunta = esEstaMalla
+            ? '¿Cargar el plan del archivo? Reemplaza lo que tienes ahora en esta malla.'
+            : `Este plan es de ${titulo}. ¿Abrir esa malla con el plan del archivo? Reemplaza lo que tengas guardado en ella.`;
+        const pisaAlgo = !esEstaMalla || estadoGlobal.ramosEnGenerador.length || estadoGlobal.ramosFueraMalla.length;
+        if (pisaAlgo && !confirm(pregunta)) {
+            return;
+        }
+
+        reemplazarPlanGuardado(plan.carrera, plan);
+        if (esEstaMalla) {
+            window.location.reload();
+        } else {
+            window.location.href = new URL(`../malla/${plan.carrera}`, import.meta.url).href;
+        }
+    }
+});
+
 export const resetearGenerador = () => {
-    if (confirm("¿Seguro que quieres resetear el generador? Se eliminarán todos los ramos seleccionados.")) {
+    if (confirm("¿Seguro que quieres resetear tu malla? Se eliminarán todos los ramos seleccionados.")) {
         estadoGlobal.ramosEnGenerador = [];
         estadoGlobal.ramosSeleccionados = [];
         estadoGlobal.ramosElectivos = {};
         estadoGlobal.ramosFueraMalla = [];
         estadoGlobal.semestresVeranoActivos = [];
         estadoGlobal.semestreActual = 1;
+        restaurarTodasLasPlantillas();
+        guardarRamosSeleccionados();
         guardarSemestreActual();
         guardarSemestresVeranoActivos();
         guardarRamosEnGenerador();
@@ -236,80 +274,59 @@ export const resetearGenerador = () => {
     }
 }
 
-export const limpiarYReordenarGenerador = () => {
-    // 1. Eliminar ramos que ya no cumplen requisitos
-    // 2. Reordenar los semestres para que no haya "huecos"
-    // 3. Si el semestre actual queda vacío, saltar al siguiente con ramos
-    // (esto se debe llamar después de eliminar un ramo de un semestre anterior)
-    const ramos = [...estadoGlobal.ramosEnGenerador];
-    let cambios = false;
-    // Paso 1: Eliminar ramos que no cumplen requisitos
-    let ramosAprobados = ramos.filter(r => r.semestre <= estadoGlobal.semestreActual).map(r => r.codigo);
-    ramosAprobados = expandirRamosAprobadosConPlantillasEspeciales(
-        ramosAprobados,
-        estadoGlobal.ramosElectivos,
-        window.datosCarrera
-    );
-    let creditos = 0;
-    ramosAprobados.forEach(codigo => {
-        const ramoDiv = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
-        const creditosDom = ramoDiv?.dataset?.creditos;
-        const creditosGenerador = estadoGlobal.ramosEnGenerador.find((r) => r.codigo === codigo)?.creditos;
-        const creditosPool = estadoGlobal.ramosFueraMalla?.find((r) => r.codigo === codigo)?.creditos;
-        creditos += parseInt(creditosDom, 10) || parseInt(creditosGenerador, 10) || parseInt(creditosPool, 10) || 0;
+export const quitarRamosDelPlan = (codigos, copia = copiarPlan()) =>
+    actualizarPlan(estadoGlobal.ramosEnGenerador.filter(r => !codigos.includes(r.codigo)), copia);
+
+// Reemplaza el plan. Si salió algún ramo, salen también los de semestres siguientes que lo necesitaban.
+// Con "Permitir seleccionar ramos bloqueados" activo no se arrastra nada: los requisitos no mandan.
+// Todo lo que elimina ramos del generador pasa por acá.
+// `copia` es el plan antes de empezar el cambio: si ya se tocó otra parte (electivos, verano), hay que pasarla.
+export const actualizarPlan = (despues, copia = copiarPlan()) => {
+    const antes = estadoGlobal.ramosEnGenerador;
+    const ramos = obtenerTodosLosRamos();
+    (estadoGlobal.ramosFueraMalla || []).forEach(({ codigo, nombre, requisitos, equivalencias }) => {
+        ramos[codigo] = { nombre, requisitos, equivalencias };
     });
-    // Obtener todos los ramos del DOM
-    const todosLosRamos = {};
-    document.querySelectorAll(".ramo-bloque").forEach(ramoDiv => {
-        todosLosRamos[ramoDiv.dataset.codigo] = {
-            nombre: ramoDiv.dataset.nombre,
-            requisitos: ramoDiv.dataset.requisitos || ""
-        };
+
+    const resultado = getOpciones().permitirSeleccionarBloqueados ? despues : limpiarPlan({
+        antes,
+        despues,
+        semestreActual: estadoGlobal.semestreActual,
+        requisitosDe: (codigo) => ramos[codigo]?.requisitos || '',
+        calcularEstado: (previos) => {
+            const estado = calcularEstadoAlumno(previos);
+            return crearEstadoAlumno(estado.ramos_aprobados, estado.creditos, window.datosCarrera?.catalogoEquivalentes);
+        }
     });
-    
-    // Verificar localmente en vez de con el backend
-    const catalogoEquivalentes = window.datosCarrera?.catalogoEquivalentes || {};
-    const datos = verificarRequisitos(ramosAprobados, creditos, todosLosRamos, catalogoEquivalentes);
-    
-    {
-        const bloqueados = datos.bloqueados || [];
-        // Eliminar ramos bloqueados SOLO de semestres posteriores al actual
-        let nuevosRamos = ramos.filter(r => {
-            if (r.semestre > estadoGlobal.semestreActual && bloqueados.includes(r.codigo)) {
-                return false; // eliminar si está bloqueado y es de semestre posterior
-            }
-            return true; // mantener si es del semestre actual o anterior, o no está bloqueado
-        });
-        // Paso 2: Reordenar semestres (sin huecos) SOLO para semestres posteriores al actual
-        // Los semestres <= semestreActual mantienen su número original
-        const ramosAnterioresOActuales = nuevosRamos.filter(r => r.semestre <= estadoGlobal.semestreActual);
-        const ramosPosteriores = nuevosRamos.filter(r => r.semestre > estadoGlobal.semestreActual);
-        
-        // Reordenar solo los semestres posteriores, comenzando desde (semestreActual + 1)
-        const semestresPosteriores = [...new Set(ramosPosteriores.map(r => Number(r.semestre || 0)))].sort((a,b) => a-b);
-        let mapSemestresPosteriores = {};
-        let semestreObjetivo = Number(estadoGlobal.semestreActual || 1);
-        semestresPosteriores.forEach((sem) => {
-            semestreObjetivo = obtenerSemestreSiguiente(semestreObjetivo);
-            mapSemestresPosteriores[sem] = semestreObjetivo;
-        });
-        
-        // Aplicar el mapeo solo a los ramos posteriores
-        const ramosPosterioresReordenados = ramosPosteriores.map(r => ({ 
-            ...r, 
-            semestre: mapSemestresPosteriores[r.semestre] 
-        }));
-        
-        nuevosRamos = [...ramosAnterioresOActuales, ...ramosPosterioresReordenados];
-        
-        // El semestre actual permanece fijo, no cambia aunque quede vacío
-        estadoGlobal.ramosEnGenerador = nuevosRamos;
-        estadoGlobal.ramosSeleccionados = nuevosRamos.filter(r => r.semestre === estadoGlobal.semestreActual).map(r => ({ nombre: r.nombre, codigo: r.codigo }));
-        guardarRamosEnGenerador();
-        actualizarTextoSemestre();
-        cargarRamosEnGenerador();
-        actualizarEstadosRamos();
-    }
+    estadoGlobal.ramosEnGenerador = resultado;
+
+    const codigosEnPlan = new Set(resultado.map(r => r.codigo));
+    estadoGlobal.ramosSeleccionados = estadoGlobal.ramosSeleccionados.filter(r => codigosEnPlan.has(r.codigo));
+    guardarRamosSeleccionados();
+    guardarRamosEnGenerador();
+    actualizarTextoSemestre();
+    cargarRamosEnGenerador();
+    actualizarEstadosRamos();
+
+    avisarRamosQuitados({ antes, despues, resultado, deshacer: () => restaurarPlan(copia) });
+};
+
+// Vuelve a dejar todo como en la copia, incluidos los electivos que se ven en la malla
+function restaurarPlan(copia) {
+    document.querySelector('.modal-electivos-overlay')?.remove();
+    Object.assign(estadoGlobal, JSON.parse(copia));
+    anotarPlanSinAvisar();
+    guardarRamosSeleccionados();
+    guardarRamosElectivos();
+    guardarRamosFueraMalla();
+    guardarSemestreActual();
+    guardarSemestresVeranoActivos();
+    guardarRamosEnGenerador();
+    restaurarTodasLasPlantillas();
+    restaurarElectivosGuardados();
+    actualizarTextoSemestre();
+    cargarRamosEnGenerador();
+    actualizarEstadosRamos();
 }
 
 export function initBotonesMalla() {
@@ -345,6 +362,8 @@ export function initBotonesMalla() {
     if (btnResetear) {
         btnResetear.addEventListener("click", resetearGenerador);
     }
+    document.getElementById('descargar-plan')?.addEventListener('click', descargarPlanDeMalla);
+    document.getElementById('cargar-plan')?.addEventListener('click', cargarPlanDeMalla);
     if (btnVerano) {
         btnVerano.addEventListener('click', manejarSemestreVerano);
     }

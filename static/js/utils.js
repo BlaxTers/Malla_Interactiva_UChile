@@ -225,3 +225,54 @@ export function encontrarPlantillasConRamo(codigoRamo, ramosElectivos, datosCarr
 
     return plantillasEncontradas;
 }
+
+/**
+ * Cierra un modal al hacer clic en el fondo, solo si el clic también empezó ahí.
+ * Así no se cierra al soltar fuera mientras se selecciona texto del buscador.
+ */
+export function engancharCierrePorFondo(modal, cerrar) {
+    let inicioEnFondo = false;
+
+    modal.addEventListener('pointerdown', (event) => {
+        inicioEnFondo = event.target === modal;
+    });
+
+    modal.addEventListener('click', (event) => {
+        if (inicioEnFondo && event.target === modal) {
+            cerrar();
+        }
+        inicioEnFondo = false;
+    });
+}
+
+/** Página de U-Cursos con los semestres en que se dictó un ramo. Los cursos genéricos (CCD005...) no tienen. */
+export function urlHistorial(codigo) {
+    return /^[A-Z]{2}\d/.test(codigo || '')
+        ? `https://www.u-cursos.cl/ingenieria/${encodeURIComponent(codigo)}/datos_ramo/`
+        : '';
+}
+
+/**
+ * Escribe un texto de requisitos o equivalencias dejando cada código con su nombre a la vista:
+ * aparece al pasar el mouse, al tocarlo o al llegar con el teclado.
+ */
+export function pintarCodigos(contenedor, texto, nombreDe) {
+    contenedor.textContent = '';
+    for (const parte of String(texto || '').split(/([^\s(),/]+)/)) {
+        const creditos = parte.match(/^CR(\d+)$/);
+        const nombre = parte === 'AUTOR' ? 'Con autorización'
+            : creditos ? `Tener ${creditos[1]} créditos aprobados`
+                : nombreDe(parte);
+        if (!nombre) {
+            contenedor.append(parte);
+            continue;
+        }
+        const codigo = document.createElement('span');
+        codigo.className = 'codigo-con-nombre';
+        codigo.tabIndex = 0;
+        codigo.textContent = parte;
+        codigo.dataset.nombre = nombre;
+        codigo.setAttribute('aria-label', `${parte}: ${nombre}`);
+        contenedor.append(codigo);
+    }
+}

@@ -97,6 +97,10 @@
     $: $page.url.pathname, cerrarMenu();
 </script>
 
+<svelte:head>
+    <link rel="stylesheet" href={`${base}/css/pantallas-grandes.css`} />
+</svelte:head>
+
 <button
     id="nav-toggle"
     class="nav-toggle"

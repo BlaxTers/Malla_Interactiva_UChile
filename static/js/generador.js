@@ -1,8 +1,11 @@
-import { estadoGlobal, guardarRamosSeleccionados, guardarRamosEnGenerador, guardarRamosFueraMalla } from './estado.js';
+import { estadoGlobal, guardarRamosSeleccionados, guardarRamosEnGenerador, guardarRamosFueraMalla, copiarPlan } from './estado.js';
 import { actualizarEstadosRamos } from './seleccion.js';
-import { limpiarYReordenarGenerador, actualizarCreditosSemestre } from './botones.js';
-import { quitarTildes } from './utils.js';
-import { isModoInfoActivo, mostrarInfoRamoDesdeDatos } from './ramoInfo.js';
+import { quitarRamosDelPlan, actualizarCreditosSemestre, formatearSemestreEtiqueta } from './botones.js';
+import { avisoEstacion, avisarEstacionesNuevas, agregarLineasDeAviso } from './avisos.js';
+import { quitarTildes, engancharCierrePorFondo } from './utils.js';
+import { isModoInfoActivo, mostrarInfoRamoDesdeDatos, nombreDeCodigo } from './ramoInfo.js';
+import { abrirFicha, accionesDeRamo, fueConElDedo } from './celular.js';
+import { borrarFlechas, dibujarFlechas } from './flechas.js';
 import { verificarRequisitos } from './requisitos.js';
 import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo } from './utils.js';
 import { getOpciones } from './opciones.js';
@@ -57,43 +60,45 @@ export const cargarUnRamoEnGenerador = (nombre, codigo, semestre) => {
         document.querySelector(".semestre-ramos").appendChild(semestreDiv);
     }
 
-    const ramoContenido = crearRamoGenerador(nombre, codigo, () => {
-        // Prevenir eliminación si el ramo es de un semestre anterior (tomado)
-        const ramoEnGenerador = estadoGlobal.ramosEnGenerador.find(r => r.codigo === codigo);
-        if (ramoEnGenerador && ramoEnGenerador.semestre < estadoGlobal.semestreActual) {
-            // Si se elimina un ramo de un semestre anterior, limpiar y reordenar generador
-            estadoGlobal.ramosSeleccionados = estadoGlobal.ramosSeleccionados.filter(r => r.codigo !== codigo);
-            estadoGlobal.ramosEnGenerador = estadoGlobal.ramosEnGenerador.filter(r => r.codigo !== codigo);
-            guardarRamosSeleccionados();
-            guardarRamosEnGenerador();
-            limpiarYReordenarGenerador();
-            actualizarCreditosSemestre();
-            return;
-        }
-
-        const ramoMalla = document.querySelector(`.ramo-bloque[data-codigo="${codigo}"]`);
-        if (ramoMalla) ramoMalla.classList.remove("seleccionado");
-
-        estadoGlobal.ramosSeleccionados = estadoGlobal.ramosSeleccionados.filter(r => r.codigo !== codigo);
-        estadoGlobal.ramosEnGenerador = estadoGlobal.ramosEnGenerador.filter(r => r.codigo !== codigo);
-        guardarRamosSeleccionados();
-        guardarRamosEnGenerador(); // Revisar esta dependencia circular media extraña, seguramente con await se soluciona pero quiero evitarlo
-        actualizarEstadosRamos();
-        actualizarCreditosSemestre();
-        ramoContenido.remove();
-    });
+    const ramoContenido = crearRamoGenerador(nombre, codigo, () => quitarRamosDelPlan([codigo]));
 
     semestreDiv.appendChild(ramoContenido);
+    return ramoContenido.querySelector('.ramo-en-generador');
 };
+
+// Datos completos de un ramo del plan, esté o no en la malla
+function datosDeRamo(codigo) {
+    const { ramos = {}, catalogo = {} } = window.datosCarrera || {};
+    return ramos[codigo] || catalogo[codigo] || {};
+}
+
+// Deja el plan actual como punto de partida: no se avisa por ramos que ya estaban
+export const anotarPlanSinAvisar = () =>
+    avisarEstacionesNuevas(estadoGlobal.ramosEnGenerador, (codigo) => datosDeRamo(codigo).estaciones, { soloAnotar: true });
 
 // Carga los ramos en el generador
 export const cargarRamosEnGenerador = () => {
     const semestreRamos = document.querySelector(".semestre-ramos");
     semestreRamos.innerHTML = '';
     const { ramosEnGenerador, semestreActual } = estadoGlobal;
-    ramosEnGenerador
-        .filter(r => r.semestre == semestreActual)
-        .forEach(r => cargarUnRamoEnGenerador(r.nombre, r.codigo, r.semestre));
+    const delSemestre = ramosEnGenerador.filter(r => r.semestre == semestreActual);
+    const { bloqueados } = obtenerDisponibilidadPool(delSemestre.map(r => ({ ...datosDeRamo(r.codigo), ...r })));
+    delSemestre.forEach(r => {
+        const ramoEl = cargarUnRamoEnGenerador(r.nombre, r.codigo, r.semestre);
+        const { requisitos, estaciones } = datosDeRamo(r.codigo);
+        agregarLineasDeAviso(ramoEl, {
+            faltanRequisitos: bloqueados.has(r.codigo),
+            requisitos,
+            estacion: avisoEstacion(estaciones, r.semestre)
+        });
+    });
+    avisarEstacionesNuevas(ramosEnGenerador, (codigo) => datosDeRamo(codigo).estaciones);
+    if (!semestreRamos.children.length) {
+        const vacio = document.createElement('p');
+        vacio.className = 'pool-vacio';
+        vacio.textContent = 'Sin ramos seleccionados en este semestre.';
+        semestreRamos.appendChild(vacio);
+    }
     actualizarCreditosSemestre();
     renderPoolRamosFueraMalla();
 };
@@ -255,6 +260,7 @@ function marcarRamosRequeridosDesdeInfo(codigoBase, requisitosTexto = '') {
         const codigosQueAbre = obtenerRamosQueAbre(codigoBase);
         marcarCodigosEnMallaYPool(codigosQueAbre, 'abre');
     }
+    dibujarFlechas(codigoBase);
 }
 
 function limpiarRamosRequeridos() {
@@ -264,6 +270,7 @@ function limpiarRamosRequeridos() {
     document.querySelectorAll('.ramo-bloque.abre, .pool-item.abre').forEach((el) => {
         el.classList.remove('abre');
     });
+    borrarFlechas();
 }
 
 function renderPoolRamosFueraMalla() {
@@ -311,9 +318,36 @@ function renderPoolRamosFueraMalla() {
             fila.classList.add('bloqueado');
         }
 
+        if (enGenerador && !yaTomado) {
+            fila.classList.add('seleccionado');
+        }
+
         fila.addEventListener('click', () => {
             if (isModoInfoActivo()) {
                 mostrarInfoRamoDesdeDatos(item);
+                return;
+            }
+
+            if (fueConElDedo()) {
+                abrirFicha({
+                    ramoEl: fila,
+                    ...item,
+                    abre: opciones.mostrarRamosQueAbre ? [...obtenerRamosQueAbre(codigo)] : [],
+                    nombreDe: nombreDeCodigo,
+                    alCerrar: limpiarRamosRequeridos,
+                    ...accionesDeRamo({
+                        semestre: enGenerador?.semestre,
+                        etiqueta: formatearSemestreEtiqueta(enGenerador?.semestre),
+                        semestreActual: estadoGlobal.semestreActual,
+                        bloqueado: !disponible,
+                        permitirBloqueados: opciones.permitirSeleccionarBloqueados,
+                        alternar: () => (enGenerador?.semestre === estadoGlobal.semestreActual
+                            ? quitarRamosDelPlan([codigo])
+                            : agregarRamoFueraMallaASemestreActual(codigo)),
+                        verMas: () => mostrarInfoRamoDesdeDatos(item)
+                    })
+                });
+                marcarRamosRequeridosDesdeInfo(codigo, item.requisitos || '');
                 return;
             }
 
@@ -366,13 +400,11 @@ function quitarRamoFueraMalla(codigo, opciones = {}) {
     const indice = (estadoGlobal.ramosFueraMalla || []).findIndex((ramo) => ramo.codigo === codigo);
     if (indice < 0) return false;
 
+    const copia = copiarPlan();
     estadoGlobal.ramosFueraMalla.splice(indice, 1);
 
     if (quitarDelGenerador) {
-        estadoGlobal.ramosEnGenerador = estadoGlobal.ramosEnGenerador.filter(r => r.codigo !== codigo);
-        estadoGlobal.ramosSeleccionados = estadoGlobal.ramosSeleccionados.filter(r => r.codigo !== codigo);
-        guardarRamosSeleccionados();
-        guardarRamosEnGenerador();
+        quitarRamosDelPlan([codigo], copia);
     }
 
     guardarRamosFueraMalla();
@@ -439,7 +471,8 @@ function agregarRamoFueraMallaDesdeCatalogo(codigo) {
 }
 
 export function consumirRamoFueraMallaPorElectivo(codigo) {
-    return quitarRamoFueraMalla(codigo, { quitarDelGenerador: true });
+    // El ramo sigue en el plan si ya estaba: solo deja de ser "fuera de malla".
+    return quitarRamoFueraMalla(codigo);
 }
 
 export function abrirModalAgregarRamoFueraMalla() {
@@ -623,11 +656,9 @@ export function abrirModalAgregarRamoFueraMalla() {
         cleanupFiltros();
         modal.remove();
     });
-    modal.addEventListener('click', (event) => {
-        if (event.target === modal) {
-            cleanupFiltros();
-            modal.remove();
-        }
+    engancharCierrePorFondo(modal, () => {
+        cleanupFiltros();
+        modal.remove();
     });
 
     render();

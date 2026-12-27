@@ -1,6 +1,9 @@
 <svelte:head>
     <title>{data.carrera.nombre} | Malla Interactiva UChile</title>
     <link rel="stylesheet" href={`${base}/css/malla.css`} />
+    <link rel="stylesheet" href={`${base}/css/guia.css`} />
+    <link rel="stylesheet" href={`${base}/css/avisos.css`} />
+    <link rel="stylesheet" href={`${base}/css/celular.css`} />
 </svelte:head>
 
 <script>
@@ -11,8 +14,8 @@
     export let data;
 
     const leyenda = [
-        { clase: 'simbolo simbolo-especial', texto: '⭐', label: 'AUTOR / Creditos' },
-        { clase: 'simbolo simbolo-estacion simbolo-otonio', texto: 'O', label: 'Solo Otono' },
+        { clase: 'simbolo simbolo-especial', texto: '⭐', label: 'AUTOR / Créditos' },
+        { clase: 'simbolo simbolo-estacion simbolo-otonio', texto: 'O', label: 'Solo Otoño' },
         { clase: 'simbolo simbolo-estacion simbolo-primavera', texto: 'P', label: 'Solo Primavera' },
         { clase: 'simbolo simbolo-estacion simbolo-verano', texto: 'V', label: 'Verano' }
     ];
@@ -47,7 +50,9 @@
                 generador,
                 botones,
                 electivos,
-                opciones
+                opciones,
+                guia,
+                guiaPasos
             ] = await Promise.all([
                 import(/* @vite-ignore */ `${base}/js/ramosGrid.js`),
                 import(/* @vite-ignore */ `${base}/js/ramoInfo.js`),
@@ -55,18 +60,22 @@
                 import(/* @vite-ignore */ `${base}/js/generador.js`),
                 import(/* @vite-ignore */ `${base}/js/botones.js`),
                 import(/* @vite-ignore */ `${base}/js/electivos.js`),
-                import(/* @vite-ignore */ `${base}/js/opciones.js`)
+                import(/* @vite-ignore */ `${base}/js/opciones.js`),
+                import(/* @vite-ignore */ `${base}/js/guia.js`),
+                import(/* @vite-ignore */ `${base}/js/guiaPasos.js`)
             ]);
 
             opciones.initMenuOpciones();
             ramosGrid.posicionarRamosPorSemestre();
             await seleccion.actualizarEstadosRamos();
             seleccion.agregarListenersDeRamo();
+            generador.anotarPlanSinAvisar();
             generador.cargarRamosEnGenerador();
             botones.actualizarTextoSemestre();
             botones.initBotonesMalla?.();
             electivos.initElectivos();
             ramoInfo.initRamoInfo();
+            guia.initGuia(guiaPasos.GUIAS.malla);
 
             const btnSiguiente = document.querySelector('#siguiente-semestre');
             const btnAnterior = document.querySelector('#anterior-semestre');
@@ -126,7 +135,7 @@
 <h1 class="page-title">Malla Interactiva de {data.carrera.nombre}</h1>
 
 <div class="malla-area">
-    <div class="mini-leyenda" aria-label="Leyenda de simbolos">
+    <div class="mini-leyenda" aria-label="Leyenda de símbolos">
         {#each leyenda as item}
             <span class="leyenda-item"><span class={item.clase}>{item.texto}</span> {item.label}</span>
         {/each}
@@ -136,7 +145,7 @@
         <div class="malla-container">
             <div class="malla-header" style={`--num-cols: ${data.ramosAgrupados.length};`}>
                 {#each data.ramosAgrupados as grupo}
-                    <div class="semestre-header" data-semestre={grupo.semestre}>
+                    <div class="semestre-header" data-semestre={grupo.semestre} title="Seleccionar/deseleccionar ramos de este semestre">
                         {tituloSemestre(grupo.semestre)}
                     </div>
                 {/each}
@@ -177,7 +186,7 @@
                                 {ramo.es_electivo ? '' : ramo.codigo}
                             </div>
                             <div class="nombre" title={ramo.nombre}>{ramo.nombre}</div>
-                            <div class="creditos" title={`${ramo.creditos} creditos`}>{ramo.creditos} creditos</div>
+                            <div class="creditos" title={`${ramo.creditos} créditos`}>{ramo.creditos} créditos</div>
 
                             {#if ramo.es_electivo}
                                 <button
@@ -201,15 +210,15 @@
 
         <div class="generador-contenedor">
             <button id="toggle-ramo-info" class="btn-info-leyenda btn-info-generador" type="button">
-                Modo informacion
+                Ver detalles de ramos
             </button>
             <button id="toggle-generador" class="btn-toggle-generador" type="button">&lt;</button>
 
             <div class="generador-malla">
-                <h2>Arma tu Malla</h2>
+                <h2>Arma tu semestre</h2>
                 <p id="semestre-actual">Seleccione los ramos del semestre 1:</p>
                 <div class="semestre-ramos"></div>
-                <div id="creditos-semestre-actual">Creditos del semestre: 0</div>
+                <div id="creditos-semestre-actual">Créditos del semestre: 0</div>
                 <div class="navegacion-semestres">
                     <button id="anterior-semestre" class="btn-navegacion" type="button">←</button>
                     <button id="seleccionar-semestre" type="button">Seleccionar Semestre</button>
@@ -217,10 +226,14 @@
                 </div>
                 <button id="agregar-verano" type="button">Agregar semestre de verano</button>
                 <button id="resetear-generador" type="button" style="margin-top:10px;">Resetear mi malla</button>
+                <div class="archivo-plan">
+                    <button id="descargar-plan" type="button" title="Descarga tu plan en un archivo, para respaldarlo o llevarlo a otro equipo">Descargar plan</button>
+                    <button id="cargar-plan" type="button" title="Abre un plan que descargaste antes">Cargar plan</button>
+                </div>
                 <div class="pool-fuera-malla">
                     <div class="pool-fuera-header">
                         <strong>Ramos no usados</strong>
-                        <button id="agregar-ramo-fuera" type="button">Agregar desde catalogo</button>
+                        <button id="agregar-ramo-fuera" type="button">Agregar desde catálogo</button>
                     </div>
                     <div id="pool-ramos-fuera-lista" class="pool-fuera-lista"></div>
                 </div>

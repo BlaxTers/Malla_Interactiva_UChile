@@ -148,21 +148,65 @@ export function cumpleRequisito(texto, estado, contexto = null) {
     }
 }
 
+// Lo cursado hasta cierto punto, sumando los equivalentes si la opción está activa
+export function crearEstadoAlumno(ramosAprobados, creditos, catalogoEquivalentes) {
+    const catalogo = getOpciones().considerarEquivalentesAprobados ? (catalogoEquivalentes || {}) : {};
+    const aprobados = new Set(ramosAprobados);
+    for (const codigo of ramosAprobados) {
+        (catalogo[codigo] || []).forEach(eq => aprobados.add(eq));
+    }
+    return { ramos_aprobados: aprobados, creditos };
+}
+
+/**
+ * Dice si, al pasar de un estado a otro, se perdió algo que el ramo pedía y que nada más reemplaza.
+ * Sirve aunque al ramo ya le faltara otro requisito: "A,B" sin B pierde al sacar A.
+ * En "A/B" con los dos cursados no se pierde nada al sacar uno.
+ */
+export function perdioRequisito(texto, antes, ahora) {
+    const limpio = String(texto || '').replace(/\s/g, '');
+    if (!limpio || cumpleRequisito(limpio, ahora)) {
+        return false;
+    }
+    if (limpio.startsWith('(') && buscarParentesis(limpio) === limpio.length - 1) {
+        return perdioRequisito(limpio.slice(1, -1), antes, ahora);
+    }
+
+    const operador = buscarOperadorPrincipal(limpio);
+    if (!operador) {
+        return cumpleRequisito(limpio, antes);
+    }
+    return split(limpio, operador).some(parte => perdioRequisito(parte, antes, ahora));
+}
+
+/**
+ * Requisitos que no se pueden cumplir solo con los ramos fijos de la malla: hay que elegirlos como electivo.
+ * @returns {Array<{codigo: string, electivos: string[]}>} Cada uno con las plantillas donde se puede elegir
+ */
+export function requisitosFueraDeMalla(texto, codigosEnMalla, datosCarrera) {
+    const enMalla = crearEstadoAlumno(codigosEnMalla, Infinity, datosCarrera?.catalogoEquivalentes);
+    if (!texto || cumpleRequisito(texto, enMalla)) {
+        return [];
+    }
+
+    const { electivos = {}, configElectivos = {} } = datosCarrera || {};
+    const codigos = [...new Set(String(texto).split(/[(),/\s]+/))]
+        .filter(codigo => codigo && codigo !== 'AUTOR' && !cumpleRequisito(codigo, enMalla));
+
+    return codigos.map(codigo => ({
+        codigo,
+        electivos: [...new Set(Object.entries(configElectivos)
+            .filter(([plantilla, config]) => !plantilla.startsWith('_')
+                && electivos[config.bloque_id]?.ramos_validos?.some(ramo => ramo.codigo === codigo))
+            .map(([, config]) => config.nombre_alt || config.nombre))]
+    }));
+}
+
 export function verificarRequisitos(ramosAprobados, creditos, todosLosRamos, catalogoEquivalentes) {
     const opciones = getOpciones();
     const catalogoAplicado = opciones.considerarEquivalentesAprobados ? (catalogoEquivalentes || {}) : {};
-
-    // Expandir ramos_aprobados con equivalentes transitivos
-    const ramosAprobadosExpandidos = new Set(ramosAprobados);
-    for (const codigo of ramosAprobados) {
-        const equivalentes = catalogoAplicado[codigo] || [];
-        equivalentes.forEach(eq => ramosAprobadosExpandidos.add(eq));
-    }
-    
-    const estado = {
-        ramos_aprobados: ramosAprobadosExpandidos,
-        creditos: creditos
-    };
+    const estado = crearEstadoAlumno(ramosAprobados, creditos, catalogoEquivalentes);
+    const ramosAprobadosExpandidos = estado.ramos_aprobados;
     
     const disponibles = [];
     const bloqueados = [];

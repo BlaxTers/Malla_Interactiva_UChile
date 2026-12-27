@@ -5,9 +5,10 @@ const OPCIONES_POR_DEFECTO = {
     considerarEquivalentesAprobados: true,
     autoAprobarPlantillasCortas: true,
     maxRamosAutoAprobadosPlantilla: 5,
-    permitirSeleccionarBloqueados: true,
+    permitirSeleccionarBloqueados: false,
     mostrarRamosQueAbre: true,
-    mostrarFlechasRequisitosYApertura: false
+    mostrarFlechas: true,
+    avisarEstacion: true
 };
 
 let opcionesActuales = cargarOpciones();
@@ -24,7 +25,8 @@ function normalizarOpciones(entrada = {}) {
         maxRamosAutoAprobadosPlantilla: Number.isFinite(maxRamos) ? Math.max(2, Math.min(10, maxRamos)) : OPCIONES_POR_DEFECTO.maxRamosAutoAprobadosPlantilla,
         permitirSeleccionarBloqueados: Boolean(entrada.permitirSeleccionarBloqueados ?? OPCIONES_POR_DEFECTO.permitirSeleccionarBloqueados),
         mostrarRamosQueAbre: Boolean(entrada.mostrarRamosQueAbre ?? OPCIONES_POR_DEFECTO.mostrarRamosQueAbre),
-        mostrarFlechasRequisitosYApertura: Boolean(entrada.mostrarFlechasRequisitosYApertura ?? OPCIONES_POR_DEFECTO.mostrarFlechasRequisitosYApertura)
+        mostrarFlechas: Boolean(entrada.mostrarFlechas ?? OPCIONES_POR_DEFECTO.mostrarFlechas),
+        avisarEstacion: Boolean(entrada.avisarEstacion ?? OPCIONES_POR_DEFECTO.avisarEstacion)
     };
 }
 
@@ -98,32 +100,37 @@ export function initMenuOpciones() {
         <h3>Opciones Generales</h3>
         <label class="option-item">
             <input type="checkbox" id="opt-ignorar-autor">
-            <span>No considerar AUTOR en requisitos</span>
+            <span>Ignorar AUTOR en los requisitos</span>
             <span class="option-help" title="Si activas esta opción, AUTOR se ignora al evaluar requisitos: en AUTOR/X se trata como falso; en AUTOR,X como verdadero; y si está solo, equivale a no tener requisito.">ⓘ</span>
         </label>
         <label class="option-item">
             <input type="checkbox" id="opt-equivalentes">
-            <span>Considerar equivalentes como aprobados</span>
+            <span>Contar ramos equivalentes</span>
         </label>
         <label class="option-item">
             <input type="checkbox" id="opt-auto-plantillas">
-            <span>Auto-aprobar plantillas cortas</span>
+            <span>Aprobar solos los electivos con pocas opciones</span>
         </label>
         <label class="option-item option-inline" for="opt-max-plantillas">
-            <span>Máx. ramos en plantilla para auto-aprobar</span>
+            <span>Hasta cuántas opciones</span>
             <input type="number" id="opt-max-plantillas" min="2" max="10" step="1">
         </label>
         <label class="option-item">
             <input type="checkbox" id="opt-permitir-bloqueados">
-            <span>Permitir seleccionar ramos bloqueados por requisitos</span>
+            <span>Permitir ramos sin cumplir requisitos</span>
+            <span class="option-help" title="Puedes poner cualquier ramo aunque te falten requisitos. Mientras esté activa, sacar un ramo no quita los de semestres futuros que dependían de él.">ⓘ</span>
         </label>
         <label class="option-item">
             <input type="checkbox" id="opt-mostrar-abre">
-            <span>Mostrar ramos que abre</span>
+            <span>Marcar los ramos que se abren</span>
         </label>
-        <label class="option-item disabled" title="Próximamente">
-            <input type="checkbox" id="opt-flechas" disabled>
-            <span>Mostrar flechas de requisitos/apertura (próximamente)</span>
+        <label class="option-item">
+            <input type="checkbox" id="opt-flechas">
+            <span>Mostrar flechas entre ramos</span>
+        </label>
+        <label class="option-item">
+            <input type="checkbox" id="opt-avisar-estacion">
+            <span>Avisar si un ramo se dicta en otra época</span>
         </label>
     `;
 
@@ -141,6 +148,8 @@ export function initMenuOpciones() {
     const optMaxPlantillas = menu.querySelector('#opt-max-plantillas');
     const optPermitirBloqueados = menu.querySelector('#opt-permitir-bloqueados');
     const optMostrarAbre = menu.querySelector('#opt-mostrar-abre');
+    const optFlechas = menu.querySelector('#opt-flechas');
+    const optAvisarEstacion = menu.querySelector('#opt-avisar-estacion');
 
     function syncControles() {
         const opt = getOpciones();
@@ -151,6 +160,8 @@ export function initMenuOpciones() {
         optMaxPlantillas.disabled = !opt.autoAprobarPlantillasCortas;
         optPermitirBloqueados.checked = opt.permitirSeleccionarBloqueados;
         optMostrarAbre.checked = opt.mostrarRamosQueAbre;
+        optFlechas.checked = opt.mostrarFlechas;
+        optAvisarEstacion.checked = opt.avisarEstacion;
         aplicarClasesGlobales();
     }
 
@@ -188,6 +199,8 @@ export function initMenuOpciones() {
     optAutoPlantillas.addEventListener('change', () => setOpcion('autoAprobarPlantillasCortas', optAutoPlantillas.checked));
     optPermitirBloqueados.addEventListener('change', () => setOpcion('permitirSeleccionarBloqueados', optPermitirBloqueados.checked));
     optMostrarAbre.addEventListener('change', () => setOpcion('mostrarRamosQueAbre', optMostrarAbre.checked));
+    optFlechas.addEventListener('change', () => setOpcion('mostrarFlechas', optFlechas.checked));
+    optAvisarEstacion.addEventListener('change', () => setOpcion('avisarEstacion', optAvisarEstacion.checked));
 
     optMaxPlantillas.addEventListener('change', () => {
         const val = Number.parseInt(optMaxPlantillas.value, 10);

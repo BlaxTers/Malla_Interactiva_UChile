@@ -1,46 +1,12 @@
 import { guardarRamosSeleccionados, guardarRamosEnGenerador, estadoGlobal } from './estado.js';
-import { isModoInfoActivo } from './ramoInfo.js';
-import { limpiarYReordenarGenerador, actualizarTextoSemestre, actualizarCreditosSemestre } from './botones.js';
+import { isModoInfoActivo, mostrarInfoRamoDesdeDatos, nombreDeCodigo } from './ramoInfo.js';
+import { abrirFicha, accionesDeRamo, fueConElDedo } from './celular.js';
+import { borrarFlechas, dibujarFlechas } from './flechas.js';
+import { quitarRamosDelPlan, actualizarCreditosSemestre, formatearSemestreEtiqueta } from './botones.js';
 import { verificarRequisitos } from './requisitos.js';
 import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo } from './utils.js';
 import { cargarRamosEnGenerador } from './generador.js';
 import { getOpciones } from './opciones.js';
-
-const esDispositivoTouch = () => {
-    if (typeof window === 'undefined') {
-        return false;
-    }
-
-    const tieneTouchNativo = ('ontouchstart' in window)
-        || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
-
-    const tienePunteroCoarse = typeof window.matchMedia === 'function'
-        ? window.matchMedia('(any-pointer: coarse)').matches
-        : false;
-
-    const sinHover = typeof window.matchMedia === 'function'
-        ? window.matchMedia('(any-hover: none)').matches
-        : false;
-
-    return tieneTouchNativo || tienePunteroCoarse || sinHover;
-};
-
-let ramoPreviewTouchActivo = null;
-let limpiezaGlobalTouchRegistrada = false;
-let revisionPreviewTouch = 0;
-let inicioTouchFueraMalla = null;
-let touchFueraMallaSeMovio = false;
-const RETARDO_PREVIEW_TOUCH_MS = 250;
-let previewTouchPendiente = null;
-let previewTouchTimeoutId = null;
-
-const cancelarPreviewTouchPendiente = () => {
-    previewTouchPendiente = null;
-    if (previewTouchTimeoutId !== null) {
-        clearTimeout(previewTouchTimeoutId);
-        previewTouchTimeoutId = null;
-    }
-};
 
 const limpiarMarcadoRequisitos = () => {
     document.querySelectorAll('.ramo-bloque.requerido').forEach((ramoRequerido) => {
@@ -49,82 +15,14 @@ const limpiarMarcadoRequisitos = () => {
     document.querySelectorAll('.ramo-bloque.abre').forEach((ramoAbre) => {
         ramoAbre.classList.remove('abre');
     });
+    borrarFlechas();
 };
 
-const asegurarLimpiezaGlobalTouch = () => {
-    if (limpiezaGlobalTouchRegistrada || typeof document === 'undefined') {
-        return;
-    }
-
-    limpiezaGlobalTouchRegistrada = true;
-    document.addEventListener('touchstart', (event) => {
-        if (!esDispositivoTouch()) {
-            return;
-        }
-
-        const dentroDeRamo = event.target.closest('.ramo-bloque');
-        if (dentroDeRamo) {
-            inicioTouchFueraMalla = null;
-            touchFueraMallaSeMovio = false;
-            return;
-        }
-
-        if (!ramoPreviewTouchActivo) {
-            return;
-        }
-
-        const toque = event.touches?.[0];
-        inicioTouchFueraMalla = toque ? { x: toque.clientX, y: toque.clientY } : null;
-        touchFueraMallaSeMovio = false;
-    }, { passive: true, capture: true });
-
-    document.addEventListener('touchmove', (event) => {
-        if (!inicioTouchFueraMalla) {
-            return;
-        }
-
-        const toque = event.touches?.[0];
-        if (!toque) {
-            return;
-        }
-
-        const dx = Math.abs(toque.clientX - inicioTouchFueraMalla.x);
-        const dy = Math.abs(toque.clientY - inicioTouchFueraMalla.y);
-        if (dx > 12 || dy > 12) {
-            touchFueraMallaSeMovio = true;
-        }
-    }, { passive: true, capture: true });
-
-    document.addEventListener('touchend', () => {
-        if (!inicioTouchFueraMalla) {
-            return;
-        }
-
-        const fueTapReal = !touchFueraMallaSeMovio;
-        inicioTouchFueraMalla = null;
-        touchFueraMallaSeMovio = false;
-
-        if (fueTapReal && ramoPreviewTouchActivo) {
-            ramoPreviewTouchActivo = null;
-            limpiarMarcadoRequisitos();
-        }
-    }, { passive: true, capture: true });
-
-    document.addEventListener('touchcancel', () => {
-        inicioTouchFueraMalla = null;
-        touchFueraMallaSeMovio = false;
-    }, { passive: true, capture: true });
-};
-
-const marcarRequisitosDeRamo = async (ramo, revisionEsperada = null) => {
+const marcarRequisitosDeRamo = async (ramo) => {
     limpiarMarcadoRequisitos();
 
     const textoRequisitos = ramo.dataset.requisitos;
     const grupos = await parsearRequisitos(textoRequisitos);
-
-    if (revisionEsperada !== null && revisionEsperada !== revisionPreviewTouch) {
-        return;
-    }
 
     grupos.forEach((grupo) => {
         grupo.forEach((codigo) => {
@@ -153,6 +51,7 @@ const marcarRequisitosDeRamo = async (ramo, revisionEsperada = null) => {
             });
         });
     }
+    dibujarFlechas(ramo.dataset.codigo);
 };
 
 // Función para cargar el catálogo de equivalencias transitivas
@@ -165,7 +64,7 @@ const cargarCatalogoEquivalentes = () => {
 };
 
 // Función para obtener lista de todos los ramos desde el DOM
-const obtenerTodosLosRamos = () => {
+export const obtenerTodosLosRamos = () => {
     const ramos = {};
     document.querySelectorAll(".ramo-bloque").forEach(ramoDiv => {
         ramos[ramoDiv.dataset.codigo] = {
@@ -177,11 +76,12 @@ const obtenerTodosLosRamos = () => {
     return ramos;
 };
 
-// Función para calcular estado del alumno (ramos aprobados y créditos)
-const calcularEstadoAlumno = () => {
-    let ramosAprobados = estadoGlobal.ramosEnGenerador
-        .filter(r => r.semestre < estadoGlobal.semestreActual)
-        .map(r => r.codigo);
+// Función para calcular estado del alumno (ramos aprobados y créditos).
+// Por defecto cuenta lo cursado antes del semestre actual.
+export const calcularEstadoAlumno = (
+    ramosPrevios = estadoGlobal.ramosEnGenerador.filter(r => r.semestre < estadoGlobal.semestreActual)
+) => {
+    let ramosAprobados = ramosPrevios.map(r => r.codigo);
 
     ramosAprobados = expandirRamosAprobadosConPlantillasEspeciales(
         ramosAprobados,
@@ -330,147 +230,119 @@ export const actualizarEstadosRamos = async () => {
     });
 };
 
+// Agrega el ramo al semestre actual o lo quita, según corresponda
+const alternarRamo = (ramo) => {
+    // Prevenir acción en ramos tomados o bloqueados
+    const opciones = getOpciones();
+    const bloqueadoNoPermitido = ramo.classList.contains("bloqueado") && !opciones.permitirSeleccionarBloqueados;
+    if (ramo.classList.contains("tomado") || bloqueadoNoPermitido) {
+        return;
+    }
+
+    const nombre = ramo.dataset.nombre;
+    const codigo = ramo.dataset.codigo;
+    const yaSeleccionado = ramo.classList.contains("seleccionado");
+
+    const ramoEnGenerador = estadoGlobal.ramosEnGenerador.find(r => r.codigo === codigo);
+    if (!yaSeleccionado) {
+        // Seleccionar el ramo
+        if (!estadoGlobal.ramosSeleccionados.some(r => r.codigo === codigo)) {
+            estadoGlobal.ramosSeleccionados.push({ nombre, codigo });
+        }
+        if (!ramoEnGenerador) {
+            estadoGlobal.ramosEnGenerador.push({
+                nombre,
+                codigo,
+                semestre: estadoGlobal.semestreActual,
+                creditos: Number(ramo.dataset.creditos || 0)
+            });
+        }
+        else if (ramoEnGenerador.semestre > estadoGlobal.semestreActual) {
+            // Actualizar semestre si estaba en un semestre futuro
+            ramoEnGenerador.semestre = estadoGlobal.semestreActual;
+        }
+    } else {
+        // Deseleccionar el ramo (solo si estamos en el semestre actual)
+        if (ramoEnGenerador && ramoEnGenerador.semestre === estadoGlobal.semestreActual) {
+            quitarRamosDelPlan([codigo]);
+            return;
+        }
+    }
+
+    guardarRamosSeleccionados();
+    guardarRamosEnGenerador();
+    actualizarEstadosRamos();
+    actualizarCreditosSemestre();
+};
+
+// Con el dedo no hay "pasar el mouse": tocar un ramo muestra sus requisitos y los botones para usarlo
+const abrirFichaDeRamo = (ramo) => {
+    const { codigo, nombre, creditos, requisitos, plantillaCodigo } = ramo.dataset;
+    const esPlantilla = codigo === plantillaCodigo;
+    const opciones = getOpciones();
+    const semestre = estadoGlobal.ramosEnGenerador.find(r => r.codigo === codigo)?.semestre;
+
+    abrirFicha({
+        ramoEl: ramo,
+        nombre,
+        codigo: esPlantilla ? '' : codigo,
+        creditos,
+        requisitos,
+        abre: opciones.mostrarRamosQueAbre ? [...obtenerRamosQueAbre(codigo)] : [],
+        nombreDe: nombreDeCodigo,
+        alCerrar: limpiarMarcadoRequisitos,
+        ...accionesDeRamo({
+            semestre,
+            etiqueta: formatearSemestreEtiqueta(semestre),
+            semestreActual: estadoGlobal.semestreActual,
+            bloqueado: ramo.classList.contains('bloqueado'),
+            permitirBloqueados: opciones.permitirSeleccionarBloqueados,
+            esElectivo: !!plantillaCodigo,
+            elegido: !esPlantilla,
+            alternar: () => alternarRamo(ramo),
+            configurar: () => ramo.querySelector('.btn-config-electivo').click(),
+            verMas: esPlantilla ? null : () => mostrarInfoRamoDesdeDatos(ramo.dataset)
+        })
+    });
+    marcarRequisitosDeRamo(ramo);
+};
+
 // Función para agregar listeners a los ramos para permitir la selección
 export const agregarListenerAElementoRamo = (ramo) => {
     // Evitar duplicar listeners: marcar si ya se añadió
     if (ramo.dataset.listenerAdjunto === 'true') return;
     ramo.dataset.listenerAdjunto = 'true';
 
-    asegurarLimpiezaGlobalTouch();
-
-    ramo.addEventListener("click", (event) => {
+    ramo.addEventListener("click", () => {
         // Prevenir acción si el modo info está activo
         if (isModoInfoActivo()) {
             return;
         }
         
-        // Prevenir acción en ramos tomados o bloqueados
-        const opciones = getOpciones();
-        const bloqueadoNoPermitido = ramo.classList.contains("bloqueado") && !opciones.permitirSeleccionarBloqueados;
-        if (ramo.classList.contains("tomado") || bloqueadoNoPermitido) {
+        if (fueConElDedo()) {
+            abrirFichaDeRamo(ramo);
             return;
         }
 
-        const nombre = ramo.dataset.nombre;
-        const codigo = ramo.dataset.codigo;
-        const yaSeleccionado = ramo.classList.contains("seleccionado");
-
-        const ramoEnGenerador = estadoGlobal.ramosEnGenerador.find(r => r.codigo === codigo);
-        if (!yaSeleccionado) {
-            // Seleccionar el ramo
-            if (!estadoGlobal.ramosSeleccionados.some(r => r.codigo === codigo)) {
-                estadoGlobal.ramosSeleccionados.push({ nombre, codigo });
-            }
-            if (!ramoEnGenerador) {
-                estadoGlobal.ramosEnGenerador.push({
-                    nombre,
-                    codigo,
-                    semestre: estadoGlobal.semestreActual,
-                    creditos: Number(ramo.dataset.creditos || 0)
-                });
-            }
-            else if (ramoEnGenerador.semestre > estadoGlobal.semestreActual) {
-                // Actualizar semestre si estaba en un semestre futuro
-                ramoEnGenerador.semestre = estadoGlobal.semestreActual;
-            }
-        } else {
-            // Deseleccionar el ramo (solo si estamos en el semestre actual)
-            if (ramoEnGenerador && ramoEnGenerador.semestre === estadoGlobal.semestreActual) {
-                estadoGlobal.ramosSeleccionados = estadoGlobal.ramosSeleccionados.filter(r => r.codigo !== codigo);
-                estadoGlobal.ramosEnGenerador = estadoGlobal.ramosEnGenerador.filter(r => r.codigo !== codigo);
-                guardarRamosSeleccionados();
-                guardarRamosEnGenerador();
-                // Solo limpiar y reordenar si existen ramos en semestres posteriores
-                const hayPosteriores = estadoGlobal.ramosEnGenerador.some(r => r.semestre > estadoGlobal.semestreActual);
-                if (hayPosteriores) {
-                    limpiarYReordenarGenerador();
-                } else {
-                    actualizarEstadosRamos();
-                }
-                return;
-            }
-        }
-
-        guardarRamosSeleccionados();
-        guardarRamosEnGenerador();
-        actualizarEstadosRamos();
-        actualizarCreditosSemestre();
+        alternarRamo(ramo);
     });
 
-    ramo.addEventListener("mouseover", async () => {
-        if (esDispositivoTouch()) {
+    // Se mira con qué se apunta y no qué pantalla tiene el equipo: un notebook con pantalla táctil también usa mouse.
+    ramo.addEventListener("pointerenter", async (event) => {
+        if (event.pointerType === 'touch') {
             return;
         }
 
         await marcarRequisitosDeRamo(ramo);
     });
     
-    ramo.addEventListener("mouseout", () => {
-        if (esDispositivoTouch()) {
+    ramo.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === 'touch') {
             return;
         }
 
         limpiarMarcadoRequisitos();
     });
-
-    ramo.addEventListener('pointerdown', (event) => {
-        if (event.pointerType !== 'touch' || !esDispositivoTouch()) {
-            return;
-        }
-
-        cancelarPreviewTouchPendiente();
-
-        const revision = ++revisionPreviewTouch;
-        previewTouchPendiente = {
-            pointerId: event.pointerId,
-            startX: event.clientX,
-            startY: event.clientY,
-            ramo,
-            revision
-        };
-
-        previewTouchTimeoutId = window.setTimeout(async () => {
-            const pendiente = previewTouchPendiente;
-            if (!pendiente || pendiente.ramo !== ramo || pendiente.pointerId !== event.pointerId) {
-                return;
-            }
-
-            previewTouchPendiente = null;
-            previewTouchTimeoutId = null;
-            ramoPreviewTouchActivo = ramo;
-            await marcarRequisitosDeRamo(ramo, revision);
-        }, RETARDO_PREVIEW_TOUCH_MS);
-    }, { passive: true });
-
-    ramo.addEventListener('pointermove', (event) => {
-        if (event.pointerType !== 'touch' || !previewTouchPendiente) {
-            return;
-        }
-
-        if (previewTouchPendiente.pointerId !== event.pointerId || previewTouchPendiente.ramo !== ramo) {
-            return;
-        }
-
-        const dx = Math.abs(event.clientX - previewTouchPendiente.startX);
-        const dy = Math.abs(event.clientY - previewTouchPendiente.startY);
-        if (dx > 8 || dy > 8) {
-            cancelarPreviewTouchPendiente();
-        }
-    }, { passive: true });
-
-    const cancelarPreviewPorPointer = (event) => {
-        if (event.pointerType !== 'touch' || !previewTouchPendiente) {
-            return;
-        }
-
-        if (previewTouchPendiente.pointerId === event.pointerId && previewTouchPendiente.ramo === ramo) {
-            cancelarPreviewTouchPendiente();
-        }
-    };
-
-    ramo.addEventListener('pointerup', cancelarPreviewPorPointer, { passive: true });
-    ramo.addEventListener('pointercancel', cancelarPreviewPorPointer, { passive: true });
-    ramo.addEventListener('pointerleave', cancelarPreviewPorPointer, { passive: true });
 };
 
 export const agregarListenersDeRamo = () => {
@@ -519,20 +391,10 @@ export const toggleSeleccionSemestre = async (semestre) => {
     } else {
         // Deseleccionar todos los ramos del semestre clickeado que están en el semestre actual
         const codigosEnColumna = ramosEnColumna.map(r => r.dataset.codigo).filter(c => c);
-        estadoGlobal.ramosEnGenerador = ramosEnGenerador.filter(r => {
-            const esDeLaColumna = codigosEnColumna.includes(r.codigo);
-            const estaEnSemestreActual = r.semestre === estadoGlobal.semestreActual;
-            return !(esDeLaColumna && estaEnSemestreActual);
-        });
-        
-        // Si hay ramos en semestres posteriores, verificar y limpiar los que ya no cumplen requisitos
-        const hayRamosPosteriores = estadoGlobal.ramosEnGenerador.some(r => r.semestre > estadoGlobal.semestreActual);
-        if (hayRamosPosteriores) {
-            guardarRamosSeleccionados();
-            guardarRamosEnGenerador();
-            limpiarYReordenarGenerador();
-            return;
-        }
+        quitarRamosDelPlan(ramosEnGenerador
+            .filter(r => codigosEnColumna.includes(r.codigo) && r.semestre === estadoGlobal.semestreActual)
+            .map(r => r.codigo));
+        return;
     }
 
     guardarRamosSeleccionados();

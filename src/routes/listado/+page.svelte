@@ -1,5 +1,5 @@
 <svelte:head>
-    <title>Listado de Carreras | Malla Interactiva UChile</title>
+    <title>Listado de Mallas | Malla Interactiva UChile</title>
     <link rel="stylesheet" href={`${base}/css/listado.css`} />
 </svelte:head>
 
@@ -21,7 +21,7 @@
 </script>
 
 <h1>Malla Interactiva UChile</h1>
-<p>Selecciona una carrera para ver su malla curricular.</p>
+<p>Selecciona una malla para verla.</p>
 
 <div id="carreras-contenedor">
     {#each Object.entries(data.carreras) as [categoria, carreras]}

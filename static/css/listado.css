@@ -355,6 +355,13 @@ p {
     }
 }
 
+/* Que el título no quede pegado a los botones de arriba */
+@media (max-width: 900px) {
+    h1 {
+        margin-top: 44px;
+    }
+}
+
 @media (max-width: 640px) {
     body {
         padding: 20px 14px 30px;

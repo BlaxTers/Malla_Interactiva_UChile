@@ -1,7 +1,17 @@
 import { cargarCarrerasPorCategoria, cargarDatosCarrera } from './dataLoader.js';
-import { cumpleRequisito, verificarRequisitos } from './requisitos.js';
-import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo, quitarTildes } from './utils.js';
+import { crearEstadoAlumno, cumpleRequisito, requisitosFueraDeMalla, verificarRequisitos } from './requisitos.js';
+import { expandirRamosAprobadosConPlantillasEspeciales, encontrarPlantillasConRamo, quitarTildes, engancharCierrePorFondo, pintarCodigos, urlHistorial } from './utils.js';
 import { getOpciones, initMenuOpciones } from './opciones.js';
+import { limpiarPlan } from './limpieza.js';
+import {
+    agregarLineasDeAviso, avisarEstacionesNuevas, avisarRamosQuitados, avisoEstacion, notaRequisitosFuera, ocultarAviso,
+    mostrarAviso
+} from './avisos.js';
+import { descargarPlan, elegirPlan } from './archivoPlan.js';
+import { agregarBotonGuia, initGuia } from './guia.js';
+import { GUIAS } from './guiaPasos.js';
+import { abrirFicha, accionesDeRamo, actualizarBarra, fueConElDedo } from './celular.js';
+import { borrarFlechas, dibujarFlechas } from './flechas.js';
 
 const CONFIGS_KEY = 'multimalla_configs_v1';
 const ELECTIVOS_AUTO_SYNC_KEY = 'multimalla_electivos_auto_sync_v1';
@@ -77,36 +87,12 @@ const cerrarModalSemestresBtn = document.getElementById('cerrar-modal-semestres-
 const navToggleBtn = document.getElementById('nav-toggle');
 const navMenu = document.getElementById('nav-menu');
 const navBackdrop = document.getElementById('nav-backdrop');
+const pestanas = { c1: document.getElementById('pestana-c1'), c2: document.getElementById('pestana-c2') };
 
 let modoInfoActivo = false;
 let movimientoSincronizado = localStorage.getItem(MULTIMALLA_SYNC_SCROLL_KEY) === 'true';
 let sincronizandoScroll = false;
 let swapAnimacionTimeout = null;
-
-const esDispositivoTouch = () => {
-    if (typeof window === 'undefined') {
-        return false;
-    }
-
-    const tieneTouchNativo = ('ontouchstart' in window)
-        || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
-
-    const tienePunteroCoarse = typeof window.matchMedia === 'function'
-        ? window.matchMedia('(any-pointer: coarse)').matches
-        : false;
-
-    const sinHover = typeof window.matchMedia === 'function'
-        ? window.matchMedia('(any-hover: none)').matches
-        : false;
-
-    return tieneTouchNativo || tienePunteroCoarse || sinHover;
-};
-
-let previewTouchActivoMultimalla = null;
-let limpiezaGlobalTouchMultimallaRegistrada = false;
-let inicioTouchFueraMultimalla = null;
-let touchFueraMultimallaSeMovio = false;
-const RETARDO_PREVIEW_TOUCH_MS = 250;
 
 function limpiarRamosRequeridosVisual() {
     document.querySelectorAll('.ramo-chip.requerido, .pool-item-mm.requerido').forEach((el) => {
@@ -115,143 +101,7 @@ function limpiarRamosRequeridosVisual() {
     document.querySelectorAll('.ramo-chip.abre, .pool-item-mm.abre').forEach((el) => {
         el.classList.remove('abre');
     });
-}
-
-function asegurarLimpiezaGlobalTouchMultimalla() {
-    if (limpiezaGlobalTouchMultimallaRegistrada || typeof document === 'undefined') {
-        return;
-    }
-
-    limpiezaGlobalTouchMultimallaRegistrada = true;
-    document.addEventListener('touchstart', (event) => {
-        if (!esDispositivoTouch()) {
-            return;
-        }
-
-        const dentroDeItem = event.target.closest('.ramo-chip, .pool-item-mm');
-        if (dentroDeItem) {
-            inicioTouchFueraMultimalla = null;
-            touchFueraMultimallaSeMovio = false;
-            return;
-        }
-
-        if (!previewTouchActivoMultimalla) {
-            return;
-        }
-
-        const toque = event.touches?.[0];
-        inicioTouchFueraMultimalla = toque ? { x: toque.clientX, y: toque.clientY } : null;
-        touchFueraMultimallaSeMovio = false;
-    }, { passive: true, capture: true });
-
-    document.addEventListener('touchmove', (event) => {
-        if (!inicioTouchFueraMultimalla) {
-            return;
-        }
-
-        const toque = event.touches?.[0];
-        if (!toque) {
-            return;
-        }
-
-        const dx = Math.abs(toque.clientX - inicioTouchFueraMultimalla.x);
-        const dy = Math.abs(toque.clientY - inicioTouchFueraMultimalla.y);
-        if (dx > 12 || dy > 12) {
-            touchFueraMultimallaSeMovio = true;
-        }
-    }, { passive: true, capture: true });
-
-    document.addEventListener('touchend', () => {
-        if (!inicioTouchFueraMultimalla) {
-            return;
-        }
-
-        const fueTapReal = !touchFueraMultimallaSeMovio;
-        inicioTouchFueraMultimalla = null;
-        touchFueraMultimallaSeMovio = false;
-
-        if (fueTapReal && previewTouchActivoMultimalla) {
-            previewTouchActivoMultimalla = null;
-            limpiarRamosRequeridosVisual();
-        }
-    }, { passive: true, capture: true });
-
-    document.addEventListener('touchcancel', () => {
-        inicioTouchFueraMultimalla = null;
-        touchFueraMultimallaSeMovio = false;
-    }, { passive: true, capture: true });
-}
-
-function registrarPreviewTouchRequisitos(contenedor) {
-    if (!esDispositivoTouch() || !contenedor || contenedor.dataset.previewTouchAdjunto === 'true') {
-        return;
-    }
-
-    asegurarLimpiezaGlobalTouchMultimalla();
-    contenedor.dataset.previewTouchAdjunto = 'true';
-    let previewPendiente = null;
-    let previewTimeoutId = null;
-
-    const cancelarPreviewPendiente = () => {
-        previewPendiente = null;
-        if (previewTimeoutId !== null) {
-            clearTimeout(previewTimeoutId);
-            previewTimeoutId = null;
-        }
-    };
-
-    contenedor.addEventListener('pointerdown', (event) => {
-        if (event.pointerType !== 'touch') {
-            return;
-        }
-
-        if (event.target.closest('.btn-config-electivo')) {
-            return;
-        }
-
-        cancelarPreviewPendiente();
-        previewPendiente = {
-            pointerId: event.pointerId,
-            startX: event.clientX,
-            startY: event.clientY
-        };
-
-        previewTimeoutId = window.setTimeout(() => {
-            if (!previewPendiente || previewPendiente.pointerId !== event.pointerId) {
-                return;
-            }
-
-            previewPendiente = null;
-            previewTimeoutId = null;
-            previewTouchActivoMultimalla = contenedor;
-            limpiarRamosRequeridosVisual();
-            marcarRamosRequeridosDesdeInfo(contenedor.dataset.codigo, contenedor.dataset.requisitos || '');
-        }, RETARDO_PREVIEW_TOUCH_MS);
-    }, { passive: true });
-
-    contenedor.addEventListener('pointermove', (event) => {
-        if (event.pointerType !== 'touch' || !previewPendiente || previewPendiente.pointerId !== event.pointerId) {
-            return;
-        }
-
-        const dx = Math.abs(event.clientX - previewPendiente.startX);
-        const dy = Math.abs(event.clientY - previewPendiente.startY);
-        if (dx > 8 || dy > 8) {
-            cancelarPreviewPendiente();
-        }
-    }, { passive: true });
-
-    const cancelarPorPointer = (event) => {
-        if (event.pointerType !== 'touch' || !previewPendiente || previewPendiente.pointerId !== event.pointerId) {
-            return;
-        }
-
-        cancelarPreviewPendiente();
-    };
-
-    contenedor.addEventListener('pointerup', cancelarPorPointer, { passive: true });
-    contenedor.addEventListener('pointercancel', cancelarPorPointer, { passive: true });
-    contenedor.addEventListener('pointerleave', cancelarPorPointer, { passive: true });
+    borrarFlechas();
 }
 
 function getFiltrosGlobales() {
@@ -732,7 +582,7 @@ function initOpcionesMultimalla() {
         </label>
         <label class="option-item">
             <input type="checkbox" id="opt-mm-preguntar-repetida">
-            <span>Preguntar al repetir par de carreras</span>
+            <span>Preguntar al repetir las mismas dos mallas</span>
         </label>
     `;
 
@@ -786,9 +636,9 @@ function coincideParCarreras(config, codigo1, codigo2) {
 }
 
 function tryAutoGuardarMultimalla() {
-    if (estado.configActualId) {
-        guardarBorradorMultimalla();
-    }
+    ocultarAviso();
+    anotarEstacionesMultimalla();
+    guardarBorradorMultimalla();
 
     if (!getAutoGuardadoMultimalla()) return;
     if (!estado.configActualId) return;
@@ -801,6 +651,9 @@ function guardarBorradorMultimalla() {
     }
 
     const borrador = {
+        url: window.location.search,
+        configId: estado.configActualId,
+        configTitulo: estado.configActualTitulo,
         carrera1: estado.primera.carr_codigo,
         carrera2: estado.segunda.carr_codigo,
         split: estado.split,
@@ -812,43 +665,36 @@ function guardarBorradorMultimalla() {
         actualizadoEn: new Date().toISOString()
     };
 
-    localStorage.setItem(MULTIMALLA_BORRADOR_KEY, JSON.stringify(borrador));
+    sessionStorage.setItem(MULTIMALLA_BORRADOR_KEY, JSON.stringify(borrador));
 }
 
-function cargarBorradorMultimalla(codigo1, codigo2) {
+// El borrador solo sirve para no perder el avance al recargar (F5) esta misma pestaña.
+// Al elegir dos carreras desde el menú se parte en blanco, o desde la configuración escogida.
+function leerBorradorSiEsRecarga() {
+    if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') {
+        return null;
+    }
     try {
-        const borrador = JSON.parse(localStorage.getItem(MULTIMALLA_BORRADOR_KEY) || 'null');
-        if (!borrador) {
-            return null;
-        }
-
-        const coincide =
-            (borrador.carrera1 === codigo1 && borrador.carrera2 === codigo2) ||
-            (borrador.carrera1 === codigo2 && borrador.carrera2 === codigo1);
-
-        if (!coincide) {
-            return null;
-        }
-
-        const seleccionados = Array.isArray(borrador.seleccionados) ? borrador.seleccionados : [];
-        const semestresVeranoDesdeSeleccion = seleccionados
-            .map((item) => Number(item?.semestre || 0))
-            .filter((sem) => esSemestreVerano(sem));
-
-        return {
-            split: Math.max(30, Math.min(70, Number(borrador.split) || 50)),
-            semestreActual: Math.max(1, Number(borrador.semestreActual) || 1),
-            seleccionados,
-            semestresVeranoActivos: normalizarSemestresVeranoActivos([
-                ...(Array.isArray(borrador.semestresVeranoActivos) ? borrador.semestresVeranoActivos : []),
-                ...semestresVeranoDesdeSeleccion
-            ]),
-            ramosFueraMalla: Array.isArray(borrador.ramosFueraMalla) ? borrador.ramosFueraMalla : [],
-            electivosSeleccionados: normalizarElectivosSeleccionados(borrador.electivosSeleccionados || {})
-        };
+        const borrador = JSON.parse(sessionStorage.getItem(MULTIMALLA_BORRADOR_KEY) || 'null');
+        return borrador?.url === window.location.search ? borrador : null;
     } catch {
         return null;
     }
+}
+
+function aplicarPlanGuardado(plan) {
+    const seleccionados = Array.isArray(plan.seleccionados) ? plan.seleccionados : [];
+    estado.split = Number(plan.split || 50);
+    estado.semestreActual = Math.max(1, Number(plan.semestreActual) || 1);
+    estado.seleccionados = new Map(seleccionados.map((s) => [s.codigo, s]));
+    estado.semestresVeranoActivos = normalizarSemestresVeranoActivos([
+        ...(plan.semestresVeranoActivos || []),
+        ...seleccionados.map((s) => s.semestre),
+        estado.semestreActual
+    ]);
+    estado.ramosFueraMalla = Array.isArray(plan.ramosFueraMalla) ? plan.ramosFueraMalla : [];
+    estado.electivosSeleccionados = normalizarElectivosSeleccionados(plan.electivosSeleccionados || {});
+    aplicarSplit(estado.split);
 }
 
 function obtenerCatalogoMultimalla() {
@@ -875,25 +721,22 @@ function eliminarRamoFueraMalla(codigo, opciones = {}) {
         return false;
     }
 
+    const copia = copiarPlanMultimalla();
     estado.ramosFueraMalla.splice(indice, 1);
 
-    const eliminadoSeleccionado = quitarSeleccion ? estado.seleccionados.get(codigo) : null;
     if (quitarSeleccion) {
-        estado.seleccionados.delete(codigo);
-    }
-
-    if (eliminadoSeleccionado && Number(eliminadoSeleccionado.semestre || 0) < estado.semestreActual) {
-        limpiarYReordenarSeleccionMultimalla();
+        quitarRamosDelPlanMultimalla([codigo], copia);
     } else {
         renderEstadoSeleccion();
+        tryAutoGuardarMultimalla();
     }
-    tryAutoGuardarMultimalla();
 
     return true;
 }
 
 function consumirRamoFueraMallaPorElectivo(codigo) {
-    eliminarRamoFueraMalla(codigo, { quitarSeleccion: true, mostrarMensaje: false });
+    // El ramo sigue en el plan si ya estaba: solo deja de ser "fuera de malla".
+    eliminarRamoFueraMalla(codigo, { quitarSeleccion: false });
 }
 
 function agregarRamoFueraMallaDesdeCatalogo(codigo) {
@@ -1031,7 +874,18 @@ function renderPoolRamosFueraMalla() {
             fila.classList.add('seleccionado');
         }
 
-        fila.addEventListener('click', (event) => {
+        fila.addEventListener('click', () => {
+            if (!modoInfoActivo && fueConElDedo()) {
+                abrirFichaMultimalla({
+                    ramoEl: fila,
+                    datos: item,
+                    bloqueado: !disponible,
+                    alternar: () => (seleccionado?.semestre === estado.semestreActual
+                        ? quitarRamosDelPlanMultimalla([codigo])
+                        : agregarRamoFueraPoolASemestreActual(codigo))
+                });
+                return;
+            }
             if (!modoInfoActivo && !yaAgregado && (disponible || opciones.permitirSeleccionarBloqueados)) {
                 agregarRamoFueraPoolASemestreActual(codigo);
                 return;
@@ -1056,8 +910,8 @@ function renderPoolRamosFueraMalla() {
             });
         });
 
-        fila.addEventListener('mouseenter', () => {
-            if (esDispositivoTouch()) {
+        fila.addEventListener('pointerenter', (event) => {
+            if (event.pointerType === 'touch') {
                 return;
             }
             if (!modoInfoActivo) {
@@ -1065,17 +919,13 @@ function renderPoolRamosFueraMalla() {
             }
             marcarRamosRequeridosDesdeInfo(codigo, item.requisitos || '');
         });
-        fila.addEventListener('mouseleave', () => {
-            if (esDispositivoTouch()) {
-                return;
-            }
+        fila.addEventListener('pointerleave', (event) => {
             if (!modoInfoActivo) {
                 return;
             }
-            limpiarRamosRequeridos();
+            limpiarRamosRequeridos(event);
         });
 
-        registrarPreviewTouchRequisitos(fila);
 
         const main = document.createElement('div');
         main.className = 'pool-item-main-mm';
@@ -1386,17 +1236,16 @@ function eliminarSemestreVeranoActual() {
         return;
     }
 
+    const copia = copiarPlanMultimalla();
     const semestreVerano = Number(estado.semestreActual || 0);
     const codigos = [...estado.seleccionados.values()]
         .filter((item) => Number(item.semestre || 0) === semestreVerano)
         .map((item) => item.codigo);
 
-    codigos.forEach((codigo) => estado.seleccionados.delete(codigo));
-
     quitarSemestreVeranoActivo(semestreVerano);
 
     estado.semestreActual = obtenerSemestreSiguiente(semestreVerano);
-    limpiarYReordenarSeleccionMultimalla();
+    quitarRamosDelPlanMultimalla(codigos, copia);
 }
 
 function obtenerPlantillasElectivos(configElectivos = {}) {
@@ -1626,8 +1475,8 @@ function crearSlot(titulo, carrera, clave) {
 function renderSeleccion() {
     slotsContainer.innerHTML = '';
     slotsContainer.append(
-        crearSlot('Primera carrera', estado.primera, 'primera'),
-        crearSlot('Segunda carrera', estado.segunda, 'segunda')
+        crearSlot('Primera malla', estado.primera, 'primera'),
+        crearSlot('Segunda malla', estado.segunda, 'segunda')
     );
 
     continuarBtn.disabled = !(estado.primera && estado.segunda);
@@ -1827,11 +1676,11 @@ function renderMalla(container, detalle, lado, semestres) {
                 chip.appendChild(btnConfig);
             }
 
-            registrarPreviewTouchRequisitos(chip);
 
             chip.addEventListener('click', (event) => toggleSeleccionRamo(ramo, chip, event));
-            chip.addEventListener('mouseenter', () => marcarRamosRequeridos(chip));
-            chip.addEventListener('mouseleave', limpiarRamosRequeridos);
+            // Se mira con qué se apunta y no qué pantalla hay: un notebook táctil también usa mouse.
+            chip.addEventListener('pointerenter', (event) => marcarRamosRequeridos(chip, event));
+            chip.addEventListener('pointerleave', limpiarRamosRequeridos);
             ramosRow.appendChild(chip);
         }
 
@@ -1913,12 +1762,10 @@ function toggleSeleccionSemestrePanel(lado, semestre) {
             });
         });
     } else if (accion === 'deseleccionar') {
-        codigos.forEach((codigo) => {
-            const item = estado.seleccionados.get(codigo);
-            if (item && item.semestre === estado.semestreActual) {
-                estado.seleccionados.delete(codigo);
-            }
-        });
+        quitarRamosDelPlanMultimalla(codigos.filter((codigo) =>
+            estado.seleccionados.get(codigo)?.semestre === estado.semestreActual
+        ));
+        return;
     }
 
     renderEstadoSeleccion();
@@ -1961,16 +1808,11 @@ function obtenerSimbolosRamo(ramo) {
     return simbolos;
 }
 
-function calcularEstadoAlumno() {
-    const aprobadosBase = [];
-    let creditos = 0;
-
-    for (const item of estado.seleccionados.values()) {
-        if (item.semestre < estado.semestreActual) {
-            aprobadosBase.push(item.codigo);
-            creditos += Number(item.creditos || 0);
-        }
-    }
+function calcularEstadoAlumno(
+    previos = [...estado.seleccionados.values()].filter((item) => item.semestre < estado.semestreActual)
+) {
+    const aprobadosBase = previos.map((item) => item.codigo);
+    const creditos = previos.reduce((total, item) => total + Number(item.creditos || 0), 0);
 
     const expandidos1 = expandirRamosAprobadosConPlantillasEspeciales(
         aprobadosBase,
@@ -2070,18 +1912,19 @@ function marcarRamosRequeridosDesdeInfo(codigoBase, requisitosTexto = '') {
         const codigosQueAbre = obtenerRamosQueAbre(codigoBase);
         marcarCodigosEnMallaYPool(codigosQueAbre, 'abre');
     }
+    dibujarFlechas(codigoBase);
 }
 
-function marcarRamosRequeridos(chip) {
-    if (esDispositivoTouch()) {
+function marcarRamosRequeridos(chip, event) {
+    if (event.pointerType === 'touch') {
         return;
     }
 
     marcarRamosRequeridosDesdeInfo(chip.dataset.codigo, chip.dataset.requisitos || '');
 }
 
-function limpiarRamosRequeridos() {
-    if (esDispositivoTouch()) {
+function limpiarRamosRequeridos(event) {
+    if (event.pointerType === 'touch') {
         return;
     }
 
@@ -2226,11 +2069,11 @@ function crearChipElectivoExtra({ chipBase, lado, bloqueId, plantillaCodigo, pla
     });
     chip.appendChild(btnConfig);
 
-    registrarPreviewTouchRequisitos(chip);
 
     chip.addEventListener('click', (event) => toggleSeleccionRamo(ramo, chip, event));
-    chip.addEventListener('mouseenter', () => marcarRamosRequeridos(chip));
-    chip.addEventListener('mouseleave', limpiarRamosRequeridos);
+    // Se mira con qué se apunta y no qué pantalla hay: un notebook táctil también usa mouse.
+    chip.addEventListener('pointerenter', (event) => marcarRamosRequeridos(chip, event));
+    chip.addEventListener('pointerleave', limpiarRamosRequeridos);
 
     return chip;
 }
@@ -2271,31 +2114,49 @@ function renderizarChipsExtraElectivo(lado, plantillaCodigo) {
     }
 }
 
-function sincronizarGeneradorElectivoConLista(lado, plantillaCodigo, listaNueva) {
-    const seleccionadosActuales = obtenerSeleccionesElectivoEnGenerador(lado, plantillaCodigo);
-    const mapActual = new Map(seleccionadosActuales.map((item) => [item.codigo, item]));
-    const codigosNuevos = new Set(listaNueva.map((ramo) => ramo.codigo));
+// Si la plantilla o alguno de sus electivos estaba en el generador, los ramos que quedan elegidos
+// ocupan ese mismo semestre. Sin ninguno elegido, vuelve la plantilla.
+function sincronizarGeneradorElectivoConLista(lado, plantillaCodigo, listaNueva, copia) {
+    const antes = [...estado.seleccionados.values()];
+    const enGenerador = obtenerSeleccionesElectivoEnGenerador(lado, plantillaCodigo);
+    if (enGenerador.length) {
+        const { semestre } = enGenerador[0];
+        const chip = obtenerChipElectivo(lado, plantillaCodigo);
+        const objetivo = listaNueva.length ? listaNueva : [{
+            codigo: plantillaCodigo,
+            nombre: chip?.dataset.plantillaNombre || plantillaCodigo,
+            creditos: chip?.dataset.plantillaCreditos
+        }];
+        const codigosObjetivo = new Set(objetivo.map((ramo) => ramo.codigo));
+        const codigosPrevios = new Set(obtenerListaElectivoPlantilla(lado, plantillaCodigo).map((ramo) => ramo.codigo));
 
-    const eliminados = seleccionadosActuales.filter((item) => !codigosNuevos.has(item.codigo));
-    const agregados = listaNueva.filter((ramo) => !mapActual.has(ramo.codigo));
+        enGenerador
+            .filter((item) => !codigosObjetivo.has(item.codigo))
+            .forEach((item) => estado.seleccionados.delete(item.codigo));
 
-    eliminados.forEach((item) => {
-        estado.seleccionados.delete(item.codigo);
-    });
+        objetivo
+            .filter((ramo) => !codigosPrevios.has(ramo.codigo) && !estado.seleccionados.has(ramo.codigo))
+            .forEach((ramo) => {
+                estado.seleccionados.set(ramo.codigo, {
+                    codigo: ramo.codigo,
+                    nombre: ramo.nombre || ramo.codigo,
+                    creditos: Number(ramo.creditos || 0),
+                    semestre,
+                    lado,
+                    plantillaCodigo,
+                    esElectivo: true
+                });
+            });
+        quitarDependientesMultimalla(antes, copia);
+    }
 
-    const esReemplazoDirecto = eliminados.length === 1 && agregados.length === 1;
-    if (esReemplazoDirecto) {
-        const referencia = eliminados[0];
-        const nuevo = agregados[0];
-        estado.seleccionados.set(nuevo.codigo, {
-            ...referencia,
-            codigo: nuevo.codigo,
-            nombre: nuevo.nombre || nuevo.codigo,
-            creditos: Number(nuevo.creditos || 0),
-            lado,
-            plantillaCodigo,
-            esElectivo: true
-        });
+    // Un ramo que venía de "Ramos no usados" y ya estaba en el plan pasa a ser electivo de esta plantilla
+    for (const { codigo } of listaNueva) {
+        const item = estado.seleccionados.get(codigo);
+        if (item?.fueraMalla) {
+            const { fueraMalla, ...resto } = item;
+            estado.seleccionados.set(codigo, { ...resto, lado, plantillaCodigo, esElectivo: true });
+        }
     }
 }
 
@@ -2363,6 +2224,7 @@ function calcularCreditosListaElectivo(lista = []) {
 }
 
 function aplicarSeleccionElectivoEnChip(chip, ramo, opciones = {}) {
+    const copia = opciones.copia || copiarPlanMultimalla();
     const lado = chip.dataset.lado;
     const plantillaCodigo = chip.dataset.plantillaCodigo || chip.dataset.codigo;
     const bloqueId = chip.dataset.bloqueId || '';
@@ -2420,8 +2282,9 @@ function aplicarSeleccionElectivoEnChip(chip, ramo, opciones = {}) {
         }
     }
 
+    // Primero el generador: necesita saber qué estaba elegido antes
+    sincronizarGeneradorElectivoConLista(lado, plantillaCodigo, listaNueva, copia);
     setListaElectivoPlantilla(lado, plantillaCodigo, listaNueva);
-    sincronizarGeneradorElectivoConLista(lado, plantillaCodigo, listaNueva);
 
     if (listaNueva.length) {
         const principal = listaNueva[0];
@@ -2440,13 +2303,13 @@ function aplicarSeleccionElectivoEnChip(chip, ramo, opciones = {}) {
         );
         chip.dataset.ramoSeleccionado = principal.codigo;
     } else {
-        restaurarPlantillaElectivoEnChip(chip, { evitarRender: true, evitarAutoGuardado: true });
+        restaurarPlantillaElectivoEnChip(chip, { evitarRender: true, evitarAutoGuardado: true, copia });
     }
 
     renderizarChipsExtraElectivo(lado, plantillaCodigo);
 
     if (opciones.sincronizar !== false) {
-        sincronizarElectivoConOtraCarrera(lado, ramo, bloqueId, opciones.bloqueDestino || '');
+        sincronizarElectivoConOtraCarrera(lado, ramo, bloqueId, opciones.bloqueDestino || '', copia);
     }
 
     renderEstadoSeleccion();
@@ -2456,13 +2319,14 @@ function aplicarSeleccionElectivoEnChip(chip, ramo, opciones = {}) {
 }
 
 function restaurarPlantillaElectivoEnChip(chip, opciones = {}) {
+    const copia = opciones.copia || copiarPlanMultimalla();
     const { evitarRender = false, evitarAutoGuardado = false } = opciones;
     const lado = chip.dataset.lado;
     const plantillaCodigo = chip.dataset.plantillaCodigo || chip.dataset.codigo;
     const plantillaNombre = chip.dataset.plantillaNombre || chip.dataset.nombre || plantillaCodigo;
     const plantillaCreditos = Number(chip.dataset.plantillaCreditos || chip.dataset.creditos || 0);
 
-    sincronizarGeneradorElectivoConLista(lado, plantillaCodigo, []);
+    sincronizarGeneradorElectivoConLista(lado, plantillaCodigo, [], copia);
 
     actualizarVisualChipElectivo(
         chip,
@@ -2490,7 +2354,7 @@ function restaurarPlantillaElectivoEnChip(chip, opciones = {}) {
     }
 }
 
-function sincronizarElectivoConOtraCarrera(ladoOrigen, ramo, bloquePreferido = '', bloqueDestinoPreferido = '') {
+function sincronizarElectivoConOtraCarrera(ladoOrigen, ramo, bloquePreferido = '', bloqueDestinoPreferido = '', copia) {
     if (estado.sincronizandoElectivo) {
         return;
     }
@@ -2539,7 +2403,7 @@ function sincronizarElectivoConOtraCarrera(ladoOrigen, ramo, bloquePreferido = '
 
     estado.sincronizandoElectivo = true;
     try {
-        aplicarSeleccionElectivoEnChip(candidato, ramoDestino, { sincronizar: false });
+        aplicarSeleccionElectivoEnChip(candidato, ramoDestino, { sincronizar: false, copia });
     } finally {
         estado.sincronizandoElectivo = false;
     }
@@ -2577,11 +2441,11 @@ function abrirModalElectivoMultimalla(chip) {
             <div class="electivos-filtros-mm">
                 <label><input type="checkbox" id="chk-no-sel-mm"> Ocultar ramos no disponibles</label>
                 <label><input type="checkbox" id="chk-descontinuados-mm"> Ocultar ramos descontinuados</label>
-                <label><input type="checkbox" id="chk-intersect-mm"> Usar intersección con la otra carrera</label>
+                <label><input type="checkbox" id="chk-intersect-mm"> Buscar ramos que sirvan en ambas mallas</label>
                 <div class="electivos-opciones-intersect-mm">
                     <label><input type="checkbox" id="chk-comunes-mm"> Solo ramos que coinciden en la lista elegida</label>
-                    <label><input type="checkbox" id="chk-auto-sync-mm"> Auto-sincronizar al otro plan</label>
-                    <label class="electivos-select-label-mm" for="sel-bloque-coincide-mm">Lista de la otra carrera para intersectar</label>
+                    <label><input type="checkbox" id="chk-auto-sync-mm"> Ponerlo también en la otra malla</label>
+                    <label class="electivos-select-label-mm" for="sel-bloque-coincide-mm">Electivo de la otra malla con el que se compara</label>
                     <select id="sel-bloque-coincide-mm" class="electivos-select-mm"></select>
                 </div>
             </div>
@@ -2589,6 +2453,7 @@ function abrirModalElectivoMultimalla(chip) {
         </div>
     `;
     document.body.appendChild(modal);
+    agregarBotonGuia(modal, GUIAS.electivosMultimalla);
 
     const lista = modal.querySelector('.electivos-lista');
     const inputBusca = modal.querySelector('.electivos-busca');
@@ -2615,7 +2480,7 @@ function abrirModalElectivoMultimalla(chip) {
         selectBloque.disabled = true;
         const opt = document.createElement('option');
         opt.value = '';
-        opt.textContent = 'Sin listas disponibles en la otra carrera';
+        opt.textContent = 'La otra malla no tiene electivos';
         selectBloque.appendChild(opt);
     } else {
         bloquesOpuestos.forEach((bloque) => {
@@ -2705,7 +2570,7 @@ function abrirModalElectivoMultimalla(chip) {
 
         const sinSeleccion = document.createElement('div');
         sinSeleccion.className = 'electivo-item sin-seleccion';
-        sinSeleccion.innerHTML = '<strong>Sin selección</strong><p>Restaurar a plantilla</p>';
+        sinSeleccion.innerHTML = '<strong>Sin selección</strong><p>Dejar el espacio vacío</p>';
         sinSeleccion.addEventListener('click', () => {
             restaurarPlantillaElectivoEnChip(chip);
             modal.remove();
@@ -2905,8 +2770,50 @@ function getDisponibilidad(detalle) {
     };
 }
 
+// Con el dedo no hay "pasar el mouse": tocar un ramo muestra sus requisitos y los botones para usarlo
+function abrirFichaMultimalla({ ramoEl, datos, bloqueado, alternar, configurar = null, esPlantilla = false }) {
+    const { codigo } = datos;
+    const opciones = getOpciones();
+    const semestre = estado.seleccionados.get(codigo)?.semestre;
+
+    abrirFicha({
+        ramoEl,
+        ...datos,
+        codigo: esPlantilla ? '' : codigo,
+        abre: opciones.mostrarRamosQueAbre ? [...obtenerRamosQueAbre(codigo)] : [],
+        nombreDe: nombreDeCodigoMultimalla,
+        alCerrar: limpiarRamosRequeridosVisual,
+        ...accionesDeRamo({
+            semestre,
+            etiqueta: formatearSemestreEtiqueta(semestre),
+            semestreActual: estado.semestreActual,
+            bloqueado,
+            permitirBloqueados: opciones.permitirSeleccionarBloqueados,
+            esElectivo: !!configurar,
+            elegido: !esPlantilla,
+            alternar,
+            configurar,
+            verMas: esPlantilla ? null : () => abrirModalInfoMultimalla(datos)
+        })
+    });
+    marcarRamosRequeridosDesdeInfo(codigo, datos.requisitos || '');
+}
+
 function toggleSeleccionRamo(ramo, chipEl = null, event = null) {
     if (event?.target?.closest('.btn-config-electivo')) {
+        return;
+    }
+
+    if (event && !modoInfoActivo && fueConElDedo()) {
+        const { codigo, plantillaCodigo } = chipEl.dataset;
+        abrirFichaMultimalla({
+            ramoEl: chipEl,
+            datos: datosDeChip(chipEl),
+            bloqueado: chipEl.classList.contains('bloqueado'),
+            alternar: () => toggleSeleccionRamo(ramo, chipEl),
+            configurar: plantillaCodigo ? () => chipEl.querySelector('.btn-config-electivo').click() : null,
+            esPlantilla: codigo === plantillaCodigo
+        });
         return;
     }
 
@@ -2947,7 +2854,8 @@ function toggleSeleccionRamo(ramo, chipEl = null, event = null) {
     } else if (actual.semestre > estado.semestreActual) {
         actual.semestre = estado.semestreActual;
     } else {
-        estado.seleccionados.delete(codigoActual);
+        quitarRamosDelPlanMultimalla([codigoActual]);
+        return;
     }
 
     renderEstadoSeleccion();
@@ -2975,6 +2883,7 @@ function crearModalInfoMultimalla() {
                 <div class="info-fila" id="fila-info-mm-requisitos"><span class="info-label">Requisitos:</span><span id="modal-info-mm-requisitos" class="info-valor"></span></div>
                 <div class="info-fila" id="fila-info-mm-equivalencias"><span class="info-label">Equivalencias:</span><span id="modal-info-mm-equivalencias" class="info-valor"></span></div>
                 <div class="info-fila" id="fila-info-mm-programa"><span class="info-label">Programa:</span><a id="modal-info-mm-url" class="info-valor info-link" href="#" target="_blank" rel="noopener noreferrer">Ver programa</a></div>
+                <div class="info-fila" id="fila-info-mm-historial"><span class="info-label">Historial:</span><a id="modal-info-mm-historial" class="info-valor info-link" href="#" target="_blank" rel="noopener noreferrer" title="Semestres en que se ha dictado. Necesitas tu cuenta de U-Cursos.">Ver en U-Cursos (con tu cuenta)</a></div>
                 <div class="info-fila" id="fila-info-mm-ultimo-anio"><span class="info-label">Último año dictado:</span><span id="modal-info-mm-ultimo-anio" class="info-valor"></span></div>
                 <div class="info-fila" id="fila-info-mm-estaciones"><span class="info-label">Se dicta en:</span><span id="modal-info-mm-estaciones" class="info-valor"></span></div>
                 <div class="info-fila" id="fila-info-mm-nota"><span class="info-label">Nota:</span><span id="modal-info-mm-nota" class="info-valor"></span></div>
@@ -2987,6 +2896,23 @@ function crearModalInfoMultimalla() {
     engancharCierrePorFondo(modal, cerrarModalInfoMultimalla);
 
     document.getElementById('cerrar-modal-info-mm')?.addEventListener('click', cerrarModalInfoMultimalla);
+}
+
+// Datos completos de un ramo del plan, esté o no en alguna de las mallas
+function datosDeRamoMultimalla(codigo) {
+    const datos1 = estado.detalle1?.datosCarrera;
+    const datos2 = estado.detalle2?.datosCarrera;
+    return datos1?.ramos?.[codigo] || datos2?.ramos?.[codigo] || obtenerCatalogoMultimalla()[codigo] || {};
+}
+
+const nombreDeCodigoMultimalla = (codigo) => datosDeRamoMultimalla(codigo).nombre;
+
+// Comentario cuando el ramo pide algo que hay que elegir aparte
+function comentarioRequisitosMultimalla(info) {
+    const datos = obtenerDetallePorLado(info.lado || 'c1')?.datosCarrera;
+    const enMalla = [...document.querySelectorAll('.ramo-chip')].map((chip) => chip.dataset.codigo);
+    const codigos = expandirRamosAprobadosConPlantillasEspeciales(enMalla, {}, datos);
+    return notaRequisitosFuera(requisitosFueraDeMalla(info.requisitos, codigos, datos), nombreDeCodigoMultimalla);
 }
 
 function abrirModalInfoMultimalla(info) {
@@ -3029,6 +2955,10 @@ function abrirModalInfoMultimalla(info) {
         linkPrograma.removeAttribute('href');
     }
 
+    const historial = urlHistorial(codigo);
+    document.getElementById('fila-info-mm-historial').style.display = historial ? 'flex' : 'none';
+    document.getElementById('modal-info-mm-historial').href = historial || '#';
+
     if (ultimoAnio > 0) {
         filaUltimoAnio.style.display = 'flex';
         document.getElementById('modal-info-mm-ultimo-anio').textContent = String(ultimoAnio);
@@ -3038,21 +2968,22 @@ function abrirModalInfoMultimalla(info) {
 
     if (info.requisitos) {
         filaRequisitos.style.display = 'flex';
-        document.getElementById('modal-info-mm-requisitos').textContent = info.requisitos;
+        pintarCodigos(document.getElementById('modal-info-mm-requisitos'), info.requisitos, nombreDeCodigoMultimalla);
     } else {
         filaRequisitos.style.display = 'none';
     }
 
     if (info.equivalencias) {
         filaEquivalencias.style.display = 'flex';
-        document.getElementById('modal-info-mm-equivalencias').textContent = info.equivalencias;
+        pintarCodigos(document.getElementById('modal-info-mm-equivalencias'), info.equivalencias, nombreDeCodigoMultimalla);
     } else {
         filaEquivalencias.style.display = 'none';
     }
 
-    if (info.nota) {
+    const nota = [comentarioRequisitosMultimalla(info), info.nota].filter(Boolean).join(' ');
+    if (nota) {
         filaNota.style.display = 'flex';
-        document.getElementById('modal-info-mm-nota').textContent = info.nota;
+        document.getElementById('modal-info-mm-nota').textContent = nota;
     } else {
         filaNota.style.display = 'none';
     }
@@ -3071,29 +3002,10 @@ function cerrarModalInfoMultimalla() {
     modal.setAttribute('aria-hidden', 'true');
 }
 
-function engancharCierrePorFondo(modal, cerrar) {
-    let inicioEnFondo = false;
-
-    modal.addEventListener('pointerdown', (event) => {
-        inicioEnFondo = event.target === modal;
-    });
-
-    modal.addEventListener('click', (event) => {
-        if (inicioEnFondo && event.target === modal) {
-            cerrar();
-        }
-        inicioEnFondo = false;
-    });
-}
-
-function mostrarInfoRamoDesdeCodigo(codigo) {
-    const chip = document.querySelector(`.ramo-chip[data-codigo="${codigo}"]`);
-    if (!chip) {
-        return;
-    }
-
-    abrirModalInfoMultimalla({
+function datosDeChip(chip) {
+    return {
         codigo: chip.dataset.codigo,
+        lado: chip.dataset.lado,
         nombre: chip.dataset.nombre,
         creditos: chip.dataset.creditos,
         semestreMalla: Number(chip.dataset.semestre || 0),
@@ -3103,7 +3015,16 @@ function mostrarInfoRamoDesdeCodigo(codigo) {
         requisitos: chip.dataset.requisitos,
         equivalencias: chip.dataset.equivalencias,
         nota: chip.dataset.nota
-    });
+    };
+}
+
+function mostrarInfoRamoDesdeCodigo(codigo) {
+    const chip = document.querySelector(`.ramo-chip[data-codigo="${codigo}"]`);
+    if (!chip) {
+        return;
+    }
+
+    abrirModalInfoMultimalla(datosDeChip(chip));
 }
 
 function actualizarModoInfoVisual() {
@@ -3118,7 +3039,7 @@ function actualizarModoInfoVisual() {
 function toggleModoInfo() {
     modoInfoActivo = !modoInfoActivo;
     if (toggleInfoBtn) {
-        toggleInfoBtn.textContent = modoInfoActivo ? 'Salir del modo información' : 'Modo información';
+        toggleInfoBtn.textContent = modoInfoActivo ? 'Salir de ver detalles' : 'Ver detalles de ramos';
         toggleInfoBtn.classList.toggle('activo', modoInfoActivo);
     }
     actualizarModoInfoVisual();
@@ -3232,11 +3153,8 @@ function renderEstadoSeleccion() {
             if (seleccionado.semestre < estado.semestreActual) {
                 chip.classList.add('tomado');
             } else if (seleccionado.semestre === estado.semestreActual) {
-                if (disponibilidad === 'disponible') {
-                    chip.classList.add('selected');
-                } else {
-                    chip.classList.add('bloqueado');
-                }
+                // Elegido se ve elegido, aunque le falten requisitos: eso ya lo dice "Arma tu semestre"
+                chip.classList.add('selected');
             } else {
                 if (disponibilidad === 'bloqueado') {
                     chip.classList.add('bloqueado');
@@ -3264,7 +3182,7 @@ function renderEstadoSeleccion() {
         const semestre = Number(estado.semestreActual || 1);
 
         generadorVerano.hidden = false;
-        generadorVerano.textContent = 'Agregar semestre de verano';
+        generadorVerano.textContent = esSemestreVerano(semestre) ? 'Quitar semestre de verano' : 'Agregar semestre de verano';
 
         generadorVerano.disabled = !esSemestreVerano(semestre) && !esSemestreParRegular(semestre);
     }
@@ -3283,6 +3201,7 @@ function renderEstadoSeleccion() {
         generadorLista.appendChild(vacio);
     }
 
+    const estadoRequisitos = crearEstadoAlumno(estadoAlumno.aprobados, estadoAlumno.creditos, estado.catalogoEquivalentes);
     for (const item of seleccionSem) {
         creditos += Number(item.creditos || 0);
 
@@ -3293,23 +3212,20 @@ function renderEstadoSeleccion() {
         row.className = 'ramo-en-generador';
         row.textContent = item.nombre;
         row.title = `${item.nombre} (${item.codigo})`;
-        row.addEventListener('click', () => {
-            if (item.semestre < estado.semestreActual) {
-                estado.seleccionados.delete(item.codigo);
-                limpiarYReordenarSeleccionMultimalla();
-                return;
-            }
-
-            estado.seleccionados.delete(item.codigo);
-            renderEstadoSeleccion();
-            tryAutoGuardarMultimalla();
+        const { requisitos, estaciones } = datosDeRamoMultimalla(item.codigo);
+        agregarLineasDeAviso(row, {
+            faltanRequisitos: !cumpleRequisito(requisitos || '', estadoRequisitos),
+            requisitos,
+            estacion: avisoEstacion(estaciones, item.semestre)
         });
+        row.addEventListener('click', () => quitarRamosDelPlanMultimalla([item.codigo]));
 
         contenedor.appendChild(row);
         generadorLista.appendChild(contenedor);
     }
 
     generadorCreditos.textContent = `Créditos del semestre: ${creditos}`;
+    actualizarBarra(formatearSemestreEtiqueta(estado.semestreActual), creditos);
     renderPoolRamosFueraMalla();
 }
 
@@ -3336,64 +3252,69 @@ function obtenerTodosLosRamosParaVerificacionMultimalla() {
     return todos;
 }
 
-function limpiarYReordenarSeleccionMultimalla() {
-    const ramos = [...estado.seleccionados.values()];
-
-    let ramosAprobados = ramos
-        .filter((item) => Number(item.semestre || 0) <= estado.semestreActual)
-        .map((item) => item.codigo);
-
-    const expandidos1 = expandirRamosAprobadosConPlantillasEspeciales(
-        ramosAprobados,
-        {},
-        estado.detalle1?.datosCarrera
-    );
-    const expandidos2 = expandirRamosAprobadosConPlantillasEspeciales(
-        ramosAprobados,
-        {},
-        estado.detalle2?.datosCarrera
-    );
-    ramosAprobados = Array.from(new Set([...expandidos1, ...expandidos2]));
-
-    const todosLosRamos = obtenerTodosLosRamosParaVerificacionMultimalla();
-    const catalogoAplicado = getOpciones().considerarEquivalentesAprobados ? (estado.catalogoEquivalentes || {}) : {};
-
-    let creditos = 0;
-    ramosAprobados.forEach((codigo) => {
-        const creditosInfo = todosLosRamos[codigo]?.creditos;
-        const creditosSeleccion = estado.seleccionados.get(codigo)?.creditos;
-        creditos += Number(creditosInfo || creditosSeleccion || 0);
-    });
-
-    const datos = verificarRequisitos(ramosAprobados, creditos, todosLosRamos, catalogoAplicado);
-    const bloqueados = new Set(datos?.bloqueados || []);
-
-    let nuevosRamos = ramos.filter((item) => {
-        const semestre = Number(item.semestre || 0);
-        if (semestre > estado.semestreActual && bloqueados.has(item.codigo)) {
-            return false;
-        }
-        return true;
-    });
-
-    const ramosHastaActual = nuevosRamos.filter((item) => Number(item.semestre || 0) <= estado.semestreActual);
-    const ramosPosteriores = nuevosRamos.filter((item) => Number(item.semestre || 0) > estado.semestreActual);
-    const semestresPosteriores = [...new Set(ramosPosteriores.map((item) => Number(item.semestre || 0)))].sort((a, b) => a - b);
-    const mapaSemestres = {};
-    semestresPosteriores.forEach((semestre, idx) => {
-        mapaSemestres[semestre] = estado.semestreActual + 1 + idx;
-    });
-
-    const ramosPosterioresReordenados = ramosPosteriores.map((item) => ({
-        ...item,
-        semestre: mapaSemestres[Number(item.semestre || 0)]
-    }));
-
-    nuevosRamos = [...ramosHastaActual, ...ramosPosterioresReordenados];
-    estado.seleccionados = new Map(nuevosRamos.map((item) => [item.codigo, item]));
-
+// Quita ramos del plan, junto con los de semestres siguientes que los necesitaban.
+// `copia` es el plan antes de empezar el cambio: si ya se tocó otra parte, hay que pasarla.
+function quitarRamosDelPlanMultimalla(codigos, copia = copiarPlanMultimalla()) {
+    const antes = [...estado.seleccionados.values()];
+    codigos.forEach((codigo) => estado.seleccionados.delete(codigo));
+    quitarDependientesMultimalla(antes, copia);
     renderEstadoSeleccion();
     tryAutoGuardarMultimalla();
+}
+
+// Compara el plan actual con el de `antes` y saca lo que perdió un requisito con los ramos que salieron.
+// Con "Permitir seleccionar ramos bloqueados" activo no se arrastra nada: los requisitos no mandan.
+function quitarDependientesMultimalla(antes, copia) {
+    const despues = [...estado.seleccionados.values()];
+    const todosLosRamos = obtenerTodosLosRamosParaVerificacionMultimalla();
+
+    const resultado = getOpciones().permitirSeleccionarBloqueados ? despues : limpiarPlan({
+        antes,
+        despues,
+        semestreActual: estado.semestreActual,
+        requisitosDe: (codigo) => todosLosRamos[codigo]?.requisitos || '',
+        calcularEstado: (previos) => {
+            const { aprobados, creditos } = calcularEstadoAlumno(previos);
+            return crearEstadoAlumno(aprobados, creditos, estado.catalogoEquivalentes);
+        }
+    });
+
+    estado.seleccionados = new Map(resultado.map((item) => [item.codigo, item]));
+    avisarRamosQuitados({ antes, despues, resultado, deshacer: () => restaurarPlanMultimalla(copia) });
+}
+
+function copiarPlanMultimalla() {
+    const { semestreActual, semestresVeranoActivos, ramosFueraMalla, electivosSeleccionados } = estado;
+    return JSON.stringify({
+        semestreActual,
+        semestresVeranoActivos,
+        ramosFueraMalla,
+        electivosSeleccionados,
+        seleccionados: [...estado.seleccionados.values()]
+    });
+}
+
+// Vuelve a dejar todo como en la copia, incluidos los electivos que se ven en las mallas
+function restaurarPlanMultimalla(copia) {
+    document.querySelector('.modal-electivos-overlay-mm')?.remove();
+    estado.seleccionados = new Map();
+    document.querySelectorAll('.ramo-chip[data-es-electivo="true"]:not(.ramo-chip-extra)').forEach((chip) => {
+        restaurarPlantillaElectivoEnChip(chip, { evitarRender: true, evitarAutoGuardado: true });
+    });
+    const { seleccionados, ...resto } = JSON.parse(copia);
+    Object.assign(estado, resto, { seleccionados: new Map(seleccionados.map((item) => [item.codigo, item])) });
+    restaurarElectivosConfigurados();
+    anotarEstacionesMultimalla({ soloAnotar: true });
+    renderEstadoSeleccion();
+    tryAutoGuardarMultimalla();
+}
+
+function anotarEstacionesMultimalla(opciones) {
+    avisarEstacionesNuevas(
+        [...estado.seleccionados.values()],
+        (codigo) => datosDeRamoMultimalla(codigo).estaciones,
+        opciones
+    );
 }
 
 function aplicarSplit(valor) {
@@ -3468,6 +3389,12 @@ function initSincronizacionScroll() {
     actualizarEstadoBotonSync();
 }
 
+// En pantallas angostas se ve una carrera a la vez
+function elegirPestana(lado) {
+    splitContainer.dataset.visible = lado;
+    Object.entries(pestanas).forEach(([clave, boton]) => boton.setAttribute('aria-pressed', String(clave === lado)));
+}
+
 function renderizarPanelesMallas() {
     if (!estado.detalle1 || !estado.detalle2) {
         return;
@@ -3478,6 +3405,8 @@ function renderizarPanelesMallas() {
 
     mallaIzquierdaTitulo.textContent = estado.detalle1.carrera.nombre;
     mallaDerechaTitulo.textContent = estado.detalle2.carrera.nombre;
+    pestanas.c1.textContent = estado.detalle1.carrera.nombre;
+    pestanas.c2.textContent = estado.detalle2.carrera.nombre;
 
     renderMalla(mallaIzquierda, estado.detalle1, 'c1', semestres1);
     renderMalla(mallaDerecha, estado.detalle2, 'c2', semestres2);
@@ -3514,6 +3443,12 @@ function intercambiarMallas() {
     estado.detalle2 = detallePrev;
     estado.electivosSeleccionados.c1 = estado.electivosSeleccionados.c2 || {};
     estado.electivosSeleccionados.c2 = electivosPrev;
+    // Los ramos del plan recuerdan de qué lado son: también se dan vuelta
+    for (const item of estado.seleccionados.values()) {
+        if (item.lado) {
+            item.lado = obtenerLadoOpuesto(item.lado);
+        }
+    }
 
     if (swapAnimacionTimeout) {
         clearTimeout(swapAnimacionTimeout);
@@ -3555,7 +3490,7 @@ function resetearSeleccionMultimalla() {
 async function confirmarResetMultimalla() {
     const confirmado = await preguntarConfirmacionSimple({
         titulo: 'Resetear mi malla',
-        mensaje: '¿Seguro que quieres resetear el generador? Se eliminarán todos los ramos seleccionados.'
+        mensaje: '¿Seguro que quieres resetear tu malla? Se eliminarán todos los ramos seleccionados.'
     });
 
     if (!confirmado) {
@@ -3719,6 +3654,50 @@ async function guardarConfiguracionActual(opciones = {}) {
     return true;
 }
 
+function descargarPlanMultimalla() {
+    guardarBorradorMultimalla();
+    const { url, configId, configTitulo, actualizadoEn, ...plan } = JSON.parse(sessionStorage.getItem(MULTIMALLA_BORRADOR_KEY));
+    descargarPlan({
+        tipo: 'multimalla',
+        titulo: configTitulo || `${estado.primera.nombre} + ${estado.segunda.nombre}`,
+        plan
+    });
+}
+
+// El plan del archivo entra como una configuración guardada más: no pisa las que ya existen
+function cargarPlanMultimalla() {
+    elegirPlan({
+        tipo: 'multimalla',
+        alFallar: (texto) => mostrarAviso({ texto }),
+        alLeer: async ({ titulo, plan }) => {
+            const carrera1 = estado.porCodigo.get(plan.carrera1);
+            const carrera2 = estado.porCodigo.get(plan.carrera2);
+            if (!carrera1 || !carrera2) {
+                throw new Error('Este plan usa una malla que no está en la página.');
+            }
+
+            if (estado.seleccionados.size && !await preguntarConfirmacionSimple({
+                titulo: 'Cargar plan',
+                mensaje: '¿Abrir el plan del archivo? Lo que no hayas guardado del plan actual se pierde.'
+            })) {
+                return;
+            }
+
+            const configs = getConfigsGuardadas();
+            const config = {
+                ...plan,
+                id: String(Date.now()),
+                titulo: generarTituloUnico(titulo, configs),
+                actualizadoEn: new Date().toISOString()
+            };
+            setConfigsGuardadas([config, ...configs]);
+            estado.primera = carrera1;
+            estado.segunda = carrera2;
+            await irPaso2(config.id);
+        }
+    });
+}
+
 function abrirModalCargar() {
     renderListaConfigs();
     modalCargar.classList.remove('hidden');
@@ -3805,6 +3784,20 @@ function renderListaConfigs() {
 }
 
 async function mostrarPaso2(codigo1, codigo2, configId = '') {
+    const borrador = leerBorradorSiEsRecarga();
+    if (borrador) {
+        // Las mallas pudieron intercambiarse después de abrir la página
+        codigo1 = borrador.carrera1;
+        codigo2 = borrador.carrera2;
+    }
+
+    // Un plan guardado se abre con las carreras en el orden en que se guardó
+    const guardada = !borrador && configId && getConfigsGuardadas().find((c) => c.id === configId);
+    if (guardada && coincideParCarreras(guardada, codigo1, codigo2)) {
+        codigo1 = guardada.carrera1;
+        codigo2 = guardada.carrera2;
+    }
+
     const carrera1 = estado.porCodigo.get(codigo1);
     const carrera2 = estado.porCodigo.get(codigo2);
 
@@ -3857,22 +3850,21 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
 
     aplicarSplit(50);
 
-    if (configId) {
+    if (borrador) {
+        estado.configActualId = borrador.configId || '';
+        estado.configActualTitulo = borrador.configTitulo || '';
+        aplicarPlanGuardado(borrador);
+    } else if (configId) {
         const config = getConfigsGuardadas().find((c) => c.id === configId);
         if (config && config.carrera1 === carrera1.carr_codigo && config.carrera2 === carrera2.carr_codigo) {
             estado.configActualId = config.id;
             estado.configActualTitulo = config.titulo || '';
-            estado.split = Number(config.split || 50);
-            estado.semestreActual = Number(config.semestreActual || 1);
-            estado.seleccionados = new Map((config.seleccionados || []).map((s) => [s.codigo, s]));
-            estado.semestresVeranoActivos = normalizarSemestresVeranoActivos(config.semestresVeranoActivos || []);
-            estado.ramosFueraMalla = Array.isArray(config.ramosFueraMalla) ? config.ramosFueraMalla : [];
-            estado.electivosSeleccionados = normalizarElectivosSeleccionados(config.electivosSeleccionados || {});
-            aplicarSplit(estado.split);
+            aplicarPlanGuardado(config);
         }
     }
 
     renderizarPanelesMallas();
+    anotarEstacionesMultimalla({ soloAnotar: true });
 }
 
 function bindEventos() {
@@ -3883,6 +3875,9 @@ function bindEventos() {
     });
 
     abrirCargarBtn?.addEventListener('click', abrirModalCargar);
+    document.getElementById('descargar-plan')?.addEventListener('click', descargarPlanMultimalla);
+    document.getElementById('cargar-plan')?.addEventListener('click', cargarPlanMultimalla);
+    document.getElementById('cargar-plan-inicio')?.addEventListener('click', cargarPlanMultimalla);
     cerrarCargarBtn?.addEventListener('click', cerrarModalCargar);
     modalCargar?.addEventListener('click', (e) => {
         if (e.target === modalCargar) {
@@ -3941,6 +3936,7 @@ function bindEventos() {
     syncScrollBtn?.addEventListener('click', toggleMovimientoSincronizado);
 
     toggleInfoBtn?.addEventListener('click', toggleModoInfo);
+    Object.entries(pestanas).forEach(([lado, boton]) => boton.addEventListener('click', () => elegirPestana(lado)));
 
     window.addEventListener('resize', () => {
         alinearFilasSemestres();
@@ -3985,6 +3981,8 @@ async function init() {
         if (paso === '2' && carrera1 && carrera2) {
             await mostrarPaso2(carrera1, carrera2, configId);
         }
+
+        initGuia(menuView.classList.contains('hidden') ? GUIAS.multimalla : GUIAS.multimallaInicio);
     } catch (error) {
         console.error(error);
     }

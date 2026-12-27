@@ -13034,5 +13034,82 @@
         "creditos": 6
       }
     ]
+  },
+  "5e8ef8a9cb36f1127e11d6026bd61190": {
+    "id": "5e8ef8a9cb36f1127e11d6026bd61190",
+    "nombre": "Ingeniería Integral Transporte V5",
+    "creditos": 3,
+    "ramos_validos": [
+      {
+        "codigo": "CI5551",
+        "nombre": "Seminario: Mercado de Energía Convencional y Renovable para Ingeniería",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5801",
+        "nombre": "Taller de Redacción y Comprensión de Textos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5802",
+        "nombre": "Tecnologías de Información",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5803",
+        "nombre": "Trabajo Dirigido en Ingeniería Civil",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5804",
+        "nombre": "Fundamentos de Seguridad Ocupacional",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5805",
+        "nombre": "Aspectos Legales en la Ingeniería Civil",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5806",
+        "nombre": "Gestión de la Innovación",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5807",
+        "nombre": "Derecho y Regulación Ambiental",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5808",
+        "nombre": "Evaluación de impacto ambiental",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5809",
+        "nombre": "Taller de Liderazgo y Trabajo en equipo para Ingenieros Civiles",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5810",
+        "nombre": "Oratoria para Ingenieros Civiles",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN4141",
+        "nombre": "Liderazgo Efectivo para el Trabajo en Equipo",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN4302",
+        "nombre": "Finanzas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ5502",
+        "nombre": "Ingeniería Integral para el Desarrollo Local Sostenible",
+        "creditos": 3
+      }
+    ]
   }
 }

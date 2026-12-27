@@ -28,10 +28,9 @@
         id="home-info-btn"
         class="home-info-btn"
         type="button"
-        aria-label="Información sobre la app"
         on:click={abrirModalInfo}
     >
-        i
+        ¿Cómo funciona?
     </button>
 
     <h1>Malla Interactiva UChile</h1>
@@ -56,7 +55,7 @@
                 aria-labelledby="home-info-modal-title"
             >
                 <div class="home-info-modal-header">
-                    <h2 id="home-info-modal-title">Información de la app</h2>
+                    <h2 id="home-info-modal-title">Cómo funciona</h2>
                     <button
                         class="home-info-close"
                         type="button"
@@ -68,50 +67,44 @@
                 </div>
 
                 <div class="home-info-modal-body">
-                    <p><strong>Malla interactiva:</strong></p>
                     <p>
-                        Puedes seleccionar licenciaturas, títulos profesionales, magísteres y, próximamente, minors. Entra a un plan y revisa sus requisitos pasando el mouse sobre cada ramo.
-                    </p>
-                    <p>
-                        También puedes revisar el listado de electivos disponibles presionando el botón de configuración en una de las plantillas de electivos y seleccionando alguno para ver sus requisitos y otra información. Puedes filtrar los ramos electivos que puedes tomar o aquellos que no han sido descontinuados (es decir, que tienen datos en los últimos dos años).
+                        Esta página te ayuda a planificar tu carrera semestre a semestre: eliges los ramos que vas a tomar y ves cuáles se van abriendo.
                     </p>
 
-                    <p><strong>Multimalla:</strong></p>
-                    <p>
-                        Arma tu malla a partir de dos carreras. Puedes configurar los electivos como en Malla Interactiva y, además, ver los ramos que sirven como electivos para ambas carreras seleccionando esta opción en los filtros. De esta forma, se mostrarán los ramos que aparecen en ambas listas como “Coincide”, y también podrás filtrar únicamente por estos.
-                    </p>
-                    <p>
-                        Además, puedes guardar tu configuración manualmente con un nombre para revisarla después, o guardarla automáticamente tras el primer guardado manual.
-                    </p>
-
-                    <p><strong>Modo información:</strong></p>
-                    <p>
-                        Muestra detalles de cada ramo, como requisitos, equivalencias, semestres en los que están disponibles, el programa y otros datos útiles.
-                    </p>
-
-                    <p><strong>Íconos:</strong></p>
-                    <p>
-                        Muestra los semestres en los que el ramo está disponible: si es que el ramo solo se da en otoño (O), si solo se da en primavera (P) o si es que se da en verano (V). Estos datos se obtienen a partir de los últimos dos años en que se han impartido los ramos. Como son solo referenciales, se recomienda revisar cada ramo en detalle en caso de que necesites cursarlo.
-                    </p>
-                    <p>
-                        También se muestra un símbolo de estrella (⭐) si el ramo tiene requisitos por créditos o requisitos de AUTOR.
-                    </p>
-
-                    <p><strong>Opciones:</strong></p>
+                    <h3>¿Qué modo uso?</h3>
                     <ul>
-                        <li><strong>No considerar AUTOR en requisitos:</strong> permite ignorar AUTOR para analizar más claramente los requisitos formales.</li>
-                        <li><strong>Considerar equivalentes como aprobados:</strong> si aprobaste un ramo, se consideran sus equivalentes como aprobados.</li>
-                        <li><strong>Auto-aprobar plantillas cortas:</strong> auto-selecciona ciertas plantillas de electivos con pocos ramos.</li>
-                        <li><strong>Permitir seleccionar ramos bloqueados por requisitos.</strong></li>
-                        <li><strong>Mostrar ramos que abre:</strong> marca los ramos que se habilitan al aprobar el ramo que estás mirando.</li>
+                        <li><strong>Malla Interactiva:</strong> para planificar con una sola malla.</li>
+                        <li><strong>Multi-malla:</strong> para llevar dos planes a la vez, por ejemplo una doble titulación o un magíster. Te muestra qué ramos y electivos sirven para ambos.</li>
                     </ul>
 
-                    <p><strong>Detrás de esta app:</strong></p>
+                    <h3>Cómo se usa</h3>
+                    <ol>
+                        <li>Elige tu malla.</li>
+                        <li>Agrega los ramos que ya hiciste o vas a tomar este semestre: haz clic en cada uno o, en el celular, tócalo y presiona <strong>Agregar</strong>.</li>
+                        <li>Pasa el mouse sobre un ramo (o tócalo) para ver qué necesita y qué abre.</li>
+                        <li>Avanza al semestre siguiente con la flecha → y mira qué ramos se abrieron.</li>
+                        <li>En los electivos, presiona ⚙ (o <strong>Elegir electivo</strong> en el celular) y elige el ramo que quieres.</li>
+                    </ol>
+                    <p>
+                        Dentro de cada malla, el botón <strong>? Guía</strong> te muestra zona por zona qué hace cada cosa y para qué sirve.
+                    </p>
+
+                    <h3>Dónde se guarda tu plan</h3>
+                    <p>
+                        Solo en este navegador. En la Malla Interactiva se guarda solo; en la Multi-malla, cuando presionas <strong>Guardar configuración</strong>. Si vas a cambiar de equipo o quieres un respaldo, usa <strong>Descargar plan</strong> y después <strong>Cargar plan</strong>.
+                    </p>
+
+                    <h3>Sobre los datos</h3>
+                    <p>
+                        Los semestres en que se dicta cada ramo salen de los últimos dos años en que se impartió. Son referenciales: confírmalos antes de inscribir.
+                    </p>
+
+                    <h3>Detrás de esta app</h3>
                     <p>
                         Aquí el creador de la página. Este proyecto nació porque quería ver con mayor facilidad mi avance en la carrera. Como vi otras páginas que permitían hacer esto (no diré el nombre, pero empieza con F y termina con ederico Santa María dkdk), quise intentar crear algo similar con lo que aprendí en un curso.
                     </p>
                     <p>
-                        Lo empecé en las vacaciones de invierno del año pasado y lo continué durante este verano. Al final, le puse tanto empeño que decidí extenderlo a más carreras. La información fue obtenida de fuentes públicas en línea, extrayéndola directamente del HTML con ayuda de Python para hacerlo más rápido.
+                        Lo empecé en las vacaciones de invierno de 2025 y lo continué durante el verano de 2026. Al final, le puse tanto empeño que decidí extenderlo a más carreras. La información fue obtenida de fuentes públicas en línea, extrayéndola directamente del HTML con ayuda de Python para hacerlo más rápido.
                     </p>
                     <p>
                         En general, estos datos son referenciales, así que igual confirmen la información si algo no les cuadra (por la fuente de donde los extraje y por cómo lo hice debería estar bien, pero por si acaso). Además, pronto abriré algún medio para que puedan reportar errores o proponer ideas nuevas que se podrían implementar 😎.

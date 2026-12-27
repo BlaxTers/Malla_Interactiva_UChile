@@ -1,0 +1,269 @@
+/* Guía con textos flotantes. Toma los colores de la página donde está (malla o multimalla). */
+.guia,
+.guia-invitacion {
+    --guia-fondo: var(--color-surface, var(--card-bg));
+    --guia-texto: var(--color-text-dark, var(--text-main));
+    --guia-borde: var(--color-border, var(--card-border));
+    --guia-acento: #2b3d63;
+    color: var(--guia-texto);
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+body:has(#paso-2) .guia,
+body:has(#paso-2) .guia-invitacion {
+    --guia-acento: #8c1c1c;
+}
+
+.guia {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+}
+
+/* La sombra gigante oscurece todo menos la zona explicada */
+.guia-foco {
+    position: fixed;
+    border-radius: 10px;
+    outline: 3px solid #ffb300;
+    box-shadow: 0 0 0 200vmax rgba(8, 16, 30, 0.62);
+    pointer-events: none;
+    transition: left 0.2s ease, top 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+
+.guia-tarjeta,
+.guia-invitacion {
+    position: fixed;
+    box-sizing: border-box;
+    width: min(370px, calc(100vw - 24px));
+    padding: 14px 16px;
+    border: 1px solid var(--guia-borde);
+    border-radius: 12px;
+    background: var(--guia-fondo);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+.guia-tarjeta {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 24px);
+}
+
+.guia-invitacion {
+    left: 16px;
+    bottom: 16px;
+    z-index: 900;
+}
+
+.guia-cabecera,
+.guia-botones {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.guia-indice {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid var(--guia-borde);
+    border-radius: 8px;
+    background: var(--guia-fondo);
+    color: inherit;
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.guia-cerrar {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.guia-cuerpo {
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.guia-cuerpo h2 {
+    margin: 12px 0 6px;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font-size: 1.15rem;
+    text-align: left;
+}
+
+.guia p {
+    margin: 0 0 8px;
+    color: inherit;
+    font-size: inherit;
+    text-align: left;
+}
+
+.guia-invitacion p {
+    margin: 0 0 12px;
+    color: inherit;
+    font-size: inherit;
+    text-align: left;
+}
+
+.guia-lista {
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.guia-lista li {
+    margin-bottom: 5px;
+}
+
+.guia-muestra {
+    display: inline-block;
+    width: 20px;
+    height: 13px;
+    margin-right: 8px;
+    border: 2px solid;
+    border-radius: 4px;
+    vertical-align: -1px;
+}
+
+/* Los mismos colores que usan las tarjetas de ramos */
+.guia-muestra.disponible { border-color: #58b36e; }
+.guia-muestra.bloqueado { border-color: #999; border-style: dashed; background: #e0e0e0; }
+.guia-muestra.seleccionado { border-color: #007bff; background: #e3f2fd; }
+.guia-muestra.tomado { border-color: #4caf50; background: #c8e6c9; }
+.guia-muestra.requerido { border-color: #ff9800; background: #fff1dc; }
+.guia-muestra.abre { border-color: #00a9b8; border-style: dashed; background: #e2f9fc; }
+
+html[data-theme="dark"] .guia-muestra.bloqueado { background: #2d3642; }
+html[data-theme="dark"] .guia-muestra.seleccionado { background: #233651; border-color: #69a7ff; }
+html[data-theme="dark"] .guia-muestra.tomado { background: #2a4a34; border-color: #5ec67f; }
+html[data-theme="dark"] .guia-muestra.requerido { background: #5a4024; border-color: #ffc36d; }
+html[data-theme="dark"] .guia-muestra.abre { background: #14444a; border-color: #66e6ef; }
+
+.guia .guia-para-que {
+    margin-top: 10px;
+}
+
+/* En el paso de electivos se muestra el engranaje, que normalmente aparece al pasar el mouse */
+.guia-ver-engranaje .btn-config-electivo {
+    opacity: 1 !important;
+}
+
+.guia-botones {
+    margin-top: 6px;
+}
+
+.guia-botones button {
+    padding: 8px 14px;
+    border: 1px solid var(--guia-borde);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.guia-botones .guia-siguiente {
+    border-color: transparent;
+    background: var(--guia-acento);
+    color: #fff;
+}
+
+html[data-theme="dark"] .guia-botones .guia-siguiente {
+    background: #ffb300;
+    color: #1b1b1b;
+}
+
+.guia-botones button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.guia button:focus-visible,
+.guia select:focus-visible,
+.guia-invitacion button:focus-visible {
+    outline: 3px solid #ffb300;
+    outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+    .guia-tarjeta {
+        max-height: 56dvh;
+    }
+
+    .guia-invitacion {
+        left: 12px;
+        bottom: 12px;
+    }
+
+    /* Tres botones arriba: sin esto se montan sobre el menú */
+    .top-controls:has(#guia-toggle) .options-toggle,
+    .top-controls:has(#guia-toggle) .theme-toggle {
+        padding: 7px 8px;
+        font-size: 0.78rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .guia-foco {
+        transition: none;
+    }
+}
+
+/* Con el botón de la guía los controles de arriba ocupan más: el título no puede quedar debajo de ellos */
+@media (min-width: 1101px) {
+    .page-title {
+        padding-inline: 350px;
+        text-wrap: balance;
+    }
+}
+
+@media (min-width: 1101px) and (max-width: 1700px) {
+    .page-title {
+        font-size: 1.75rem;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+    body:has(.top-controls) h1 {
+        margin-top: 56px;
+    }
+}
+
+/* El ramo del que habla el paso "Requisitos de un ramo" */
+.guia-ejemplo,
+.guia-muestra.ejemplo {
+    border: 2px solid #007bff !important;
+    background: #cfe5ff !important;
+}
+
+.guia-ejemplo {
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.35) !important;
+}
+
+html[data-theme="dark"] :is(.guia-ejemplo, .guia-muestra.ejemplo) {
+    background: #1d4478 !important;
+}
+
+.guia-boton-ventana {
+    margin-left: 8px;
+    padding: 5px 10px;
+    border: 1px solid var(--color-border, var(--card-border));
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text-dark, var(--text-main));
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}

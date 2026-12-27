@@ -3,7 +3,7 @@
     "codigo": "BT1211",
     "nombre": "Aplicaciones de la Biología a la Ingeniería y Ciencias",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48665",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242474",
     "semestre": "1",
     "requisitos": "",
     "estaciones": [
@@ -11,13 +11,13 @@
       "Primavera"
     ],
     "equivalencias": "",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CD1100": {
     "codigo": "CD1100",
     "nombre": "Desafíos de Innovación en Ingeniería y Ciencias",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=49257",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242462",
     "semestre": "1",
     "requisitos": "",
     "estaciones": [
@@ -25,13 +25,13 @@
       "Primavera"
     ],
     "equivalencias": "EI1101/EI1102",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "MA1101": {
     "codigo": "MA1101",
     "nombre": "Introducción al Álgebra",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48693",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242422",
     "semestre": "1",
     "requisitos": "",
     "estaciones": [
@@ -40,13 +40,13 @@
       "Verano"
     ],
     "equivalencias": "MA110",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "MA1001": {
     "codigo": "MA1001",
     "nombre": "Introducción al Cálculo",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48689",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242410",
     "semestre": "1",
     "requisitos": "",
     "estaciones": [
@@ -55,13 +55,13 @@
       "Verano"
     ],
     "equivalencias": "MA100",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "FI1000": {
     "codigo": "FI1000",
     "nombre": "Introducción a la Física Clásica",
     "creditos": 6,
-    "url_programa": "",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242426",
     "semestre": "1",
     "requisitos": "",
     "estaciones": [
@@ -69,13 +69,13 @@
       "Primavera"
     ],
     "equivalencias": "FI1001",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "MA1102": {
     "codigo": "MA1102",
     "nombre": "Álgebra Lineal",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=45189",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242506",
     "semestre": "2",
     "requisitos": "(MA1101/MA110)",
     "estaciones": [
@@ -84,13 +84,13 @@
       "Verano"
     ],
     "equivalencias": "MA1B2",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "MA1002": {
     "codigo": "MA1002",
     "nombre": "Cálculo Diferencial e Integral",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48717",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242498",
     "semestre": "2",
     "requisitos": "(MA1001/MA100)",
     "estaciones": [
@@ -99,13 +99,13 @@
       "Verano"
     ],
     "equivalencias": "MA1A2",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC1000": {
     "codigo": "CC1000",
     "nombre": "Herramientas Computacionales para Ingeniería y Ciencias",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=174450",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242566",
     "semestre": "1",
     "requisitos": "",
     "estaciones": [
@@ -113,13 +113,13 @@
       "Primavera"
     ],
     "equivalencias": "",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "FI1100": {
     "codigo": "FI1100",
     "nombre": "Introducción a la Física Moderna",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48273",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242622",
     "semestre": "2",
     "requisitos": "FI1000,MA1101,MA1001",
     "estaciones": [
@@ -128,13 +128,13 @@
       "Verano"
     ],
     "equivalencias": "FI1002",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC1002": {
     "codigo": "CC1002",
     "nombre": "Introducción a la Programación",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=174538",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242634",
     "semestre": "2",
     "requisitos": "",
     "estaciones": [
@@ -142,13 +142,13 @@
       "Primavera"
     ],
     "equivalencias": "",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CD1201": {
     "codigo": "CD1201",
     "nombre": "Proyecto de Innovación en Ingeniería y Ciencias",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48729",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242638",
     "semestre": "2",
     "requisitos": "CD1100",
     "estaciones": [
@@ -156,7 +156,7 @@
       "Primavera"
     ],
     "equivalencias": "EI2001",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC3001": {
     "codigo": "CC3001",
@@ -170,13 +170,13 @@
       "Primavera"
     ],
     "equivalencias": "CC30A/CC253/CC211",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "MA2001": {
     "codigo": "MA2001",
     "nombre": "Cálculo en Varias Variables",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48697",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242726",
     "semestre": "3",
     "requisitos": "(MA1002/MA1A2),(MA1102/MA1B2)",
     "estaciones": [
@@ -185,13 +185,13 @@
       "Verano"
     ],
     "equivalencias": "MA2A1/MA22A/MA220",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "MA2601": {
     "codigo": "MA2601",
     "nombre": "Ecuaciones Diferenciales Ordinarias",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48701",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242782",
     "semestre": "3",
     "requisitos": "(MA1002/MA1A2),(MA1102/MA1B2)",
     "estaciones": [
@@ -200,7 +200,7 @@
       "Verano"
     ],
     "equivalencias": "MA2G1/MA26A/MA261",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC3101": {
     "codigo": "CC3101",
@@ -214,13 +214,13 @@
       "Primavera"
     ],
     "equivalencias": "CC40C",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "FI2001": {
     "codigo": "FI2001",
     "nombre": "Mecánica",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=50965",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242734",
     "semestre": "3",
     "requisitos": "(FI1100/FI1002),(MA1002/MA1A2),(MA1102/MA1B2)",
     "estaciones": [
@@ -229,13 +229,13 @@
       "Verano"
     ],
     "equivalencias": "FI2A1/FI21A/FI215",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "FI2003": {
     "codigo": "FI2003",
     "nombre": "Métodos Experimentales",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=48649",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242770",
     "semestre": "3",
     "requisitos": "(MA1002/MA1A2),(FI1100/FI2A1)",
     "estaciones": [
@@ -244,13 +244,13 @@
       "Verano"
     ],
     "equivalencias": "FI2A3/(FI25A,FI35A)/FI2003E",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "IQ2211": {
     "codigo": "IQ2211",
     "nombre": "Química",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=195994",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=243850",
     "semestre": "3",
     "requisitos": "FI1100,CC1002",
     "estaciones": [
@@ -259,7 +259,7 @@
       "Verano"
     ],
     "equivalencias": "CM1001",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC3201": {
     "codigo": "CC3201",
@@ -273,13 +273,13 @@
       "Primavera"
     ],
     "equivalencias": "CC42A/CC432/CC705",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "MA2002": {
     "codigo": "MA2002",
     "nombre": "Cálculo Avanzado y Aplicaciones",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=13266",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242746",
     "semestre": "4",
     "requisitos": "(MA2001/MA2A1),(MA2601/MA2G1)",
     "estaciones": [
@@ -288,13 +288,13 @@
       "Verano"
     ],
     "equivalencias": "MA2A2/MA26B/MA221",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "IN2201": {
     "codigo": "IN2201",
     "nombre": "Economía",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=60130",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242750",
     "semestre": "4",
     "requisitos": "MA2001",
     "estaciones": [
@@ -302,13 +302,13 @@
       "Primavera"
     ],
     "equivalencias": "IN2C1/IN41A/IN301",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "FI2002": {
     "codigo": "FI2002",
     "nombre": "Electromagnetismo",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=189458",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=248822",
     "semestre": "4",
     "requisitos": "MA2001,MA2601,FI2001",
     "estaciones": [
@@ -317,7 +317,7 @@
       "Verano"
     ],
     "equivalencias": "FI33A/FI2A2/FI302/FI2002E",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC3002": {
     "codigo": "CC3002",
@@ -331,7 +331,7 @@
       "Primavera"
     ],
     "equivalencias": "CC51H",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC5205": {
     "codigo": "CC5205",
@@ -345,7 +345,7 @@
       "Primavera"
     ],
     "equivalencias": "CC5206",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC3501": {
     "codigo": "CC3501",
@@ -359,13 +359,13 @@
       "Primavera"
     ],
     "equivalencias": "",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CD2201": {
     "codigo": "CD2201",
     "nombre": "Módulo Interdisciplinario",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=189462",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=242778",
     "semestre": "4",
     "requisitos": "CD1201,FI2003",
     "estaciones": [
@@ -374,7 +374,7 @@
       "Verano"
     ],
     "equivalencias": "",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "MA3403": {
     "codigo": "MA3403",
@@ -387,8 +387,8 @@
       "Otoño",
       "Primavera"
     ],
-    "equivalencias": "",
-    "ultimo_anio": 2025
+    "equivalencias": "MA34A",
+    "ultimo_anio": 2026
   },
   "CC3301": {
     "codigo": "CC3301",
@@ -402,7 +402,7 @@
       "Primavera"
     ],
     "equivalencias": "CC31A/CC212/CC252",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC3102": {
     "codigo": "CC3102",
@@ -416,7 +416,7 @@
       "Primavera"
     ],
     "equivalencias": "MA5201",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC4102": {
     "codigo": "CC4102",
@@ -430,7 +430,7 @@
       "Primavera"
     ],
     "equivalencias": "CC40A/CC412",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC4401": {
     "codigo": "CC4401",
@@ -444,7 +444,7 @@
       "Primavera"
     ],
     "equivalencias": "CC31B/CC332/CC355",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC4101": {
     "codigo": "CC4101",
@@ -458,7 +458,7 @@
       "Primavera"
     ],
     "equivalencias": "CC41A/CC362/CC251",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC4901": {
     "codigo": "CC4901",
@@ -472,7 +472,7 @@
       "Primavera"
     ],
     "equivalencias": "CC49A/CC399",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2024
   },
   "CC4302": {
     "codigo": "CC4302",
@@ -486,7 +486,7 @@
       "Primavera"
     ],
     "equivalencias": "CC41B/CC582/CC452",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC4402": {
     "codigo": "CC4402",
@@ -500,7 +500,7 @@
       "Primavera"
     ],
     "equivalencias": "",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC5901": {
     "codigo": "CC5901",
@@ -515,7 +515,7 @@
       "Verano"
     ],
     "equivalencias": "CC59A",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2024
   },
   "CC4303": {
     "codigo": "CC4303",
@@ -529,21 +529,21 @@
       "Primavera"
     ],
     "equivalencias": "CC51C/CC458/EL4107",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC6907": {
     "codigo": "CC6907",
     "nombre": "Introducción al Trabajo de Título",
     "creditos": 6,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=176582",
+    "url_programa": "",
     "semestre": "10",
-    "requisitos": "CC4402,CR267",
+    "requisitos": "CC4402,CR267,CC4901",
     "estaciones": [
       "Otoño",
       "Primavera"
     ],
     "equivalencias": "CC6908",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "CC5402": {
     "codigo": "CC5402",
@@ -557,7 +557,7 @@
       "Primavera"
     ],
     "equivalencias": "CC61A",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "EI2090": {
     "codigo": "EI2090",
@@ -572,7 +572,7 @@
       "Verano"
     ],
     "equivalencias": "EI29A",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "EI1090": {
     "codigo": "EI1090",
@@ -586,6 +586,6 @@
       "Primavera"
     ],
     "equivalencias": "EI19A",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   }
 }

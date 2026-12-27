@@ -1,11 +1,15 @@
 """
 Script para extraer y sintetizar el catálogo completo de ramos desde UCampus.
-Genera carreras/catalogo_ramos_sintetizado.json
+Genera data/catalogo.json y pone al día los ramos de cada malla (data/carreras/*/*/ramos.json).
+
+Uso, desde la carpeta del proyecto:  python utils/extraer_catalogo.py
 """
 
 from bs4 import BeautifulSoup
+import glob
 import json
 import os
+import time
 import requests
 
 CATALOGO_BASE_URL = "https://ucampus.uchile.cl/m/fcfm_catalogo/"
@@ -95,9 +99,16 @@ def _parsear_ramo_div(ramo_div, meta):
 
 def _fetch_catalogo_page(semestre_value, depto_value):
     params = {"semestre": semestre_value, "depto": depto_value, "force": 0}
-    resp = requests.get(CATALOGO_BASE_URL, params=params, timeout=20)
-    resp.raise_for_status()
-    return BeautifulSoup(resp.text, "html.parser")
+    # Son cientos de páginas: un corte momentáneo no debe botar toda la extracción
+    for intento in range(4):
+        try:
+            resp = requests.get(CATALOGO_BASE_URL, params=params, timeout=20)
+            resp.raise_for_status()
+            return BeautifulSoup(resp.text, "html.parser")
+        except requests.RequestException:
+            if intento == 3:
+                raise
+            time.sleep(2 * (intento + 1))
 
 
 def extraer_catalogo_ultimos_semestres(desde_anio=2023):
@@ -122,6 +133,7 @@ def extraer_catalogo_ultimos_semestres(desde_anio=2023):
     resultados = []
 
     for sem in semestres_filtrados:
+        print(f"  {sem['label']}")
         for depto in deptos:
             soup = _fetch_catalogo_page(sem["value"], depto["value"])
             for ramo_div in soup.find_all("div", class_="ramo"):
@@ -167,7 +179,7 @@ def sintetizar_ramos_json(ramos):
             "url_programa": primero.get("url_programa", ""),
             "requisitos": primero.get("requisitos", ""),
             "equivalencias": primero.get("equivalencias", ""),
-            "estaciones": list(set(estaciones_recientes)),
+            "estaciones": list(dict.fromkeys(estaciones_recientes)),
             "ultimo_anio": ultimo_anio
         })
     return sintetizado
@@ -178,6 +190,23 @@ def guardar_ramos_json(ramos, ruta):
     os.makedirs(os.path.dirname(ruta) or ".", exist_ok=True)
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(ramos, f, ensure_ascii=False, indent=2)
+
+
+def actualizar_mallas(catalogo, patron="data/carreras/*/*/ramos.json"):
+    """
+    Copia los datos nuevos del catálogo a los ramos que ya están en cada malla.
+    El semestre no se toca: se asigna a mano en extraccion_ramos.py.
+    """
+    campos = ("nombre", "creditos", "url_programa", "requisitos", "estaciones", "equivalencias", "ultimo_anio")
+    for ruta in sorted(glob.glob(patron)):
+        with open(ruta, "r", encoding="utf-8") as f:
+            ramos = json.load(f)
+        for codigo, ramo in ramos.items():
+            if codigo in catalogo:
+                ramo.update({campo: catalogo[codigo][campo] for campo in campos})
+            else:
+                print(f"  {codigo} ({ramo['nombre']}) ya no aparece en el catálogo: se deja como estaba")
+        guardar_ramos_json(ramos, ruta)
 
 
 if __name__ == "__main__":
@@ -192,3 +221,6 @@ if __name__ == "__main__":
     ramos_dict = {ramo["codigo"]: ramo for ramo in ramos_sintetizados}
     guardar_ramos_json(ramos_dict, "data/catalogo.json")
     print(f"Guardados {len(ramos_dict)} ramos sintetizados en data/catalogo.json")
+
+    print("\nActualizando los ramos de cada malla...")
+    actualizar_mallas(ramos_dict)

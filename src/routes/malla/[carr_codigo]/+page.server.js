@@ -5,7 +5,7 @@ export async function load({ params }) {
     const resultado = await cargarDatosMalla(params.carr_codigo);
 
     if (!resultado) {
-        throw error(404, 'Carrera no encontrada');
+        throw error(404, 'Malla no encontrada');
     }
 
     return resultado;

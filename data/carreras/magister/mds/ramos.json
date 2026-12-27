@@ -10,8 +10,8 @@
       "Otoño",
       "Primavera"
     ],
-    "equivalencias": "CC5214",
-    "ultimo_anio": 2025
+    "equivalencias": "CC5214/IA7201",
+    "ultimo_anio": 2026
   },
   "MDS7202": {
     "codigo": "MDS7202",
@@ -25,7 +25,7 @@
       "Primavera"
     ],
     "equivalencias": "MA6202",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   },
   "MDS7305": {
     "codigo": "MDS7305",
@@ -38,8 +38,8 @@
       "Otoño",
       "Primavera"
     ],
-    "equivalencias": "",
-    "ultimo_anio": 2025
+    "equivalencias": "IA7305",
+    "ultimo_anio": 2026
   },
   "MDS8405": {
     "codigo": "MDS8405",
@@ -53,6 +53,6 @@
       "Primavera"
     ],
     "equivalencias": "",
-    "ultimo_anio": 2025
+    "ultimo_anio": 2026
   }
 }
