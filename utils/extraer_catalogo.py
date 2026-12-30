@@ -3,16 +3,20 @@ Script para extraer y sintetizar el catálogo completo de ramos desde UCampus.
 Genera data/catalogo.json y pone al día los ramos de cada malla (data/carreras/*/*/ramos.json).
 
 Uso, desde la carpeta del proyecto:  python utils/extraer_catalogo.py
+GitHub lo corre solo una vez por semana: ver .github/workflows/actualizar-catalogo.yml
 """
 
 from bs4 import BeautifulSoup
 import glob
 import json
 import os
+import sys
 import time
 import requests
 
 CATALOGO_BASE_URL = "https://ucampus.uchile.cl/m/fcfm_catalogo/"
+PAUSA_SEGUNDOS = 1  # entre páginas, para no cargar a UCampus
+ORDEN_ESTACIONES = ["Otoño", "Primavera", "Verano", "Anual"]
 
 
 def _obtener_opciones_select(soup, select_id):
@@ -101,6 +105,7 @@ def _fetch_catalogo_page(semestre_value, depto_value):
     params = {"semestre": semestre_value, "depto": depto_value, "force": 0}
     # Son cientos de páginas: un corte momentáneo no debe botar toda la extracción
     for intento in range(4):
+        time.sleep(PAUSA_SEGUNDOS)
         try:
             resp = requests.get(CATALOGO_BASE_URL, params=params, timeout=20)
             resp.raise_for_status()
@@ -179,7 +184,10 @@ def sintetizar_ramos_json(ramos):
             "url_programa": primero.get("url_programa", ""),
             "requisitos": primero.get("requisitos", ""),
             "equivalencias": primero.get("equivalencias", ""),
-            "estaciones": list(dict.fromkeys(estaciones_recientes)),
+            "estaciones": sorted(
+                set(estaciones_recientes),
+                key=lambda e: (ORDEN_ESTACIONES.index(e) if e in ORDEN_ESTACIONES else len(ORDEN_ESTACIONES), e)
+            ),
             "ultimo_anio": ultimo_anio
         })
     return sintetizado
@@ -190,6 +198,32 @@ def guardar_ramos_json(ramos, ruta):
     os.makedirs(os.path.dirname(ruta) or ".", exist_ok=True)
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(ramos, f, ensure_ascii=False, indent=2)
+
+
+def comparar_catalogos(antes, ahora):
+    """Qué cambió entre dos catálogos: códigos nuevos, los que ya no están y los modificados por campo."""
+    campos = ("nombre", "creditos", "requisitos", "equivalencias", "estaciones")
+    distinto = lambda a, b: set(a) != set(b) if isinstance(a, list) else (a or "") != (b or "")
+    return {
+        "nuevos": [c for c in ahora if c not in antes],
+        "ya no aparecen": [c for c in antes if c not in ahora],
+        **{campo: [c for c in ahora if c in antes and distinto(antes[c][campo], ahora[c][campo])] for campo in campos}
+    }
+
+
+def motivo_para_no_guardar(antes, cambios):
+    """
+    Un cambio enorme casi siempre significa que UCampus falló o cambió su página, no que cambiaron los ramos.
+    Retorna el motivo, o '' si se puede guardar.
+    """
+    if not antes:
+        return ""
+    if len(cambios["ya no aparecen"]) > len(antes) * 0.05:
+        return f"desaparecerían {len(cambios['ya no aparecen'])} de {len(antes)} ramos"
+    for campo in ("nombre", "creditos", "requisitos", "equivalencias", "estaciones"):
+        if len(cambios[campo]) > len(antes) * 0.25:
+            return f"cambiaría '{campo}' en {len(cambios[campo])} de {len(antes)} ramos"
+    return ""
 
 
 def actualizar_mallas(catalogo, patron="data/carreras/*/*/ramos.json"):
@@ -217,10 +251,27 @@ if __name__ == "__main__":
     print("\nSintetizando catálogo...")
     ramos_sintetizados = sintetizar_ramos_json(ramos_catalogo)
     
-    # Guardar en formato de diccionario con código como clave
-    ramos_dict = {ramo["codigo"]: ramo for ramo in ramos_sintetizados}
-    guardar_ramos_json(ramos_dict, "data/catalogo.json")
-    print(f"Guardados {len(ramos_dict)} ramos sintetizados en data/catalogo.json")
+    # Diccionario con código como clave, ordenado para que git muestre solo los cambios reales
+    ramos_dict = {ramo["codigo"]: ramo for ramo in sorted(ramos_sintetizados, key=lambda r: r["codigo"])}
+
+    ruta_catalogo = "data/catalogo.json"
+    anterior = {}
+    if os.path.exists(ruta_catalogo):
+        with open(ruta_catalogo, "r", encoding="utf-8") as f:
+            anterior = json.load(f)
+
+    cambios = comparar_catalogos(anterior, ramos_dict)
+    print("\nCambios respecto al catálogo guardado:")
+    for tipo, codigos in cambios.items():
+        print(f"  {tipo}: {len(codigos)} {', '.join(codigos[:30])}{' ...' if len(codigos) > 30 else ''}")
+
+    # Con --forzar se guarda igual, por si el cambio grande es real
+    motivo = motivo_para_no_guardar(anterior, cambios)
+    if motivo and "--forzar" not in sys.argv:
+        sys.exit(f"\nNo se guardó nada: {motivo}. Si es correcto, corre de nuevo con --forzar.")
+
+    guardar_ramos_json(ramos_dict, ruta_catalogo)
+    print(f"\nGuardados {len(ramos_dict)} ramos sintetizados en {ruta_catalogo}")
 
     print("\nActualizando los ramos de cada malla...")
     actualizar_mallas(ramos_dict)

@@ -1,0 +1,57 @@
+name: Actualizar catálogo
+
+# Lee el catálogo de UCampus. Si algo cambió, guarda los datos y publica la página.
+# Las tareas programadas solo corren si este archivo está en la rama principal del repositorio.
+on:
+  schedule:
+    - cron: '17 9 * * 1'   # Lunes 9:17 UTC (6:17 en Chile en verano, 5:17 en invierno)
+  workflow_dispatch:       # Botón "Run workflow" para correrlo a mano
+
+permissions:
+  contents: write          # Para guardar los datos nuevos
+  actions: write           # Para pedir que se publique la página
+
+concurrency:
+  group: actualizar-catalogo
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      RAMA: sveltekit
+    steps:
+      - name: Copiar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RAMA }}
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar lo que usa el script
+        run: pip install requests beautifulsoup4
+
+      # Si UCampus falla o los datos se ven raros, el script termina con error y no se publica nada
+      - name: Leer UCampus
+        run: |
+          set -o pipefail
+          python -u utils/extraer_catalogo.py | tee resultado.txt
+          { echo '```'; sed -n '/^Cambios respecto/,$p' resultado.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar y publicar si algo cambió
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo "Sin cambios: no hay nada que publicar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "📚 data: Course catalog updated automatically"
+          git push origin "HEAD:$RAMA"
+          gh workflow run deploy.yml --ref "$RAMA"

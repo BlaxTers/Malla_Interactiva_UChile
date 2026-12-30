@@ -98,20 +98,6 @@
                     <p>
                         Los semestres en que se dicta cada ramo salen de los últimos dos años en que se impartió. Son referenciales: confírmalos antes de inscribir.
                     </p>
-
-                    <h3>Detrás de esta app</h3>
-                    <p>
-                        Aquí el creador de la página. Este proyecto nació porque quería ver con mayor facilidad mi avance en la carrera. Como vi otras páginas que permitían hacer esto (no diré el nombre, pero empieza con F y termina con ederico Santa María dkdk), quise intentar crear algo similar con lo que aprendí en un curso.
-                    </p>
-                    <p>
-                        Lo empecé en las vacaciones de invierno de 2025 y lo continué durante el verano de 2026. Al final, le puse tanto empeño que decidí extenderlo a más carreras. La información fue obtenida de fuentes públicas en línea, extrayéndola directamente del HTML con ayuda de Python para hacerlo más rápido.
-                    </p>
-                    <p>
-                        En general, estos datos son referenciales, así que igual confirmen la información si algo no les cuadra (por la fuente de donde los extraje y por cómo lo hice debería estar bien, pero por si acaso). Además, pronto abriré algún medio para que puedan reportar errores o proponer ideas nuevas que se podrían implementar 😎.
-                    </p>
-                    <p>
-                        Espero que esto le sirva a otras personas que también encuentran difícil visualizar su avance y quieran planificarse mejor para los próximos semestres, además de explorar opciones como una doble titulación con algún magíster (iré agregando los que faltan poco a poco, pero como ya empezó el semestre, puede que me demore).
-                    </p>
                 </div>
             </div>
         </div>
