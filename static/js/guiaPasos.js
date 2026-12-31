@@ -116,9 +116,16 @@ const pasoVerano = (selector) => ({
         <p>Para borrarlo, vuelve al 2&#8209;V con las flechas y presiona <b>Quitar semestre de verano</b>. También se quitan los ramos que pusiste ahí.</p>`
 });
 
+const pasoPasarAMultimalla = {
+    titulo: 'Combinar con otra malla',
+    zona: () => uno('#pasar-a-multimalla'),
+    texto: '<p><b>Pasar a Multi-malla</b> lleva una copia de tu plan para combinarlo con otra malla. Lo que tienes aquí queda igual.</p>',
+    paraQue: 'ver cuánto te falta para una doble titulación o un magíster.'
+};
+
 const pasoArchivo = {
     titulo: 'Tu plan en un archivo',
-    zona: () => uno('.archivo-plan'),
+    zona: () => ['#descargar-plan', '#cargar-plan'].map(uno),
     texto: `<p><b>Descargar plan</b> guarda en tu equipo un archivo con todos tus semestres, y <b>Cargar plan</b> lo abre de nuevo.</p>`,
     paraQue: 'pasar tu plan a otro equipo, respaldarlo o compartirlo.'
 };
@@ -304,6 +311,7 @@ const pasosMalla = [
             <p>Tu avance se guarda solo, en este navegador.</p>`
     },
     pasoArchivo,
+    pasoPasarAMultimalla,
     pasoFueraDeMalla('.pool-fuera-malla'),
     pasoInfo,
     pasoOpciones()

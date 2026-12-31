@@ -363,6 +363,9 @@ export function initBotonesMalla() {
         btnResetear.addEventListener("click", resetearGenerador);
     }
     document.getElementById('descargar-plan')?.addEventListener('click', descargarPlanDeMalla);
+    document.getElementById('pasar-a-multimalla')?.addEventListener('click', () => {
+        window.location.href = new URL(`../multimalla?desde=${getCarreraCodigoActual()}`, import.meta.url).href;
+    });
     document.getElementById('cargar-plan')?.addEventListener('click', cargarPlanDeMalla);
     if (btnVerano) {
         btnVerano.addEventListener('click', manejarSemestreVerano);

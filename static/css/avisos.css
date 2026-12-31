@@ -153,6 +153,7 @@ html[data-theme="dark"] .flecha-punta.apertura { fill: #66e6ef; }
 /* Descargar y cargar el plan como archivo */
 .generador-malla .archivo-plan {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
 }
 
@@ -163,6 +164,10 @@ html[data-theme="dark"] .flecha-punta.apertura { fill: #66e6ef; }
     border: 1px solid var(--color-border, var(--card-border));
     background: transparent;
     color: var(--color-text-dark, var(--text-main));
+}
+
+.generador-malla .archivo-plan #pasar-a-multimalla {
+    flex-basis: 100%;
 }
 
 .generador-malla .archivo-plan button:hover {

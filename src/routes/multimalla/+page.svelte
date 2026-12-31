@@ -40,6 +40,7 @@
             <h2>Tu selección</h2>
             <button id="abrir-cargar-btn" class="btn-cargar" type="button">Cargar</button>
         </div>
+        <p id="aviso-plan-traido" class="aviso-plan-traido" hidden></p>
         <div class="slots" id="slots-seleccion"></div>
         <button id="continuar-btn" class="continuar-btn" type="button" disabled>Continuar a la siguiente sección</button>
     </section>

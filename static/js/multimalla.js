@@ -8,6 +8,7 @@ import {
     mostrarAviso
 } from './avisos.js';
 import { descargarPlan, elegirPlan } from './archivoPlan.js';
+import { leerPlanGuardado } from './estado.js';
 import { agregarBotonGuia, initGuia } from './guia.js';
 import { GUIAS } from './guiaPasos.js';
 import { abrirFicha, accionesDeRamo, actualizarBarra, fueConElDedo } from './celular.js';
@@ -49,6 +50,7 @@ const estado = {
 const slotsContainer = document.getElementById('slots-seleccion');
 const carrerasContainer = document.getElementById('carreras-contenedor');
 const continuarBtn = document.getElementById('continuar-btn');
+const avisoPlanTraido = document.getElementById('aviso-plan-traido');
 const menuView = document.getElementById('menu-multimalla');
 const paso2View = document.getElementById('paso-2');
 const volverMenuBtn = document.getElementById('volver-menu-btn');
@@ -1480,6 +1482,95 @@ function renderSeleccion() {
     );
 
     continuarBtn.disabled = !(estado.primera && estado.segunda);
+
+    const traida = getMallaTraida();
+    avisoPlanTraido.hidden = !traida;
+    avisoPlanTraido.textContent = traida
+        ? `Traes tu plan de ${traida.nombre}. ${estado.primera && estado.segunda ? 'Continúa para combinarlo.' : 'Elige la otra malla para combinarlo.'}`
+        : '';
+}
+
+// La malla desde la que se llegó con "Pasar a Multi-malla", si tiene un plan y sigue elegida
+function getMallaTraida() {
+    const codigo = new URLSearchParams(window.location.search).get('desde');
+    const malla = [estado.primera, estado.segunda].find((m) => m && m.carr_codigo === codigo);
+    return malla && leerPlanGuardado(codigo).ramosEnGenerador?.length ? malla : null;
+}
+
+// Convierte el plan de una malla al formato de la multimalla. `lado` es dónde quedó esa malla.
+function convertirPlanDeMalla(plan, lado, datosMalla, datosOtra) {
+    const electivos = {};
+    const plantillaDe = new Map();
+    for (const [bloqueId, plantillas] of Object.entries(plan.ramosElectivos || {})) {
+        for (const [plantillaCodigo, ramos] of Object.entries(plantillas)) {
+            electivos[plantillaCodigo] = ramos.map((ramo) => ({ ...ramo, bloqueId, plantillaCodigo }));
+            ramos.forEach((ramo) => plantillaDe.set(ramo.codigo, plantillaCodigo));
+        }
+    }
+    // Una tarjeta de electivo agregada sin elegir ramo se guarda con su propio código
+    Object.keys(datosMalla.configElectivos || {}).forEach((codigo) => plantillaDe.set(codigo, codigo));
+
+    // Lo que no era de la primera malla puede ser parte de la otra
+    const enOtra = new Set(normalizarRamos(datosOtra.ramos, datosOtra.configElectivos).map((ramo) => ramo.codigo));
+    const fuera = plan.ramosFueraMalla || [];
+    const codigosFuera = new Set(fuera.map((ramo) => ramo.codigo));
+
+    const ubicar = (codigo) => {
+        if (plantillaDe.has(codigo)) {
+            return { lado, plantillaCodigo: plantillaDe.get(codigo), esElectivo: true };
+        }
+        if (!codigosFuera.has(codigo)) {
+            return { lado, plantillaCodigo: '', esElectivo: false };
+        }
+        return enOtra.has(codigo)
+            ? { lado: obtenerLadoOpuesto(lado), plantillaCodigo: '', esElectivo: false }
+            : { fueraMalla: true };
+    };
+
+    return {
+        split: 50,
+        semestreActual: plan.semestreActual || 1,
+        seleccionados: plan.ramosEnGenerador.map(({ codigo, nombre, creditos, semestre }) => ({
+            codigo, nombre, creditos: Number(creditos || 0), semestre, ...ubicar(codigo)
+        })),
+        semestresVeranoActivos: plan.semestresVeranoActivos || [],
+        ramosFueraMalla: fuera.filter((ramo) => !enOtra.has(ramo.codigo)),
+        electivosSeleccionados: { c1: {}, c2: {}, [lado]: electivos }
+    };
+}
+
+function agregarConfigGuardada(titulo, plan) {
+    const configs = getConfigsGuardadas();
+    const config = {
+        ...plan,
+        id: String(Date.now()),
+        titulo: generarTituloUnico(titulo, configs),
+        actualizadoEn: new Date().toISOString()
+    };
+    setConfigsGuardadas([config, ...configs]);
+    return config.id;
+}
+
+async function continuarAPaso2() {
+    const traida = getMallaTraida();
+    if (!traida || !estado.primera || !estado.segunda) {
+        return irPaso2();
+    }
+
+    const { primera, segunda } = estado;
+    const [datos1, datos2] = await Promise.all([primera, segunda].map((m) => cargarDatosCarrera(m.carr_codigo)));
+    const esPrimera = traida === primera;
+    const plan = convertirPlanDeMalla(
+        leerPlanGuardado(traida.carr_codigo),
+        esPrimera ? 'c1' : 'c2',
+        esPrimera ? datos1 : datos2,
+        esPrimera ? datos2 : datos1
+    );
+    return irPaso2(agregarConfigGuardada(`${primera.nombre} + ${segunda.nombre}`, {
+        carrera1: primera.carr_codigo,
+        carrera2: segunda.carr_codigo,
+        ...plan
+    }));
 }
 
 function seleccionarCarrera(carrera) {
@@ -3683,17 +3774,10 @@ function cargarPlanMultimalla() {
                 return;
             }
 
-            const configs = getConfigsGuardadas();
-            const config = {
-                ...plan,
-                id: String(Date.now()),
-                titulo: generarTituloUnico(titulo, configs),
-                actualizadoEn: new Date().toISOString()
-            };
-            setConfigsGuardadas([config, ...configs]);
+            const id = agregarConfigGuardada(titulo, plan);
             estado.primera = carrera1;
             estado.segunda = carrera2;
-            await irPaso2(config.id);
+            await irPaso2(id);
         }
     });
 }
@@ -3868,7 +3952,7 @@ async function mostrarPaso2(codigo1, codigo2, configId = '') {
 }
 
 function bindEventos() {
-    continuarBtn.addEventListener('click', () => irPaso2());
+    continuarBtn.addEventListener('click', continuarAPaso2);
 
     volverMenuBtn?.addEventListener('click', () => {
         window.location.href = 'multimalla.html';
@@ -3959,6 +4043,7 @@ async function init() {
             }
         }
 
+        estado.primera = estado.porCodigo.get(new URLSearchParams(window.location.search).get('desde')) || null;
         renderSeleccion();
         renderCarreras();
 

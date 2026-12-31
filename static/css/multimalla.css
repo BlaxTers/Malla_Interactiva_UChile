@@ -281,6 +281,13 @@ p {
     font-size: 1.15rem;
 }
 
+.aviso-plan-traido {
+    max-width: none;
+    margin: 0 0 12px;
+    text-align: left;
+    color: var(--card-text);
+}
+
 .btn-cargar {
     border: 1px solid var(--card-border);
     background: var(--card-bg);

@@ -59,6 +59,15 @@ export const reemplazarPlanGuardado = (carrera, plan) => {
     PARTES_DEL_PLAN.forEach((parte) => localStorage.setItem(`${parte}_${carrera}`, JSON.stringify(plan[parte])));
 };
 
+// Lee el plan guardado de cualquier malla. Las partes que nunca se guardaron quedan en null.
+export const leerPlanGuardado = (carrera) => Object.fromEntries(PARTES_DEL_PLAN.map((parte) => {
+    try {
+        return [parte, JSON.parse(localStorage.getItem(`${parte}_${carrera}`))];
+    } catch {
+        return [parte, null];
+    }
+}));
+
 // Copia del plan completo, para poder deshacer
 export const copiarPlan = () => JSON.stringify(estadoGlobal);
 

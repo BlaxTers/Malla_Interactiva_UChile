@@ -229,6 +229,7 @@
                 <div class="archivo-plan">
                     <button id="descargar-plan" type="button" title="Descarga tu plan en un archivo, para respaldarlo o llevarlo a otro equipo">Descargar plan</button>
                     <button id="cargar-plan" type="button" title="Abre un plan que descargaste antes">Cargar plan</button>
+                    <button id="pasar-a-multimalla" type="button" title="Combina este plan con otra malla. El plan de esta malla queda igual.">Pasar a Multi-malla</button>
                 </div>
                 <div class="pool-fuera-malla">
                     <div class="pool-fuera-header">
