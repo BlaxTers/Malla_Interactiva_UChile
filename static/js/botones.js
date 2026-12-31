@@ -9,6 +9,7 @@ import { getCarreraCodigoActual } from './carreraActual.js';
 import { limpiarPlan } from './limpieza.js';
 import { getOpciones } from './opciones.js';
 import { actualizarBarra } from './celular.js';
+import { verHorarioDelSemestre } from './irAHorario.js';
 
 
 export const actualizarTextoSemestre = () => {
@@ -362,6 +363,10 @@ export function initBotonesMalla() {
     if (btnResetear) {
         btnResetear.addEventListener("click", resetearGenerador);
     }
+    document.getElementById('ver-horario')?.addEventListener('click', () => {
+        const { ramosEnGenerador, semestreActual } = estadoGlobal;
+        verHorarioDelSemestre(ramosEnGenerador.filter((r) => r.semestre == semestreActual).map((r) => r.codigo), semestreActual);
+    });
     document.getElementById('descargar-plan')?.addEventListener('click', descargarPlanDeMalla);
     document.getElementById('pasar-a-multimalla')?.addEventListener('click', () => {
         window.location.href = new URL(`../multimalla?desde=${getCarreraCodigoActual()}`, import.meta.url).href;

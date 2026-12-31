@@ -219,6 +219,7 @@
                 <p id="semestre-actual">Seleccione los ramos del semestre 1:</p>
                 <div class="semestre-ramos"></div>
                 <div id="creditos-semestre-actual">Créditos del semestre: 0</div>
+                <button id="ver-horario" type="button" title="Abre estos ramos en el horario tentativo, en otra pestaña">Ver horario tentativo</button>
                 <div class="navegacion-semestres">
                     <button id="anterior-semestre" class="btn-navegacion" type="button">←</button>
                     <button id="seleccionar-semestre" type="button">Seleccionar Semestre</button>

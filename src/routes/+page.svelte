@@ -39,6 +39,7 @@
     <div class="carreras">
         <a class="carrera-btn" href={`${base}/listado`}>Malla Interactiva</a>
         <a class="carrera-btn" href={`${base}/multimalla`}>Multi-malla</a>
+        <a class="carrera-btn" href={`${base}/horario`}>Horario tentativo</a>
     </div>
 
     {#if modalInfoAbierto}
@@ -75,6 +76,7 @@
                     <ul>
                         <li><strong>Malla Interactiva:</strong> para planificar con una sola malla.</li>
                         <li><strong>Multi-malla:</strong> para llevar dos planes a la vez, por ejemplo una doble titulación o un magíster. Te muestra qué ramos y electivos sirven para ambos.</li>
+                        <li><strong>Horario tentativo:</strong> para probar cómo quedaría tu semana, según los horarios que ha tenido cada ramo en los últimos años.</li>
                     </ul>
 
                     <h3>Cómo se usa</h3>

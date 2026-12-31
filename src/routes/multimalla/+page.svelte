@@ -92,6 +92,7 @@
                 <p id="generador-semestre-texto">Seleccione los ramos del semestre 1:</p>
                 <div id="generador-lista" class="semestre-ramos"></div>
                 <div id="generador-creditos" class="generador-creditos">Créditos del semestre: 0</div>
+                <button id="ver-horario" type="button" title="Abre estos ramos en el horario tentativo, en otra pestaña">Ver horario tentativo</button>
 
                 <div class="navegacion-semestres">
                     <button id="generador-anterior" class="btn-navegacion" type="button">←</button>

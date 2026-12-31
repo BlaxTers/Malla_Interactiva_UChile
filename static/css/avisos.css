@@ -160,6 +160,10 @@ html[data-theme="dark"] .flecha-punta.apertura { fill: #66e6ef; }
 .generador-malla .archivo-plan button {
     flex: 1;
     min-width: 0;
+}
+
+.generador-malla .archivo-plan button,
+.generador-malla #ver-horario {
     box-sizing: border-box;
     border: 1px solid var(--color-border, var(--card-border));
     background: transparent;
@@ -170,7 +174,8 @@ html[data-theme="dark"] .flecha-punta.apertura { fill: #66e6ef; }
     flex-basis: 100%;
 }
 
-.generador-malla .archivo-plan button:hover {
+.generador-malla .archivo-plan button:hover,
+.generador-malla #ver-horario:hover {
     background: rgba(127, 127, 127, 0.15);
 }
 

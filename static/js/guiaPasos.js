@@ -30,6 +30,9 @@ const SIMBOLOS = `
     </ul>
     <p>Son datos referenciales: confírmalos antes de inscribir.</p>`;
 
+const VER_HORARIO = `
+    <p><b>Ver horario tentativo</b> abre estos ramos en otra pestaña, para probar cómo quedaría tu semana.</p>`;
+
 const AVISOS = `
     <ul class="guia-lista">
         <li>⚠️ Le faltan requisitos en ese semestre.</li>
@@ -299,8 +302,8 @@ const pasosMalla = [
     ...enVentana('.ramo-bloque', [RESUMEN_VENTANA]),
     {
         titulo: 'Arma tu semestre',
-        zona: () => ['#semestre-actual', '.semestre-ramos', '#creditos-semestre-actual'].map(uno),
-        texto: `<p>Aquí está lo que llevas en el semestre actual y cuántos créditos suma. ${HAZ_CLIC} un ramo de la lista para quitarlo.</p>` + AVISOS
+        zona: () => ['#semestre-actual', '.semestre-ramos', '#creditos-semestre-actual', '#ver-horario'].map(uno),
+        texto: `<p>Aquí está lo que llevas en el semestre actual y cuántos créditos suma. ${HAZ_CLIC} un ramo de la lista para quitarlo.</p>${VER_HORARIO}` + AVISOS
     },
     pasoSemestres,
     pasoVerano('#agregar-verano'),
@@ -372,8 +375,8 @@ const pasosMultimalla = [
     ...enVentana('.ramo-chip', [RESUMEN_VENTANA, COINCIDIR]),
     {
         titulo: 'Arma tu semestre',
-        zona: () => ['#generador-semestre-texto', '#generador-lista', '#generador-creditos'].map(uno),
-        texto: `<p>Los ramos que llevas en el semestre actual, sumando las dos mallas, y sus créditos. ${HAZ_CLIC} uno para quitarlo.</p>` + AVISOS
+        zona: () => ['#generador-semestre-texto', '#generador-lista', '#generador-creditos', '#ver-horario'].map(uno),
+        texto: `<p>Los ramos que llevas en el semestre actual, sumando las dos mallas, y sus créditos. ${HAZ_CLIC} uno para quitarlo.</p>${VER_HORARIO}` + AVISOS
     },
     pasoSemestres,
     pasoVerano('#generador-verano'),

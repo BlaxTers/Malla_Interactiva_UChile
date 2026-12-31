@@ -27,7 +27,8 @@
     const links = [
         { href: `${base}/`, label: 'Inicio' },
         { href: `${base}/listado`, label: 'Malla Interactiva' },
-        { href: `${base}/multimalla`, label: 'Multimalla' }
+        { href: `${base}/multimalla`, label: 'Multimalla' },
+        { href: `${base}/horario`, label: 'Horario tentativo' }
     ];
 
     function normalizarRuta(pathname) {

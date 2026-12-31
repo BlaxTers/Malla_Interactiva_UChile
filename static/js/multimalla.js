@@ -13,6 +13,7 @@ import { agregarBotonGuia, initGuia } from './guia.js';
 import { GUIAS } from './guiaPasos.js';
 import { abrirFicha, accionesDeRamo, actualizarBarra, fueConElDedo } from './celular.js';
 import { borrarFlechas, dibujarFlechas } from './flechas.js';
+import { verHorarioDelSemestre } from './irAHorario.js';
 
 const CONFIGS_KEY = 'multimalla_configs_v1';
 const ELECTIVOS_AUTO_SYNC_KEY = 'multimalla_electivos_auto_sync_v1';
@@ -3959,6 +3960,10 @@ function bindEventos() {
     });
 
     abrirCargarBtn?.addEventListener('click', abrirModalCargar);
+    document.getElementById('ver-horario')?.addEventListener('click', () => {
+        const delSemestre = [...estado.seleccionados.values()].filter((item) => item.semestre === estado.semestreActual);
+        verHorarioDelSemestre(delSemestre.map((item) => item.codigo), estado.semestreActual);
+    });
     document.getElementById('descargar-plan')?.addEventListener('click', descargarPlanMultimalla);
     document.getElementById('cargar-plan')?.addEventListener('click', cargarPlanMultimalla);
     document.getElementById('cargar-plan-inicio')?.addEventListener('click', cargarPlanMultimalla);

@@ -116,7 +116,7 @@ export function avisarRamosQuitados({ antes, despues, resultado, deshacer }) {
 const sinTildes = (texto) => String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 // Se asume que el semestre 1 parte en marzo: impares otoño, pares primavera, los .5 son de verano
-function estacionDeSemestre(semestre) {
+export function estacionDeSemestre(semestre) {
     const numero = Number(semestre);
     if (numero % 1) {
         return 'verano';
