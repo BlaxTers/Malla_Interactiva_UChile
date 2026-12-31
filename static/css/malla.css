@@ -1852,8 +1852,7 @@ html[data-theme="dark"] .ramo-bloque.abre { background: #14444a; border-color: #
     }
 
     .btn-info-leyenda,
-    .botones button,
-    .navegacion-semestres button {
+    .botones button {
         font-size: clamp(0.78rem, 0.82vw, 0.9rem);
     }
 

@@ -150,6 +150,7 @@ html[data-theme="dark"] .ficha-botones .principal {
     color: inherit;
     font: inherit;
     font-size: 1.1rem;
+    cursor: pointer;
 }
 
 .barra-semestre .barra-centro {
@@ -160,6 +161,7 @@ html[data-theme="dark"] .ficha-botones .principal {
 
 .barra-semestre button:disabled {
     opacity: 0.4;
+    cursor: default;
 }
 
 .pestanas-mallas {
