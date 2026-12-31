@@ -36,10 +36,6 @@ def _texto(elemento):
     return " ".join(elemento.get_text(" ", strip=True).split()) if elemento else ""
 
 
-def _entero(texto):
-    return int(texto) if texto.isdigit() else 0
-
-
 def parsear_horario(lineas):
     """
     Convierte líneas como "Cátedra: Lunes 10:15 - 11:45, Viernes 10:15 - 11:45" en bloques
@@ -88,7 +84,7 @@ def parsear_pagina(soup):
             if len(celdas) < 4:
                 sin_leer.append(f"{fila['id']}: fila con {len(celdas)} columnas")
                 continue
-            curso, cupo, ocupados, horario = celdas[:4]
+            curso, _, _, horario = celdas[:4]  # el cupo y los ocupados no se guardan: cambian a cada rato
 
             notas = [_texto(h2) for h2 in curso.find_all("h2", recursive=False)]
             if any(NO_SE_DICTA.search(nota) for nota in notas):
@@ -103,8 +99,6 @@ def parsear_pagina(soup):
                 "seccion": fila["id"].removeprefix(f"{codigo}-"),
                 "profes": [_texto(li) for li in curso.select("ul.profes > li")],
                 "bloques": bloques,
-                "cupo": _entero(_texto(cupo)),
-                "ocupados": _entero(_texto(ocupados)),
             }
             modalidad = _texto(curso.find("em"))
             if modalidad:
