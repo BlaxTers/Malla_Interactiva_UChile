@@ -35,7 +35,7 @@ html[data-theme="dark"] {
 .horario-pagina {
     position: relative;
     z-index: 1;
-    width: min(1280px, 100%);
+    width: min(1560px, 100%);
     margin: 0 auto;
 }
 
@@ -335,6 +335,38 @@ html[data-theme="dark"] {
     gap: 6px;
 }
 
+/* La casilla no se ve: se prende el botón completo, igual que los de época y año */
+#horario-controles {
+    min-height: 32px;
+    box-sizing: border-box;
+    padding: 3px 12px;
+    border: 1px solid var(--toggle-border);
+    border-radius: 999px;
+    background: var(--toggle-bg);
+    color: var(--toggle-text);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#horario-controles input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#horario-controles:has(input:checked) {
+    border-color: var(--title);
+    background: var(--title);
+    color: var(--card-bg);
+}
+
+#horario-controles:has(input:focus-visible) {
+    outline: 3px solid var(--card-hover-border);
+    outline-offset: 1px;
+}
+
 .horario-ajustes [hidden] {
     display: none;
 }
@@ -449,6 +481,7 @@ html[data-theme="dark"] {
 }
 
 html[data-theme="dark"] .horario-pagina {
+    color-scheme: dark; /* barras y listas del navegador, también oscuras */
     --choque: #ff9d94;
 }
 

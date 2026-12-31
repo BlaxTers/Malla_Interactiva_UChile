@@ -1,6 +1,7 @@
 <svelte:head>
     <title>Horario tentativo | Malla Interactiva UChile</title>
     <link rel="stylesheet" href={`${base}/css/listado.css`} />
+    <link rel="stylesheet" href={`${base}/css/guia.css`} />
     <link rel="stylesheet" href={`${base}/css/avisos.css`} />
     <link rel="stylesheet" href={`${base}/css/horario.css`} />
 </svelte:head>
@@ -17,6 +18,8 @@
             });
     });
 </script>
+
+<div class="top-controls"></div>
 
 <main class="page-wrap horario-pagina">
     <h1>Horario tentativo</h1>

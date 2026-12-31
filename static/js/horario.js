@@ -5,6 +5,8 @@
 
 import { mostrarAviso, ocultarAviso } from './avisos.js';
 import { cargarCatalogo } from './dataLoader.js';
+import { initGuia } from './guia.js';
+import { GUIAS } from './guiaPasos.js';
 import { quitarTildes } from './utils.js';
 
 const CLAVE = 'horario_tentativo_v1';
@@ -714,6 +716,7 @@ export async function initHorario() {
     }
     const aviso = recibirRamos();
     await cambiarEpoca(estado.epoca);
+    initGuia(GUIAS.horario);
     if (aviso) {
         mostrarAviso(aviso);
     }

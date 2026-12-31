@@ -405,10 +405,51 @@ const pasosMultimalla = [
     pasoMenu
 ];
 
+const pasosHorario = [
+    {
+        titulo: 'Elige la época',
+        zona: () => uno('#horario-epocas'),
+        texto: '<p>Otoño, primavera y verano tienen horarios distintos. Cada época guarda su propia lista de ramos, solo en este navegador.</p>'
+    },
+    {
+        titulo: 'Agregar ramos',
+        zona: () => uno('.horario-buscar'),
+        texto: '<p>Busca por código o nombre. Para traer un semestre completo de tu plan, presiona <b>Ver horario tentativo</b> en Malla o Multimalla.</p>'
+    },
+    {
+        titulo: 'Elegir una sección',
+        zona: () => uno('.horario-ramo') || uno('.horario-panel'),
+        texto: `<p>${HAZ_CLIC} un ramo de tu lista para ver las secciones que ha tenido cada año, y elige una. ${segun('Al pasar el mouse sobre una sección, aparece punteada en la semana antes de elegirla.', '')}</p>
+            <p><i>También en 2025 y 2024</i> dice en qué otros años hubo ese mismo horario. Mientras más años, más estable ha sido.</p>`
+    },
+    {
+        titulo: 'Tu semana',
+        zona: () => uno('#horario-grilla'),
+        texto: `<ul class="guia-lista">
+                <li><b>Fondo de color:</b> cátedra.</li>
+                <li><b>Solo el borde de color:</b> auxiliar, laboratorio u otra actividad.</li>
+                <li><b>Borde rojo:</b> choca con otro ramo.</li>
+            </ul>
+            <p>${HAZ_CLIC} un bloque para ver el detalle.</p>`
+    },
+    {
+        titulo: 'Choques permitidos',
+        zona: () => uno('#horario-tope')?.closest('label'),
+        texto: '<p>Con <b>Hasta 2</b> no puedes elegir una sección que te deje con más de dos choques en la semana. Los controles no cuentan.</p>'
+    },
+    {
+        titulo: 'Mostrar controles',
+        zona: () => uno('#horario-controles'),
+        texto: '<p>Agrega a la semana los horarios de los controles, que son solo algunas semanas del semestre.</p>'
+    },
+    pasoMenu
+];
+
 export const GUIAS = {
     malla: { id: 'malla', pasos: pasosMalla },
     multimallaInicio: { id: 'multimalla_inicio', pasos: pasosMultimallaInicio },
     multimalla: { id: 'multimalla', pasos: pasosMultimalla },
+    horario: { id: 'horario', pasos: pasosHorario },
     electivos: { id: 'electivos', pasos: pasosElectivos },
     electivosMultimalla: { id: 'electivos_multimalla', pasos: pasosElectivosMultimalla }
 };
