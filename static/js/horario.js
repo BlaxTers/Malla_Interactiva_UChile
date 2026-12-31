@@ -82,6 +82,33 @@ const conHorario = (codigo, anio) => (datos[codigo]?.[anio] || []).filter((s) =>
 const seccionElegida = (ramo) =>
     conHorario(ramo.codigo, ramo.anio).find((s) => s.seccion === ramo.seccion) || null;
 
+/** Días y horas de los bloques de esos tipos, en un texto que se puede comparar. */
+const horasDe = (seccion, tipos) => [...new Set(
+    seccion.bloques.filter(([tipo]) => tipos.includes(tipo)).map(([, dia, inicio, fin]) => `${dia} ${inicio}-${fin}`)
+)].sort().join();
+
+/**
+ * En qué otros años hubo una sección con el mismo horario, sin importar su número ni el profesor.
+ * Basta con que coincidan las cátedras, o la semana completa con cátedra y auxiliar intercambiados.
+ * @returns {{anio: string, intercambiado: boolean}[]} Del más reciente al más antiguo
+ */
+function aniosConMismoHorario(codigo, anio, seccion) {
+    const catedras = horasDe(seccion, ['Cátedra']);
+    if (!catedras) {
+        return [];
+    }
+    const semana = horasDe(seccion, ['Cátedra', 'Auxiliar']);
+    return aniosDe(codigo).filter((otro) => otro !== anio).flatMap((otro) => {
+        const secciones = conHorario(codigo, otro);
+        if (secciones.some((s) => horasDe(s, ['Cátedra']) === catedras)) {
+            return [{ anio: otro, intercambiado: false }];
+        }
+        return secciones.some((s) => horasDe(s, ['Cátedra', 'Auxiliar']) === semana)
+            ? [{ anio: otro, intercambiado: true }]
+            : [];
+    });
+}
+
 const aMinutos = (hora) => {
     const [h, m] = hora.split(':').map(Number);
     return h * 60 + m;
@@ -204,6 +231,8 @@ function crear(etiqueta, clase = '', texto = '') {
     return el;
 }
 
+const enLista = (partes) => (partes.length > 1 ? `${partes.slice(0, -1).join(', ')} y ${partes.at(-1)}` : partes.join());
+
 /** "Cátedra: Lun y Vie 10:15–11:45". Junta los días que tienen la misma hora. */
 function describirBloques(bloques) {
     const lineas = new Map();
@@ -215,8 +244,7 @@ function describirBloques(bloques) {
     }
     return [...lineas].map(([tipo, horas]) => {
         const partes = [...horas].map(([hora, dias]) => {
-            const juntos = dias.length > 1 ? `${dias.slice(0, -1).join(', ')} y ${dias.at(-1)}` : dias[0];
-            return `${juntos} ${hora}`;
+            return `${enLista(dias)} ${hora}`;
         });
         return `${tipo}: ${partes.join(', ')}`;
     });
@@ -232,7 +260,17 @@ function crearSeccion(ramo, anio, seccion) {
     if (seccion.modalidad) {
         titulo.append(` · ${seccion.modalidad}`);
     }
-    boton.append(titulo, crear('span', '', seccion.profes.join(', ') || 'Sin profesor publicado'));
+    const encabezado = crear('span');
+    encabezado.append(titulo);
+    const repetido = aniosConMismoHorario(ramo.codigo, anio, seccion);
+    if (repetido.length) {
+        const tambien = crear('span', 'horario-repetido', ` · también en ${enLista(repetido.map((r) => r.anio))}`);
+        const cruzados = repetido.filter((r) => r.intercambiado).map((r) => r.anio);
+        tambien.title = 'Años en que alguna sección tuvo este mismo horario de cátedra.'
+            + (cruzados.length ? `\nEn ${enLista(cruzados)}, con los mismos bloques, pero cátedra y auxiliar intercambiados.` : '');
+        encabezado.append(tambien);
+    }
+    boton.append(encabezado, crear('span', '', seccion.profes.join(', ') || 'Sin profesor publicado'));
     describirBloques(seccion.bloques).forEach((linea) => boton.append(crear('span', 'horario-linea', linea)));
     if (seccion.nota) {
         const nota = crear('span', 'horario-nota', seccion.nota);

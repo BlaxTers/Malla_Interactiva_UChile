@@ -291,6 +291,12 @@ html[data-theme="dark"] {
     color: var(--ramo-texto);
 }
 
+/* Otros años en que existió ese mismo horario */
+.horario-repetido {
+    font-size: 0.76rem;
+    opacity: 0.8;
+}
+
 /* Pasa el límite de choques: se puede mirar, pero no elegir */
 .horario-seccion[aria-disabled="true"] {
     border-style: dotted;
