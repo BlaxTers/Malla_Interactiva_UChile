@@ -11,7 +11,7 @@
       "Primavera"
     ],
     "equivalencias": "",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "CD1100": {
     "codigo": "CD1100",
@@ -260,7 +260,7 @@
       "Verano"
     ],
     "equivalencias": "CM1001",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "MA2002": {
     "codigo": "MA2002",
@@ -566,8 +566,8 @@
     "semestre": 9,
     "requisitos": "CI3141,CI3252",
     "estaciones": [
-      "Primavera",
-      "Otoño"
+      "Otoño",
+      "Primavera"
     ],
     "equivalencias": "CI5309",
     "ultimo_anio": 2026

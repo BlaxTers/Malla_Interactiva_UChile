@@ -11,7 +11,7 @@
       "Primavera"
     ],
     "equivalencias": "",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "CD1100": {
     "codigo": "CD1100",
@@ -97,7 +97,7 @@
       "Primavera"
     ],
     "equivalencias": "IQ3201",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "MA1102": {
     "codigo": "MA1102",
@@ -274,7 +274,7 @@
       "Verano"
     ],
     "equivalencias": "CM1001",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "IQ3311": {
     "codigo": "IQ3311",
@@ -288,7 +288,7 @@
       "Primavera"
     ],
     "equivalencias": "IQ3301",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "MA2002": {
     "codigo": "MA2002",
@@ -374,7 +374,7 @@
       "Otoño"
     ],
     "equivalencias": "IQ3204/CM3002",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "BT3111": {
     "codigo": "BT3111",
@@ -387,7 +387,7 @@
       "Otoño"
     ],
     "equivalencias": "",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "IQ3312": {
     "codigo": "IQ3312",
@@ -493,7 +493,7 @@
       "Otoño"
     ],
     "equivalencias": "IQ4101",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "BT4315": {
     "codigo": "BT4315",
@@ -533,7 +533,7 @@
       "Otoño"
     ],
     "equivalencias": "BT4104",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "IQ5113": {
     "codigo": "IQ5113",
@@ -560,7 +560,7 @@
       "Primavera"
     ],
     "equivalencias": "BT5301",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "BT5912": {
     "codigo": "BT5912",
@@ -627,7 +627,7 @@
       "Otoño"
     ],
     "equivalencias": "BT5302",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "BT5714": {
     "codigo": "BT5714",
@@ -640,13 +640,13 @@
       "Otoño"
     ],
     "equivalencias": "",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "BT6906": {
     "codigo": "BT6906",
     "nombre": "Introducción al Trabajo de Título",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=209222",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=259526",
     "semestre": 10,
     "requisitos": "(IN4273,BT5912,BT5311,BT5714)/AUTOR",
     "estaciones": [
@@ -654,7 +654,7 @@
       "Primavera"
     ],
     "equivalencias": "BT6908",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "BT5715": {
     "codigo": "BT5715",

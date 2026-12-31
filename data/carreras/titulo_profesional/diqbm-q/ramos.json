@@ -11,7 +11,7 @@
       "Primavera"
     ],
     "equivalencias": "",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "IQ3215": {
     "codigo": "IQ3215",
@@ -25,7 +25,7 @@
       "Primavera"
     ],
     "equivalencias": "CM3201",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "CD1100": {
     "codigo": "CD1100",
@@ -111,7 +111,7 @@
       "Verano"
     ],
     "equivalencias": "IQ3205",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "IQ3211": {
     "codigo": "IQ3211",
@@ -125,7 +125,7 @@
       "Primavera"
     ],
     "equivalencias": "IQ3201",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "MA1102": {
     "codigo": "MA1102",
@@ -302,7 +302,7 @@
       "Verano"
     ],
     "equivalencias": "CM1001",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "IQ3311": {
     "codigo": "IQ3311",
@@ -316,7 +316,7 @@
       "Primavera"
     ],
     "equivalencias": "IQ3301",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "MA2002": {
     "codigo": "MA2002",
@@ -402,7 +402,7 @@
       "Otoño"
     ],
     "equivalencias": "IQ3204",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "IQ3312": {
     "codigo": "IQ3312",
@@ -509,7 +509,7 @@
       "Otoño"
     ],
     "equivalencias": "",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "IQ4112": {
     "codigo": "IQ4112",
@@ -522,7 +522,7 @@
       "Otoño"
     ],
     "equivalencias": "IQ4101",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "IQ4316": {
     "codigo": "IQ4316",
@@ -549,7 +549,7 @@
       "Otoño"
     ],
     "equivalencias": "IQ4302",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "IQ4315": {
     "codigo": "IQ4315",
@@ -602,7 +602,7 @@
       "Primavera"
     ],
     "equivalencias": "IQ5802",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "IQ5317": {
     "codigo": "IQ5317",
@@ -615,7 +615,7 @@
       "Otoño"
     ],
     "equivalencias": "IQ5306",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "IQ4713": {
     "codigo": "IQ4713",
@@ -634,7 +634,7 @@
     "codigo": "IQ6906",
     "nombre": "Introducción al Trabajo de Título",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=245146",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=258818",
     "semestre": 10,
     "requisitos": "(IQ5912,IQ5811)/AUTOR",
     "estaciones": [
@@ -642,7 +642,7 @@
       "Primavera"
     ],
     "equivalencias": "IQ6908",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "IQ5714": {
     "codigo": "IQ5714",
@@ -655,7 +655,7 @@
       "Otoño"
     ],
     "equivalencias": "",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "IQ5715": {
     "codigo": "IQ5715",

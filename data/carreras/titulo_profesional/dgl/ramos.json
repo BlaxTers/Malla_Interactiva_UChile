@@ -11,7 +11,7 @@
       "Primavera"
     ],
     "equivalencias": "",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "CD1100": {
     "codigo": "CD1100",
@@ -231,7 +231,7 @@
       "Verano"
     ],
     "equivalencias": "CM1001",
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "MA2002": {
     "codigo": "MA2002",
@@ -561,7 +561,7 @@
   },
   "GL5213": {
     "codigo": "GL5213",
-    "nombre": "Hidrogeología",
+    "nombre": "HidrogeologíaEnfocado en Sustentabilidad",
     "creditos": 6,
     "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=243802",
     "semestre": 9,
