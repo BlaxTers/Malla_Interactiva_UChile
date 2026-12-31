@@ -1,6 +1,6 @@
 name: Actualizar catálogo
 
-# Lee el catálogo de UCampus. Si algo cambió, guarda los datos y publica la página.
+# Lee el catálogo y los horarios de UCampus. Si algo cambió, guarda los datos y publica la página.
 # Las tareas programadas solo corren si este archivo está en la rama principal del repositorio.
 on:
   schedule:
@@ -35,11 +35,22 @@ jobs:
         run: pip install requests beautifulsoup4
 
       # Si UCampus falla o los datos se ven raros, el script termina con error y no se publica nada
-      - name: Leer UCampus
+      - name: Leer el catálogo
         run: |
           set -o pipefail
           python -u utils/extraer_catalogo.py | tee resultado.txt
           { echo '```'; sed -n '/^Cambios respecto/,$p' resultado.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      # Si solo fallan los horarios, el catálogo se publica igual y el último paso marca el error
+      - name: Leer los horarios
+        id: horarios
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          estado=0
+          python -u utils/extraer_horarios.py 2>&1 | tee horarios.txt || estado=$?
+          { echo '```'; cat horarios.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $estado
 
       - name: Guardar y publicar si algo cambió
         env:
@@ -52,6 +63,12 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "📚 data: Course catalog updated automatically"
+          git commit -m "📚 data: Course catalog and schedules updated automatically"
           git push origin "HEAD:$RAMA"
           gh workflow run deploy.yml --ref "$RAMA"
+
+      - name: Avisar si fallaron los horarios
+        if: steps.horarios.outcome == 'failure'
+        run: |
+          echo "::error::Los horarios no se actualizaron completos. Revisa el paso Leer los horarios."
+          exit 1
