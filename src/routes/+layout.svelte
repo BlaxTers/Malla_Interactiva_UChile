@@ -142,9 +142,10 @@
     type="button"
     aria-label="Alternar tema"
     aria-pressed={temaOscuro}
+    title={temaOscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
     on:click={alternarTema}
 >
-    {temaOscuro ? '☀️ Modo claro' : '🌙 Modo oscuro'}
+    {temaOscuro ? '☀️' : '🌙'}
 </button>
 
 <slot />
@@ -157,5 +158,17 @@
 
     :global(body) {
         min-height: 100dvh;
+    }
+
+    /* Redondo y del mismo tamaño que el botón del menú, en todas las páginas */
+    :global(#theme-toggle.theme-toggle) {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: clamp(36px, 2.9vw, 42px);
+        height: clamp(36px, 2.9vw, 42px);
+        padding: 0;
+        font-size: 1.1rem;
+        line-height: 1;
     }
 </style>

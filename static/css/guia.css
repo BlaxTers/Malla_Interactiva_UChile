@@ -206,8 +206,7 @@ html[data-theme="dark"] .guia-botones .guia-siguiente {
     }
 
     /* Tres botones arriba: sin esto se montan sobre el menú */
-    .top-controls:has(#guia-toggle) .options-toggle,
-    .top-controls:has(#guia-toggle) .theme-toggle {
+    .top-controls:has(#guia-toggle) .options-toggle {
         padding: 7px 8px;
         font-size: 0.78rem;
     }
