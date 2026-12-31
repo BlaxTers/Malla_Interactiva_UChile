@@ -62,6 +62,8 @@ def _parsear_ramo_div(ramo_div, meta):
     # Muchas veces el texto viene como "Nombre del ramo CC1234"; quitamos el código al final
     if codigo and nombre_raw.endswith(codigo):
         nombre = nombre_raw[:-len(codigo)].rstrip(" -:·")
+    # La etiqueta de sustentabilidad puede venir pegada al nombre
+    nombre = nombre.removesuffix("Enfocado en Sustentabilidad").rstrip(" -:·")
 
     acordeon = ramo_div.find("div", class_="accordion")
     info = {"Programa": "", "Créditos": "", "Requisitos": "", "Equivalencias": ""}
@@ -109,6 +111,9 @@ def _fetch_catalogo_page(semestre_value, depto_value):
         try:
             resp = requests.get(CATALOGO_BASE_URL, params=params, timeout=20)
             resp.raise_for_status()
+            # Igual que los navegadores: así las comillas “ ” y el guion – no llegan como caracteres rotos
+            if (resp.encoding or "").lower() == "iso-8859-1":
+                resp.encoding = "cp1252"
             return BeautifulSoup(resp.text, "html.parser")
         except requests.RequestException:
             if intento == 3:
