@@ -1,0 +1,606 @@
+{
+ "AA1001M": {
+  "2025": [
+   {"seccion":"1","profes":[],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"cupo":15,"ocupados":14}
+  ]
+ },
+ "AA1002M": {
+  "2026": [
+   {"seccion":"1","profes":[],"bloques":[["Cátedra","Miércoles","10:00","14:00"]],"cupo":15,"ocupados":5,"nota":"Considerar que cáda bloque es de 1,3 horas.. Apoyo académico gratuito para los cursos de Cálculo Diferencial e Integral y Álgebra Lineal, a partir del 14 de diciembre y durante todo el semestre de verano. Contempla tutorías presenciales semanales y material de estudio en u-cursos. Si deseas inscribirte, debes completar el siguiente formulario (copia y pega el link en el navegador) hasta el viernes 11 de diciembre a las 11:00 hrs . La asignación de cupos será informada por correo electrónico. https://forms.gle/n6P68kaY7h2HNJEC7"}
+  ]
+ },
+ "AA1102M": {
+  "2026": [
+   {"seccion":"1","profes":[],"bloques":[["Laboratorio","Martes","12:00","13:30","1, 2, 3, 4, 5, 6"],["Laboratorio","Jueves","12:00","13:30","1, 2, 3, 4, 5, 6"],["Laboratorio","Martes","10:00","12:00","1, 2, 3, 4, 5, 6"],["Laboratorio","Miércoles","14:00","16:00","1, 2, 3, 4, 5, 6"]],"cupo":15,"ocupados":12,"nota":"Considerar que cáda bloque es de 1,3 horas.. Apoyo académico gratuito para los cursos de Cálculo Diferencial e Integral y Álgebra Lineal, a partir del 14 de diciembre y durante todo el semestre de verano. Contempla tutorías presenciales semanales y material de estudio en u-cursos. Si deseas inscribirte, debes completar el siguiente formulario (copia y pega el link en el navegador) hasta el viernes 11 de diciembre a las 11:00 hrs . La asignación de cupos será informada por correo electrónico. https://forms.gle/n6P68kaY7h2HNJEC7"}
+  ]
+ },
+ "CC5614": {
+  "2023": [
+   {"seccion":"1","profes":["Andrea Rodríguez Silva"],"bloques":[["Cátedra","Jueves","10:15","13:30"],["Auxiliar","Viernes","12:00","13:30"]],"cupo":20,"ocupados":19}
+  ]
+ },
+ "CC5901": {
+  "2024": [
+   {"seccion":"1","profes":["Iván Sipiran"],"bloques":[],"cupo":10,"ocupados":3}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Iván Sipiran"],"bloques":[],"cupo":6,"ocupados":6}
+  ]
+ },
+ "CC5905": {
+  "2026": [
+   {"seccion":"1","profes":["Gonzalo Navarro"],"bloques":[],"cupo":0,"ocupados":1}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Benjamín Bustos"],"bloques":[],"cupo":1,"ocupados":1}
+  ]
+ },
+ "CD2201": {
+  "2026": [
+   {"seccion":"1","profes":["Diego López"],"bloques":[["Cátedra","Lunes","08:30","11:45"],["Laboratorio","Lunes","12:00","14:00"]],"cupo":30,"ocupados":28,"nota":"Prototipado practico Maker: impresión 3D y Corte lasér para aplicaciones practicas"},
+   {"seccion":"2","profes":["Diego López"],"bloques":[["Cátedra","Martes","08:30","11:45"],["Laboratorio","Martes","12:00","14:00"]],"cupo":30,"ocupados":31}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Ulises Campodónico M."],"bloques":[["Cátedra","Lunes","08:00","10:00"],["Auxiliar","Lunes","10:00","12:00"],["Laboratorio","Lunes","12:00","14:00"]],"cupo":25,"ocupados":24,"nota":"Automatización Industrial"}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Andrés Bercovich"],"bloques":[["Cátedra","Miércoles","12:00","14:00"],["Auxiliar","Miércoles","14:00","16:00"]],"cupo":40,"ocupados":37,"nota":"Competencias Robóticas: https://www.tiktok.com/@andresbercovich/video/7256081893978918149"}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Rafael Molina S.","Andrés Bercovich"],"bloques":[["Cátedra","Miércoles","10:15","11:45"],["Auxiliar","Jueves","16:15","17:45"],["Laboratorio","Miércoles","12:00","13:30"]],"cupo":30,"ocupados":26,"nota":"Lutheria Electrónica"}
+  ]
+ },
+ "CECR2EV01": {
+  "2025": [
+   {"seccion":"1","profes":["Francisca Muñoz B.","René Darío Garreaud Salazar","Paulina Aldunce I.","Anahí Urquiza","Héctor Zambrano","Gabriela Azócar De la Cruz","Roberto Rondanelli","Rebeca Silva R.","Catalina Aguirre G.","Roxana Borquez G.","Bárbara Morales A.","Pamela Smith G.","José E. Molina","Nicole Tondreau","Rubén Calvo","Alejandro Miranda C.","María Silva T.","Danilo Bastián Passi Jáuregui","Susan Fuentes","Marco Billi"],"bloques":[],"cupo":40,"ocupados":25}
+  ]
+ },
+ "CEDCCAA01": {
+  "2026": [
+   {"seccion":"1","profes":["Gustavo Santelices"],"bloques":[],"cupo":40,"ocupados":25}
+  ]
+ },
+ "CEDCCCD01": {
+  "2026": [
+   {"seccion":"1","profes":["Eduardo Díaz C."],"bloques":[],"cupo":40,"ocupados":27}
+  ]
+ },
+ "CEDCCGDIACD01": {
+  "2026": [
+   {"seccion":"1","profes":["Fernanda Carvajal G.","Sebastián Ferrada Aliaga"],"bloques":[],"cupo":40,"ocupados":39}
+  ]
+ },
+ "CEDCCIAG01": {
+  "2026": [
+   {"seccion":"1","profes":["Tomas Couso C.","Clemente Henríquez M."],"bloques":[],"cupo":40,"ocupados":50}
+  ]
+ },
+ "CEDIMPOM05": {
+  "2024": [
+   {"seccion":"1","profes":["Ernesto Arancibia V.","José Munizaga R.","Xavier Emery","Magin Torres","Javier Cornejo G.","Kimie Suzuki Morales","Fabián Manríquez León","Nadia Mery"],"bloques":[],"cupo":40,"ocupados":47}
+  ]
+ },
+ "CEEPECASIG01": {
+  "2023": [
+   {"seccion":"1","profes":["Mauro Ramirez A."],"bloques":[],"cupo":0,"ocupados":22}
+  ]
+ },
+ "CEEPECCRID01": {
+  "2024": [
+   {"seccion":"1","profes":[],"bloques":[],"cupo":15,"ocupados":18}
+  ]
+ },
+ "CEEPECCRID02": {
+  "2024": [
+   {"seccion":"1","profes":[],"bloques":[],"cupo":15,"ocupados":15}
+  ]
+ },
+ "CEEPECDRRD01": {
+  "2023": [
+   {"seccion":"1","profes":[],"bloques":[],"cupo":0,"ocupados":6}
+  ]
+ },
+ "CEEPECFAT01": {
+  "2026": [
+   {"seccion":"1","profes":["Ruben Boroschek Krauskopf","Gabriel Easton","Andrei Maksymowicz J.","Daniela Inés Ejsmentewicz Cáceres"],"bloques":[],"cupo":70,"ocupados":33}
+  ]
+ },
+ "CEEPECFCE01": {
+  "2024": [
+   {"seccion":"1","profes":["Ariel Malla O."],"bloques":[],"cupo":100,"ocupados":64,"modalidad":"Remota"}
+  ]
+ },
+ "CEEPECPBV801": {
+  "2024": [
+   {"seccion":"1","profes":["Pablo Cigliuti","Ariel Torres"],"bloques":[],"cupo":173,"ocupados":28}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Armando Ytriago H."],"bloques":[],"cupo":0,"ocupados":66}
+  ]
+ },
+ "CEEPECTN01": {
+  "2023": [
+   {"seccion":"1","profes":["Eduardo Azzola"],"bloques":[],"cupo":0,"ocupados":22}
+  ]
+ },
+ "CEEPIAFA01": {
+  "2026": [
+   {"seccion":"1","profes":["Eduardo Azzola"],"bloques":[],"cupo":30,"ocupados":0}
+  ]
+ },
+ "CEEPLKCI01": {
+  "2025": [
+   {"seccion":"1","profes":["Loreto Martínez O.","Andrea Paz Serrano España"],"bloques":[],"cupo":30,"ocupados":23}
+  ]
+ },
+ "CEEPPIAA01": {
+  "2026": [
+   {"seccion":"1","profes":["Pablo Cigliuti","Ariel Torres"],"bloques":[],"cupo":30,"ocupados":0}
+  ]
+ },
+ "CEPOSIRISO02": {
+  "2025": [
+   {"seccion":"1","profes":["Patricio Testa O.","Mauro Ramirez A."],"bloques":[],"cupo":30,"ocupados":11}
+  ]
+ },
+ "CI5803": {
+  "2026": [
+   {"seccion":"1","profes":["Ruben Boroschek Krauskopf"],"bloques":[],"cupo":1,"ocupados":1}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Ruben Boroschek Krauskopf"],"bloques":[],"cupo":2,"ocupados":2,"nota":"Tutorial"}
+  ]
+ },
+ "DEEPECTD03": {
+  "2023": [
+   {"seccion":"1","profes":[],"bloques":[],"cupo":1,"ocupados":0}
+  ]
+ },
+ "DR160A": {
+  "2023": [
+   {"seccion":"1","profes":["Carolina Andrade P.","Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","14:00","16:00"],["Cátedra","Martes","14:00","16:00"],["Cátedra","Miércoles","14:00","16:00"],["Cátedra","Jueves","14:00","16:00"]],"cupo":25,"ocupados":22,"nota":"Metodos de entrenamiento de ejercicio de fuerza con el peso corporal que busca enseñar la correcta ejecución de los movimientos combinando distintos formas de entrenamientos. Requisito: Salud compatible con el ejercicio físico"}
+  ]
+ },
+ "DR160B": {
+  "2023": [
+   {"seccion":"1","profes":["Carolina Andrade P.","Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","14:00","16:00"],["Cátedra","Martes","14:00","16:00"],["Cátedra","Miércoles","14:00","16:00"],["Cátedra","Jueves","14:00","16:00"]],"cupo":10,"ocupados":8,"nota":"Metodos de entrenamiento de ejercicio de fuerza con el peso corporal que busca enseñar la correcta ejecución de los movimientos combinando distintos formas de entrenamientos. Requisito: Salud compatible con el ejercicio físico"}
+  ]
+ },
+ "DR250A": {
+  "2023": [
+   {"seccion":"1","profes":["Hugo Basaure U.","Marcelo Berríos E."],"bloques":[["Cátedra","Lunes","12:00","14:00"],["Cátedra","Martes","12:00","14:00"],["Cátedra","Miércoles","12:00","14:00"],["Cátedra","Jueves","12:00","14:00"]],"cupo":12,"ocupados":11,"nota":"Entrenamiento físico que combina la destreza del boxeo con ejercicios funcionales. No hay combates, solo impactos controlados en escudos y sacos.Requisito: Salud compatible con el ejercicio físico"}
+  ]
+ },
+ "DR251A": {
+  "2023": [
+   {"seccion":"1","profes":["Hugo Basaure U.","Marcelo Berríos E."],"bloques":[["Cátedra","Lunes","12:00","14:00"],["Cátedra","Martes","12:00","14:00"],["Cátedra","Miércoles","12:00","14:00"],["Cátedra","Jueves","12:00","14:00"]],"cupo":12,"ocupados":10,"nota":"Entrenamiento físico que combina la destreza del boxeo con ejercicios funcionales. No hay combates, solo impactos controlados en escudos y sacos.Requisito: Salud compatible con el ejercicio físico"}
+  ]
+ },
+ "DR400A": {
+  "2023": [
+   {"seccion":"1","profes":["Mario Rodríguez Vargas","Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Martes","12:00","13:30"],["Cátedra","Miércoles","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"cupo":30,"ocupados":17,"nota":"No es necesario tener conocimientos previos de natación Requisito: Salud compatible con el ejercicio físico. Nota: Por trabajos de reparación en piscina, hasta el 15 de enero las clases se dictarán en piscina, las dos semanas siguientes son, de entrenamiento físico en gimnasio de pesas."}
+  ]
+ },
+ "DR400B": {
+  "2023": [
+   {"seccion":"1","profes":["Mario Rodríguez Vargas","Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Martes","12:00","13:30"],["Cátedra","Miércoles","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"cupo":10,"ocupados":1,"nota":"No es necesario tener conocimientos previos de natación Requisito: Salud compatible con el ejercicio físico. Nota: Por trabajos de reparación en piscina, hasta el 15 de enero las clases se dictarán en piscina, las dos semanas siguientes, son de entrenamiento físico en gimnasio de pesas."}
+  ]
+ },
+ "DR900A": {
+  "2025": [
+   {"seccion":"1","profes":["Mario Rodríguez Vargas","Hugo Basaure U.","Marcelo Berríos E.","Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Martes","12:00","13:30"],["Cátedra","Miércoles","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"cupo":60,"ocupados":39,"nota":"Curso donde aprenderás a nadar según tu nivel inicial de conocimientos y también a entrenar la fuerza con tu propio peso del cuerpo,con máquinas y pesos libres."}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Mario Rodríguez Vargas","Hugo Basaure U.","Marcelo Berríos E.","Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Martes","12:00","13:30"],["Cátedra","Miércoles","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"cupo":40,"ocupados":29,"nota":"Curso donde aprenderás a nadar según tu nivel inicial de conocimientos y también a entrenar la fuerza con tu propio peso del cuerpo,con máquinas y pesos libres."}
+  ]
+ },
+ "DR900B": {
+  "2025": [
+   {"seccion":"1","profes":["Mario Rodríguez Vargas","Hugo Basaure U.","Marcelo Berríos E.","Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Martes","12:00","13:30"],["Cátedra","Miércoles","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"cupo":20,"ocupados":2,"nota":"Curso donde aprenderás a nadar según tu nivel inicial de conocimientos y también a entrenar la fuerza con tu propio peso del cuerpo,con máquinas y pesos libres"}
+  ]
+ },
+ "DR920A": {
+  "2024": [
+   {"seccion":"1","profes":["Ruth Contreras S.","Hugo Basaure U.","Alejandro Allende A.","Marcelo Berríos E.","Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","14:30","16:00"],["Cátedra","Martes","14:30","16:00"],["Cátedra","Miércoles","14:30","16:00"],["Cátedra","Jueves","14:30","16:00"],["Cátedra","Viernes","14:30","16:00"]],"cupo":20,"ocupados":13,"nota":"Curso que tiene el propósito de mejorar la fuerza y resistencia de tu tren superior con el boxeo, del tren inferior con técnicas de taekwondo y técnicas de relajación para armonizar el cuerpo y desetresarse."}
+  ]
+ },
+ "DR930A": {
+  "2026": [
+   {"seccion":"1","profes":["Rodolfo Catalan G.","Mario Rodríguez Vargas","Hugo Basaure U.","Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Martes","12:00","13:30"],["Cátedra","Miércoles","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"cupo":40,"ocupados":15,"nota":"Curso que se dicta en el Gimnasio de Pesas FCFM"}
+  ]
+ },
+ "EH3001": {
+  "2026": [
+   {"seccion":"1","profes":["Michael Reynolds N."],"bloques":[],"cupo":0,"ocupados":1},
+   {"seccion":"2","profes":["Andrea Rodríguez Silva"],"bloques":[],"cupo":0,"ocupados":1}
+  ]
+ },
+ "EH4003": {
+  "2024": [
+   {"seccion":"1","profes":["Deborah Carrasco C."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"cupo":25,"ocupados":13,"nota":"Propósito: Fomentar el desarrollo personal e integral de los/as estudiantes, otorgándoles herramientas teórico-prácticas para explorar y desarrollar habilidades de su expresión corporal, vocal y emocional. Evaluación: El curso es de naturaleza práctica y todo lo que se evalúa se hace en el aula. Consta de tres evaluaciones: dos ejercicios prácticos y una bitácora escrita."}
+  ]
+ },
+ "EH4006": {
+  "2024": [
+   {"seccion":"1","profes":["Jorge Martínez S."],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"]],"cupo":50,"ocupados":6,"nota":"Propósito: Desarrollar la capacidad de discernimiento ético en los y las estudiantes en un marco de criterios pertinentes, en los contextos de la vida estudiantil y con proyección a la vida profesional. Evaluación: El curso tendrá cuatro mini controles de lectura (uno a la semana), en los que se evaluarán textos breves que apoyan las actividades de las sesiones, y una evaluación escrita final de síntesis de carácter individual."}
+  ]
+ },
+ "EH5000": {
+  "2026": [
+   {"seccion":"1","profes":["Andrea Rodríguez Silva"],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","14:30","17:45"],["Auxiliar","Martes","12:00","13:30"]],"cupo":25,"ocupados":25,"nota":"El curso responde a un problema frecuentemente identificado entre estudiantes universitarios: haber vivido experiencias negativas trabajando en equipo. Algunas de ellas por problemas de organización del trabajo, distribución de cargas y responsabilidades poco equitativas, deficiencias en la comunicación entre personas y dificultades para abordar y resolver conflictos. El curso busca entregar las herramientas que permitan comprender, enfrentar y resolver este tipo de dificultades, tanto durante el periodo de formación universitaria como en el futuro desempeño profesional. Para ello propone una metodología de enseñanza y evaluación activa, dinámica y centrada en la práctica, mediante el trabajo en equipo y el análisis de casos reales desde una perspectiva ética y sistémica."}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Andrea Rodríguez Silva"],"bloques":[["Cátedra","Martes","10:15","13:30"],["Auxiliar","Jueves","12:00","13:30"]],"cupo":20,"ocupados":18,"nota":"Propósito: Capacitar a los/as estudiantes en el trabajo colaborativo en equipo, instándolos/as a asumir la responsabilidad y el compromiso ético inherentes a esta dinámica. Se busca que desarrollen habilidades que les permitan integrarse de manera positiva en los diversos equipos de la vida universitaria y laboral. Evaluación: Elaboración y desarrollo de un proyecto de mejora de habilidades profesionales. La mayor parte de las evaluaciones están orientadas a hacer un seguimiento de este proyecto. Esto se materializa en informes escritos que redacta el equipo y una presentación oral de resultados."}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Andrea Rodríguez Silva"],"bloques":[["Cátedra","Jueves","10:15","13:30"],["Auxiliar","Martes","12:00","13:30"]],"cupo":20,"ocupados":20,"nota":"Propósito: Capacitar a los/as estudiantes en el trabajo colaborativo en equipo, instándolos/as a asumir la responsabilidad y el compromiso ético inherentes a esta dinámica. Se busca que desarrollen habilidades que les permitan integrarse de manera positiva en los diversos equipos de la vida universitaria y laboral. Evaluación: Elaboración y desarrollo de un proyecto de mejora de habilidades profesionales. La mayor parte de las evaluaciones están orientadas a hacer un seguimiento de este proyecto. Esto se materializa en informes escritos que redacta el equipo y una presentación oral de resultados."}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Andrea Rodríguez Silva"],"bloques":[["Cátedra","Miércoles","14:30","17:45"],["Auxiliar","Viernes","12:00","13:30"]],"cupo":25,"ocupados":24}
+  ]
+ },
+ "EI0004": {
+  "2025": [
+   {"seccion":"1","profes":[],"bloques":[],"cupo":1,"ocupados":1}
+  ],
+  "2024": [
+   {"seccion":"1","profes":[],"bloques":[],"cupo":0,"ocupados":3}
+  ]
+ },
+ "EI0005": {
+  "2025": [
+   {"seccion":"1","profes":[],"bloques":[],"cupo":1,"ocupados":1}
+  ],
+  "2024": [
+   {"seccion":"1","profes":[],"bloques":[],"cupo":0,"ocupados":2}
+  ]
+ },
+ "EI2090": {
+  "2025": [
+   {"seccion":"1","profes":[],"bloques":[],"cupo":1,"ocupados":4}
+  ],
+  "2024": [
+   {"seccion":"1","profes":[],"bloques":[],"cupo":1,"ocupados":6}
+  ]
+ },
+ "EI2301": {
+  "2026": [
+   {"seccion":"1","profes":["Jaime Rojas A."],"bloques":[["Cátedra","Martes","08:30","13:30"],["Cátedra","Jueves","08:30","11:45"]],"cupo":23,"ocupados":13,"nota":"Asistencia obligatoria: 75%"}
+  ]
+ },
+ "EI3203": {
+  "2026": [
+   {"seccion":"1","profes":["Mónica Lipari V.","Carla Aro Navarro"],"bloques":[["Cátedra","Martes","08:30","13:30"],["Cátedra","Jueves","08:30","11:45"]],"cupo":23,"ocupados":10,"nota":"Asistencia obligatoria: 75%"}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Carla Aro Navarro","Ana María Carvallo"],"bloques":[["Cátedra","Lunes","08:30","13:30"],["Cátedra","Miércoles","08:30","11:45"]],"cupo":23,"ocupados":10,"nota":"Curso disponible exclusivamente para alumnos de plan de estudio antiguo. Asistencia obligatoria: 75%"}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Carla Aro Navarro"],"bloques":[["Cátedra","Martes","08:30","13:30"],["Cátedra","Jueves","10:15","13:30"]],"cupo":21,"ocupados":18}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Ana María Carvallo"],"bloques":[["Cátedra","Martes","08:30","13:30"],["Cátedra","Jueves","10:15","13:30"]],"cupo":21,"ocupados":18,"nota":"Recuperando datos. Espere unos segundos e intente cortar o copiar de nuevo."}
+  ]
+ },
+ "EI4204": {
+  "2026": [
+   {"seccion":"1","profes":["Margarita Santibañez","Jenniffer Muñoz G."],"bloques":[["Cátedra","Lunes","10:15","13:30"],["Cátedra","Miércoles","08:30","13:30"]],"cupo":23,"ocupados":13,"nota":"Asistencia obligatoria: 75%"}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Jenniffer Muñoz G."],"bloques":[["Cátedra","Lunes","08:30","13:30"],["Cátedra","Miércoles","08:30","11:45"]],"cupo":23,"ocupados":8,"nota":"Curso disponible exclusivamente para alumnos de plan de estudio antiguo. Asistencia obligatoria: 75%"}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Carla Aro Navarro"],"bloques":[["Cátedra","Lunes","14:30","17:45"],["Cátedra","Miércoles","14:30","17:45"],["Cátedra","Jueves","14:30","16:00"]],"cupo":21,"ocupados":18}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Ámbar Romero"],"bloques":[["Cátedra","Martes","08:30","13:30"],["Cátedra","Jueves","10:15","13:30"]],"cupo":21,"ocupados":17,"nota":"Asistencia obligatoria: 75%"}
+  ]
+ },
+ "EI4205": {
+  "2026": [
+   {"seccion":"1","profes":["Ana María Carvallo","Álvaro Meza M."],"bloques":[["Cátedra","Lunes","08:30","11:45"],["Cátedra","Miércoles","08:30","13:30"]],"cupo":23,"ocupados":19,"nota":"Asistencia obligatoria: 75%"},
+   {"seccion":"2","profes":["Carolina Santander G.","Mariela Badilla R."],"bloques":[["Cátedra","Martes","08:30","13:30"],["Cátedra","Jueves","08:30","11:45"]],"cupo":23,"ocupados":18,"nota":"Asistencia obligatoria: 75%"}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Carolina Santander G."],"bloques":[["Cátedra","Lunes","08:30","13:30"],["Cátedra","Miércoles","08:30","11:45"]],"cupo":23,"ocupados":17,"nota":"Curso disponible exclusivamente para alumnos de plan de estudio antiguo. Asistencia obligatoria: 75%"},
+   {"seccion":"2","profes":["Álvaro Meza M."],"bloques":[["Cátedra","Lunes","08:30","13:30"],["Cátedra","Miércoles","08:30","11:45"]],"cupo":23,"ocupados":6,"nota":"Curso disponible exclusivamente para alumnos de plan de estudio antiguo. Asistencia obligatoria: 75%"}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Margarita Santibañez"],"bloques":[["Cátedra","Martes","10:15","13:30"],["Cátedra","Martes","14:30","16:00"],["Cátedra","Jueves","10:15","13:30"]],"cupo":21,"ocupados":15},
+   {"seccion":"2","profes":["Mónica Lipari V."],"bloques":[["Cátedra","Martes","08:30","13:30"],["Cátedra","Jueves","10:15","13:30"]],"cupo":21,"ocupados":15},
+   {"seccion":"3","profes":["Marcela O'Ryan M.","Mariela Badilla R."],"bloques":[["Cátedra","Martes","08:30","13:30"],["Cátedra","Jueves","10:15","13:30"]],"cupo":21,"ocupados":18}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Juan Cuevas L."],"bloques":[["Cátedra","Martes","08:30","13:30"],["Cátedra","Jueves","10:15","13:30"]],"cupo":21,"ocupados":5,"nota":"Asistencia obligatoria: 75%"},
+   {"seccion":"2","profes":["Carolina Santander G."],"bloques":[["Cátedra","Martes","08:30","13:30"],["Cátedra","Jueves","10:15","13:30"]],"cupo":21,"ocupados":13,"nota":"Asistencia obligatoria: 75%"},
+   {"seccion":"3","profes":["Álvaro Meza M."],"bloques":[["Cátedra","Miércoles","08:30","11:45"],["Cátedra","Viernes","08:30","13:30"]],"cupo":21,"ocupados":17,"nota":"Asistencia obligatoria: 75%"}
+  ]
+ },
+ "FI1100": {
+  "2026": [
+   {"seccion":"1","profes":["Andrés Meza"],"bloques":[["Cátedra","Lunes","12:00","16:00"],["Cátedra","Viernes","12:00","16:00"],["Auxiliar","Miércoles","08:00","10:00"],["Laboratorio","Martes","08:00","12:00"]],"cupo":100,"ocupados":90}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Claudio Romero Z."],"bloques":[["Cátedra","Lunes","14:00","18:00"],["Cátedra","Viernes","14:00","18:00"],["Auxiliar","Miércoles","08:00","10:00"],["Laboratorio","Martes","08:00","12:00"],["Control","Martes","18:00","21:00","4, 6"]],"cupo":101,"ocupados":79}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Claudio Romero Z."],"bloques":[["Cátedra","Lunes","14:00","18:00"],["Cátedra","Viernes","14:00","18:00"],["Auxiliar","Miércoles","08:00","10:00"]],"cupo":130,"ocupados":49}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["José Mella R."],"bloques":[["Cátedra","Lunes","16:00","20:00"],["Cátedra","Viernes","14:00","18:00"],["Auxiliar","Martes","08:00","10:00"],["Auxiliar","Miércoles","08:00","10:00"],["Laboratorio","Martes","10:00","12:00"],["Control","Miércoles","16:00","20:00","4, 6"],["Control","Lunes","12:00","16:00","4, 6"]],"cupo":100,"ocupados":43}
+  ]
+ },
+ "FI2001": {
+  "2026": [
+   {"seccion":"1","profes":["Simón Riquelme M."],"bloques":[["Cátedra","Martes","14:00","18:00"],["Cátedra","Viernes","14:00","18:00"],["Auxiliar","Lunes","18:00","20:00"],["Auxiliar","Jueves","12:00","14:00"]],"cupo":100,"ocupados":47}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Simón Riquelme M."],"bloques":[["Cátedra","Martes","16:00","20:00"],["Cátedra","Viernes","16:00","20:00"],["Auxiliar","Lunes","18:00","20:00"],["Auxiliar","Jueves","12:00","14:00"],["Control","Jueves","18:00","21:00","4, 6"]],"cupo":120,"ocupados":29}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Simón Riquelme M."],"bloques":[["Cátedra","Martes","14:00","18:00"],["Cátedra","Viernes","14:00","18:00"],["Auxiliar","Lunes","18:00","20:00"],["Auxiliar","Jueves","12:00","14:00"]],"cupo":110,"ocupados":63}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Claudio Arenas A."],"bloques":[["Cátedra","Lunes","16:00","20:00"],["Cátedra","Viernes","14:00","18:00"],["Auxiliar","Miércoles","12:00","14:00"],["Auxiliar","Jueves","12:00","14:00"],["Control","Miércoles","16:00","20:00","4, 6"],["Control","Lunes","12:00","16:00","4, 6"]],"cupo":100,"ocupados":47}
+  ]
+ },
+ "FI2002": {
+  "2026": [
+   {"seccion":"1","profes":["Boris Maulén"],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Viernes","08:00","12:00"],["Auxiliar","Martes","14:00","18:00"]],"cupo":100,"ocupados":98},
+   {"seccion":"2","profes":["Pedro Urrejola P."],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Viernes","08:00","12:00"],["Auxiliar","Martes","14:00","18:00"]],"cupo":100,"ocupados":56}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Claudio Romero Z."],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Viernes","08:00","12:00"],["Auxiliar","Jueves","14:00","18:00"],["Control","Miércoles","16:00","20:00","4, 5, 6"]],"cupo":120,"ocupados":34},
+   {"seccion":"2","profes":["Ignacio Andrade S."],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Viernes","08:00","12:00"],["Auxiliar","Jueves","14:00","18:00"],["Control","Miércoles","16:00","20:00","4, 5, 6"]],"cupo":120,"ocupados":82}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Claudio Arenas A."],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Viernes","08:00","12:00"],["Auxiliar","Jueves","14:00","18:00"]],"cupo":100,"ocupados":96},
+   {"seccion":"2","profes":["Ignacio Andrade S."],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Viernes","08:00","12:00"],["Auxiliar","Jueves","14:00","18:00"]],"cupo":100,"ocupados":54}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Andrés Meza"],"bloques":[["Cátedra","Martes","14:00","18:00"],["Cátedra","Jueves","14:00","18:00"],["Auxiliar","Miércoles","08:00","12:00"],["Control","Miércoles","16:00","20:00","3, 5, 6"]],"cupo":110,"ocupados":59}
+  ]
+ },
+ "FI2003": {
+  "2026": [
+   {"seccion":"1","profes":["Claudio Arenas A."],"bloques":[["Cátedra","Miércoles","08:00","12:00"],["Laboratorio","Lunes","08:00","12:00"],["Laboratorio","Viernes","08:00","12:00"]],"cupo":94,"ocupados":84,"nota":"Los/As Estudiantes Deben Asistir a los Laboratorios Obligatoriamente, Aunque No Tengan Inscrito el Curso Aún Formalmente durante la Primera Semana"},
+   {"seccion":"2","profes":["Guillermo Herrera Huerta"],"bloques":[["Cátedra","Miércoles","08:00","12:00"],["Laboratorio","Martes","08:00","12:00"],["Laboratorio","Jueves","08:00","12:00"]],"cupo":94,"ocupados":69,"nota":"Los/As Estudiantes Deben Asistir a los Laboratorios Obligatoriamente, Aunque No Tengan Inscrito el Curso Aún Formalmente durante la Primera Semana"}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Diego Guzmán S."],"bloques":[["Cátedra","Miércoles","14:00","18:00"],["Laboratorio","Lunes","08:00","12:00"],["Laboratorio","Viernes","08:00","12:00"]],"cupo":94,"ocupados":86},
+   {"seccion":"2","profes":["Bastián Real Elgueda"],"bloques":[["Cátedra","Miércoles","14:00","18:00"],["Laboratorio","Martes","08:00","12:00"],["Laboratorio","Jueves","08:00","12:00"]],"cupo":94,"ocupados":85}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Diego Guzmán S."],"bloques":[["Cátedra","Miércoles","14:00","18:00"],["Cátedra","Jueves","18:00","20:00"],["Laboratorio","Lunes","08:00","12:00"],["Laboratorio","Viernes","08:00","12:00"]],"cupo":100,"ocupados":98}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Diego Guzmán S."],"bloques":[["Cátedra","Martes","18:00","20:00"],["Cátedra","Jueves","18:00","20:00"],["Laboratorio","Lunes","08:00","12:00"],["Laboratorio","Viernes","10:00","14:00"]],"cupo":114,"ocupados":94}
+  ]
+ },
+ "FI2004": {
+  "2026": [
+   {"seccion":"1","profes":["Maricarmen A. Winkler"],"bloques":[["Cátedra","Lunes","14:00","18:00"],["Cátedra","Jueves","14:00","18:00"],["Auxiliar","Miércoles","08:00","12:00"]],"cupo":100,"ocupados":105}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Claudio Arenas A."],"bloques":[["Cátedra","Lunes","16:00","20:00"],["Cátedra","Viernes","16:00","20:00"],["Auxiliar","Miércoles","08:00","12:00"],["Control","Martes","18:00","21:00","4, 6"]],"cupo":150,"ocupados":132}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Moniellen Pires M."],"bloques":[["Cátedra","Lunes","16:00","20:00"],["Cátedra","Viernes","16:00","20:00"],["Auxiliar","Miércoles","08:00","12:00"]],"cupo":138,"ocupados":99}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Moniellen Pires M."],"bloques":[["Cátedra","Lunes","16:00","20:00"],["Cátedra","Viernes","14:00","18:00"],["Auxiliar","Lunes","08:00","12:00"],["Control","Miércoles","16:00","20:00","4"]],"cupo":100,"ocupados":70}
+  ]
+ },
+ "GL4010": {
+  "2023": [
+   {"seccion":"1","profes":["Blanca Baccola C."],"bloques":[],"cupo":20,"ocupados":3}
+  ]
+ },
+ "GL5010": {
+  "2024": [
+   {"seccion":"1","profes":["Angelo Castruccio A."],"bloques":[],"cupo":10,"ocupados":1}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Blanca Baccola C."],"bloques":[],"cupo":20,"ocupados":2}
+  ]
+ },
+ "GL5901": {
+  "2023": [
+   {"seccion":"1","profes":["Blanca Baccola C."],"bloques":[],"cupo":1,"ocupados":2}
+  ]
+ },
+ "GL5902": {
+  "2024": [
+   {"seccion":"1","profes":["Blanca Baccola C."],"bloques":[],"cupo":10,"ocupados":1}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Blanca Baccola C."],"bloques":[],"cupo":50,"ocupados":1}
+  ]
+ },
+ "IN3301": {
+  "2026": [
+   {"seccion":"1","profes":["Eduardo Contreras V.","José F. Domínguez"],"bloques":[["Cátedra","Lunes","16:15","19:30"],["Cátedra","Martes","14:30","17:45"],["Cátedra","Miércoles","16:15","19:30"],["Auxiliar","Jueves","16:15","19:30"]],"cupo":60,"ocupados":53,"nota":"Modalidad semi-presencial. El horario de cátedra es Lunes 16:45 a 19:30, Martes 15:30 a 17:45 y Miércoles 16:45 a 19:30. Horario auxiliar es Jueves 16:45 a 19:30"}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["José F. Domínguez","Claudio Jiménez C."],"bloques":[["Cátedra","Lunes","16:15","19:30"],["Cátedra","Martes","14:30","17:45"],["Cátedra","Jueves","14:30","17:45"],["Auxiliar","Viernes","16:15","19:30"]],"cupo":50,"ocupados":36,"nota":"Comentario que aparece en el catálogo: Modalidad semi-presencial. El horario de cátedra es Lunes 16:45 a 19:30, Martes 15:30 a 17:45 y Jueves 15:30 a 17:45. Horario auxiliar es Viernes 16:45 a 19:30"}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Claudio Jiménez C.","José F. Domínguez"],"bloques":[["Cátedra","Lunes","16:15","19:30"],["Cátedra","Martes","08:30","11:45"],["Cátedra","Jueves","08:30","11:45"],["Auxiliar","Viernes","16:15","19:30"]],"cupo":55,"ocupados":34,"nota":"Modalidad semi-presencial. El horario decátedra es Lunes 16:30 – 19:10, Martes 09:00 a 11:40, Jueves 09:00 a 11:40.Horario auxiliar es Viernes 16:30 – 19:10"}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Alejandro Gálvez Z.","Claudio Jiménez C."],"bloques":[["Cátedra","Miércoles","08:30","13:30"],["Cátedra","Jueves","08:30","13:30"],["Auxiliar","Viernes","16:15","19:30"]],"cupo":50,"ocupados":27,"modalidad":"Semi-Presencial","nota":"El horario de cátedra es de 9 a 13 hrs."}
+  ]
+ },
+ "IN5921": {
+  "2026": [
+   {"seccion":"1","profes":["Hilda Salas M."],"bloques":[],"cupo":10,"ocupados":7,"nota":"Plazo para entregar el formulario de Presentación Trabajo Dirigido: lunes 14 de diciembre"}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Hilda Salas M."],"bloques":[],"cupo":10,"ocupados":1,"nota":"Plazo para entregar el formulario de Presentación Trabajo Dirigido: lunes 15 de diciembre"}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Hilda Salas M."],"bloques":[],"cupo":10,"ocupados":3,"nota":"Presentación de Trabajo Dirigido: Miércoles 18 de diciembre."}
+  ],
+  "2023": [
+   {"seccion":"1","profes":[],"bloques":[],"cupo":20,"ocupados":6,"nota":"Presentación de Trabajo Dirigido: Miércoles 20 de diciembre."}
+  ]
+ },
+ "IN5924": {
+  "2026": [
+   {"seccion":"1","profes":["Hilda Salas M."],"bloques":[],"cupo":10,"ocupados":0,"nota":"Plazo para entregar el formulario de Presentación Trabajo Dirigido: lunes 14 de diciembre"}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Hilda Salas M."],"bloques":[],"cupo":10,"ocupados":2,"nota":"Presentación de Trabajo Dirigido: Miércoles 18 de diciembre."}
+  ]
+ },
+ "IN6903": {
+  "2023": [
+   {"seccion":"1","profes":["Hilda Salas M."],"bloques":[],"cupo":10,"ocupados":3,"nota":"Fecha entrega de informe y calendario de presentaciones por confirmar."}
+  ]
+ },
+ "IN6923": {
+  "2026": [
+   {"seccion":"1","profes":["Hilda Salas M."],"bloques":[],"cupo":10,"ocupados":1,"nota":"Plazo para entregar el formulario de Presentación Trabajo Dirigido: lunes 14 de diciembre"}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Hilda Salas M."],"bloques":[],"cupo":10,"ocupados":3,"nota":"Presentación de Trabajo Dirigido: Miércoles 20 de diciembre."}
+  ]
+ },
+ "IQ2211": {
+  "2026": [
+   {"seccion":"1","profes":["Teresa Velilla G."],"bloques":[["Cátedra","Martes","14:00","18:00"],["Cátedra","Viernes","14:00","18:00"],["Auxiliar","Lunes","18:00","20:00"],["Auxiliar","Jueves","12:00","14:00"]],"cupo":94,"ocupados":58,"nota":"Los laboratorios son dictados en horario de cátedra"}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Pablo Mella P.","Franck Quero"],"bloques":[["Cátedra","Lunes","16:00","20:00"],["Cátedra","Viernes","16:00","20:00"],["Auxiliar","Miércoles","14:00","18:00"],["Control","Miércoles","08:00","12:00","4, 5, 6"]],"cupo":100,"ocupados":42}
+  ]
+ },
+ "IQ2212": {
+  "2026": [
+   {"seccion":"1","profes":["Gerardo Díaz Rodenas"],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Viernes","08:00","12:00"],["Auxiliar","Miércoles","08:00","12:00"]],"cupo":50,"ocupados":39}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Gerardo Díaz Rodenas"],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Viernes","08:00","12:00"],["Auxiliar","Miércoles","08:00","12:00"],["Control","Martes","18:00","21:00","4, 6"]],"cupo":100,"ocupados":49}
+  ]
+ },
+ "IQ3214": {
+  "2025": [
+   {"seccion":"1","profes":["Teresa Velilla G."],"bloques":[["Cátedra","Martes","10:00","14:00"],["Cátedra","Jueves","10:00","14:00"],["Auxiliar","Miércoles","10:00","14:00"]],"cupo":33,"ocupados":13}
+  ]
+ },
+ "MA1001": {
+  "2026": [
+   {"seccion":"1","profes":["Vicente Salinas G."],"bloques":[["Cátedra","Lunes","14:00","18:00"],["Cátedra","Jueves","10:00","12:00"],["Cátedra","Jueves","14:00","18:00"],["Auxiliar","Miércoles","14:00","18:00"]],"cupo":100,"ocupados":41}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Diana Ximena Narváez Naspirán"],"bloques":[["Cátedra","Martes","08:00","12:00"],["Cátedra","Jueves","08:00","12:00"],["Auxiliar","Viernes","08:00","12:00"],["Control","Sábado","08:00","12:00","3, 4, 5"]],"cupo":100,"ocupados":57}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Jessica Trespalacios J."],"bloques":[["Cátedra","Martes","14:00","18:00"],["Cátedra","Jueves","14:00","18:00"],["Auxiliar","Viernes","14:00","18:00"]],"cupo":100,"ocupados":35}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Diana Ximena Narváez Naspirán"],"bloques":[["Cátedra","Martes","08:00","12:00"],["Cátedra","Jueves","08:00","12:00"],["Auxiliar","Viernes","08:00","12:00"],["Control","Sábado","08:00","12:00","3, 4, 5, 6"]],"cupo":100,"ocupados":48}
+  ]
+ },
+ "MA1002": {
+  "2026": [
+   {"seccion":"1","profes":["Diana Ximena Narváez Naspirán"],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Jueves","08:00","12:00"],["Auxiliar","Viernes","08:00","12:00"]],"cupo":90,"ocupados":86},
+   {"seccion":"2","profes":["Nicolás Valenzuela Figueroa"],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Jueves","08:00","12:00"],["Auxiliar","Viernes","08:00","12:00"]],"cupo":90,"ocupados":74}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Pablo Araya Z."],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Viernes","08:00","12:00"],["Auxiliar","Miércoles","10:00","14:00"],["Control","Sábado","08:00","12:00","3, 4, 5"]],"cupo":100,"ocupados":88},
+   {"seccion":"2","profes":["Vicente Salinas G."],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Viernes","08:00","12:00"],["Auxiliar","Miércoles","10:00","14:00"],["Control","Sábado","08:00","12:00","3, 4, 5"]],"cupo":100,"ocupados":39}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Juan José Maulen"],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Viernes","08:00","12:00"],["Auxiliar","Jueves","08:00","12:00"]],"cupo":130,"ocupados":114},
+   {"seccion":"2","profes":["Javier Ramírez Ganga"],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Viernes","08:00","12:00"],["Auxiliar","Jueves","08:00","12:00"]],"cupo":120,"ocupados":105}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Diana Ximena Narváez Naspirán"],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Viernes","08:00","12:00"],["Auxiliar","Jueves","08:00","12:00"],["Control","Sábado","08:00","12:00","3, 4, 5, 6"]],"cupo":150,"ocupados":144}
+  ]
+ },
+ "MA1101": {
+  "2026": [
+   {"seccion":"1","profes":["Juan Pablo Sepúlveda Salfate","Matías Ortiz Angel"],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Miércoles","10:00","12:00"],["Cátedra","Jueves","08:00","12:00"],["Auxiliar","Martes","08:00","12:00"]],"cupo":100,"ocupados":65}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Maya Stein"],"bloques":[["Cátedra","Martes","14:00","18:00"],["Cátedra","Jueves","14:00","18:00"],["Auxiliar","Viernes","14:00","18:00"],["Control","Miércoles","16:00","20:00","4, 5, 6"]],"cupo":100,"ocupados":70}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Álvaro Hernández U."],"bloques":[["Cátedra","Martes","08:00","12:00"],["Cátedra","Jueves","08:00","12:00"],["Auxiliar","Viernes","08:00","12:00"]],"cupo":100,"ocupados":57}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Patricio Quiroz H."],"bloques":[["Cátedra","Martes","14:00","18:00"],["Cátedra","Jueves","14:00","18:00"],["Auxiliar","Viernes","14:00","18:00"],["Control","Miércoles","16:00","20:00","3, 5, 6"]],"cupo":100,"ocupados":78}
+  ]
+ },
+ "MA1102": {
+  "2026": [
+   {"seccion":"1","profes":["Natacha Astromujoff"],"bloques":[["Cátedra","Martes","14:00","18:00"],["Cátedra","Jueves","14:00","18:00"],["Auxiliar","Miércoles","10:00","14:00"]],"cupo":105,"ocupados":108}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Natacha Astromujoff"],"bloques":[["Cátedra","Martes","10:00","14:00"],["Cátedra","Jueves","10:00","14:00"],["Auxiliar","Martes","16:00","18:00"],["Auxiliar","Jueves","16:00","18:00"],["Control","Miércoles","16:00","20:00","4, 5, 6"]],"cupo":130,"ocupados":100}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Melanie Sánchez P."],"bloques":[["Cátedra","Martes","14:30","17:45"],["Cátedra","Jueves","14:30","17:45"],["Auxiliar","Miércoles","10:15","13:30"]],"cupo":110,"ocupados":70}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Matías Azócar Carvajal"],"bloques":[["Cátedra","Martes","14:00","18:00"],["Cátedra","Jueves","14:00","18:00"],["Auxiliar","Miércoles","10:00","14:00"],["Control","Miércoles","16:00","20:00","3, 5, 6"]],"cupo":120,"ocupados":92}
+  ]
+ },
+ "MA2001": {
+  "2026": [
+   {"seccion":"1","profes":["Álvaro Hernández U."],"bloques":[["Cátedra","Lunes","14:00","18:00"],["Cátedra","Miércoles","14:00","18:00"],["Auxiliar","Martes","12:00","14:00"],["Auxiliar","Viernes","12:00","14:00"]],"cupo":100,"ocupados":90}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Álvaro Hernández U."],"bloques":[["Cátedra","Lunes","14:00","18:00"],["Cátedra","Jueves","14:00","18:00"],["Auxiliar","Martes","14:00","16:00"],["Auxiliar","Viernes","14:00","16:00"],["Control","Miércoles","16:00","20:00","4, 5, 6"]],"cupo":100,"ocupados":72}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Javier Ramírez Ganga"],"bloques":[["Cátedra","Martes","08:00","12:00"],["Cátedra","Jueves","08:00","12:00"],["Auxiliar","Lunes","12:00","14:00"],["Auxiliar","Viernes","18:00","20:00"]],"cupo":120,"ocupados":101}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Javier Ramírez Ganga"],"bloques":[["Cátedra","Martes","14:00","18:00"],["Cátedra","Jueves","14:00","18:00"],["Auxiliar","Miércoles","10:00","14:00"],["Control","Sábado","08:00","12:00","3, 4, 5, 6"]],"cupo":100,"ocupados":50}
+  ]
+ },
+ "MA2002": {
+  "2026": [
+   {"seccion":"1","profes":["Pablo Araya Z."],"bloques":[["Cátedra","Lunes","08:00","12:00"],["Cátedra","Jueves","08:00","12:00"],["Auxiliar","Miércoles","14:00","16:00"],["Auxiliar","Jueves","18:00","20:00"]],"cupo":100,"ocupados":81}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Javier Ramírez Ganga"],"bloques":[["Cátedra","Martes","08:00","12:00"],["Cátedra","Jueves","08:00","12:00"],["Auxiliar","Lunes","14:00","16:00"],["Auxiliar","Viernes","14:00","16:00"],["Control","Sábado","08:00","12:00","3, 4, 5"]],"cupo":120,"ocupados":97}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Pablo Araya Z."],"bloques":[["Cátedra","Martes","08:00","12:00"],["Cátedra","Jueves","08:00","12:00"],["Auxiliar","Lunes","14:00","16:00"],["Auxiliar","Viernes","14:00","16:00"]],"cupo":120,"ocupados":84}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Javier Ramírez Ganga"],"bloques":[["Cátedra","Martes","08:00","12:00"],["Cátedra","Jueves","08:00","12:00"],["Auxiliar","Viernes","08:00","12:00"],["Control","Sábado","08:00","12:00","3, 4, 5, 6"]],"cupo":150,"ocupados":110}
+  ]
+ },
+ "MA2601": {
+  "2026": [
+   {"seccion":"1","profes":["Álvaro Hernández U."],"bloques":[["Cátedra","Martes","08:00","12:00"],["Cátedra","Jueves","08:00","12:00"],["Auxiliar","Lunes","12:00","14:00"],["Auxiliar","Miércoles","12:00","14:00"]],"cupo":100,"ocupados":43}
+  ],
+  "2025": [
+   {"seccion":"1","profes":["Álvaro Hernández U."],"bloques":[["Cátedra","Martes","08:00","12:00"],["Cátedra","Jueves","08:00","12:00"],["Auxiliar","Lunes","12:00","14:00"],["Auxiliar","Viernes","12:00","14:00"],["Control","Sábado","08:00","12:00","3, 4, 5"]],"cupo":100,"ocupados":55}
+  ],
+  "2024": [
+   {"seccion":"1","profes":["Alexis Fuentes P."],"bloques":[["Cátedra","Lunes","14:00","18:00"],["Cátedra","Jueves","14:00","18:00"],["Auxiliar","Miércoles","08:00","10:00"],["Auxiliar","Viernes","12:00","14:00"]],"cupo":100,"ocupados":78}
+  ],
+  "2023": [
+   {"seccion":"1","profes":["Álvaro Hernández U."],"bloques":[["Cátedra","Martes","08:00","12:00"],["Cátedra","Jueves","08:00","12:00"],["Auxiliar","Miércoles","08:00","10:00"],["Auxiliar","Viernes","08:00","10:00"],["Control","Miércoles","16:00","20:00","3, 5, 6"]],"cupo":100,"ocupados":35}
+  ]
+ },
+ "MA4903": {
+  "2023": [
+   {"seccion":"1","profes":["Hanne Van Den Bosch"],"bloques":[],"cupo":50,"ocupados":1}
+  ]
+ },
+ "MA6902": {
+  "2023": [
+   {"seccion":"1","profes":["Hanne Van Den Bosch"],"bloques":[],"cupo":50,"ocupados":3}
+  ]
+ },
+ "MI3115": {
+  "2023": [
+   {"seccion":"1","profes":["Javier Vallejos M."],"bloques":[],"cupo":1,"ocupados":1,"nota":"Modalidad Tutorial"}
+  ]
+ }
+}
