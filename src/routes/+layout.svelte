@@ -26,9 +26,9 @@
 
     const links = [
         { href: `${base}/`, label: 'Inicio' },
-        { href: `${base}/listado`, label: 'Malla Interactiva' },
+        { href: `${base}/listado`, label: 'Malla' },
         { href: `${base}/multimalla`, label: 'Multimalla' },
-        { href: `${base}/horario`, label: 'Horario tentativo' }
+        { href: `${base}/horario`, label: 'Horario' }
     ];
 
     function normalizarRuta(pathname) {
@@ -134,19 +134,29 @@
             {link.label}
         </a>
     {/each}
-</nav>
 
-<button
-    id="theme-toggle"
-    class="theme-toggle"
-    type="button"
-    aria-label="Alternar tema"
-    aria-pressed={temaOscuro}
-    title={temaOscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-    on:click={alternarTema}
->
-    {temaOscuro ? '☀️' : '🌙'}
-</button>
+    <button
+        id="theme-toggle"
+        class="tema"
+        type="button"
+        role="switch"
+        aria-label="Modo oscuro"
+        aria-checked={temaOscuro}
+        title={temaOscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+        on:click={alternarTema}
+    >
+        Tema
+        <span class="tema-interruptor" aria-hidden="true">
+            <svg class:activo={!temaOscuro} viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+            <svg class:activo={temaOscuro} viewBox="0 0 24 24">
+                <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" />
+            </svg>
+        </span>
+    </button>
+</nav>
 
 <slot />
 
@@ -160,15 +170,46 @@
         min-height: 100dvh;
     }
 
-    /* Redondo y del mismo tamaño que el botón del menú, en todas las páginas */
-    :global(#theme-toggle.theme-toggle) {
-        flex: none;
-        display: grid;
-        place-items: center;
-        width: clamp(36px, 2.9vw, 42px);
-        height: clamp(36px, 2.9vw, 42px);
-        padding: 0;
-        font-size: 1.1rem;
-        line-height: 1;
+    /* Los colores salen de la página en que se está: azul, rojo o verde */
+    .tema {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 4px;
+        padding: 12px 10px 4px;
+        border: 0;
+        border-top: 1px solid var(--card-border, var(--color-border));
+        background: none;
+        color: var(--card-text, var(--color-text-dark));
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+    }
+
+    .tema-interruptor {
+        display: flex;
+        padding: 3px;
+        border: 1px solid var(--card-border, var(--color-border));
+        border-radius: 999px;
+    }
+
+    .tema-interruptor svg {
+        box-sizing: border-box;
+        width: 28px;
+        height: 28px;
+        padding: 6px;
+        border-radius: 50%;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.5;
+        transition: background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .tema-interruptor svg.activo {
+        background: color-mix(in srgb, currentColor 16%, transparent);
+        opacity: 1;
     }
 </style>

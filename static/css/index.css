@@ -61,27 +61,10 @@ body::before {
 h1,
 p,
 .carreras,
-.theme-toggle,
 .home-info-btn,
 .home-info-modal-overlay {
     position: relative;
     z-index: 1;
-}
-
-.theme-toggle {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    border: 1px solid var(--toggle-border);
-    background: var(--toggle-bg);
-    color: var(--toggle-text);
-    border-radius: 999px;
-    padding: 8px 14px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: var(--card-shadow);
 }
 
 .nav-toggle {
@@ -145,10 +128,6 @@ p,
 
 .nav-menu a[aria-current="page"] {
     border-color: var(--card-hover-border);
-}
-
-.theme-toggle:hover {
-    transform: translateY(-1px);
 }
 
 .home-info-btn {
@@ -311,16 +290,6 @@ p {
         width: clamp(36px, 2.9vw, 42px);
         height: clamp(36px, 2.9vw, 42px);
         font-size: clamp(16px, 1.2vw, 20px);
-    }
-
-    .theme-toggle {
-        padding: clamp(6px, 0.65vw, 8px) clamp(10px, 0.95vw, 14px);
-        font-size: clamp(0.84rem, 0.85vw, 0.95rem);
-        max-width: min(46vw, 240px);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        box-sizing: border-box;
     }
 
     h1 {

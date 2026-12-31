@@ -37,9 +37,9 @@
     <p>Selecciona el modo que deseas utilizar.</p>
 
     <div class="carreras">
-        <a class="carrera-btn" href={`${base}/listado`}>Malla Interactiva</a>
-        <a class="carrera-btn" href={`${base}/multimalla`}>Multi-malla</a>
-        <a class="carrera-btn" href={`${base}/horario`}>Horario tentativo</a>
+        <a class="carrera-btn" href={`${base}/listado`}>Malla</a>
+        <a class="carrera-btn" href={`${base}/multimalla`}>Multimalla</a>
+        <a class="carrera-btn" href={`${base}/horario`}>Horario</a>
     </div>
 
     {#if modalInfoAbierto}
@@ -74,9 +74,9 @@
 
                     <h3>¿Qué modo uso?</h3>
                     <ul>
-                        <li><strong>Malla Interactiva:</strong> para planificar con una sola malla.</li>
-                        <li><strong>Multi-malla:</strong> para llevar dos planes a la vez, por ejemplo una doble titulación o un magíster. Te muestra qué ramos y electivos sirven para ambos.</li>
-                        <li><strong>Horario tentativo:</strong> para probar cómo quedaría tu semana, según los horarios que ha tenido cada ramo en los últimos años.</li>
+                        <li><strong>Malla:</strong> para planificar con una sola malla.</li>
+                        <li><strong>Multimalla:</strong> para llevar dos planes a la vez, por ejemplo una doble titulación o un magíster. Te muestra qué ramos y electivos sirven para ambos.</li>
+                        <li><strong>Horario:</strong> para probar cómo quedaría tu semana, según los horarios que ha tenido cada ramo en los últimos años.</li>
                     </ul>
 
                     <h3>Cómo se usa</h3>
@@ -93,7 +93,7 @@
 
                     <h3>Dónde se guarda tu plan</h3>
                     <p>
-                        Solo en este navegador. En la Malla Interactiva se guarda solo; en la Multi-malla, cuando presionas <strong>Guardar configuración</strong>. Si vas a cambiar de equipo o quieres un respaldo, usa <strong>Descargar plan</strong> y después <strong>Cargar plan</strong>.
+                        Solo en este navegador. En Malla se guarda solo; en Multimalla, cuando presionas <strong>Guardar configuración</strong>. Si vas a cambiar de equipo o quieres un respaldo, usa <strong>Descargar plan</strong> y después <strong>Cargar plan</strong>.
                     </p>
 
                     <h3>Sobre los datos</h3>

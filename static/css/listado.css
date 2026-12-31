@@ -62,26 +62,9 @@ body::before {
 
 h1,
 p,
-#carreras-contenedor,
-.theme-toggle {
+#carreras-contenedor {
     position: relative;
     z-index: 1;
-}
-
-.theme-toggle {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    border: 1px solid var(--toggle-border);
-    background: var(--toggle-bg);
-    color: var(--toggle-text);
-    border-radius: 999px;
-    padding: 8px 14px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: var(--card-shadow);
 }
 
 .nav-toggle {
@@ -147,10 +130,6 @@ p,
     border-color: var(--card-hover-border);
 }
 
-.theme-toggle:hover {
-    transform: translateY(-1px);
-}
-
 .top-controls {
     position: fixed;
     top: 16px;
@@ -159,10 +138,6 @@ p,
     display: flex;
     gap: 8px;
     align-items: center;
-}
-
-.top-controls .theme-toggle {
-    position: static;
 }
 
 .options-toggle {
@@ -313,7 +288,6 @@ p {
         font-size: clamp(16px, 1.2vw, 20px);
     }
 
-    .theme-toggle,
     .options-toggle {
         padding: clamp(6px, 0.65vw, 8px) clamp(10px, 0.95vw, 14px);
         font-size: clamp(0.82rem, 0.84vw, 0.95rem);
@@ -373,8 +347,7 @@ p {
         gap: 6px;
     }
 
-    .options-toggle,
-    .top-controls .theme-toggle {
+    .options-toggle {
         padding: 7px 10px;
         font-size: 0.84rem;
     }

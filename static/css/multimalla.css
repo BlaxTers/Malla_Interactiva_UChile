@@ -69,26 +69,9 @@ body::before {
 h1,
 p,
 .page-wrap,
-.theme-toggle,
 .modal-cargar {
     position: relative;
     z-index: 1;
-}
-
-.theme-toggle {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    border: 1px solid var(--toggle-border);
-    background: var(--toggle-bg);
-    color: var(--toggle-text);
-    border-radius: 999px;
-    padding: 8px 14px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: var(--card-shadow);
 }
 
 .top-controls {
@@ -165,13 +148,6 @@ p,
     border-color: var(--selected-border);
 }
 
-.top-controls .theme-toggle {
-    position: static;
-    top: auto;
-    right: auto;
-    margin: 0;
-}
-
 .options-toggle {
     border: 1px solid var(--toggle-border);
     background: var(--toggle-bg);
@@ -232,10 +208,6 @@ p,
 
 .option-item.disabled {
     opacity: 0.65;
-}
-
-.theme-toggle:hover {
-    transform: translateY(-1px);
 }
 
 h1 {
@@ -2272,7 +2244,6 @@ html[data-theme="dark"] .info-valor {
         font-size: clamp(16px, 1.2vw, 20px);
     }
 
-    .theme-toggle,
     .options-toggle {
         padding: clamp(6px, 0.65vw, 8px) clamp(10px, 0.95vw, 14px);
         font-size: clamp(0.84rem, 0.85vw, 0.95rem);

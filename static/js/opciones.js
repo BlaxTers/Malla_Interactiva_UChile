@@ -75,8 +75,8 @@ export function getOpciones() {
 }
 
 export function initMenuOpciones() {
-    const themeToggle = document.getElementById('theme-toggle');
-    if (!themeToggle || document.getElementById('opciones-toggle')) {
+    const navMenu = document.getElementById('nav-menu');
+    if (!navMenu || document.getElementById('opciones-toggle')) {
         return;
     }
 
@@ -134,13 +134,8 @@ export function initMenuOpciones() {
         </label>
     `;
 
-    const parent = themeToggle.parentElement;
-    if (parent) {
-        parent.insertBefore(controles, themeToggle);
-        controles.appendChild(themeToggle);
-        controles.appendChild(optionsBtn);
-        controles.appendChild(menu);
-    }
+    controles.append(optionsBtn, menu);
+    navMenu.after(controles);
 
     const optIgnorarAutor = menu.querySelector('#opt-ignorar-autor');
     const optEquivalentes = menu.querySelector('#opt-equivalentes');

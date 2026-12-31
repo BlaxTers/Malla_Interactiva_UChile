@@ -1491,7 +1491,7 @@ function renderSeleccion() {
         : '';
 }
 
-// La malla desde la que se llegó con "Pasar a Multi-malla", si tiene un plan y sigue elegida
+// La malla desde la que se llegó con "Pasar a Multimalla", si tiene un plan y sigue elegida
 function getMallaTraida() {
     const codigo = new URLSearchParams(window.location.search).get('desde');
     const malla = [estado.primera, estado.segunda].find((m) => m && m.carr_codigo === codigo);

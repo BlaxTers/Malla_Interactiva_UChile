@@ -14,7 +14,6 @@
     .malla-area,
     .page-wrap,
     .top-controls,
-    :not(.top-controls) > .theme-toggle,
     .nav-toggle,
     body > div > :is(h1, p, #carreras-contenedor) {
         zoom: var(--escala);

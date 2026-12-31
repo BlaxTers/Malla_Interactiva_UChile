@@ -165,22 +165,6 @@ html[data-theme="dark"] .page-title {
     text-shadow: 0 1px 0 rgba(7, 12, 20, 0.65);
 }
 
-.theme-toggle {
-    position: fixed;
-    top: 14px;
-    right: 14px;
-    z-index: 1002;
-    border: 1px solid var(--color-border);
-    background: var(--color-surface);
-    color: var(--color-text-dark);
-    border-radius: 999px;
-    padding: 8px 14px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: var(--color-shadow);
-}
-
 .nav-toggle {
     position: fixed;
     top: 14px;
@@ -253,13 +237,6 @@ html[data-theme="dark"] .page-title {
     display: flex;
     align-items: center;
     gap: 8px;
-}
-
-.top-controls .theme-toggle {
-    position: static;
-    top: auto;
-    right: auto;
-    margin: 0;
 }
 
 .options-toggle {
@@ -1821,7 +1798,6 @@ html[data-theme="dark"] .ramo-bloque.abre { background: #14444a; border-color: #
         font-size: clamp(16px, 1.2vw, 20px);
     }
 
-    .theme-toggle,
     .options-toggle {
         padding: clamp(6px, 0.65vw, 8px) clamp(10px, 0.95vw, 14px);
         font-size: clamp(0.84rem, 0.85vw, 0.95rem);
@@ -1989,8 +1965,7 @@ html[data-theme="dark"] .ramo-bloque.abre { background: #14444a; border-color: #
         left: 10px;
     }
 
-    .options-toggle,
-    .top-controls .theme-toggle {
+    .options-toggle {
         padding: 7px 10px;
         font-size: 0.84rem;
     }

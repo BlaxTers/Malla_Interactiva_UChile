@@ -122,8 +122,14 @@ const pasoVerano = (selector) => ({
 const pasoPasarAMultimalla = {
     titulo: 'Combinar con otra malla',
     zona: () => uno('#pasar-a-multimalla'),
-    texto: '<p><b>Pasar a Multi-malla</b> lleva una copia de tu plan para combinarlo con otra malla. Lo que tienes aquí queda igual.</p>',
+    texto: '<p><b>Pasar a Multimalla</b> lleva una copia de tu plan para combinarlo con otra malla. Lo que tienes aquí queda igual.</p>',
     paraQue: 'ver cuánto te falta para una doble titulación o un magíster.'
+};
+
+const pasoMenu = {
+    titulo: 'Menú y modo oscuro',
+    zona: () => uno('#nav-toggle'),
+    texto: '<p>Con <b>☰</b> vas a las otras secciones. Al final del menú, <b>Tema</b> cambia entre modo claro y oscuro.</p>'
 };
 
 const pasoArchivo = {
@@ -317,7 +323,8 @@ const pasosMalla = [
     pasoPasarAMultimalla,
     pasoFueraDeMalla('.pool-fuera-malla'),
     pasoInfo,
-    pasoOpciones()
+    pasoOpciones(),
+    pasoMenu
 ];
 
 const pasosMultimallaInicio = [
@@ -394,7 +401,8 @@ const pasosMultimalla = [
         <ul class="guia-lista">
             <li><b>Auto-guardar:</b> después del primer guardado, cada cambio se guarda solo.</li>
             <li><b>Preguntar al repetir las mismas dos mallas:</b> si ya guardaste un plan con ellas, te ofrece abrirlo.</li>
-        </ul>`)
+        </ul>`),
+    pasoMenu
 ];
 
 export const GUIAS = {

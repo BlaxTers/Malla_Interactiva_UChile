@@ -32,8 +32,8 @@
 </script>
 
 <main class="page-wrap" id="menu-multimalla">
-    <h1>Multi-malla</h1>
-    <p>Selecciona dos mallas para armar tu multi-malla.</p>
+    <h1>Multimalla</h1>
+    <p>Selecciona dos mallas para armar tu multimalla.</p>
 
     <section class="panel-seleccion" aria-label="Mallas seleccionadas">
         <div class="panel-seleccion-header">
@@ -50,7 +50,7 @@
 </main>
 
 <main class="page-wrap hidden" id="paso-2">
-    <h1>Multi-malla</h1>
+    <h1>Multimalla</h1>
     <p class="resumen-paso2">Compara ambas mallas por semestre y arma tu malla personalizada.</p>
     <div class="mini-leyenda" aria-label="Leyenda de símbolos">
         <span class="leyenda-item"><span class="ramo-simbolo ramo-simbolo-especial">⭐</span> AUTOR / Créditos</span>

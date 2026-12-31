@@ -50,7 +50,7 @@ const VALIDOS = {
         && esSemestre(p.semestreActual)
 };
 
-const NOMBRE_TIPO = { malla: 'Malla Interactiva', multimalla: 'Multi-malla' };
+const NOMBRE_TIPO = { malla: 'Malla', multimalla: 'Multimalla' };
 
 /** Descarga el plan. `titulo` va en el nombre del archivo y se muestra al cargarlo. */
 export function descargarPlan({ tipo, titulo, plan }) {
