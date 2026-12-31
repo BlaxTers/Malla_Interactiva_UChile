@@ -37,9 +37,18 @@
     <p>Selecciona el modo que deseas utilizar.</p>
 
     <div class="carreras">
-        <a class="carrera-btn" href={`${base}/listado`}>Malla</a>
-        <a class="carrera-btn" href={`${base}/multimalla`}>Multimalla</a>
-        <a class="carrera-btn" href={`${base}/horario`}>Horario</a>
+        <a class="carrera-btn" href={`${base}/listado`}>
+            Malla
+            <span>Planifica tus ramos semestre a semestre.</span>
+        </a>
+        <a class="carrera-btn" href={`${base}/multimalla`}>
+            Multimalla
+            <span>Combina dos mallas en un solo plan.</span>
+        </a>
+        <a class="carrera-btn" href={`${base}/horario`}>
+            Horario
+            <span>Prueba cómo quedaría tu semana.</span>
+        </a>
     </div>
 
     {#if modalInfoAbierto}
@@ -88,7 +97,7 @@
                         <li>En los electivos, presiona ⚙ (o <strong>Elegir electivo</strong> en el celular) y elige el ramo que quieres.</li>
                     </ol>
                     <p>
-                        Dentro de cada malla, el botón <strong>? Guía</strong> te muestra zona por zona qué hace cada cosa y para qué sirve.
+                        En Malla, Multimalla y Horario, el botón <strong>? Guía</strong> te muestra zona por zona qué hace cada cosa y para qué sirve.
                     </p>
 
                     <h3>Dónde se guarda tu plan</h3>
