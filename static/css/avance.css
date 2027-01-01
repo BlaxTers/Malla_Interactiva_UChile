@@ -1,0 +1,258 @@
+/* Página de avance. El menú viene de listado.css; aquí se pinta de morado,
+   para distinguirla de la malla (azul), la multimalla (rojo) y el horario (verde). */
+:root {
+    --overscroll-bg: #f0eafd;
+    --bg-gradient: linear-gradient(to bottom right, #fbf9ff, #f0eafd);
+    --text-main: #271a45;
+    --text-muted: #56467a;
+    --title: #4f2f96;
+    --card-border: #ddd0f5;
+    --card-text: #46298a;
+    --card-hover-border: #a98ae0;
+    --card-shadow: 0 8px 22px rgba(70, 35, 140, 0.12);
+    --card-hover-shadow: 0 12px 24px rgba(70, 35, 140, 0.16);
+    --toggle-text: #4f2f96;
+    --toggle-border: #d6c8f2;
+    --overlay: radial-gradient(circle at top right, rgba(104, 60, 200, 0.14), transparent 55%);
+}
+
+html[data-theme="dark"] {
+    --overscroll-bg: #241b38;
+    --bg-gradient: linear-gradient(to bottom right, #17111f, #241b38);
+    --text-main: #f1ebff;
+    --text-muted: #cdbdee;
+    --title: #e2d5ff;
+    --card-bg: #2c2145;
+    --card-border: #554080;
+    --card-text: #f1ebff;
+    --card-hover-border: #8b6cc7;
+    --toggle-bg: #2c2145;
+    --toggle-text: #ece3ff;
+    --toggle-border: #614a90;
+    --overlay: radial-gradient(circle at top right, rgba(175, 140, 255, 0.18), transparent 55%);
+}
+
+.avance-pagina {
+    --listo-fondo: #c8e6c9;
+    --listo-borde: #4caf50;
+    position: relative;
+    z-index: 1;
+    width: min(1800px, 100%);
+    margin: 0 auto;
+}
+
+html[data-theme="dark"] .avance-pagina {
+    --listo-fondo: #2a4a34;
+    --listo-borde: #5ec67f;
+}
+
+.avance-pagina p {
+    margin: 0 auto 8px;
+    text-align: center;
+}
+
+.avance-pagina p:empty {
+    display: none;
+}
+
+.avance-pagina .avance-titulo {
+    color: var(--title);
+    font-weight: 700;
+}
+
+.avance-pagina .avance-ayuda {
+    max-width: 640px;
+    margin-bottom: 16px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.avance-pagina button {
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.avance-pagina :is(button, a):focus-visible {
+    outline: 3px solid var(--card-hover-border);
+    outline-offset: 1px;
+}
+
+.avance-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.avance-acciones :is(button, a) {
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px solid var(--toggle-border);
+    border-radius: 999px;
+    background: var(--toggle-bg);
+    color: var(--toggle-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 22px;
+    text-decoration: none;
+}
+
+.avance-acciones :is(button, a):hover {
+    border-color: var(--card-hover-border);
+}
+
+/* El plan: una columna por semestre, como la malla. Si no cabe, se desliza hacia el lado. */
+.avance-marco {
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.avance-malla {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+    min-width: min(100%, max-content);
+    margin: 0 auto;
+    padding: 4px;
+}
+
+.avance-columna {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: clamp(112px, 7.6vw, 150px);
+}
+
+.avance-pagina .avance-semestre {
+    min-height: 40px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: none;
+    color: var(--title);
+    font-weight: 700;
+}
+
+.avance-semestre:hover:not(:disabled) {
+    border-color: var(--card-hover-border);
+}
+
+.avance-pagina .avance-semestre:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+.avance-semestre[aria-pressed="true"] {
+    background: var(--listo-fondo);
+}
+
+.avance-ramo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100px;
+    padding: 24px 6px 18px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.avance-ramo:hover {
+    border-color: var(--card-hover-border);
+}
+
+.avance-nombre {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+.avance-codigo,
+.avance-creditos {
+    position: absolute;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.avance-codigo {
+    top: 6px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+    overflow: hidden;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.avance-creditos {
+    right: 8px;
+    bottom: 6px;
+}
+
+/* Aprobado: verde, como en la malla, y tachado de esquina a esquina */
+.avance-ramo[aria-pressed="true"] {
+    border-color: var(--listo-borde);
+    background:
+        linear-gradient(to top right, transparent calc(50% - 1px), var(--listo-borde) calc(50% - 1px), var(--listo-borde) calc(50% + 1px), transparent calc(50% + 1px)),
+        var(--listo-fondo);
+}
+
+.avance-pagina .avance-vacio {
+    padding: 12px 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* Lista de planes */
+.avance-planes {
+    display: grid;
+    gap: 10px;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.avance-plan {
+    display: flex;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: var(--card-bg);
+}
+
+.avance-plan:hover {
+    border-color: var(--card-hover-border);
+}
+
+.avance-plan a {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    color: var(--card-text);
+    text-decoration: none;
+}
+
+.avance-plan span {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.avance-plan button {
+    width: 44px;
+    border: 0;
+    background: none;
+    font-size: 1.2rem;
+}

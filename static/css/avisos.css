@@ -170,7 +170,7 @@ html[data-theme="dark"] .flecha-punta.apertura { fill: #66e6ef; }
     color: var(--color-text-dark, var(--text-main));
 }
 
-.generador-malla .archivo-plan #pasar-a-multimalla {
+.generador-malla .archivo-plan :is(#pasar-a-multimalla, #ver-avance) {
     flex-basis: 100%;
 }
 

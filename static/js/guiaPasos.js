@@ -133,9 +133,10 @@ const pasoMenu = {
 };
 
 const pasoArchivo = {
-    titulo: 'Tu plan en un archivo',
-    zona: () => ['#descargar-plan', '#cargar-plan'].map(uno),
-    texto: `<p><b>Descargar plan</b> guarda en tu equipo un archivo con todos tus semestres, y <b>Cargar plan</b> lo abre de nuevo.</p>`,
+    titulo: 'Tu avance y tu plan en un archivo',
+    zona: () => ['#ver-avance', '#descargar-plan', '#cargar-plan'].map(uno),
+    texto: `<p><b>Ver mi avance</b> muestra tu plan completo en otra pestaña, para ir tachando los ramos que apruebas.</p>
+        <p><b>Descargar plan</b> guarda en tu equipo un archivo con todos tus semestres, y <b>Cargar plan</b> lo abre de nuevo.</p>`,
     paraQue: 'pasar tu plan a otro equipo, respaldarlo o compartirlo.'
 };
 

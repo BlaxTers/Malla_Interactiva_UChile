@@ -11,7 +11,8 @@ const VERSION = 1;
 const PESO_MAXIMO = 2 * 1024 * 1024;
 
 const esObjeto = (x) => Boolean(x) && typeof x === 'object' && !Array.isArray(x);
-const esCodigo = (x) => typeof x === 'string' && /^[\w-]{1,40}$/.test(x);
+// Con /: hay electivos como FI2004/IQ2212
+const esCodigo = (x) => typeof x === 'string' && /^[\w/-]{1,40}$/.test(x);
 const esSemestre = (x) => typeof x === 'number' && x >= 1 && x <= 60 && Number.isInteger(x * 2);
 
 const limpiarTexto = (texto) => {
@@ -52,9 +53,9 @@ const VALIDOS = {
 
 const NOMBRE_TIPO = { malla: 'Malla', multimalla: 'Multimalla' };
 
-/** Descarga el plan. `titulo` va en el nombre del archivo y se muestra al cargarlo. */
-export function descargarPlan({ tipo, titulo, plan }) {
-    const contenido = { app: APP, version: VERSION, tipo, titulo, guardado: new Date().toISOString(), plan };
+/** Descarga el plan. `titulo` va en el nombre del archivo y se muestra al cargarlo. `aprobados` son códigos de ramos. */
+export function descargarPlan({ tipo, titulo, plan, aprobados = [] }) {
+    const contenido = { app: APP, version: VERSION, tipo, titulo, guardado: new Date().toISOString(), plan, aprobados };
     const url = URL.createObjectURL(new Blob([JSON.stringify(contenido, null, 2)], { type: 'application/json' }));
 
     const hoy = new Date();
@@ -70,8 +71,12 @@ export function descargarPlan({ tipo, titulo, plan }) {
     setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
-/** Revisa el texto de un archivo. Si no sirve, lanza un Error con un mensaje para la persona. */
-export function leerPlan(texto, tipoEsperado) {
+/**
+ * Revisa el texto de un archivo. Si no sirve, lanza un Error con un mensaje para la persona.
+ * Sin `tipoEsperado` acepta planes de Malla y de Multimalla.
+ * `aprobados` viene en null si el archivo es de antes de que existiera la página de avance.
+ */
+export function leerPlan(texto, tipoEsperado = null) {
     let archivo;
     try {
         archivo = JSON.parse(texto);
@@ -84,18 +89,23 @@ export function leerPlan(texto, tipoEsperado) {
     if (archivo.version > VERSION) {
         throw new Error('Este plan se guardó con una versión más nueva de la página. Recárgala e inténtalo de nuevo.');
     }
-    if (archivo.tipo !== tipoEsperado) {
+    if (tipoEsperado && archivo.tipo !== tipoEsperado) {
         throw new Error(`Este plan es de ${NOMBRE_TIPO[archivo.tipo]}. Cárgalo desde esa sección.`);
     }
     const plan = limpiar(archivo.plan);
     if (!VALIDOS[archivo.tipo](plan)) {
         throw new Error('El archivo está incompleto o fue modificado, así que no se cargó.');
     }
-    return { titulo: limpiarTexto(String(archivo.titulo || '')).slice(0, 120), plan };
+    return {
+        tipo: archivo.tipo,
+        titulo: limpiarTexto(String(archivo.titulo || '')).slice(0, 120),
+        plan,
+        aprobados: Array.isArray(archivo.aprobados) ? archivo.aprobados.filter(esCodigo) : null
+    };
 }
 
 /** Abre el selector de archivos y entrega el plan leído. Si algo falla, llama a `alFallar(mensaje)`. */
-export function elegirPlan({ tipo, alLeer, alFallar }) {
+export function elegirPlan({ tipo = null, alLeer, alFallar }) {
     const entrada = document.createElement('input');
     entrada.type = 'file';
     entrada.accept = '.json,application/json';

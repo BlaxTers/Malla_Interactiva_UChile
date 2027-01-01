@@ -11,6 +11,7 @@ No es una página oficial. Los datos salen del catálogo público de U-Campus y 
 - **Malla:** ver una malla completa, armar cada semestre, elegir electivos y revisar los requisitos de cada ramo.
 - **Multimalla:** combinar dos mallas en un solo plan, por ejemplo un título con un magíster o con un minor.
 - **Horario:** armar un horario tentativo con las secciones que ha tenido cada ramo desde 2023.
+- **Avance:** ver un plan completo por semestres e ir tachando los ramos aprobados.
 
 Incluye licenciaturas, títulos profesionales, magísteres y minors. En algunos magísteres hay ramos en "Sin semestre", porque no se encontró un plan oficial que diga en cuál van.
 

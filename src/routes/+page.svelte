@@ -49,6 +49,10 @@
             Horario
             <span>Prueba cómo quedaría tu semana.</span>
         </a>
+        <a class="carrera-btn" href={`${base}/avance`}>
+            Avance
+            <span>Ve tu plan completo y tacha lo que apruebas.</span>
+        </a>
     </div>
 
     {#if modalInfoAbierto}
@@ -86,6 +90,7 @@
                         <li><strong>Malla:</strong> para planificar con una sola malla.</li>
                         <li><strong>Multimalla:</strong> para llevar dos planes a la vez, por ejemplo una doble titulación o un magíster. Te muestra qué ramos y electivos sirven para ambos.</li>
                         <li><strong>Horario:</strong> para probar cómo quedaría tu semana, según los horarios que ha tenido cada ramo en los últimos años.</li>
+                        <li><strong>Avance:</strong> para ver completo un plan que ya armaste e ir tachando los ramos que apruebas.</li>
                     </ul>
 
                     <h3>Cómo se usa</h3>

@@ -104,6 +104,7 @@
                     <button id="generador-verano" type="button" hidden>Agregar verano</button>
                     <button id="guardar-config-btn" type="button">Guardar configuración</button>
                     <div class="archivo-plan">
+                        <button id="ver-avance" type="button" title="Abre tu plan completo en otra pestaña, para ir marcando lo que apruebas">Ver mi avance</button>
                         <button id="descargar-plan" type="button" title="Descarga tu plan en un archivo, para respaldarlo o llevarlo a otro equipo">Descargar plan</button>
                         <button id="cargar-plan" type="button" title="Abre un plan que descargaste antes">Cargar plan</button>
                     </div>

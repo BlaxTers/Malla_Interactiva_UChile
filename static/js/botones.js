@@ -5,6 +5,7 @@ import { restaurarTodasLasPlantillas, restaurarElectivosGuardados } from './elec
 import { crearEstadoAlumno } from './requisitos.js';
 import { avisarRamosQuitados, mostrarAviso } from './avisos.js';
 import { descargarPlan, elegirPlan } from './archivoPlan.js';
+import { guardarAprobados, leerAprobados, verAvance } from './aprobados.js';
 import { getCarreraCodigoActual } from './carreraActual.js';
 import { limpiarPlan } from './limpieza.js';
 import { getOpciones } from './opciones.js';
@@ -221,14 +222,15 @@ const descargarPlanDeMalla = () => {
     descargarPlan({
         tipo: 'malla',
         titulo: window.datosCarrera?.carrera?.nombre || 'Malla',
-        plan: { carrera: getCarreraCodigoActual(), ...JSON.parse(copiarPlan()) }
+        plan: { carrera: getCarreraCodigoActual(), ...JSON.parse(copiarPlan()) },
+        aprobados: leerAprobados(`malla:${getCarreraCodigoActual()}`)
     });
 };
 
 const cargarPlanDeMalla = () => elegirPlan({
     tipo: 'malla',
     alFallar: (texto) => mostrarAviso({ texto }),
-    alLeer: async ({ titulo, plan }) => {
+    alLeer: async ({ titulo, plan, aprobados }) => {
         const esEstaMalla = plan.carrera === getCarreraCodigoActual();
         if (!esEstaMalla) {
             const mallas = await fetch(new URL('../data/carreras.json', import.meta.url)).then((r) => r.json());
@@ -246,6 +248,9 @@ const cargarPlanDeMalla = () => elegirPlan({
         }
 
         reemplazarPlanGuardado(plan.carrera, plan);
+        if (aprobados) {
+            guardarAprobados(`malla:${plan.carrera}`, aprobados);
+        }
         if (esEstaMalla) {
             window.location.reload();
         } else {
@@ -366,6 +371,13 @@ export function initBotonesMalla() {
     document.getElementById('ver-horario')?.addEventListener('click', () => {
         const { ramosEnGenerador, semestreActual } = estadoGlobal;
         verHorarioDelSemestre(ramosEnGenerador.filter((r) => r.semestre == semestreActual).map((r) => r.codigo), semestreActual);
+    });
+    document.getElementById('ver-avance')?.addEventListener('click', () => {
+        if (!estadoGlobal.ramosEnGenerador.length) {
+            mostrarAviso({ texto: 'Primero agrega ramos a tu plan', discreto: true });
+            return;
+        }
+        verAvance(`malla:${getCarreraCodigoActual()}`);
     });
     document.getElementById('descargar-plan')?.addEventListener('click', descargarPlanDeMalla);
     document.getElementById('pasar-a-multimalla')?.addEventListener('click', () => {

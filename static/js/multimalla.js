@@ -8,6 +8,7 @@ import {
     mostrarAviso
 } from './avisos.js';
 import { descargarPlan, elegirPlan } from './archivoPlan.js';
+import { guardarAprobados, leerAprobados, verAvance } from './aprobados.js';
 import { leerPlanGuardado } from './estado.js';
 import { agregarBotonGuia, initGuia } from './guia.js';
 import { GUIAS } from './guiaPasos.js';
@@ -3757,8 +3758,30 @@ function descargarPlanMultimalla() {
     descargarPlan({
         tipo: 'multimalla',
         titulo: configTitulo || `${estado.primera.nombre} + ${estado.segunda.nombre}`,
-        plan
+        plan,
+        aprobados: configId ? leerAprobados(`multimalla:${configId}`) : []
     });
+}
+
+// El avance se guarda por configuración, así que el plan tiene que estar guardado antes de abrirlo
+async function verAvanceMultimalla() {
+    if (!estado.seleccionados.size) {
+        mostrarAviso({ texto: 'Primero agrega ramos a tu plan', discreto: true });
+        return;
+    }
+
+    const guardada = getConfigsGuardadas().find((config) => config.id === estado.configActualId);
+    const alDia = JSON.stringify(guardada?.seleccionados) === JSON.stringify([...estado.seleccionados.values()]);
+    if (guardada && !alDia && !await preguntarConfirmacionSimple({
+        titulo: 'Ver mi avance',
+        mensaje: 'Tienes cambios sin guardar. ¿Guardarlos en esta configuración y ver tu avance?'
+    })) {
+        return;
+    }
+    if (!alDia && !await guardarConfiguracionActual()) {
+        return;
+    }
+    verAvance(`multimalla:${estado.configActualId}`);
 }
 
 // El plan del archivo entra como una configuración guardada más: no pisa las que ya existen
@@ -3766,7 +3789,7 @@ function cargarPlanMultimalla() {
     elegirPlan({
         tipo: 'multimalla',
         alFallar: (texto) => mostrarAviso({ texto }),
-        alLeer: async ({ titulo, plan }) => {
+        alLeer: async ({ titulo, plan, aprobados }) => {
             const carrera1 = estado.porCodigo.get(plan.carrera1);
             const carrera2 = estado.porCodigo.get(plan.carrera2);
             if (!carrera1 || !carrera2) {
@@ -3781,6 +3804,7 @@ function cargarPlanMultimalla() {
             }
 
             const id = agregarConfigGuardada(titulo, plan);
+            guardarAprobados(`multimalla:${id}`, aprobados || []);
             estado.primera = carrera1;
             estado.segunda = carrera2;
             await irPaso2(id);
@@ -3858,6 +3882,7 @@ function renderListaConfigs() {
 
             const restantes = getConfigsGuardadas().filter((c) => c.id !== config.id);
             setConfigsGuardadas(restantes);
+            guardarAprobados(`multimalla:${config.id}`, []);
 
             if (estado.configActualId === config.id) {
                 estado.configActualId = '';
@@ -3969,6 +3994,7 @@ function bindEventos() {
         const delSemestre = [...estado.seleccionados.values()].filter((item) => item.semestre === estado.semestreActual);
         verHorarioDelSemestre(delSemestre.map((item) => item.codigo), estado.semestreActual);
     });
+    document.getElementById('ver-avance')?.addEventListener('click', verAvanceMultimalla);
     document.getElementById('descargar-plan')?.addEventListener('click', descargarPlanMultimalla);
     document.getElementById('cargar-plan')?.addEventListener('click', cargarPlanMultimalla);
     document.getElementById('cargar-plan-inicio')?.addEventListener('click', cargarPlanMultimalla);

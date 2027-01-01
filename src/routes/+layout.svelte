@@ -28,7 +28,8 @@
         { href: `${base}/`, label: 'Inicio' },
         { href: `${base}/listado`, label: 'Malla' },
         { href: `${base}/multimalla`, label: 'Multimalla' },
-        { href: `${base}/horario`, label: 'Horario' }
+        { href: `${base}/horario`, label: 'Horario' },
+        { href: `${base}/avance`, label: 'Avance' }
     ];
 
     function normalizarRuta(pathname) {
