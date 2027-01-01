@@ -329,6 +329,41 @@ html[data-theme="dark"] {
     font-size: 0.85rem;
 }
 
+/* Traer ramos de otra época y borrar: links chicos al final. Traer se nota más con la lista vacía */
+.horario-traer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: 8px;
+}
+
+.horario-traer:empty {
+    display: none;
+}
+
+.horario-traer button {
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.horario-traer.destacado button {
+    min-height: 40px;
+    padding: 6px 16px;
+    border: 1px solid var(--toggle-border);
+    border-radius: 999px;
+    background: var(--toggle-bg);
+    color: var(--toggle-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
 .horario-ajustes label {
     display: flex;
     align-items: center;

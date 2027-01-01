@@ -512,6 +512,8 @@ function dibujar() {
         ? [`${ramos.length} ${ramos.length === 1 ? 'ramo' : 'ramos'}`, `${creditos} créditos`, total && enChoques(total)]
             .filter(Boolean).join(' · ')
         : 'Busca un ramo para ver los horarios que ha tenido.';
+    dibujarTraer();
+    dibujarBorrar();
 
     const tope = $('horario-tope');
     tope.value = estado.limitarChoques ? 'limitado' : 'libre';
@@ -570,6 +572,100 @@ function agregarRamo(codigo) {
     dibujar();
 }
 
+/** Ramos de otra época que faltan en esta. Basta con que alguna vez se hayan dictado en la actual. */
+function ramosPorTraer(origen) {
+    const faltan = estado.ramos[origen].map((r) => r.codigo)
+        .filter((codigo) => !ramosElegidos().some((r) => r.codigo === codigo));
+    return {
+        vienen: faltan.filter((codigo) => datos[codigo]),
+        fuera: faltan.filter((codigo) => !datos[codigo])
+    };
+}
+
+/** Copia esos ramos sin sección, porque las de cada época son distintas. La lista de origen no cambia. */
+function traerRamos(origen) {
+    const { epoca } = estado;
+    const { vienen, fuera } = ramosPorTraer(origen);
+    const antes = ramosElegidos();
+    const nuevos = [...antes];
+    vienen.forEach((codigo) => nuevos.push(crearElegido(codigo, nuevos)));
+    estado.ramos[epoca] = nuevos;
+    abrirRamo(null);
+    guardarEstado();
+    dibujar();
+    document.querySelector(`[data-foco="${CSS.escape(`ramo-${vienen[0]}`)}"]`)?.focus({ preventScroll: true });
+
+    const llegaron = vienen.length === 1 ? 'Se agregó 1 ramo' : `Se agregaron ${vienen.length} ramos`;
+    const sinRegistro = fuera.length ? ` Sin registro en ${EPOCAS[epoca]}: ${fuera.map(nombreDe).join(', ')}.` : '';
+    mostrarAviso({
+        texto: `${llegaron} de ${EPOCAS[origen]}.${sinRegistro}`,
+        deshacer: () => {
+            estado.ramos[epoca] = antes;
+            abrirRamo(null);
+            guardarEstado();
+            dibujar();
+        }
+    });
+}
+
+/** Con la lista vacía el botón se nota; si ya hay ramos, queda chico al final. */
+function dibujarTraer() {
+    const vacia = !ramosElegidos().length;
+    const botones = Object.keys(EPOCAS).filter((epoca) => epoca !== estado.epoca).flatMap((origen) => {
+        const cuantos = ramosPorTraer(origen).vienen.length;
+        if (!cuantos) {
+            return [];
+        }
+        const boton = crear('button', '', `Traer ${cuantos} ${cuantos === 1 ? 'ramo' : 'ramos'} de ${EPOCAS[origen]}`);
+        boton.type = 'button';
+        boton.addEventListener('click', () => traerRamos(origen));
+        return [boton];
+    });
+    $('horario-traer').classList.toggle('destacado', vacia);
+    $('horario-traer').replaceChildren(...botones);
+    if (vacia && botones.length) {
+        $('horario-resumen').textContent = `Todavía no tienes ramos en ${EPOCAS[estado.epoca]}.`;
+    }
+}
+
+/** Vacía las listas de esas épocas. No pregunta antes, porque se puede deshacer. */
+function borrarHorarios(epocas) {
+    const antes = { ...estado.ramos };
+    epocas.forEach((epoca) => {
+        estado.ramos[epoca] = [];
+    });
+    abrirRamo(null);
+    guardarEstado();
+    dibujar();
+    mostrarAviso({
+        texto: epocas.length > 1 ? 'Se borraron todos tus horarios.' : `Se borró tu horario de ${EPOCAS[epocas[0]]}.`,
+        deshacer: () => {
+            estado.ramos = antes;
+            abrirRamo(null);
+            guardarEstado();
+            dibujar();
+        }
+    });
+}
+
+function dibujarBorrar() {
+    const conRamos = Object.keys(EPOCAS).filter((epoca) => estado.ramos[epoca].length);
+    const crearBoton = (texto, epocas) => {
+        const boton = crear('button', '', texto);
+        boton.type = 'button';
+        boton.addEventListener('click', () => borrarHorarios(epocas));
+        return boton;
+    };
+    const botones = [];
+    if (ramosElegidos().length) {
+        botones.push(crearBoton(`Borrar horario de ${EPOCAS[estado.epoca]}`, [estado.epoca]));
+    }
+    if (conRamos.length > 1) {
+        botones.push(crearBoton('Borrar todos los horarios', conRamos));
+    }
+    $('horario-borrar').replaceChildren(...botones);
+}
+
 function dibujarResultados() {
     const texto = $('horario-buscar').value;
     const caja = $('horario-resultados');
@@ -600,6 +696,8 @@ async function cambiarEpoca(epoca) {
     estado.epoca = epoca;
     const buscador = $('horario-buscar');
     buscador.disabled = true;
+    $('horario-traer').replaceChildren();
+    $('horario-borrar').replaceChildren();
     try {
         const cargados = await cargarHorarios(epoca);
         // Si mientras cargaba se eligió otra época, manda la última

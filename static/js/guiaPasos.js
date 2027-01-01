@@ -409,7 +409,7 @@ const pasosHorario = [
     {
         titulo: 'Elige la época',
         zona: () => uno('#horario-epocas'),
-        texto: '<p>Otoño, primavera y verano tienen horarios distintos. Cada época guarda su propia lista de ramos, solo en este navegador.</p>'
+        texto: '<p>Otoño, primavera y verano tienen horarios distintos. Cada época guarda su propia lista de ramos, solo en este navegador. Si tienes ramos en otra época, al final de la lista puedes traerlos.</p>'
     },
     {
         titulo: 'Agregar ramos',
