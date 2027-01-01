@@ -7313,6 +7313,10 @@
   ]
  },
  "DR100A": {
+  "2027": [
+   {"seccion":"1","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Viernes","10:15","11:45"]],"nota":"Ejercicios de moderada, mediana y alta intensidad orientado al desarrollo de las cualidades físicas. Requisito: Salud compatible con el ejercicio físico"},
+   {"seccion":"2","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"nota":"Ejercicios de moderada, mediana y alta intensidad orientado al desarrollo de las cualidades físicas. Requisito: Salud compatible con el ejercicio físico."}
+  ],
   "2026": [
    {"seccion":"1","profes":["Mario Rodríguez Vargas"],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"]],"nota":"Ejercicios de moderada, mediana y alta intensidad orientado al desarrollo de las cualidades físicas. Requisito: Salud compatible con el ejercicio físico"},
    {"seccion":"2","profes":["Mario Rodríguez Vargas"],"bloques":[["Cátedra","Martes","14:30","16:00"],["Cátedra","Jueves","14:30","16:00"]],"nota":"Ejercicios de moderada, mediana y alta intensidad orientado al desarrollo de las cualidades físicas. Requisito: Salud compatible con el ejercicio físico."},
@@ -7333,6 +7337,10 @@
   ]
  },
  "DR100B": {
+  "2027": [
+   {"seccion":"1","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Viernes","10:15","11:45"]],"nota":"Ejercicios de moderada, mediana y alta intensidad orientado al desarrollo de las cualidades físicas. Requisitos: Haber cursado DR Acond. Físico Básico. Salud compatible con el ejercicio físico."},
+   {"seccion":"2","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"nota":"Ejercicios de moderada, mediana y alta intensidad orientado al desarrollo de las cualidades físicas. Requisitos: Haber cursado DR Acond. Físico Básico. Salud compatible con el ejercicio físico"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Mario Rodríguez Vargas"],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"]],"nota":"Ejercicios de moderada, mediana y alta intensidad orientado al desarrollo de las cualidades físicas. Requisitos: Haber cursado DR Acond. Físico Básico. Salud compatible con el ejercicio físico."},
    {"seccion":"2","profes":["Mario Rodríguez Vargas"],"bloques":[["Cátedra","Martes","14:30","16:00"],["Cátedra","Jueves","14:30","16:00"]],"nota":"Ejercicios de moderada, mediana y alta intensidad orientado al desarrollo de las cualidades físicas. Requisitos: Haber cursado DR Acond. Físico Básico. Salud compatible con el ejercicio físico"},
@@ -7389,6 +7397,14 @@
   ]
  },
  "DR160A": {
+  "2027": [
+   {"seccion":"1","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Metodos de entrenamiento de ejercicio de fuerza con el peso corporal que busca enseñar la correcta ejecución de los movimientos combinando distintos formas de entrenamientos. Requisito: Salud compatible con el ejercicio físico"},
+   {"seccion":"2","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Metodos de entrenamiento de ejercicio de fuerza con el peso corporal que busca enseñar la correcta ejecución de los movimientos combinando distintos formas de entrenamientos. Requisito: Salud compatible con el ejercicio físico"},
+   {"seccion":"3","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"]],"nota":"Metodos de entrenamiento de ejercicio de fuerza con el peso corporal que busca enseñar la correcta ejecución de los movimientos combinando distintos formas de entrenamientos. Requisito: Salud compatible con el ejercicio físico"},
+   {"seccion":"4","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Martes","14:30","16:00"],["Cátedra","Jueves","14:30","16:00"]],"nota":"Metodos de entrenamiento de ejercicio de fuerza con el peso corporal que busca enseñar la correcta ejecución de los movimientos combinando distintos formas de entrenamientos. Requisito: Salud compatible con el ejercicio físico"},
+   {"seccion":"5","profes":["Mauricio Mignogna A."],"bloques":[["Cátedra","Martes","14:30","16:00"],["Cátedra","Jueves","14:30","16:00"]],"nota":"Metodos de entrenamiento de ejercicio de fuerza con el peso corporal que busca enseñar la correcta ejecución de los movimientos combinando distintos formas de entrenamientos. Requisito: Salud compatible con el ejercicio físico"},
+   {"seccion":"6","profes":[],"bloques":[],"nota":"Metodos de entrenamiento de ejercicio de fuerza con el peso corporal que busca enseñar la correcta ejecución de los movimientos combinando distintos formas de entrenamientos. Requisito: Salud compatible con el ejercicio físico"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Metodos de entrenamiento de ejercicio de fuerza con el peso corporal que busca enseñar la correcta ejecución de los movimientos combinando distintos formas de entrenamientos. Requisito: Salud compatible con el ejercicio físico"},
    {"seccion":"2","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Metodos de entrenamiento de ejercicio de fuerza con el peso corporal que busca enseñar la correcta ejecución de los movimientos combinando distintos formas de entrenamientos. Requisito: Salud compatible con el ejercicio físico"},
@@ -7433,6 +7449,9 @@
   ]
  },
  "DR200A": {
+  "2027": [
+   {"seccion":"1","profes":["Alejandro Allende A."],"bloques":[["Cátedra","Miércoles","08:30","10:00"],["Cátedra","Viernes","08:30","10:00"]],"nota":"Arte marcial coreano que trabaja tecnicas de patada y puño."}
+  ],
   "2026": [
    {"seccion":"1","profes":["Alejandro Allende A."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Miércoles","08:30","10:00"]],"nota":"Arte marcial coreano que trabaja tecnicas de patada y puño."}
   ],
@@ -7447,11 +7466,18 @@
   ]
  },
  "DR200B": {
+  "2027": [
+   {"seccion":"1","profes":["Alejandro Allende A."],"bloques":[["Cátedra","Miércoles","08:30","10:00"],["Cátedra","Viernes","08:30","10:00"]],"nota":"Arte marcial coreano que trabaja tecnicas de patada y puño."}
+  ],
   "2026": [
    {"seccion":"1","profes":["Alejandro Allende A."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Miércoles","08:30","10:00"]],"nota":"Arte marcial coreano que trabaja tecnicas de patada y puño."}
   ]
  },
  "DR210A": {
+  "2027": [
+   {"seccion":"1","profes":["Jaime Cáceres P."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Milenaria arte marcial china, se caracteriza por sus movimientos lentos beneficiosos para la salud y la relajación."},
+   {"seccion":"2","profes":["Jaime Cáceres P."],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"]],"nota":"Milenaria arte marcial china, se caracteriza por sus movimientos lentos beneficiosos para la salud y la relajación."}
+  ],
   "2026": [
    {"seccion":"1","profes":["Jaime Cáceres P."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Milenaria arte marcial china, se caracteriza por sus movimientos lentos beneficiosos para la salud y la relajación."},
    {"seccion":"2","profes":["Jaime Cáceres P."],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"]],"nota":"Milenaria arte marcial china, se caracteriza por sus movimientos lentos beneficiosos para la salud y la relajación."}
@@ -7470,6 +7496,9 @@
   ]
  },
  "DR230A": {
+  "2027": [
+   {"seccion":"1","profes":["Gabriel Ayala B."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Arte marcial japonés que entrena mente y cuerpo para seguir un camino no violento en la resolución de conflictos. Experiencia adaptada al formato online"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Gabriel Ayala B."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Arte marcial japonés que entrena mente y cuerpo para seguir un camino no violento en la resolución de conflictos. Experiencia adaptada al formato online"}
   ],
@@ -7484,11 +7513,19 @@
   ]
  },
  "DR230B": {
+  "2027": [
+   {"seccion":"1","profes":["Gabriel Ayala B."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Arte marcial japonés que entrena mente y cuerpo para seguir un camino no violento en la resolución de conflictos.Requisito: Haber cursado DR Aikido I."}
+  ],
   "2026": [
    {"seccion":"1","profes":["Gabriel Ayala B."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Arte marcial japonés que entrena mente y cuerpo para seguir un camino no violento en la resolución de conflictos.Requisito: Haber cursado DR Aikido I."}
   ]
  },
  "DR250A": {
+  "2027": [
+   {"seccion":"1","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Ejercicios que desarrollan la fuerza y resistencia aeróbica a través del uso de técnicas del boxeo"},
+   {"seccion":"2","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Ejercicios que desarrollan la fuerza y resistencia aeróbica a través del uso de técnicas del boxeo"},
+   {"seccion":"3","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Martes","16:15","17:45"],["Cátedra","Jueves","16:15","17:45"]],"nota":"Ejercicios que desarrollan la fuerza y resistencia aeróbica a través del uso de técnicas del boxeo"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Ejercicios que desarrollan la fuerza y resistencia aeróbica a través del uso de técnicas del boxeo"},
    {"seccion":"2","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Ejercicios que desarrollan la fuerza y resistencia aeróbica a través del uso de técnicas del boxeo"},
@@ -7506,6 +7543,11 @@
   ]
  },
  "DR251A": {
+  "2027": [
+   {"seccion":"1","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Ejercicios que desarrollan la fuerza y resistencia aeróbica a través del uso de técnicas del boxeo"},
+   {"seccion":"2","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Ejercicios que desarrollan la fuerza y resistencia aeróbica a través del uso de técnicas del boxeo"},
+   {"seccion":"3","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Martes","16:15","17:45"],["Cátedra","Jueves","16:15","17:45"]],"nota":"Ejercicios que desarrollan la fuerza y resistencia aeróbica a través del uso de técnicas del boxeo"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Ejercicios que desarrollan la fuerza y resistencia aeróbica a través del uso de técnicas del boxeo"},
    {"seccion":"2","profes":["Hugo Basaure U."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Ejercicios que desarrollan la fuerza y resistencia aeróbica a través del uso de técnicas del boxeo"},
@@ -7523,6 +7565,10 @@
   ]
  },
  "DR301A": {
+  "2027": [
+   {"seccion":"1","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Desarrollo de habilidades técnicas y tácticas del fútbol sala. Requisito: Salud compatible con el ejercicio físico"},
+   {"seccion":"2","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Desarrollo de habilidades técnicas y tácticas del fútbol sala. Requisito: Salud compatible con el ejercicio físico"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Requisito: Salud compatible con el ejercicio físico"},
    {"seccion":"2","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Requisito: Salud compatible con el ejercicio físico"}
@@ -7541,6 +7587,10 @@
   ]
  },
  "DR301B": {
+  "2027": [
+   {"seccion":"1","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Desarrollo de habilidades técnicas y tácticas del fútbol sala. Requisito: Haber cursado DR Futsal varones I y salud compatible con el ejercicio físico"},
+   {"seccion":"2","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Desarrollo de habilidades técnicas y tácticas del fútbol sala.Requisito: Haber cursado DR Futsal varones I y salud compatible con el ejercicio físico"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Requisito: Haber cursado DR Futsal varones I y salud compatible con el ejercicio físico"},
    {"seccion":"2","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Requisito: Haber cursado DR Futsal varones I y salud compatible con el ejercicio físico"}
@@ -7575,6 +7625,10 @@
   ]
  },
  "DR313A": {
+  "2027": [
+   {"seccion":"1","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"]],"nota":"Desarrollo de habilidades técnicas y tácticas del fútbol sala. Requisito: Salud compatible con el ejercicio físico"},
+   {"seccion":"2","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Viernes","08:30","10:00"]],"nota":"Desarrollo de habilidades técnicas y tácticas del fútbol sala. Requisito: Salud compatible con el ejercicio físico"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"]],"nota":"Requisito: Salud compatible con el ejercicio físico"},
    {"seccion":"2","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Viernes","08:30","10:00"]],"nota":"Requisito: Salud compatible con el ejercicio físico"}
@@ -7591,6 +7645,10 @@
   ]
  },
  "DR313B": {
+  "2027": [
+   {"seccion":"1","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"]],"nota":"Desarrollo de habilidades técnicas y tácticas del fútbol sala.Requisito: Haber cursado DR Futsal mixto I y salud compatible con el ejercicio físico"},
+   {"seccion":"2","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Viernes","08:30","10:00"]],"nota":"Desarrollo de habilidades técnicas y tácticas del fútbol sala.Requisito:Haber curdado DR Futsal Mixto I. Salud compatible con el ejercicio físico"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"]],"nota":"Requisito: Haber cursado DR Futsal mixto I y salud compatible con el ejercicio físico"},
    {"seccion":"2","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Viernes","08:30","10:00"]],"nota":"Requisito: Salud compatible con el ejercicio físico"}
@@ -7599,7 +7657,16 @@
    {"seccion":"1","profes":["Marcelo Berríos E."],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"]],"nota":"Requisito: Haber cursado DR Futsal mixto I y salud compatible con el ejercicio físico"}
   ]
  },
+ "DR316A": {
+  "2027": [
+   {"seccion":"1","profes":["Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","14:30","16:00"],["Cátedra","Viernes","14:30","16:00"]],"nota":"Desarrollo de habilidades técnicas y tácticas del fútbol en espacios reducidos Requisito: Salud compatible con el ejercicio físico"}
+  ]
+ },
  "DR320A": {
+  "2027": [
+   {"seccion":"1","profes":[],"bloques":[],"nota":"Requisito: Salud compatible con el ejercicio físico"},
+   {"seccion":"2","profes":["Felipe Arriagada"],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Requisito: Salud compatible con el ejercicio físico"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Felipe Arriagada"],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Requisito: Salud compatible con el ejercicio físico"},
    {"seccion":"2","profes":["Felipe Arriagada"],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Requisito: Salud compatible con el ejercicio físico"}
@@ -7618,6 +7685,10 @@
   ]
  },
  "DR320B": {
+  "2027": [
+   {"seccion":"1","profes":["Felipe Arriagada"],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]]},
+   {"seccion":"2","profes":["Felipe Arriagada"],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Requisito: Haber cursado DR Voleibol I y salud compatible con el ejercicio físico"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Felipe Arriagada"],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Requisito: Haber cursado DR Voleibol I y salud compatible con el ejercicio físico"},
    {"seccion":"2","profes":["Felipe Arriagada"],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Requisito: Haber cursado DR Voleibol I y salud compatible con el ejercicio físico"}
@@ -7636,6 +7707,10 @@
   ]
  },
  "DR331A": {
+  "2027": [
+   {"seccion":"1","profes":["Julio Figueroa C."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Viernes","08:30","10:00"]],"nota":"Requisito: Salud compatible con el ejercicio físico"},
+   {"seccion":"2","profes":["Julio Figueroa C."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Viernes","10:15","11:45"]],"nota":"Requisito: Salud compatible con el ejercicio físico"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Julio Figueroa C."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Viernes","08:30","10:00"]],"nota":"Requisito: Salud compatible con el ejercicio físico"},
    {"seccion":"2","profes":["Julio Figueroa C."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Viernes","10:15","11:45"]],"nota":"Requisito: Salud compatible con el ejercicio físico"}
@@ -7651,6 +7726,10 @@
   ]
  },
  "DR331B": {
+  "2027": [
+   {"seccion":"1","profes":["Julio Figueroa C."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Viernes","08:30","10:00"]],"nota":"Requisito: Haber cursado DR Básquetbol I. Salud compatible con el ejercicio físico"},
+   {"seccion":"2","profes":["Julio Figueroa C."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Viernes","10:15","11:45"]],"nota":"Requisito: Haber cursado DR Básquetbol I. Salud compatible con el ejercicio físico"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Julio Figueroa C."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Viernes","08:30","10:00"]],"nota":"Requisito: Haber cursado DR Básquetbol I. Salud compatible con el ejercicio físico"},
    {"seccion":"2","profes":["Julio Figueroa C."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Viernes","10:15","11:45"]],"nota":"Requisito: Haber cursado DR Básquetbol I. Salud compatible con el ejercicio físico"}
@@ -7666,6 +7745,9 @@
   ]
  },
  "DR332A": {
+  "2027": [
+   {"seccion":"1","profes":["Julio Figueroa C."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"nota":"Requisito: Salud compatible con el ejercicio físico"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Julio Figueroa C."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"nota":"Requisito: Salud compatible con el ejercicio físico"}
   ],
@@ -7680,6 +7762,9 @@
   ]
  },
  "DR332B": {
+  "2027": [
+   {"seccion":"1","profes":["Julio Figueroa C."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"nota":"Requisito: Haber cursado DR Básquetbol Damas I. Salud compatible con el ejercicio físico."}
+  ],
   "2026": [
    {"seccion":"1","profes":["Julio Figueroa C."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"nota":"Requisito: Haber cursado DR Básquetbol Damas I. Salud compatible con el ejercicio físico."}
   ],
@@ -7705,6 +7790,9 @@
   ]
  },
  "DR340A": {
+  "2027": [
+   {"seccion":"1","profes":["Víctor Reyes"],"bloques":[["Cátedra","Martes","16:15","17:45"],["Cátedra","Jueves","16:15","17:45"]],"nota":"Deporte que se practica utilizando solo las manos y se intentan introducir el balón en el arco del adversario."}
+  ],
   "2026": [
    {"seccion":"1","profes":["Víctor Reyes"],"bloques":[["Cátedra","Martes","16:15","17:45"],["Cátedra","Jueves","16:15","17:45"]],"nota":"Deporte que se practica utilizando solo las manos y se intentan introducir el balón en el arco del adversario."}
   ],
@@ -7719,6 +7807,14 @@
   ]
  },
  "DR400A": {
+  "2027": [
+   {"seccion":"1","profes":["Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Viernes","08:30","10:00"]],"nota":"Requisito: Saber nadar crol aunque el estilo presente errores técnicos. ATENCIÓN: Evaluación diagnóstica la primera semana de clases para confirmar habilidades técnicas. Sin el nivel requerido, se sugiere buscar otra opción a través de \"modifica\" porque no se le aceptará en el curso DR"},
+   {"seccion":"2","profes":["Marcelo Berríos E.","Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Viernes","10:15","11:45"]]},
+   {"seccion":"3","profes":["Marcelo Berríos E.","Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"nota":"Requisito: Saber nadar crol aunque el estilo presente errores técnicos. ATENCIÓN: Evaluación diagnóstica la primera semana de clases para confirmar habilidades técnicas. Sin el nivel requerido, se sugiere buscar otra opción a través de \"modifica\" porque no se le aceptará en el curso DR"},
+   {"seccion":"4","profes":["Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","16:15","17:45"],["Cátedra","Miércoles","16:15","17:45"]],"nota":"Requisito: Saber nadar crol aunque el estilo presente errores técnicos. ATENCIÓN: Evaluación diagnóstica la primera semana de clases para confirmar habilidades técnicas. Sin el nivel requerido, se sugiere buscar otra opción a través de \"modifica\" porque no se le aceptará en el curso DR"},
+   {"seccion":"5","profes":["Mónica Vásquez C.","Mauricio Mignogna A."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"No es necesario tener conocimientos previos de natación"},
+   {"seccion":"6","profes":["Mauricio Mignogna A."],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"]],"nota":"No es necesario tener conocimientos previos de natación"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Viernes","08:30","10:00"]],"nota":"Requisito: Saber nadar crol aunque el estilo presente errores técnicos. ATENCIÓN: Evaluación diagnóstica la primera semana de clases para confirmar habilidades técnicas. Sin el nivel requerido, se sugiere buscar otra opción a través de \"modifica\" porque no se le aceptará en el curso DR"},
    {"seccion":"2","profes":["Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Viernes","10:15","11:45"]],"nota":"Requisito: Saber nadar crol aunque el estilo presente errores técnicos. ATENCIÓN: Evaluación diagnóstica la primera semana de clases para confirmar habilidades técnicas. Sin el nivel requerido, se sugiere buscar otra opción a través de \"modifica\" porque no se le aceptará en el curso DR"},
@@ -7753,6 +7849,14 @@
   ]
  },
  "DR400B": {
+  "2027": [
+   {"seccion":"1","profes":["Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Viernes","08:30","10:00"]],"nota":"Requisito: Saber nadar crol aunque el estilo presente errores técnicos. ATENCIÓN: Evaluación diagnóstica la primera semana de clases para confirmar habilidades técnicas. Sin el nivel requerido, se sugiere buscar otra opción a través de \"modifica\" porque no se le aceptará en el curso DR"},
+   {"seccion":"2","profes":["Marcelo Berríos E.","Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Viernes","10:15","11:45"]],"nota":"Requisito: Saber nadar crol aunque el estilo presente errores técnicos. ATENCIÓN: Evaluación diagnóstica la primera semana de clases para confirmar habilidades técnicas. Sin el nivel requerido, se sugiere buscar otra opción a través de \"modifica\" porque no se le aceptará en el curso DR"},
+   {"seccion":"3","profes":["Marcelo Berríos E.","Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"nota":"Requisito: Saber nadar crol aunque el estilo presente errores técnicos. ATENCIÓN: Evaluación diagnóstica la primera semana de clases para confirmar habilidades técnicas. Sin el nivel requerido, se sugiere buscar otra opción a través de \"modifica\" porque no se le aceptará en el curso DR"},
+   {"seccion":"4","profes":["Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","16:15","17:45"],["Cátedra","Miércoles","16:15","17:45"]],"nota":"Requisito: Saber nadar crol aunque el estilo presente errores técnicos. ATENCIÓN: Evaluación diagnóstica la primera semana de clases para confirmar habilidades técnicas. Sin el nivel requerido, se sugiere buscar otra opción a través de \"modifica\" porque no se le aceptará en el curso DR"},
+   {"seccion":"5","profes":["Mónica Vásquez C.","Mauricio Mignogna A."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"No es necesario tener conocimientos previos de natación"},
+   {"seccion":"6","profes":["Gisel Rodiño S.","Mauricio Mignogna A."],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"]],"nota":"No es necesario tener conocimientos previos de natación"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Viernes","08:30","10:00"]],"nota":"Requisito: Saber nadar crol aunque el estilo presente errores técnicos. ATENCIÓN: Evaluación diagnóstica la primera semana de clases para confirmar habilidades técnicas. Sin el nivel requerido, se sugiere buscar otra opción a través de \"modifica\" porque no se le aceptará en el curso DR"},
    {"seccion":"2","profes":["Mauricio Mignogna A."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Viernes","10:15","11:45"]],"nota":"Requisito: Saber nadar crol aunque el estilo presente errores técnicos. ATENCIÓN: Evaluación diagnóstica la primera semana de clases para confirmar habilidades técnicas. Sin el nivel requerido, se sugiere buscar otra opción a través de \"modifica\" porque no se le aceptará en el curso DR"},
@@ -7787,6 +7891,10 @@
   ]
  },
  "DR410A": {
+  "2027": [
+   {"seccion":"1","profes":["Rodolfo Catalan G."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Miércoles","08:30","10:00"]],"nota":"Requisito: Salud compatible con el ejercicio físico"},
+   {"seccion":"2","profes":["Rodolfo Catalan G."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Miércoles","10:15","11:45"]],"nota":"Requisito: Salud compatible con el ejercicio físico"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Rodolfo Catalan G."],"bloques":[["Cátedra","Lunes","08:30","10:00"],["Cátedra","Miércoles","08:30","10:00"]],"nota":"Requisito: Salud compatible con el ejercicio físico"},
    {"seccion":"2","profes":["Rodolfo Catalan G."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Miércoles","10:15","11:45"]],"nota":"Requisito: Salud compatible con el ejercicio físico"}
@@ -7805,6 +7913,9 @@
   ]
  },
  "DR410B": {
+  "2027": [
+   {"seccion":"1","profes":["Rodolfo Catalan G."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"nota":"Requisito: Haber cursado DR Tenis I y salud compatible con el ejercicio físico"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Rodolfo Catalan G."],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"nota":"Requisito: Haber cursado DR Tenis I y salud compatible con el ejercicio físico"}
   ],
@@ -7819,6 +7930,10 @@
   ]
  },
  "DR420A": {
+  "2027": [
+   {"seccion":"1","profes":["Héctor Moreno Cabrera"],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Viernes","10:15","11:45"]],"nota":"Requisito: Salud compatible con el ejercicio físico"},
+   {"seccion":"2","profes":["Héctor Moreno Cabrera"],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"nota":"Requisito: Salud compatible con el ejercicio físico"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Héctor Moreno Cabrera"],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Viernes","10:15","11:45"]],"nota":"Requisito: Salud compatible con el ejercicio físico"},
    {"seccion":"2","profes":["Héctor Moreno Cabrera"],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"nota":"Requisito: Salud compatible con el ejercicio físico"}
@@ -7837,6 +7952,10 @@
   ]
  },
  "DR420B": {
+  "2027": [
+   {"seccion":"1","profes":["Héctor Moreno Cabrera"],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Viernes","10:15","11:45"]],"nota":"Requisitos: Haber cursado DR Tenis Mesa I y salud compatible con el ejercicio físico."},
+   {"seccion":"2","profes":["Héctor Moreno Cabrera"],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"nota":"Requisitos: Haber cursado DR Tenis Mesa I y salud compatible con el ejercicio físico."}
+  ],
   "2026": [
    {"seccion":"1","profes":["Héctor Moreno Cabrera"],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Viernes","10:15","11:45"]],"nota":"Requisitos: Haber cursado DR Tenis Mesa I y salud compatible con el ejercicio físico."},
    {"seccion":"2","profes":["Héctor Moreno Cabrera"],"bloques":[["Cátedra","Lunes","12:00","13:30"],["Cátedra","Viernes","12:00","13:30"]],"nota":"Requisitos: Haber cursado DR Tenis Mesa I y salud compatible con el ejercicio físico."}
@@ -7855,6 +7974,9 @@
   ]
  },
  "DR430A": {
+  "2027": [
+   {"seccion":"1","profes":["Quentin Zaparucha"],"bloques":[["Cátedra","Lunes","14:30","16:00"],["Cátedra","Miércoles","14:30","16:00"]],"nota":"Requisitos: Salud compatible con la actividad física"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Quentin Zaparucha"],"bloques":[["Cátedra","Lunes","14:30","16:00"],["Cátedra","Miércoles","14:30","16:00"]],"nota":"Requisitos: Salud compatible con la actividad física"}
   ],
@@ -7867,6 +7989,10 @@
   ]
  },
  "DR500A": {
+  "2027": [
+   {"seccion":"1","profes":["Felipe Escudero D."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Juego mental que estimula la concentración y la estrategia ."},
+   {"seccion":"2","profes":["Felipe Escudero D."],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"]],"nota":"Juego mental que estimula la concentración y la estrategia"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Felipe Escudero D."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Juego mental que estimula la concentración y la estrategia . Requisito: Haber cursado DR Yoga I"},
    {"seccion":"2","profes":["Felipe Escudero D."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Juego mental que estimula la concentración y la estrategia"}
@@ -7885,6 +8011,10 @@
   ]
  },
  "DR500B": {
+  "2027": [
+   {"seccion":"1","profes":["Felipe Escudero D."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Juego mental que estimula la concentración y la estrategia. Requisito: Haber cursado DR Ajedrez I"},
+   {"seccion":"2","profes":["Felipe Escudero D."],"bloques":[["Cátedra","Martes","12:00","13:30"],["Cátedra","Jueves","12:00","13:30"]],"nota":"Juego mental que estimula la concentración y la estrategia. Requisito: Haber cursado DR Ajedrez I"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Felipe Escudero D."],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Juego mental que estimula la concentración y la estrategia. Requisito: Haber cursado DR Ajedrez I"},
    {"seccion":"2","profes":["Felipe Escudero D."],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Juego mental que estimula la concentración y la estrategia. Requisito: Haber cursado DR Ajedrez I"}
@@ -7902,6 +8032,9 @@
   ]
  },
  "DR520A": {
+  "2027": [
+   {"seccion":"1","profes":["Ruth Contreras S."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Miércoles","10:15","11:45"]],"nota":"Técnicas de relajación y autoconocimiento"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Ruth Contreras S."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Miércoles","10:15","11:45"]],"nota":"Técnicas de relajación y autoconocimiento"}
   ],
@@ -7916,6 +8049,9 @@
   ]
  },
  "DR520B": {
+  "2027": [
+   {"seccion":"1","profes":["Ruth Contreras S."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Miércoles","10:15","11:45"]],"nota":"Técnicas de relajación y autoconocimiento. Requisito: Tener cursado Yoga I."}
+  ],
   "2026": [
    {"seccion":"1","profes":["Ruth Contreras S."],"bloques":[["Cátedra","Lunes","10:15","11:45"],["Cátedra","Miércoles","10:15","11:45"]],"nota":"Técnicas de relajación y autoconocimiento. Requisito: Tener cursado Yoga I."}
   ],
@@ -7930,11 +8066,18 @@
   ]
  },
  "DR540A": {
+  "2027": [
+   {"seccion":"1","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Lunes","14:30","16:00"],["Cátedra","Viernes","14:30","16:00"]],"nota":"Técnicas de relajación y atención plena"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Lunes","14:30","16:00"],["Cátedra","Viernes","14:30","16:00"]],"nota":"Técnicas de relajación y atención plena"}
   ]
  },
  "DR601A": {
+  "2027": [
+   {"seccion":"1","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Martes","14:30","16:00"],["Cátedra","Jueves","14:30","16:00"]],"nota":"Curso orientado al aprendizaje de distintos ritmos de baile de pareja"},
+   {"seccion":"2","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Martes","16:15","17:45"],["Cátedra","Jueves","16:15","17:45"]],"nota":"Curso orientado al aprendizaje de distintos ritmos de baile de pareja"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Martes","14:30","16:00"],["Cátedra","Jueves","14:30","16:00"]],"nota":"Curso orientado al aprendizaje de distintos ritmos de baile de pareja"},
    {"seccion":"2","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Martes","16:15","17:45"],["Cátedra","Jueves","16:15","17:45"]],"nota":"Curso orientado al aprendizaje de distintos ritmos de baile de pareja"}
@@ -7954,6 +8097,10 @@
   ]
  },
  "DR602A": {
+  "2027": [
+   {"seccion":"1","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Martes","14:30","16:00"],["Cátedra","Jueves","14:30","16:00"]],"nota":"Curso orientado al aprendizaje de distintos ritmos de baile de pareja"},
+   {"seccion":"2","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Martes","16:15","17:45"],["Cátedra","Jueves","16:15","17:45"]],"nota":"Curso orientado al aprendizaje de distintos ritmos de baile de pareja"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Martes","14:30","16:00"],["Cátedra","Jueves","14:30","16:00"]],"nota":"Curso orientado al aprendizaje de distintos ritmos de baile de pareja"},
    {"seccion":"2","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Martes","16:15","17:45"],["Cátedra","Jueves","16:15","17:45"]],"nota":"Curso orientado al aprendizaje de distintos ritmos de baile de pareja"}
@@ -7972,7 +8119,20 @@
    {"seccion":"2","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Martes","14:30","16:00"],["Cátedra","Jueves","14:30","16:00"]],"nota":"Curso orientado al aprendizaje de distintos ritmos de baile de pareja"}
   ]
  },
+ "DR605A": {
+  "2027": [
+   {"seccion":"1","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Lunes","16:15","17:45"],["Cátedra","Miércoles","16:15","17:45"]],"nota":"Curso orientado al aprendizaje de distintos ritmos de baile de pareja"}
+  ]
+ },
+ "DR606A": {
+  "2027": [
+   {"seccion":"1","profes":["Carolina Andrade P."],"bloques":[["Cátedra","Lunes","16:15","17:45"],["Cátedra","Miércoles","16:15","17:45"]],"nota":"Curso orientado al aprendizaje de distintos ritmos de baile de pareja"}
+  ]
+ },
  "DR610A": {
+  "2027": [
+   {"seccion":"1","profes":["Rodrigo Andrés Saldívar Ferrer"],"bloques":[["Cátedra","Martes","14:30","16:00"],["Cátedra","Jueves","14:30","16:00"]],"nota":"Ejecución con guitarra de repertorio de obras clásicas contribuyendo a la expresión de emociones a través de la música."}
+  ],
   "2026": [
    {"seccion":"1","profes":["Rodrigo Andrés Saldívar Ferrer"],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Ejecución con guitarra de repertorio de obras clásicas contribuyendo a la expresión de emociones a través de la música."}
   ],
@@ -7987,6 +8147,9 @@
   ]
  },
  "DR610B": {
+  "2027": [
+   {"seccion":"1","profes":["Rodrigo Andrés Saldívar Ferrer"],"bloques":[["Cátedra","Martes","14:30","16:00"],["Cátedra","Jueves","14:30","16:00"]],"nota":"Ejecución con guitarra de repertorio de obras clásicas contribuyendo a la expresión de emociones a través de la música. Requisito: Haber tomado el DR Guitarra Clásica I"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Rodrigo Andrés Saldívar Ferrer"],"bloques":[["Cátedra","Martes","08:30","10:00"],["Cátedra","Jueves","08:30","10:00"]],"nota":"Ejecución con guitarra de repertorio de obras clásicas contribuyendo a la expresión de emociones a través de la música. Requisito: Haber tomado el DR Guitarra Clásica I"}
   ],
@@ -8001,6 +8164,9 @@
   ]
  },
  "DR615A": {
+  "2027": [
+   {"seccion":"1","profes":["Rodrigo Andrés Saldívar Ferrer"],"bloques":[["Cátedra","Martes","16:15","17:45"],["Cátedra","Jueves","16:15","17:45"]],"nota":"Ejecución con guitarra de repertorio de obras populares contribuyendo a la expresión de emociones a través de la música"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Rodrigo Andrés Saldívar Ferrer"],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Ejecución con guitarra de repertorio de obras populares contribuyendo a la expresión de emociones a través de la música"}
   ],
@@ -8015,6 +8181,9 @@
   ]
  },
  "DR615B": {
+  "2027": [
+   {"seccion":"1","profes":["Rodrigo Andrés Saldívar Ferrer"],"bloques":[["Cátedra","Martes","16:15","17:45"],["Cátedra","Jueves","16:15","17:45"]],"nota":"Ejecución con guitarra de repertorio de obras populares contribuyendo a la expresión de emociones a través de la música"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Rodrigo Andrés Saldívar Ferrer"],"bloques":[["Cátedra","Martes","10:15","11:45"],["Cátedra","Jueves","10:15","11:45"]],"nota":"Ejecución con guitarra de repertorio de obras populares contribuyendo a la expresión de emociones a través de la música"}
   ]
@@ -8040,6 +8209,9 @@
   ]
  },
  "DR720A": {
+  "2027": [
+   {"seccion":"1","profes":["Edgar Pinto"],"bloques":[["Cátedra","Martes","16:15","17:45"],["Cátedra","Jueves","16:15","17:45"]],"nota":"Requisito: cámara fotográfica digital o celular inteligente"}
+  ],
   "2026": [
    {"seccion":"1","profes":["Edgar Pinto"],"bloques":[["Cátedra","Martes","16:15","17:45"],["Cátedra","Jueves","16:15","17:45"]],"nota":"Requisito: cámara fotográfica digital o celular inteligente"}
   ],
@@ -8054,6 +8226,9 @@
   ]
  },
  "DR800A": {
+  "2027": [
+   {"seccion":"1","profes":["Gisel Rodiño S."],"bloques":[],"nota":"Cursos SÓLO para estudiantes que integran una selección deportiva o RAMA. IMPORTANTE: Al inscribirse, en Justificación, DEBE mencionar: Deporte, Nombre completo del Entrenador e indicar si es seleccionado de la facultad, de la Universidad o seleccionado Nacional. Requisitos: Presentar un estado salud compatible ,sin lesiones al inscribir."}
+  ],
   "2026": [
    {"seccion":"1","profes":["Gisel Rodiño S."],"bloques":[],"nota":"Cursos SÓLO para estudiantes que integran una selección deportiva o RAMA. IMPORTANTE: Al inscribirse, en Justificación, DEBE mencionar: Deporte, Nombre completo del Entrenador e indicar si es seleccionado de la facultad, de la Universidad o seleccionado Nacional. Requisitos: Presentar un estado salud compatible ,sin lesiones al inscribir."}
   ],
@@ -8068,6 +8243,9 @@
   ]
  },
  "DR800B": {
+  "2027": [
+   {"seccion":"1","profes":["Gisel Rodiño S."],"bloques":[],"nota":"Cursos SÓLO para estudiantes que integran una selección deportiva o RAMA. IMPORTANTE: Al inscribirse, en Justificación, DEBE mencionar: Deporte, Nombre completo del Entrenador e indicar si es seleccionado de la facultad, de la Universidad o seleccionado Nacional. Requisitos: Presentar un estado salud compatible ,sin lesiones al inscribir."}
+  ],
   "2026": [
    {"seccion":"1","profes":["Gisel Rodiño S."],"bloques":[],"nota":"Cursos SÓLO para estudiantes que integran una selección deportiva o RAMA. IMPORTANTE: Al inscribirse, en Justificación, DEBE mencionar: Deporte, Nombre completo del Entrenador e indicar si es seleccionado de la facultad, de la Universidad o seleccionado Nacional. Requisitos: Presentar un estado salud compatible ,sin lesiones al inscribir."}
   ],

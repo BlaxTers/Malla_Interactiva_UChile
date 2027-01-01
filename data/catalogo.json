@@ -18967,20 +18967,20 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR100B": {
     "codigo": "DR100B",
     "nombre": "Acondicionamiento Físico Avanzado",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=234121",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=246850",
     "requisitos": "DR100A",
     "equivalencias": "",
     "estaciones": [
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR101A": {
     "codigo": "DR101A",
@@ -19044,7 +19044,7 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR160B": {
     "codigo": "DR160B",
@@ -19071,20 +19071,20 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR200B": {
     "codigo": "DR200B",
     "nombre": "Taekwondo II",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=241266",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=246854",
     "requisitos": "DR200A",
     "equivalencias": "",
     "estaciones": [
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR210A": {
     "codigo": "DR210A",
@@ -19097,7 +19097,7 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR230A": {
     "codigo": "DR230A",
@@ -19110,20 +19110,20 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR230B": {
     "codigo": "DR230B",
     "nombre": "Aikido II",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=241526",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=246866",
     "requisitos": "DR230A",
     "equivalencias": "",
     "estaciones": [
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR250A": {
     "codigo": "DR250A",
@@ -19136,7 +19136,7 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR251A": {
     "codigo": "DR251A",
@@ -19149,7 +19149,7 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR301A": {
     "codigo": "DR301A",
@@ -19162,20 +19162,20 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR301B": {
     "codigo": "DR301B",
     "nombre": "Futsal Varones II",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=234225",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=246910",
     "requisitos": "DR301A",
     "equivalencias": "",
     "estaciones": [
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR311A": {
     "codigo": "DR311A",
@@ -19214,20 +19214,32 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR313B": {
     "codigo": "DR313B",
     "nombre": "Futsal Mixto II",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=234237",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=246914",
     "requisitos": "DR313A",
     "equivalencias": "",
     "estaciones": [
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
+  },
+  "DR316A": {
+    "codigo": "DR316A",
+    "nombre": "Futbolito varones",
+    "creditos": 3,
+    "url_programa": "",
+    "requisitos": "",
+    "equivalencias": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "ultimo_anio": 2027
   },
   "DR320A": {
     "codigo": "DR320A",
@@ -19240,20 +19252,20 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR320B": {
     "codigo": "DR320B",
     "nombre": "Voleibol II",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=241270",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=246922",
     "requisitos": "DR320A",
     "equivalencias": "",
     "estaciones": [
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR331A": {
     "codigo": "DR331A",
@@ -19266,20 +19278,20 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR331B": {
     "codigo": "DR331B",
     "nombre": "Basquetbol Varones  II",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=234177",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=246894",
     "requisitos": "DR331A",
     "equivalencias": "",
     "estaciones": [
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR332A": {
     "codigo": "DR332A",
@@ -19292,20 +19304,20 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR332B": {
     "codigo": "DR332B",
     "nombre": "Basquetbol Damas II",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=234185",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=246898",
     "requisitos": "DR332A",
     "equivalencias": "",
     "estaciones": [
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR333A": {
     "codigo": "DR333A",
@@ -19331,7 +19343,7 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR350A": {
     "codigo": "DR350A",
@@ -19356,7 +19368,7 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR400B": {
     "codigo": "DR400B",
@@ -19369,7 +19381,7 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR410A": {
     "codigo": "DR410A",
@@ -19382,7 +19394,7 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR410B": {
     "codigo": "DR410B",
@@ -19394,7 +19406,7 @@
     "estaciones": [
       "Otoño"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR420A": {
     "codigo": "DR420A",
@@ -19407,20 +19419,20 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR420B": {
     "codigo": "DR420B",
     "nombre": "Tenis de Mesa II",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=234209",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=246906",
     "requisitos": "DR420A",
     "equivalencias": "DRB19",
     "estaciones": [
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR430A": {
     "codigo": "DR430A",
@@ -19433,7 +19445,7 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR500A": {
     "codigo": "DR500A",
@@ -19446,20 +19458,20 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR500B": {
     "codigo": "DR500B",
     "nombre": "Ajedrez II",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=234169",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=246890",
     "requisitos": "DR500A",
     "equivalencias": "",
     "estaciones": [
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR520A": {
     "codigo": "DR520A",
@@ -19472,33 +19484,33 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR520B": {
     "codigo": "DR520B",
     "nombre": "Yoga II",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=234161",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=246886",
     "requisitos": "DR520A",
     "equivalencias": "",
     "estaciones": [
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR540A": {
     "codigo": "DR540A",
     "nombre": "Mindfulness",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=235678",
+    "url_programa": "",
     "requisitos": "",
     "equivalencias": "",
     "estaciones": [
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR601A": {
     "codigo": "DR601A",
@@ -19511,7 +19523,7 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR602A": {
     "codigo": "DR602A",
@@ -19524,7 +19536,31 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
+  },
+  "DR605A": {
+    "codigo": "DR605A",
+    "nombre": "Baile social damas",
+    "creditos": 3,
+    "url_programa": "",
+    "requisitos": "",
+    "equivalencias": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "ultimo_anio": 2027
+  },
+  "DR606A": {
+    "codigo": "DR606A",
+    "nombre": "Baile social varones",
+    "creditos": 3,
+    "url_programa": "",
+    "requisitos": "",
+    "equivalencias": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "ultimo_anio": 2027
   },
   "DR610A": {
     "codigo": "DR610A",
@@ -19537,20 +19573,20 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR610B": {
     "codigo": "DR610B",
     "nombre": "Guitarra Clásica II",
     "creditos": 3,
-    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=234253",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=246926",
     "requisitos": "DR610A",
     "equivalencias": "",
     "estaciones": [
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR615A": {
     "codigo": "DR615A",
@@ -19563,20 +19599,20 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR615B": {
     "codigo": "DR615B",
     "nombre": "Guitarra Popular II",
     "creditos": 3,
-    "url_programa": "",
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=246930",
     "requisitos": "DR615A",
     "equivalencias": "",
     "estaciones": [
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR700A": {
     "codigo": "DR700A",
@@ -19627,7 +19663,7 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR800A": {
     "codigo": "DR800A",
@@ -19640,7 +19676,7 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR800B": {
     "codigo": "DR800B",
@@ -19653,7 +19689,7 @@
       "Otoño",
       "Primavera"
     ],
-    "ultimo_anio": 2026
+    "ultimo_anio": 2027
   },
   "DR900A": {
     "codigo": "DR900A",
