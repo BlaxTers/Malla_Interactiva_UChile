@@ -1277,7 +1277,7 @@ function obtenerPlantillasElectivos(configElectivos = {}) {
             codigo: codigoPlantilla,
             nombre: info.nombre_alt || info.nombre,
             creditos: Number(info.creditos || 0),
-            semestre: Number(info.semestre || 1),
+            semestre: Number(info.semestre ?? 1),
             bloque_id: info.bloque_id || '',
             plantilla_codigo: codigoPlantilla,
             plantilla_nombre: info.nombre_alt || info.nombre,
@@ -1300,7 +1300,7 @@ function normalizarRamos(ramos = {}, configElectivos = {}) {
         codigo: ramo.codigo,
         nombre: ramo.nombre,
         creditos: Number(ramo.creditos || 0),
-        semestre: Number(ramo.semestre || 1),
+        semestre: Number(ramo.semestre ?? 1),
         requisitos: ramo.requisitos || '',
         equivalencias: ramo.equivalencias || '',
         url_programa: ramo.url_programa || '',
@@ -1673,9 +1673,14 @@ async function irPaso2(configId = '') {
 
 function obtenerSemestres(detalle) {
     const semestres = new Set();
-    detalle.ramos.forEach((r) => semestres.add(Number(r.semestre || 1)));
-    return [...semestres].sort((a, b) => a - b);
+    detalle.ramos.forEach((r) => semestres.add(Number(r.semestre ?? 1)));
+    // Las filas sin número de semestre van al final
+    const orden = (semestre) => (semestre > 0 ? semestre : 1000 - semestre);
+    return [...semestres].sort((a, b) => orden(a) - orden(b));
 }
+
+// Lo que no tiene un semestre conocido, y las dos filas de los minors
+const FILAS_SIN_NUMERO = { 0: 'Sin semestre', '-1': 'Obligatorios', '-2': 'Electivos' };
 
 function renderMalla(container, detalle, lado, semestres) {
     container.innerHTML = '';
@@ -1686,7 +1691,7 @@ function renderMalla(container, detalle, lado, semestres) {
 
         const header = document.createElement('div');
         header.className = 'semestre-row-header';
-        header.textContent = `Semestre ${aRomano(semestre)}`;
+        header.textContent = FILAS_SIN_NUMERO[semestre] || `Semestre ${aRomano(semestre)}`;
         header.dataset.semestre = String(semestre);
         header.dataset.lado = lado;
         header.title = `Seleccionar/deseleccionar ramos de ${header.textContent}`;

@@ -3,6 +3,7 @@ import { GUIAS } from './guiaPasos.js';
 import { estadoGlobal, guardarRamosElectivos, copiarPlan } from './estado.js';
 import { actualizarEstadosRamos, agregarListenerAElementoRamo } from './seleccion.js';
 import { agregarInfoARamo, actualizarSimbolosDeRamo } from './ramoInfo.js';
+import { ubicarEnSemestre } from './ramosGrid.js';
 import { quitarTildes, engancharCierrePorFondo } from './utils.js';
 import { actualizarPlan } from './botones.js';
 import { consumirRamoFueraMallaPorElectivo } from './generador.js';
@@ -800,8 +801,7 @@ function crearBloqueExtras(bloqueOriginal, listaRamos) {
     `;
     
     // Fijar posición en la misma columna y debajo de los existentes
-    bloqueExtra.style.gridColumn = semestre;
-    bloqueExtra.style.gridRow = existentesEnColumna + i; // Primera extra justo debajo del último presente en la columna
+    ubicarEnSemestre(bloqueExtra, semestre, existentesEnColumna + i - 1);
 
     // Agregar listener al botón de configuración del bloque extra
     const btnConfig = bloqueExtra.querySelector('.btn-config-electivo');

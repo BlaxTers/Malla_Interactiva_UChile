@@ -9,9 +9,11 @@
 <script>
     import { base } from '$app/paths';
     import { onMount } from 'svelte';
-    import { aRomano, obtenerSimbolosRamo } from '$lib/utils/malla.js';
+    import { obtenerSimbolosRamo, tituloSemestre } from '$lib/utils/malla.js';
 
     export let data;
+
+    $: numColumnas = data.ramosAgrupados.reduce((total, grupo) => total + grupo.ancho, 0);
 
     const leyenda = [
         { clase: 'simbolo simbolo-especial', texto: '⭐', label: 'AUTOR / Créditos' },
@@ -19,11 +21,6 @@
         { clase: 'simbolo simbolo-estacion simbolo-primavera', texto: 'P', label: 'Solo Primavera' },
         { clase: 'simbolo simbolo-estacion simbolo-verano', texto: 'V', label: 'Verano' }
     ];
-
-    function tituloSemestre(semestre) {
-        const numero = Number.parseInt(semestre, 10);
-        return Number.isFinite(numero) ? aRomano(numero) : semestre;
-    }
 
     function serializarDatosCarrera() {
         return {
@@ -143,20 +140,20 @@
 
     <div class="malla-y-generador">
         <div class="malla-container">
-            <div class="malla-header" style={`--num-cols: ${data.ramosAgrupados.length};`}>
+            <div class="malla-header" style={`--num-cols: ${numColumnas};`}>
                 {#each data.ramosAgrupados as grupo}
-                    <div class="semestre-header" data-semestre={grupo.semestre} title="Seleccionar/deseleccionar ramos de este semestre">
+                    <div class="semestre-header" style={`grid-column: ${grupo.columnIndex + 1} / span ${grupo.ancho};`} data-semestre={grupo.semestre} data-columna={grupo.columnIndex + 1} data-ancho={grupo.ancho} title={Number(grupo.semestre) === 0 ? 'El plan no dice en qué semestre van. Toca para seleccionarlos o quitarlos todos' : 'Seleccionar/deseleccionar ramos de esta columna'}>
                         {tituloSemestre(grupo.semestre)}
                     </div>
                 {/each}
             </div>
 
-            <div class="malla-grid" style={`--num-cols: ${data.ramosAgrupados.length};`}>
+            <div class="malla-grid" style={`--num-cols: ${numColumnas};`}>
                 {#each data.ramosAgrupados as grupo}
                     {#each grupo.ramos as ramo}
                         <div
                             class="ramo-bloque"
-                            style={`grid-column-start: ${grupo.columnIndex + 1}; grid-row-start: ${ramo.rowIndex + 1};`}
+                            style={`grid-column-start: ${ramo.columnIndex + 1}; grid-row-start: ${ramo.rowIndex + 1};`}
                             data-semestre={grupo.semestre}
                             data-nombre={ramo.nombre}
                             data-codigo={ramo.codigo}

@@ -63,6 +63,15 @@ function obtenerPlantillasElectivos(configElectivos = {}) {
     return plantillas;
 }
 
+// Las columnas sin número (0 o negativas) van al final: ver tituloSemestre en lib/utils/malla.js
+function ordenSemestre(semestre) {
+    const numero = Number.parseInt(semestre, 10);
+    return numero > 0 ? numero : 1000 - numero;
+}
+
+// Los grupos sin número pueden tener muchos ramos: se reparten en columnas de hasta 6
+const RAMOS_POR_COLUMNA = 6;
+
 function agruparRamosPorSemestre(ramos = []) {
     const grupos = new Map();
 
@@ -74,16 +83,26 @@ function agruparRamosPorSemestre(ramos = []) {
         grupos.get(semestre).push(ramo);
     }
 
+    let columnaLibre = 0;
+
     return [...grupos.entries()]
-        .sort(([semA], [semB]) => Number.parseInt(semA, 10) - Number.parseInt(semB, 10))
-        .map(([semestre, lista], columnIndex) => ({
-            semestre,
-            columnIndex,
-            ramos: lista.map((ramo, rowIndex) => ({
-                ...ramo,
-                rowIndex
-            }))
-        }));
+        .sort(([semA], [semB]) => ordenSemestre(semA) - ordenSemestre(semB))
+        .map(([semestre, lista]) => {
+            const ancho = Number.parseInt(semestre, 10) > 0 ? 1 : Math.ceil(lista.length / RAMOS_POR_COLUMNA);
+            const columnIndex = columnaLibre;
+            columnaLibre += ancho;
+
+            return {
+                semestre,
+                columnIndex,
+                ancho,
+                ramos: lista.map((ramo, i) => ({
+                    ...ramo,
+                    columnIndex: columnIndex + (i % ancho),
+                    rowIndex: Math.floor(i / ancho)
+                }))
+            };
+        });
 }
 
 function recopilarCodigosCatalogo(ramos, electivos) {

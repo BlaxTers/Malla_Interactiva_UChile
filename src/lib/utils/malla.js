@@ -22,6 +22,17 @@ export function aRomano(num) {
     return resultado;
 }
 
+// Lo que no tiene un semestre conocido, y las dos columnas de los minors
+const COLUMNAS_SIN_NUMERO = { 0: 'Sin semestre', '-1': 'Obligatorios', '-2': 'Electivos' };
+
+export function tituloSemestre(semestre) {
+    const numero = Number.parseInt(semestre, 10);
+    if (!Number.isFinite(numero)) {
+        return semestre;
+    }
+    return COLUMNAS_SIN_NUMERO[numero] || aRomano(numero);
+}
+
 export function obtenerSimbolosRamo(ramo) {
     const simbolos = [];
     const requisitos = String(ramo?.requisitos || '');

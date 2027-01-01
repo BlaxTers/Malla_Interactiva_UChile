@@ -1921,7 +1921,8 @@ html[data-theme="dark"] .ramo-bloque.abre { background: #14444a; border-color: #
     }
 
     .malla-container {
-        width: 100%;
+        width: fit-content;
+        margin-inline: auto;
     }
 
     .generador-contenedor {
