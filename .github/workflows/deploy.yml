@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - sveltekit      # Única rama que publica la página
+      - main           # Única rama que publica la página
   workflow_dispatch:   # También permite disparo manual desde la UI de GitHub
 
 permissions:

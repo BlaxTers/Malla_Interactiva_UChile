@@ -25,9 +25,9 @@ La primera versión la hice con Flask, que armaba las páginas con plantillas de
 
 | Rama | Versión |
 |---|---|
-| `main` | Flask con plantillas de Jinja2, la original |
+| `flask` | Flask con plantillas de Jinja2, la original |
 | `static` | Solo HTML y JavaScript, sin Flask |
-| `sveltekit` | La actual |
+| `main` | SvelteKit, la actual |
 
 ### Uso de IA
 
@@ -56,7 +56,7 @@ Para verla desde el celular en la misma red: `npm run dev -- --host`
 
 ## Publicación
 
-Al hacer push a `sveltekit`, GitHub Actions construye la página y la publica en GitHub Pages.
+Al hacer push a `main`, GitHub Actions construye la página y la publica en GitHub Pages.
 
 Para construirla a mano:
 

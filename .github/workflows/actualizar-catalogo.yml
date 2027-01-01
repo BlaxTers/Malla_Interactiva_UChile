@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      RAMA: sveltekit
+      RAMA: main
     steps:
       - name: Copiar el repositorio
         uses: actions/checkout@v4
