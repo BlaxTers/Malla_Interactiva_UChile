@@ -6,7 +6,7 @@ Proyecto personal universitario para planificar los ramos de las mallas de la FC
 
 No es una página oficial. Los datos salen del catálogo público de U-Campus y los horarios son de años anteriores, así que siempre hay que confirmar en U-Campus antes de inscribir ramos.
 
-## Qué se puede hacer
+## Secciones
 
 - **Malla:** ver una malla completa, armar cada semestre, elegir electivos y revisar los requisitos de cada ramo.
 - **Multimalla:** combinar dos mallas en un solo plan, por ejemplo un título con un magíster o con un minor.
@@ -17,7 +17,31 @@ Incluye licenciaturas, títulos profesionales, magísteres y minors. En algunos 
 
 Los planes se guardan solo en el navegador de cada persona. Se pueden descargar y volver a cargar como archivo.
 
-## Cómo correr la página localmente
+## Historia del proyecto
+
+Partió como un reto personal para la malla que estoy cursando, Ingeniería Civil Eléctrica, y después lo extendí a las demás mallas de la Facultad.
+
+La primera versión la hice con Flask, que armaba las páginas con plantillas de Jinja2, a partir de lo que aprendí en un curso de desarrollo web. Luego le saqué Flask y quedó solo en HTML y JavaScript, y finalmente la pasé a SvelteKit, que permite publicarla como página estática en GitHub Pages y que funcione de forma más fluida. Cada versión quedó guardada en su rama:
+
+| Rama | Versión |
+|---|---|
+| `main` | Flask con plantillas de Jinja2, la original |
+| `static` | Solo HTML y JavaScript, sin Flask |
+| `sveltekit` | La actual |
+
+### Uso de IA
+
+- **Al comienzo** trabajé prácticamente sin IA. De esa etapa viene el núcleo del proyecto: la lógica que evalúa los requisitos, la configuración de los electivos y la forma en que se relacionan los ramos. En los requisitos, GitHub Copilot me ayudó a entender un error con los paréntesis.
+- **Después** usé GitHub Copilot para el diseño, para avanzar más rápido en algunas funciones, varias de ellas extensiones de lo que ya tenía, y para pasar el proyecto de una versión a otra.
+- **En la última etapa** usé Claude para agregar funciones sobre lo que ya estaba construido, como Horario, Avance y los magísteres y minors que faltaban.
+
+Gran parte de lo que se ve hoy en la página se hizo con ayuda de IA. Sin ella me habría demorado mucho más, y hay errores que quizás no habría sabido resolver.
+
+En general, yo definía lo que quería y revisaba que lo hiciera bien. Lo de la última etapa es lo que menos he revisado, y hay partes que aún no reviso. Lo estoy haciendo durante enero de 2027.
+
+Si todo está bien, no debería haber muchos más cambios de mi parte: el catálogo y los horarios se actualizan solos cada semana. Lo que sí habría que hacer a mano es agregar mallas nuevas o corregir las que cambien.
+
+## Instalación local
 
 Se necesita [Node.js](https://nodejs.org/) 20 o superior.
 
@@ -30,7 +54,7 @@ Luego ingresar a http://localhost:5173
 
 Para verla desde el celular en la misma red: `npm run dev -- --host`
 
-## Cómo se publica
+## Publicación
 
 Al hacer push a `sveltekit`, GitHub Actions construye la página y la publica en GitHub Pages.
 
@@ -45,7 +69,7 @@ El sitio queda en `docs/`, con una copia de `data/`. Esa carpeta no se sube al r
 
 ## Estructura
 
-| Carpeta | Qué tiene |
+| Carpeta | Contenido |
 |---|---|
 | `src/routes/` | Las páginas (SvelteKit) |
 | `static/js/` | La lógica de cada sección |
@@ -54,7 +78,7 @@ El sitio queda en `docs/`, con una copia de `data/`. Esa carpeta no se sube al r
 | `utils/` | Los scripts de Python que sacan los datos |
 | `.github/workflows/` | La publicación y la actualización automática |
 
-## Cómo se actualizan los datos
+## Actualización de los datos
 
 El catálogo y los horarios se actualizan solos todos los lunes con la acción **Actualizar catálogo**, que también se puede correr a mano desde GitHub. Solo guarda cambios si algo es distinto.
 
@@ -64,7 +88,7 @@ Para correr los scripts en el computador se necesita Python 3.11:
 pip install -r requirements.txt
 ```
 
-| Script | Para qué sirve |
+| Script | Uso |
 |---|---|
 | `python utils/extraer_catalogo.py` | Actualiza el catálogo y los ramos de cada malla |
 | `python utils/extraer_horarios.py` | Actualiza los horarios |
