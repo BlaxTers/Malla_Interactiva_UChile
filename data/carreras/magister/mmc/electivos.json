@@ -1,0 +1,171 @@
+{
+  "eb0372a7c20ff1b338230069531e151b": {
+    "id": "eb0372a7c20ff1b338230069531e151b",
+    "nombre": "Electivos Magíster Meteorología",
+    "creditos": 42,
+    "ramos_validos": [
+      {
+        "codigo": "GF78A",
+        "nombre": "Seminario Meteorología Avanzada I",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF78B",
+        "nombre": "Seminario Meteorología Avanzada II",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF78C",
+        "nombre": "Seminario Meteorología Avanzada III",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF78D",
+        "nombre": "Seminario Meteorología Avanzada",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF505",
+        "nombre": "Percepción Remota",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF515",
+        "nombre": "Modelación Atmosférica Orientada a la Dispersión de Contaminantes",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF600",
+        "nombre": "Métodos Climatológicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF601",
+        "nombre": "Métodos Climatológicos",
+        "creditos": 8
+      },
+      {
+        "codigo": "GF652",
+        "nombre": "Meteorología de Capa Límite",
+        "creditos": 8
+      },
+      {
+        "codigo": "GF670",
+        "nombre": "Micrometeorología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF711",
+        "nombre": "Series de Tiempo",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF750",
+        "nombre": "Meteorología Sinóptica",
+        "creditos": 8
+      },
+      {
+        "codigo": "GF790",
+        "nombre": "Introducción al Proyecto de Grado",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF794",
+        "nombre": "Complementos de Micrometeorología",
+        "creditos": 2
+      },
+      {
+        "codigo": "GF3004",
+        "nombre": "Sistema Climático",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF3011",
+        "nombre": "Cambio Climático",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF3022",
+        "nombre": "Contaminación Atmosférica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF3103",
+        "nombre": "Introducción a la Meteorología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF4021",
+        "nombre": "Fluidodinámica Atmosférica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF4025",
+        "nombre": "Cambio Climático: la Base del Sistema Físico",
+        "creditos": 3
+      },
+      {
+        "codigo": "GF5025",
+        "nombre": "Sistemas de Observación de la Atmósfera",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5030",
+        "nombre": "Quimica Atmosférica y Clima",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF6021",
+        "nombre": "Sistema Climático",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF6022",
+        "nombre": "Modelación Atmósferica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF6023",
+        "nombre": "Contaminación Atmosférica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF7005",
+        "nombre": "Trabajo Dirigido de Postgrado",
+        "creditos": 6
+      }
+    ]
+  },
+  "56c48aabc027a1bf965c20aa42143a15": {
+    "id": "56c48aabc027a1bf965c20aa42143a15",
+    "nombre": "Obligatorios Magíster Meteorología",
+    "creditos": 18,
+    "ramos_validos": [
+      {
+        "codigo": "GF5010",
+        "nombre": "Meteorología Física",
+        "creditos": 9
+      },
+      {
+        "codigo": "GF5019",
+        "nombre": "Radiación y percepción remota",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5020",
+        "nombre": "Meteorología Dinámica",
+        "creditos": 9
+      },
+      {
+        "codigo": "GF5022",
+        "nombre": "Dinámica de la Atmósfera",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5023",
+        "nombre": "Termodinámica Atmosférica",
+        "creditos": 6
+      }
+    ]
+  }
+}

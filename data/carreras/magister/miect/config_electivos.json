@@ -1,0 +1,23 @@
+{
+  "II1A01": {
+    "bloque_id": "f8387e93961a8f2fe6bcc06951c3211a",
+    "nombre": "Cursos de Ciencia y Tecnología Aplicada I, II, III",
+    "nombre_alt": "Cursos de Ciencia y Tecnología Aplicada I, II, III",
+    "semestre": 2,
+    "creditos": 6
+  },
+  "II1A02": {
+    "bloque_id": "f8387e93961a8f2fe6bcc06951c3211a",
+    "nombre": "Cursos de Ciencia y Tecnología Aplicada I, II, III",
+    "nombre_alt": "Cursos de Ciencia y Tecnología Aplicada I, II, III",
+    "semestre": 2,
+    "creditos": 6
+  },
+  "II1A03": {
+    "bloque_id": "f8387e93961a8f2fe6bcc06951c3211a",
+    "nombre": "Cursos de Ciencia y Tecnología Aplicada I, II, III",
+    "nombre_alt": "Cursos de Ciencia y Tecnología Aplicada I, II, III",
+    "semestre": 3,
+    "creditos": 6
+  }
+}

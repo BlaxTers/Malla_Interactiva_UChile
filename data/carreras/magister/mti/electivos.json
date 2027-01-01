@@ -1,0 +1,324 @@
+{
+  "bac301f425390fb356697f39f35f8fac": {
+    "id": "bac301f425390fb356697f39f35f8fac",
+    "nombre": "Electivos MTI_V4",
+    "creditos": 36,
+    "ramos_validos": [
+      {
+        "codigo": "CC63A",
+        "nombre": "Liderazgo y Trabajo en Equipo",
+        "creditos": 9
+      },
+      {
+        "codigo": "CC63B",
+        "nombre": "Gestión de Proyectos de TI",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63C",
+        "nombre": "Negociación de Proyectos de TI",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63D",
+        "nombre": "Seminario de Actualización Tecnológica I",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63E",
+        "nombre": "Gestión del Conocimiento",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63F",
+        "nombre": "Evaluación y Planificación Estratégica en TI",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC63G",
+        "nombre": "Introducción a la Ingeniería de Software",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63H",
+        "nombre": "Ingeniería de Requisitos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63I",
+        "nombre": "Análisis y Diseño Orientado a Objetos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63J",
+        "nombre": "Arquitectura de Software",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63K",
+        "nombre": "Programación Orientada a Objetos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63L",
+        "nombre": "Introducción a la Gestión de Calidad de Software",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63M",
+        "nombre": "Las Normas ISO 9000: Aplicaciones para Software",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63N",
+        "nombre": "Introducción al Modelo de Madurez CMM",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63O",
+        "nombre": "Técnicas de Prueba de Software",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63P",
+        "nombre": "Administración de Proyectos de Gestión de Calidad",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63Q",
+        "nombre": "Métrica y Calidad de Software",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63S",
+        "nombre": "Producción de Software Educativo",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63T",
+        "nombre": "Documentación Electrónica: Para el Gobierno y para la Industria",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63U",
+        "nombre": "XML y la Documentación Electrónica",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63V",
+        "nombre": "Arquitecturas Orientadas a Servicios",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63W",
+        "nombre": "Seguridad de Documentación Digital",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63X",
+        "nombre": "Servicios Web y Frameworks de Desarrollo",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC63Y",
+        "nombre": "Liderando Transformaciones desde el Sentido",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC64A",
+        "nombre": "Liderando Transformaciones desde el Sentido",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC64D",
+        "nombre": "Seminario de Actualización Tecnológica II",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66A",
+        "nombre": "Programación Estadística",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66B",
+        "nombre": "Visualización de Datos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66C",
+        "nombre": "Recuperación de Información",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66D",
+        "nombre": "Bases de Datos Relacionales",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66E",
+        "nombre": "Minería de Datos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66F",
+        "nombre": "Gestión de Datos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66G",
+        "nombre": "Taller de Proyecto",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66H",
+        "nombre": "Aprendizaje de Máquinas y Deep Learning",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66I",
+        "nombre": "Big Data",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66M",
+        "nombre": "Algoritmos Evolutivos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66N",
+        "nombre": "Knowledge discovery usando machine learning",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66O",
+        "nombre": "Inteligencia Artificial en Robótica",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66P",
+        "nombre": "Visión por Computadora",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66Q",
+        "nombre": "Procesamiento de Lenguaje Natural",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66R",
+        "nombre": "Taller de Proyecto IA",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66S",
+        "nombre": "Machine Learning",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66T",
+        "nombre": "Reconocimiento Visual con Deep Learning",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66U",
+        "nombre": "Redes Neuronales y Deep Learning",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC66V",
+        "nombre": "Inteligencia Artificial Generativa",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC67A",
+        "nombre": "Introducción a la Programación",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC67B",
+        "nombre": "Fundamentos de Criptografía",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC67C",
+        "nombre": "Seguridad de Redes",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC67D",
+        "nombre": "Seguridad de Software",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC67E",
+        "nombre": "Análisis de Riesgo y Planificación de Contingencia",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC67F",
+        "nombre": "Aspectos del Derecho Informático",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC67G",
+        "nombre": "Comercio Electrónico",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC73A",
+        "nombre": "Tópicos Avanzados en Ingeniería de Software",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC73B",
+        "nombre": "Taller de Software",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC73C",
+        "nombre": "Taller de Proyectos de Gestión de Calidad",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC73F",
+        "nombre": "Avances en Bases de Datos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC73I",
+        "nombre": "Normas y Estandares de Calidad de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC73J",
+        "nombre": "Taller de Gestión de Proyectos de TI",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC73K",
+        "nombre": "Herramientas de Gestión de Proyectos Tecnológicos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC73L",
+        "nombre": "Concepción, Formulación y Planificación de Proyectos Tecnológicos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC73M",
+        "nombre": "Ejecución, Control y Cierre de Proyectos Tecnológicos",
+        "creditos": 3
+      },
+      {
+        "codigo": "EP610",
+        "nombre": "Preparación Taller de Tesis Magíster TI",
+        "creditos": 0
+      },
+      {
+        "codigo": "EP611",
+        "nombre": "Preparación Taller de Tesis Magíster TI II",
+        "creditos": 0
+      }
+    ]
+  }
+}

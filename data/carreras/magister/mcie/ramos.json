@@ -1,0 +1,30 @@
+{
+  "EL7909": {
+    "codigo": "EL7909",
+    "nombre": "Trabajo de Tesis I",
+    "creditos": 30,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "EL7910": {
+    "codigo": "EL7910",
+    "nombre": "Trabajo de Tesis II",
+    "creditos": 30,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

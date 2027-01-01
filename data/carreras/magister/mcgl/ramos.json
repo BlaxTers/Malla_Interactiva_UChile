@@ -1,0 +1,57 @@
+{
+  "GL71C": {
+    "codigo": "GL71C",
+    "nombre": "Procesos Geodinámicos en Ambiente de Subducción",
+    "creditos": 8,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=1286",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "GL74B": {
+    "codigo": "GL74B",
+    "nombre": "Proyecto de Tesis de Magíster",
+    "creditos": 5,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=1284",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "GL79C": {
+    "codigo": "GL79C",
+    "nombre": "Tesis I",
+    "creditos": 18,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=5902",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "GL79D": {
+    "codigo": "GL79D",
+    "nombre": "Tesis II",
+    "creditos": 27,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=5903",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

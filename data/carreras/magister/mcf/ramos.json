@@ -1,0 +1,30 @@
+{
+  "FI797": {
+    "codigo": "FI797",
+    "nombre": "Trabajo de Tesis I",
+    "creditos": 24,
+    "url_programa": "",
+    "semestre": "3",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "FI798": {
+    "codigo": "FI798",
+    "nombre": "Trabajo de Tesis II",
+    "creditos": 24,
+    "url_programa": "",
+    "semestre": "4",
+    "requisitos": "(FI797S,AUTOR)/FI797",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

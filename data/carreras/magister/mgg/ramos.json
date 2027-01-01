@@ -1,0 +1,138 @@
+{
+  "IN7A1": {
+    "codigo": "IN7A1",
+    "nombre": "Economía Aplicada a la Gestión",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2024
+  },
+  "IN7A9": {
+    "codigo": "IN7A9",
+    "nombre": "Finanzas",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2024
+  },
+  "IN7A0": {
+    "codigo": "IN7A0",
+    "nombre": "Gestión Empresarial",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN7A6": {
+    "codigo": "IN7A6",
+    "nombre": "Gestión de Operaciones",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2024
+  },
+  "IN7A4": {
+    "codigo": "IN7A4",
+    "nombre": "Marketing",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2024
+  },
+  "IN7308": {
+    "codigo": "IN7308",
+    "nombre": "Proyecto de Grado",
+    "creditos": 12,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=5694",
+    "semestre": "0",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "IN7C0",
+    "ultimo_anio": 2026
+  },
+  "IN7304": {
+    "codigo": "IN7304",
+    "nombre": "Especialización en Globalización I",
+    "creditos": 12,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=5690",
+    "semestre": "0",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN7305": {
+    "codigo": "IN7305",
+    "nombre": "Especialización en Globalización II",
+    "creditos": 12,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=5691",
+    "semestre": "0",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN7306": {
+    "codigo": "IN7306",
+    "nombre": "Tópicos en Globalización I",
+    "creditos": 12,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=5692",
+    "semestre": "0",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN7307": {
+    "codigo": "IN7307",
+    "nombre": "Tópicos en Globalización II",
+    "creditos": 12,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=5693",
+    "semestre": "0",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

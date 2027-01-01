@@ -1,0 +1,1127 @@
+{
+  "ba96aec7c5d2a95dce74661add527ca5": {
+    "id": "ba96aec7c5d2a95dce74661add527ca5",
+    "nombre": "Subplan Mecánica Cuántica",
+    "creditos": 9,
+    "ramos_validos": [
+      {
+        "codigo": "CS07DFI03",
+        "nombre": "Mecánica Cuántica II",
+        "creditos": 9
+      },
+      {
+        "codigo": "FC814",
+        "nombre": "Mecanica Cuantica II",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7002",
+        "nombre": "Mecánica Cuántica II",
+        "creditos": 9
+      }
+    ]
+  },
+  "ed6d9fd86ffb8ffc3cdde2c704dcc9be": {
+    "id": "ed6d9fd86ffb8ffc3cdde2c704dcc9be",
+    "nombre": "Subplan Mecánica Estadística",
+    "creditos": 9,
+    "ramos_validos": [
+      {
+        "codigo": "EP4104",
+        "nombre": "Mecánica Estadística en Postgrado",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI4104",
+        "nombre": "Mecánica Estadística",
+        "creditos": 9
+      }
+    ]
+  },
+  "b8a7e2b2f3cd3f292b3617e103d85264": {
+    "id": "b8a7e2b2f3cd3f292b3617e103d85264",
+    "nombre": "Electivos Magíster en Ciencias mención Física",
+    "creditos": 18,
+    "ramos_validos": [
+      {
+        "codigo": "CEFE10",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CS07DFI03",
+        "nombre": "Mecánica Cuántica II",
+        "creditos": 9
+      },
+      {
+        "codigo": "CS07FI0007",
+        "nombre": "Coloquio Programación en FORTRAN",
+        "creditos": 3
+      },
+      {
+        "codigo": "EL5206",
+        "nombre": "Laboratorio de Inteligencia Computacional y Robótica",
+        "creditos": 6
+      },
+      {
+        "codigo": "FD702",
+        "nombre": "Temas de Fluidodinámica",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI40A",
+        "nombre": "Introducción a la Física del Sólido",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI40B",
+        "nombre": "Introducción a la Física del Plasma",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI40D",
+        "nombre": "Introducción a la Física de Partículas",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI40E",
+        "nombre": "Introducción a la Astrofísica",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI44A",
+        "nombre": "Mecánica Estadística I",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI76E",
+        "nombre": "Coloquios en Física Contemporánea V",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI76G",
+        "nombre": "Coloquios en Física Contemporánea VII",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI76L",
+        "nombre": "Coloquios en Física Contemporánea XII",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI76M",
+        "nombre": "Coloquios en Física Contemporánea XIII",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI76N",
+        "nombre": "Coloquios en Física Contemporánea XIV",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI702",
+        "nombre": "Seminario",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI704",
+        "nombre": "Seminario",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI780",
+        "nombre": "Tópicos de Física Aplicada",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI790",
+        "nombre": "Tópicos Actuales en Física Clásica",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI4104",
+        "nombre": "Mecánica Estadística",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI5000",
+        "nombre": "Coloquio: Ondas y Lentes Gravitacionales",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5001",
+        "nombre": "Coloquio: Sistemas Cuánticos Abiertos",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5002",
+        "nombre": "Coloquio: Fases Geométricas en Mecánica Cuántica",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5003",
+        "nombre": "Coloquio: Uso de Simetrías en Mecánica Cuántica",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5004",
+        "nombre": "Coloquio: Mecánica Estadística Fuera del Equilibrio",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5005",
+        "nombre": "Coloquio: Aplicaciones de Física Nuclear",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5006",
+        "nombre": "Coloquio: Reacciones Químicas Autocatalíticas",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5007",
+        "nombre": "Coloquio: Interacción Onda-Vórtice",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5008",
+        "nombre": "Coloquio: Estructura Electrónica en Sólidos Desordenados",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5009",
+        "nombre": "Coloquio: Técnicas Experimentales para Sistemas Fuera del Equilibrio",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5011",
+        "nombre": "Metódos Numéricos Simbolicos",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5012",
+        "nombre": "Coloquio: Cálculo de Bandas para Medios Periódicos Opticos en una y dos Dimensiones",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5013",
+        "nombre": "Coloquio: Aspectos de Física Nuclear en Estrellas Superdensas",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5014",
+        "nombre": "Coloquio: Condensación de Bose-Einstein",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5015",
+        "nombre": "Coloquio: Programación en FORTRAN",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5016",
+        "nombre": "Coloquio: Dispositivos Spintrónicos",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5017",
+        "nombre": "Coloquio: Introducción al Transporte Cuántico en Nanoestructuras",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5018",
+        "nombre": "Coloquio: Efectos de Tamaño en el Transporte de Carga en Nanoestructuras Metálicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5019",
+        "nombre": "Coloquio: Física Espacial",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5020",
+        "nombre": "Coloquio: \"Tópicos Actuales en Física de Materiales: Materiales Amorfos\"",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5021",
+        "nombre": "Colloquium in Applied Optics",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5022",
+        "nombre": "Coloquio: Ondas Generadas por Turbulencia",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5023",
+        "nombre": "Coloquio: Elasticidad Nolineal y Geometría",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5024",
+        "nombre": "Coloquio: Introducción a la Elasticidad, Fractura",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5025",
+        "nombre": "Coloquio: Del Grafeno a los Aislantes Topológicos",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5026",
+        "nombre": "Coloquio: Introducción al Magnetismo",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5027",
+        "nombre": "Coloquio: Relatividad General para la Cosmología",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5028",
+        "nombre": "Coloquio: Introducción al Transporte Cuántico",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5029",
+        "nombre": "Journal Club",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5030",
+        "nombre": "Coloquio: \"Observación de Superficies a Escala Atómica con Microscopía de Puntas de Prueba\"",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5031",
+        "nombre": "Coloquio: Mecánica Extrema: Estructuras Elásticas Delgadas",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5032",
+        "nombre": "Coloquio: Teoria de Campos Fluctuantes",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5033",
+        "nombre": "Coloquio: Procesos Aleatorios Aplicados a la Física y otras Ciencias",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5034",
+        "nombre": "Coloquio:\"Caos, Scattering y Transporte en Sistemas Cuánticos\"",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5035",
+        "nombre": "Coloquio: Tópicos Actuales en Física de Materiales: Nanocompósitos",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5036",
+        "nombre": "Coloquio: Termodinámica Estocástica y de la Información",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5037",
+        "nombre": "Coloquio: Cúbits Superconductores: Una Plataforma para la Computación Cuántica",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI5050",
+        "nombre": "Coloquio: \"Dinámica de Vórtices\"",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI6001",
+        "nombre": "Introducción a Sistemas Dinámicos Complejos",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6002",
+        "nombre": "Formas Normales de un Punto Fijo y para Ecuaciones Periódicas",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6003",
+        "nombre": "Métodos Matemáticos de la Física II",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6004",
+        "nombre": "Formas Normales en el Vecindario de un Ciclo Límite",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6005",
+        "nombre": "Redes Fotónicas",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI6006",
+        "nombre": "Efectos de Tamaño y Transporte de Carga en Metales: Teoría de Resistividad de Conectores Metálicos Nanométricos",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6007",
+        "nombre": "Semiconductores",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6008",
+        "nombre": "Redes Fotónicas",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6009",
+        "nombre": "Introducción a la Mecánica Cuántica Relativista en Materia Condensada",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6010",
+        "nombre": "Introducción a la Física Espacial",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6011",
+        "nombre": "Introducción a la Física no Lineal",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6012",
+        "nombre": "Introducción a la Física Nuclear",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6013",
+        "nombre": "Introducción a la Física del Sólido",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6014",
+        "nombre": "Introducción a la Astrofìsica",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6015",
+        "nombre": "Introducción a la Propagación de Ondas en Medios Desordenados",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6016",
+        "nombre": "Introducción a Simulaciones Computacionales",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6018",
+        "nombre": "Introducción a la Nanociencia en Dispositivos Electrónicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6019",
+        "nombre": "Introduccion a la Física de Superficies Sólidas:Estructura, Cinéti",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6020",
+        "nombre": "Introducción a la Relatividad General",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6021",
+        "nombre": "Introducción a la Capilaridad y Tensión Superficial",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6023",
+        "nombre": "Introducción a la Física del Plasma",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6024",
+        "nombre": "Inferencia Estadística y Teoría de Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6025",
+        "nombre": "Transiciones Inducidas por Ruido",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6026",
+        "nombre": "Cálculo Numérico de Ecuaciones de Langevin",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6027",
+        "nombre": "Introducción a la Astrofísica de Altas Energías",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6028",
+        "nombre": "Introducción a la Interacción Onda-Vórtice",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6029",
+        "nombre": "Observación de Superficies a Escala Atómica con Microscopía de Puntas de Prueba",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6030",
+        "nombre": "Introducción a Técnicas de Microfabricación",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6031",
+        "nombre": "Introducción a los Procesos de Transporte en Sistemas Cuánticos",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6032",
+        "nombre": "Física y Tecnología del Vacío",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6033",
+        "nombre": "Redes Discretas",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6034",
+        "nombre": "Introducción a la Física de la Materia Condensada",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6035",
+        "nombre": "Introducción a los Procesos Estocásticos en Física",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6036",
+        "nombre": "Introducción a las Aplicaciones Topológicas en Materiales Cuánticos",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6037",
+        "nombre": "Mecánica Estadística de no Equilibrio",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6038",
+        "nombre": "Introducción a la Teoría de Grupos para Físicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6039",
+        "nombre": "Sistemas complejos y física biológica",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6045",
+        "nombre": "Introducción al Magnetismo",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6046",
+        "nombre": "Introducción al Magnetismo y Spintrónica",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6050",
+        "nombre": "Introducción a la Teoría Cinética",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6100",
+        "nombre": "Métodos Probabilísticos en Física",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6101",
+        "nombre": "Introducción a la Teoría del Funcional de la Densidad",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6102",
+        "nombre": "Introducción a la Optica No Lineal",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6103",
+        "nombre": "Introducción a la Física Atómica y Molecular",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6104",
+        "nombre": "Introducción a la Óptica Cuántica",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6666",
+        "nombre": "Introducción a la Turbulencia",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6668",
+        "nombre": "Espectro de Potencia de la Radiación Cósmica de Fondo",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI6669",
+        "nombre": "Turbulencia de Ondas",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI6670",
+        "nombre": "Introduction to Quantum Information",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI6671",
+        "nombre": "Técnicas Experimentales para Sistemas Fuera del Equilibrio",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI7001",
+        "nombre": "Teoría de Campos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7003",
+        "nombre": "Mecánica Analítica Contemporánea",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7004",
+        "nombre": "Sistemas Fotónicos Periódicos: Modelos Numéricos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7005",
+        "nombre": "Mecánica Estadística Avanzada: Materiales Amorfos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7006",
+        "nombre": "Teoría del Funcional de la Densidad",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7007",
+        "nombre": "Ondas llamadas Frentes",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7008",
+        "nombre": "Mecánica Estadística de Campos",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI7009",
+        "nombre": "Seminario de Investigación I",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI7010",
+        "nombre": "Mecánica del Continuo",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7011",
+        "nombre": "Teoría Cuántica de Campos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7012",
+        "nombre": "Relatividad General",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7013",
+        "nombre": "Métodos Matemáticos Avanzados de la Física",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7014",
+        "nombre": "Fluidos a Bajo Número de Reynolds",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7015",
+        "nombre": "Cosmología",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7017",
+        "nombre": "El Grupo de Renormalización Aplicado a Sistemas Interactuantes",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7018",
+        "nombre": "Teoría Cuántica de Campos II",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI7019",
+        "nombre": "Propiedades Ópticas de los Sólidos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7020",
+        "nombre": "Introducción a los Sistemas Cuánticos Abiertos",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI7021",
+        "nombre": "Dinámica Caótica y Comportamientos Espacio Temporales",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7022",
+        "nombre": "Teoría Clásica de Campos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7023",
+        "nombre": "Seminario de Investigación II",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI7024",
+        "nombre": "Tópicos en Física No Lineal",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7025",
+        "nombre": "Mecánica de Fluidos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7026",
+        "nombre": "Introducción a la Optica Cuántica",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7027",
+        "nombre": "Coloquio: Complementos avanzados de mecánica estadística de no equilibrio",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI7028",
+        "nombre": "Seminario de Investigación I",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7029",
+        "nombre": "Seminario de Investigación II",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7031",
+        "nombre": "Teoría Cuántica de Campos en Materia Condensada",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7036",
+        "nombre": "Fluctuaciones, Coarse-Grainings, Disipación y todo lo demás",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7046",
+        "nombre": "Ecuaciones de Amplitud con Ruidos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7061",
+        "nombre": "Formación de Estructuras en Sistemas fuera del Equilibrio",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7062",
+        "nombre": "Estructuras Localizadas Disipativas",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7777",
+        "nombre": "Teoría Cuántica de Colisiones",
+        "creditos": 9
+      },
+      {
+        "codigo": "IQ584",
+        "nombre": "Tecnología de Materiales Plásticos",
+        "creditos": 5
+      },
+      {
+        "codigo": "MT775",
+        "nombre": "Laboratorio de Materiales I",
+        "creditos": 6
+      }
+    ]
+  },
+  "8f5bc323721a99176aa503504823dffd": {
+    "id": "8f5bc323721a99176aa503504823dffd",
+    "nombre": "Cursos Electivos Avanzados Mg Física",
+    "creditos": 9,
+    "ramos_validos": [
+      {
+        "codigo": "CEFE051",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI780",
+        "nombre": "Tópicos de Física Aplicada",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI790",
+        "nombre": "Tópicos Actuales en Física Clásica",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI6005",
+        "nombre": "Redes Fotónicas",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI6007",
+        "nombre": "Semiconductores",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6008",
+        "nombre": "Redes Fotónicas",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6026",
+        "nombre": "Cálculo Numérico de Ecuaciones de Langevin",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6030",
+        "nombre": "Introducción a Técnicas de Microfabricación",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6032",
+        "nombre": "Física y Tecnología del Vacío",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6033",
+        "nombre": "Redes Discretas",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI7001",
+        "nombre": "Teoría de Campos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7003",
+        "nombre": "Mecánica Analítica Contemporánea",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7004",
+        "nombre": "Sistemas Fotónicos Periódicos: Modelos Numéricos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7005",
+        "nombre": "Mecánica Estadística Avanzada: Materiales Amorfos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7006",
+        "nombre": "Teoría del Funcional de la Densidad",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7007",
+        "nombre": "Ondas llamadas Frentes",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7010",
+        "nombre": "Mecánica del Continuo",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7011",
+        "nombre": "Teoría Cuántica de Campos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7012",
+        "nombre": "Relatividad General",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7013",
+        "nombre": "Métodos Matemáticos Avanzados de la Física",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7014",
+        "nombre": "Fluidos a Bajo Número de Reynolds",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7015",
+        "nombre": "Cosmología",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7017",
+        "nombre": "El Grupo de Renormalización Aplicado a Sistemas Interactuantes",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7018",
+        "nombre": "Teoría Cuántica de Campos II",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI7019",
+        "nombre": "Propiedades Ópticas de los Sólidos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7021",
+        "nombre": "Dinámica Caótica y Comportamientos Espacio Temporales",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7022",
+        "nombre": "Teoría Clásica de Campos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7024",
+        "nombre": "Tópicos en Física No Lineal",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7025",
+        "nombre": "Mecánica de Fluidos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7031",
+        "nombre": "Teoría Cuántica de Campos en Materia Condensada",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7036",
+        "nombre": "Fluctuaciones, Coarse-Grainings, Disipación y todo lo demás",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7046",
+        "nombre": "Ecuaciones de Amplitud con Ruidos",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7061",
+        "nombre": "Formación de Estructuras en Sistemas fuera del Equilibrio",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7062",
+        "nombre": "Estructuras Localizadas Disipativas",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI7777",
+        "nombre": "Teoría Cuántica de Colisiones",
+        "creditos": 9
+      },
+      {
+        "codigo": "MT775",
+        "nombre": "Laboratorio de Materiales I",
+        "creditos": 6
+      }
+    ]
+  },
+  "bd49281c952006bd7217410c7ac37eb9": {
+    "id": "bd49281c952006bd7217410c7ac37eb9",
+    "nombre": "Cursos Electivos Introductorios Mg Física",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "FI40A",
+        "nombre": "Introducción a la Física del Sólido",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI40B",
+        "nombre": "Introducción a la Física del Plasma",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI40D",
+        "nombre": "Introducción a la Física de Partículas",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI40E",
+        "nombre": "Introducción a la Astrofísica",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6001",
+        "nombre": "Introducción a Sistemas Dinámicos Complejos",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6009",
+        "nombre": "Introducción a la Mecánica Cuántica Relativista en Materia Condensada",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6010",
+        "nombre": "Introducción a la Física Espacial",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6011",
+        "nombre": "Introducción a la Física no Lineal",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6012",
+        "nombre": "Introducción a la Física Nuclear",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6013",
+        "nombre": "Introducción a la Física del Sólido",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6014",
+        "nombre": "Introducción a la Astrofìsica",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6015",
+        "nombre": "Introducción a la Propagación de Ondas en Medios Desordenados",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6016",
+        "nombre": "Introducción a Simulaciones Computacionales",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6018",
+        "nombre": "Introducción a la Nanociencia en Dispositivos Electrónicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6019",
+        "nombre": "Introduccion a la Física de Superficies Sólidas:Estructura, Cinéti",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6020",
+        "nombre": "Introducción a la Relatividad General",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6021",
+        "nombre": "Introducción a la Capilaridad y Tensión Superficial",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6023",
+        "nombre": "Introducción a la Física del Plasma",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6027",
+        "nombre": "Introducción a la Astrofísica de Altas Energías",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6028",
+        "nombre": "Introducción a la Interacción Onda-Vórtice",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6031",
+        "nombre": "Introducción a los Procesos de Transporte en Sistemas Cuánticos",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6034",
+        "nombre": "Introducción a la Física de la Materia Condensada",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6035",
+        "nombre": "Introducción a los Procesos Estocásticos en Física",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6036",
+        "nombre": "Introducción a las Aplicaciones Topológicas en Materiales Cuánticos",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6038",
+        "nombre": "Introducción a la Teoría de Grupos para Físicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6046",
+        "nombre": "Introducción al Magnetismo y Spintrónica",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6050",
+        "nombre": "Introducción a la Teoría Cinética",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6101",
+        "nombre": "Introducción a la Teoría del Funcional de la Densidad",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6102",
+        "nombre": "Introducción a la Optica No Lineal",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6103",
+        "nombre": "Introducción a la Física Atómica y Molecular",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6104",
+        "nombre": "Introducción a la Óptica Cuántica",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6666",
+        "nombre": "Introducción a la Turbulencia",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI7020",
+        "nombre": "Introducción a los Sistemas Cuánticos Abiertos",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI7026",
+        "nombre": "Introducción a la Optica Cuántica",
+        "creditos": 9
+      }
+    ]
+  }
+}

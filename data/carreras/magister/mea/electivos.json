@@ -1,0 +1,604 @@
+{
+  "1981fb8a5274fb1a663a5fa28d638ea0": {
+    "id": "1981fb8a5274fb1a663a5fa28d638ea0",
+    "nombre": "Cursos Electivos Magíster en Economía Aplicada",
+    "creditos": 24,
+    "ramos_validos": [
+      {
+        "codigo": "CEFE05",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 3
+      },
+      {
+        "codigo": "CEFE052",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 3
+      },
+      {
+        "codigo": "CEFE101",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5310",
+        "nombre": "Competencia y Regulación en Mercados de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7D0",
+        "nombre": "Economia Politica I",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7D1",
+        "nombre": "Fallas de Mercado",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7D2",
+        "nombre": "Teoría de Juegos y Diseño de Mecanismos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7D4",
+        "nombre": "Economía Política",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7D5",
+        "nombre": "Tópicos en Macroeconomía",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7D6",
+        "nombre": "Asimetrías de Información en Modelos Macroeconómicos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7D7",
+        "nombre": "Teoría Monetaria",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7D8",
+        "nombre": "Teoría de Contratos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7D9",
+        "nombre": "Tópicos en Microeconomía",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7E0",
+        "nombre": "Organización Industrial Empírica",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7E1",
+        "nombre": "Macroeconomía Laboral",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7E2",
+        "nombre": "Teoría de Finanzas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7E3",
+        "nombre": "Economía Industrial: Métodos Empíricos I",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7E4",
+        "nombre": "Economía de la Innovación",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7E5",
+        "nombre": "Seminario de Finanzas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7E6",
+        "nombre": "Economía Industrial: Métodos Empíricos II",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7E7",
+        "nombre": "Libre Competencia en Chile: Casos Emblemáticos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7E8",
+        "nombre": "Inversiones Avanzadas",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7E9",
+        "nombre": "Métodos Empíricos en Economía y Finanzas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7K3",
+        "nombre": "Flujos en Redes",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7K4",
+        "nombre": "Fundamentos de las Redes Sociales",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7K7",
+        "nombre": "Convexidad y Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7R0",
+        "nombre": "Crecimiento y Ciclo Económico",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7R1",
+        "nombre": "Economía Financiera",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7R2",
+        "nombre": "Modelación de Riesgo y Series de Tiempo en Finanzas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7R3",
+        "nombre": "Matching and Market Design",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7R4",
+        "nombre": "Derivados y Valoración de Opciones",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7R5",
+        "nombre": "Redes Sociales y Económicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7R6",
+        "nombre": "Macroeconomía en Economía Abierta",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7R7",
+        "nombre": "Aplicaciones de la Economía Conductual en Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7R8",
+        "nombre": "Regulación Financiera",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7R9",
+        "nombre": "Teoría de Juegos y Economía de la Información",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7S1",
+        "nombre": "Economía del Delito",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7S2",
+        "nombre": "Finanzas Internacionales",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7S3",
+        "nombre": "Macroeconomía con Agentes Heterogéneos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7S4",
+        "nombre": "Mercados Laborales Imperfectos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7S5",
+        "nombre": "Microeconomía del Desarrollo",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7S6",
+        "nombre": "Tópicos en Macroeconomía",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7S7",
+        "nombre": "Economía Ambiental",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7S8",
+        "nombre": "Desarrollo Económico",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7S9",
+        "nombre": "Tópicos en Finanzas Internacionales",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN71A",
+        "nombre": "Economía y Políticas Públicas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN71H",
+        "nombre": "Heterogeneidad y Dinámica en Modelos Macroeconómicos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN71R",
+        "nombre": "Economía de Regulación",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN71T",
+        "nombre": "Banca Central y Política Monetaria en Economía Abierta",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN71U",
+        "nombre": "Comercio Internacional:Teoría y Política",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN71V",
+        "nombre": "Tópicos en Macroeconomía Internacional",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN71W",
+        "nombre": "Evaluación de Impacto de Programas Sociales e Inferencia Causal",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN71X",
+        "nombre": "Micro-Fundamentos de la Banca",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN72S",
+        "nombre": "Tópicos en Econometría Aplicada",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN72T",
+        "nombre": "Análisis Económico de las Fallas de Mercado",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN72U",
+        "nombre": "Integración Comercial: Políticas, Acuerdos y Distrib. de Ingresos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN72V",
+        "nombre": "Economía de las Organizaciones",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN72W",
+        "nombre": "Econometría de Series de Tiempo Aplicada",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN72X",
+        "nombre": "Introducción a la Historia del Pensamiento Económico",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN72Y",
+        "nombre": "Economía de las Pensiones",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN72Z",
+        "nombre": "Tópicos en Economía Ambiental y de RRNN",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN73S",
+        "nombre": "Política Comercial e Integración Económica",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75E",
+        "nombre": "Seminario de Gestión y Políticas Públicas I",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75F",
+        "nombre": "Seminario de Gestión y Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75Q",
+        "nombre": "Comercio Internacional",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75U",
+        "nombre": "Tópicos en Mercado de Capitales",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75W",
+        "nombre": "Teoría de Subastas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75X",
+        "nombre": "Tópicos en Economía de Comportamiento",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75Y",
+        "nombre": "Finanzas Corporativas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75Z",
+        "nombre": "Tópicos en Organización Industrial",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN76Q",
+        "nombre": "Seminario de Economía: Econometría Aplicada",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77C",
+        "nombre": "Economía de la Educación",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77G",
+        "nombre": "Tópicos Avanzados en Economía Ambiental y RR.NN",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN77I",
+        "nombre": "Economía Laboral",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77O",
+        "nombre": "Modelos y Algoritmos de Optimización",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN77S",
+        "nombre": "Economía del Sector Público",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN79I",
+        "nombre": "Diseño de Mecanismos y Aplicaciones",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN79N",
+        "nombre": "Finanzas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN79O",
+        "nombre": "Modelos Estocásticos en Sistemas de Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN79Z",
+        "nombre": "Sistema Financiero y Desarrollo Económico",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN702",
+        "nombre": "Microeconomía II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN759",
+        "nombre": "Macroeconomía II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN779",
+        "nombre": "Seminario de Ingeniería Industrial",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN787",
+        "nombre": "Trabajo Dirigido en Ingeniería Industrial",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN788",
+        "nombre": "Trabajo Dirigido en Ingeniería Industrial",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN790",
+        "nombre": "Seminario de Ingeniería Industrial",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN794",
+        "nombre": "Tópicos en Finanzas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN818",
+        "nombre": "Tópicos en Riesgo Moral Dinámico",
+        "creditos": 4
+      },
+      {
+        "codigo": "IN826",
+        "nombre": "Tópicos Avanzados de Macroeconomía: Macroec. y Costos de Ajuste",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN827",
+        "nombre": "Tópicos en Teoría de Contratos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN828",
+        "nombre": "Modelos de Selección con Heterogeneidad No Observable",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN829",
+        "nombre": "Tópicos de Desarrollo Económico",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN5125",
+        "nombre": "Organización Industrial",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5162",
+        "nombre": "Ingeniería de Marketing",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5244",
+        "nombre": "Ciencia de los Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN6531",
+        "nombre": "Introducción a la Minería de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN6853",
+        "nombre": "Seminario de Gestión y Políticas Públicas I",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN6854",
+        "nombre": "Seminario de Gestión y Políticas Públicas II",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7002",
+        "nombre": "Tópicos en Convexidad",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7502",
+        "nombre": "Trabajo Dirigido",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7503",
+        "nombre": "Métodos Empíricos en Economía y Finanzas",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7504",
+        "nombre": "Historia Económica Latinoamericana",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7505",
+        "nombre": "Introducción a la Economía Política",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7506",
+        "nombre": "Economía del Capital Humano",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7507",
+        "nombre": "Seminario de Investigación",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7508",
+        "nombre": "Plataformas y Mercados Digitales",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7509",
+        "nombre": "Economía del Capital Humano",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7510",
+        "nombre": "Teoría de Juegos y Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7511",
+        "nombre": "Economía Política: Conflicto y Protestas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7512",
+        "nombre": "Teoría de Juegos y Diseño de Mercados",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7513",
+        "nombre": "Economía Ambiental",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7514",
+        "nombre": "Tópicos en Teoría Aplicada: Negociación y Mercados",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7515",
+        "nombre": "Economía Política y Desigualdad",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7516",
+        "nombre": "Mercados Financieros Incompletos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7600",
+        "nombre": "Data Science for Social Network Analysis",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7604",
+        "nombre": "Tópicos en Teoría de Juegos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7613",
+        "nombre": "Seminario de Investigación II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7617",
+        "nombre": "Aplicaciones de Uso de Datos en Empresa y Gobierno",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7619",
+        "nombre": "Optimización en línea con información estocástica y las Desigualdades del Profeta",
+        "creditos": 6
+      }
+    ]
+  }
+}

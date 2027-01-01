@@ -1,0 +1,84 @@
+{
+  "IN7561": {
+    "codigo": "IN7561",
+    "nombre": "Análisis Estratégico y Diseño de Procesos",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "IN71J",
+    "ultimo_anio": 2025
+  },
+  "IN7560": {
+    "codigo": "IN7560",
+    "nombre": "Diseño Colaborativo y Modelamiento de Procesos",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "IN77J",
+    "ultimo_anio": 2025
+  },
+  "IN7562": {
+    "codigo": "IN7562",
+    "nombre": "Arquitectura Empresarial y Rediseño de Procesos",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "IN7561",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "IN73J",
+    "ultimo_anio": 2025
+  },
+  "IN7563": {
+    "codigo": "IN7563",
+    "nombre": "Gestión del Cambio",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "IN7560,IN7561",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "IN76J",
+    "ultimo_anio": 2025
+  },
+  "IN7564": {
+    "codigo": "IN7564",
+    "nombre": "Introducción al Proyecto de Tesis o AFE",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "IN7562,IN7563",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN8564": {
+    "codigo": "IN8564",
+    "nombre": "Proyecto de Grado",
+    "creditos": 18,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "IN7564",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "MV1F701": {
+    "bloque_id": "2007594db684c7bf55d583bfd777e1f7",
+    "nombre": "Cursos Electivos Magíster en Minería v5",
+    "nombre_alt": "Cursos Electivos Magíster en Minería",
+    "semestre": 2,
+    "creditos": 6
+  },
+  "MV1F702": {
+    "bloque_id": "2007594db684c7bf55d583bfd777e1f7",
+    "nombre": "Cursos Electivos Magíster en Minería v5",
+    "nombre_alt": "Cursos Electivos Magíster en Minería",
+    "semestre": 2,
+    "creditos": 6
+  },
+  "MV1F703": {
+    "bloque_id": "2007594db684c7bf55d583bfd777e1f7",
+    "nombre": "Cursos Electivos Magíster en Minería v5",
+    "nombre_alt": "Cursos Electivos Magíster en Minería",
+    "semestre": 3,
+    "creditos": 6
+  },
+  "MV1F704": {
+    "bloque_id": "2007594db684c7bf55d583bfd777e1f7",
+    "nombre": "Cursos Electivos Magíster en Minería v5",
+    "nombre_alt": "Cursos Electivos Magíster en Minería",
+    "semestre": 3,
+    "creditos": 6
+  }
+}

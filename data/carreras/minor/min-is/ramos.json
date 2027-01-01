@@ -1,0 +1,30 @@
+{
+  "IQ3400": {
+    "codigo": "IQ3400",
+    "nombre": "Introducción a la Sustentabilidad en la Ingeniería y Ciencias",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=184054",
+    "semestre": "-1",
+    "requisitos": "CD2201/EI2001",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "IQ3451",
+    "ultimo_anio": 2027
+  },
+  "IE4400": {
+    "codigo": "IE4400",
+    "nombre": "Proyecto de Sustentabilidad para Ingeniería y Ciencias",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=178986",
+    "semestre": "-1",
+    "requisitos": "IQ3400",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "EI3002",
+    "ultimo_anio": 2026
+  }
+}

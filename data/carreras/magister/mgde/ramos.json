@@ -1,0 +1,30 @@
+{
+  "IN79C": {
+    "codigo": "IN79C",
+    "nombre": "Seminario Final I",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN79R": {
+    "codigo": "IN79R",
+    "nombre": "Seminario Final II",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "GF797": {
+    "codigo": "GF797",
+    "nombre": "Trabajo de Tesis I",
+    "creditos": 18,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "GF798": {
+    "codigo": "GF798",
+    "nombre": "Trabajo de Tesis II",
+    "creditos": 18,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "(GF797S,AUTOR)/GF797",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

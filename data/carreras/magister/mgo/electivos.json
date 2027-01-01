@@ -1,0 +1,383 @@
+{
+  "19726137e7e50cdba89014e38dcf0872": {
+    "id": "19726137e7e50cdba89014e38dcf0872",
+    "nombre": "Cursos Electivos MGOV6",
+    "creditos": 12,
+    "ramos_validos": [
+      {
+        "codigo": "CEFE10",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CEFE20",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 12
+      },
+      {
+        "codigo": "CEFE101",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI3141",
+        "nombre": "Análisis de Sistemas de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI3242",
+        "nombre": "Análisis de Datos para Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI4144",
+        "nombre": "Teoría de Flujos Vehiculares",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI4146",
+        "nombre": "Economía de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI4301",
+        "nombre": "Análisis de Sistemas de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5144",
+        "nombre": "Demanda de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5146",
+        "nombre": "Redes de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5147",
+        "nombre": "Transporte Aéreo",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI6306",
+        "nombre": "Economía de Transporte Avanzada",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6312",
+        "nombre": "Modelos Avanzados de Demanda por Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6314",
+        "nombre": "Modelamiento y Simulación de Sistemas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6315",
+        "nombre": "Planificación Urbana y Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6316",
+        "nombre": "Modelación y Diseño Experimental de Comportamiento Humano",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6318",
+        "nombre": "Proyecto de Gestión de Metros y Ferrocarriles",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7E9",
+        "nombre": "Métodos Empíricos en Economía y Finanzas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7K1",
+        "nombre": "Teoría de Juegos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7K2",
+        "nombre": "Optimización Bajo Incertidumbre",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7K3",
+        "nombre": "Flujos en Redes",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7K4",
+        "nombre": "Fundamentos de las Redes Sociales",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7K7",
+        "nombre": "Convexidad y Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7R1",
+        "nombre": "Economía Financiera",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7R3",
+        "nombre": "Matching and Market Design",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7R5",
+        "nombre": "Redes Sociales y Económicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7R7",
+        "nombre": "Aplicaciones de la Economía Conductual en Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7R9",
+        "nombre": "Teoría de Juegos y Economía de la Información",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN70L",
+        "nombre": "Logística y Producción",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN71K",
+        "nombre": "Gestión de Operaciones en la Industria de Servicios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN72K",
+        "nombre": "Tecnologías de Información y Rediseño de Procesos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN78O",
+        "nombre": "Microeconomía Avanzada",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN701",
+        "nombre": "Microeconomía I",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN709",
+        "nombre": "Econometría",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN787",
+        "nombre": "Trabajo Dirigido en Ingeniería Industrial",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5152",
+        "nombre": "Diseño de Procesos de Negocios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5162",
+        "nombre": "Ingeniería de Marketing",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5244",
+        "nombre": "Ciencia de los Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5303",
+        "nombre": "Finanzas II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5524",
+        "nombre": "Aplicaciones de la Inteligencia Artificial en la Educación (powered by GPT)",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN5526",
+        "nombre": "Web Intelligence",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5602",
+        "nombre": "Marketing II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5633",
+        "nombre": "Neurociencia del consumidor",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN6228",
+        "nombre": "Teoría de Juegos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7001",
+        "nombre": "Análisis del Consumidor con Aplicaciones en Gestión de Operaciones y Marketing",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7600",
+        "nombre": "Data Science for Social Network Analysis",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7605",
+        "nombre": "Heurísticas para Optimización Entera y Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7606",
+        "nombre": "Optimización Entera",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7610",
+        "nombre": "Optimización Lineal Entera Mixta: Práctica, Experimentación y Técnicas Avanzadas",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7613",
+        "nombre": "Seminario de Investigación II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7614",
+        "nombre": "Trabajo Dirigido",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7615",
+        "nombre": "Aprendizaje Automático con Redes Neuronales",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7616",
+        "nombre": "Theory of Machine Learning",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7617",
+        "nombre": "Aplicaciones de Uso de Datos en Empresa y Gobierno",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7618",
+        "nombre": "Diseño de Procesos Logísticos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7619",
+        "nombre": "Optimización en línea con información estocástica y las Desigualdades del Profeta",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7620",
+        "nombre": "Optimización Entera Mixta: Modelamiento, Teoría y Métodos Computacionales",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7621",
+        "nombre": "Aprendizaje Automático y Modelos Predictivos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN76002",
+        "nombre": "Web of Data",
+        "creditos": 3
+      },
+      {
+        "codigo": "MA5505",
+        "nombre": "Teoría de Grafos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MDS7104",
+        "nombre": "Aprendizaje de Máquinas",
+        "creditos": 6
+      },
+      {
+        "codigo": "MDS7201",
+        "nombre": "Proyecto de Ciencia de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MDS7203",
+        "nombre": "Modelos Generativos Profundos",
+        "creditos": 6
+      }
+    ]
+  },
+  "c87912af0d89b5a9e3ffd34d2287027c": {
+    "id": "c87912af0d89b5a9e3ffd34d2287027c",
+    "nombre": "Deep Learning",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "CC6204",
+        "nombre": "Deep Learning",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6205",
+        "nombre": "Procesamiento de Lenguaje Natural",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7221",
+        "nombre": "Reconocimiento Visual con Deep Learning",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN6534",
+        "nombre": "Introducción al Deep Learning",
+        "creditos": 6
+      }
+    ]
+  },
+  "d3d93fbaeac01c58b5a6c40a9d9dfe20": {
+    "id": "d3d93fbaeac01c58b5a6c40a9d9dfe20",
+    "nombre": "Minería de Datos Opciones",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "CC5205",
+        "nombre": "Minería de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5206",
+        "nombre": "Introducción a la Minería de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IA7102",
+        "nombre": "Minería de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN6531",
+        "nombre": "Introducción a la Minería de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MDS7102",
+        "nombre": "Minería de Datos",
+        "creditos": 6
+      }
+    ]
+  }
+}

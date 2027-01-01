@@ -1,0 +1,30 @@
+{
+  "IQ4001": {
+    "codigo": "IQ4001",
+    "nombre": "Caracterización de Materiales",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=167426",
+    "semestre": "-1",
+    "requisitos": "FI2004/IQ2212",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "CM4202",
+    "ultimo_anio": 2027
+  },
+  "IQ3215": {
+    "codigo": "IQ3215",
+    "nombre": "Ciencia de los Materiales",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=245762",
+    "semestre": "-1",
+    "requisitos": "FI2004/IQ2212",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "CM3201",
+    "ultimo_anio": 2027
+  }
+}

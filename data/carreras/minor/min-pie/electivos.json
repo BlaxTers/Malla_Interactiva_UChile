@@ -1,0 +1,49 @@
+{
+  "8e2f95177aaf454dc4d49296174ebc46": {
+    "id": "8e2f95177aaf454dc4d49296174ebc46",
+    "nombre": "Electivos Minor Innovación y Emprendimiento",
+    "creditos": 12,
+    "ramos_validos": [
+      {
+        "codigo": "IE3000",
+        "nombre": "Proyectos Multidisciplinarios de Innovación y Emprendimiento Sostenible",
+        "creditos": 6
+      },
+      {
+        "codigo": "IE4200",
+        "nombre": "Técnicas de Venta y Escalamiento de Proyectos de Innovación y Emprendimiento",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN4148",
+        "nombre": "Startups Chilenas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN5824",
+        "nombre": "Derecho en la Empresa",
+        "creditos": 3
+      },
+      {
+        "codigo": "MIE7101",
+        "nombre": "Dimensión Social de la Innovación y el Emprendimiento",
+        "creditos": 6
+      },
+      {
+        "codigo": "MIE7102",
+        "nombre": "Estrategia para la Innovación y el Emprendimiento de base Tecnológica",
+        "creditos": 6
+      },
+      {
+        "codigo": "MIE7103",
+        "nombre": "Apropiabilidad y Gestión de la Innovación",
+        "creditos": 3
+      },
+      {
+        "codigo": "MIE7301",
+        "nombre": "Financiamiento y Sustentabilidad Económica de los Proyectos",
+        "creditos": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "ME790": {
+    "codigo": "ME790",
+    "nombre": "Trabajo de Tesis I",
+    "creditos": 24,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=5842",
+    "semestre": "2",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ME791": {
+    "codigo": "ME791",
+    "nombre": "Trabajo de Tesis II",
+    "creditos": 24,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=5843",
+    "semestre": "3",
+    "requisitos": "ME790",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

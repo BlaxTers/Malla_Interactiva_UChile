@@ -125,13 +125,13 @@
       "carr_codigo": "45"
     },
     {
-      "codigo": "MCG",
+      "codigo": "MCGF",
       "nombre": "Magíster en Ciencias, mención Geofísica",
       "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=46",
       "carr_codigo": "46"
     },
     {
-      "codigo": "MCG",
+      "codigo": "MCGL",
       "nombre": "Magíster en Ciencias, mención Geología",
       "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=47",
       "carr_codigo": "47"
@@ -209,6 +209,12 @@
       "carr_codigo": "42"
     },
     {
+      "codigo": "MH",
+      "nombre": "Magíster en Hidrogeología",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11033250",
+      "carr_codigo": "11033250"
+    },
+    {
       "codigo": "MINTI",
       "nombre": "Magíster en Ingeniería de Negocios con Tecnologías de Información",
       "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=138",
@@ -243,6 +249,74 @@
       "nombre": "Postgrado en Ciencias, mención Astronomía/Magíster",
       "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=142",
       "carr_codigo": "142"
+    }
+  ],
+  "Minor": [
+    {
+      "codigo": "MIN-AS",
+      "nombre": "Minor en Astronomía",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=164",
+      "carr_codigo": "164"
+    },
+    {
+      "codigo": "MIN-CD",
+      "nombre": "Minor en Ciencia de los Datos",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11030312",
+      "carr_codigo": "11030312"
+    },
+    {
+      "codigo": "MIN-CC",
+      "nombre": "Minor en Computación",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=155",
+      "carr_codigo": "155"
+    },
+    {
+      "codigo": "MIN-CCI",
+      "nombre": "Minor en Computación Científica (BT-CI-EL-IN-MI-IQ-GL-ME)",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11031770",
+      "carr_codigo": "11031770"
+    },
+    {
+      "codigo": "MIN-CCFI",
+      "nombre": "Minor en Computación Científica (FI)",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11031778",
+      "carr_codigo": "11031778"
+    },
+    {
+      "codigo": "MIN-CCGF",
+      "nombre": "Minor en Computación Científica (GF)",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11031774",
+      "carr_codigo": "11031774"
+    },
+    {
+      "codigo": "MIN-CCMA",
+      "nombre": "Minor en Computación Científica (MA)",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11031766",
+      "carr_codigo": "11031766"
+    },
+    {
+      "codigo": "MIN-IM",
+      "nombre": "Minor en Ingeniería de Materiales",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=150",
+      "carr_codigo": "150"
+    },
+    {
+      "codigo": "MIN-IS",
+      "nombre": "Minor en Ingeniería para la Sustentabilidad (GL-EL-IN-MA-ME-IQ-BT-CC-CI)",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11032650",
+      "carr_codigo": "11032650"
+    },
+    {
+      "codigo": "MIN-ISMI",
+      "nombre": "Minor en Ingeniería para la Sustentabilidad (MI)",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11030333",
+      "carr_codigo": "11030333"
+    },
+    {
+      "codigo": "MIN-PIE",
+      "nombre": "Minor en Proyectos de Innovación y Emprendimiento",
+      "url": "https://ucampus.uchile.cl/m/fcfm_catalogo/mallas?carr_codigo=11030646",
+      "carr_codigo": "11030646"
     }
   ]
 }

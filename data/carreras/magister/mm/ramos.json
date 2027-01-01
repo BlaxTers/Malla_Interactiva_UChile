@@ -1,0 +1,124 @@
+{
+  "MI7801": {
+    "codigo": "MI7801",
+    "nombre": "Seminario de Proyecto de Tesis I",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "2",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MI7802": {
+    "codigo": "MI7802",
+    "nombre": "Seminario de Proyecto de Tesis II",
+    "creditos": 12,
+    "url_programa": "",
+    "semestre": "3",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MI7803": {
+    "codigo": "MI7803",
+    "nombre": "Seminario de Proyecto de Tesis III",
+    "creditos": 18,
+    "url_programa": "",
+    "semestre": "4",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MI7001": {
+    "codigo": "MI7001",
+    "nombre": "Trabajo Dirigido en Minería",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "1",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MI7002": {
+    "codigo": "MI7002",
+    "nombre": "Fundamentos de la Ingeniería de Minas",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "1",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MI7003": {
+    "codigo": "MI7003",
+    "nombre": "Minería, Medio Ambiente y Comunidades",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "1",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MI7004": {
+    "codigo": "MI7004",
+    "nombre": "Análisis de Datos en Sistemas y Procesos Mineros",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=249742",
+    "semestre": "1",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MI7005": {
+    "codigo": "MI7005",
+    "nombre": "Taller de Liderazgo en el Negocio Minero",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=249746",
+    "semestre": "2",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MI7006": {
+    "codigo": "MI7006",
+    "nombre": "Emprendimiento e Innovación en Minería",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=249750",
+    "semestre": "2",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

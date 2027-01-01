@@ -1,0 +1,30 @@
+{
+  "CVE401": {
+    "bloque_id": "5147e32efa3acbc7736ec3d943ce63e4",
+    "nombre": "Electivos Minor en Computación V5",
+    "nombre_alt": "Electivos Minor en Computación",
+    "semestre": -2,
+    "creditos": 6
+  },
+  "CVE402": {
+    "bloque_id": "5147e32efa3acbc7736ec3d943ce63e4",
+    "nombre": "Electivos Minor en Computación V5",
+    "nombre_alt": "Electivos Minor en Computación",
+    "semestre": -2,
+    "creditos": 6
+  },
+  "CVE403": {
+    "bloque_id": "5147e32efa3acbc7736ec3d943ce63e4",
+    "nombre": "Electivos Minor en Computación V5",
+    "nombre_alt": "Electivos Minor en Computación",
+    "semestre": -2,
+    "creditos": 6
+  },
+  "CVE404": {
+    "bloque_id": "5147e32efa3acbc7736ec3d943ce63e4",
+    "nombre": "Electivos Minor en Computación V5",
+    "nombre_alt": "Electivos Minor en Computación",
+    "semestre": -2,
+    "creditos": 6
+  }
+}

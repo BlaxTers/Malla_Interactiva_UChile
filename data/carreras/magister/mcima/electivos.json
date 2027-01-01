@@ -1,0 +1,105 @@
+{
+  "fb00efe0bb5d299116378611c5df8e1d": {
+    "id": "fb00efe0bb5d299116378611c5df8e1d",
+    "nombre": "Cursos Obligatorios",
+    "creditos": 18,
+    "ramos_validos": [
+      {
+        "codigo": "MA5201",
+        "nombre": "Calculabilidad y Complejidad Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5306",
+        "nombre": "Problemas Inversos y de Control de EDP",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5402",
+        "nombre": "Cálculo Estocástico",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5505",
+        "nombre": "Teoría de Grafos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5602",
+        "nombre": "Modelos de Evolución",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5603",
+        "nombre": "Análisis no Lineal",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5701",
+        "nombre": "Optimización no Lineal",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5801",
+        "nombre": "Análisis Convexo y Dualidad",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5802",
+        "nombre": "Introducción a los Sistemas Dinámicos y la Teoria Ergódica",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6911",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6913",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6915",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6917",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6920",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6921",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6923",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6951",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6981",
+        "nombre": "Seminario Avanzado de Matemáticas I Desigualdades Funcionales Optímales",
+        "creditos": 6
+      }
+    ]
+  },
+  "20e2498057265ac0f62eeaa52bd43976": {
+    "id": "20e2498057265ac0f62eeaa52bd43976",
+    "nombre": "Cursos Electivos",
+    "creditos": 24,
+    "ramos_validos": []
+  }
+}

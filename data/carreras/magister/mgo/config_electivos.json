@@ -1,0 +1,30 @@
+{
+  "EM7201": {
+    "bloque_id": "19726137e7e50cdba89014e38dcf0872",
+    "nombre": "Cursos Electivos MGOV6",
+    "nombre_alt": "Cursos Electivos MGO",
+    "semestre": 1,
+    "creditos": 6
+  },
+  "EM7202": {
+    "bloque_id": "19726137e7e50cdba89014e38dcf0872",
+    "nombre": "Cursos Electivos MGOV6",
+    "nombre_alt": "Cursos Electivos MGO",
+    "semestre": 1,
+    "creditos": 6
+  },
+  "DL7C01": {
+    "bloque_id": "c87912af0d89b5a9e3ffd34d2287027c",
+    "nombre": "Deep Learning",
+    "nombre_alt": "Deep Learning",
+    "semestre": 2,
+    "creditos": 6
+  },
+  "DO2001": {
+    "bloque_id": "d3d93fbaeac01c58b5a6c40a9d9dfe20",
+    "nombre": "Minería de Datos Opciones",
+    "nombre_alt": "Minería de Datos",
+    "semestre": 2,
+    "creditos": 6
+  }
+}

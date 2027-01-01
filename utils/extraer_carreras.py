@@ -223,7 +223,7 @@ if __name__ == "__main__":
     categorias_interes = []
     for cat in carreras.keys():
         cat_lower = cat.lower()
-        if "licenciatura" in cat_lower or "título profesional" in cat_lower or "magíster" in cat_lower or "magister" in cat_lower:
+        if "licenciatura" in cat_lower or "título profesional" in cat_lower or "magíster" in cat_lower or "magister" in cat_lower or "minor" in cat_lower:
             categorias_interes.append(cat)
     
     print(f"\nCategorías a procesar: {categorias_interes}")

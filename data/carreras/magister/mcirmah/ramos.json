@@ -1,0 +1,85 @@
+{
+  "CI7100": {
+    "codigo": "CI7100",
+    "nombre": "Introducción a la Tesis",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "CI7101": {
+    "codigo": "CI7101",
+    "nombre": "Trabajo de Tesis I",
+    "creditos": 30,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "CI7102": {
+    "codigo": "CI7102",
+    "nombre": "Trabajo de Tesis II",
+    "creditos": 30,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "CI4165": {
+    "codigo": "CI4165",
+    "nombre": "Calidad de Agua",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=91114",
+    "semestre": "0",
+    "requisitos": "CI3261/CI4102",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "CI5102",
+    "ultimo_anio": 2026
+  },
+  "CI4261": {
+    "codigo": "CI4261",
+    "nombre": "Hidrología",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=243153",
+    "semestre": "0",
+    "requisitos": "(CI3262/CI4101),MA3403",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "CI5101",
+    "ultimo_anio": 2026
+  },
+  "CI4262": {
+    "codigo": "CI4262",
+    "nombre": "Hidráulica de Aguas Subterráneas y Aprovechamiento",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=243157",
+    "semestre": "0",
+    "requisitos": "CI4121,CI3262",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "CI5105",
+    "ultimo_anio": 2026
+  }
+}

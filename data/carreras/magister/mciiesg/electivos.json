@@ -1,0 +1,294 @@
+{
+  "55aaf8a4798e5fa824a50d34661cef41": {
+    "id": "55aaf8a4798e5fa824a50d34661cef41",
+    "nombre": "Cursos Electivos Mag Ing. Estructural Sísmica y Geotécnica",
+    "creditos": 48,
+    "ramos_validos": [
+      {
+        "codigo": "CI72B",
+        "nombre": "Ingeniería Sísmica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI72D",
+        "nombre": "Dinámica Probabilística de Estructuras",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI79E",
+        "nombre": "Leyes Constitutivas de Suelos",
+        "creditos": 5
+      },
+      {
+        "codigo": "CI4211",
+        "nombre": "Diseño Sísmico de Estructuras",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5105",
+        "nombre": "Hidráulica de Aguas Subterráneas y su Aprovechamiento",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5115",
+        "nombre": "Agua en Minería",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5211",
+        "nombre": "Análisis Matricial de Estructuras",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5212",
+        "nombre": "Mecánica de Sólidos II",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5221",
+        "nombre": "Hormigón Estructural II",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5222",
+        "nombre": "Hormigón Pretensado",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5223",
+        "nombre": "Diseño de Albañileria Estructural",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5224",
+        "nombre": "Diseño y Construcción en Madera",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5225",
+        "nombre": "Seminario: Sistemas Pasivos de Protección Sísmica",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5321",
+        "nombre": "Mecánica de Suelos Avanzada",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5323",
+        "nombre": "Ingeniería Estructural Avanzada",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5411",
+        "nombre": "Fundaciones II",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5412",
+        "nombre": "Mecánica de Rocas en Obras Civiles",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5413",
+        "nombre": "Instrumentación en Ingeniería Geotecnica y Estructural",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5414",
+        "nombre": "Geosintéticos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5415",
+        "nombre": "Seminario de Geotecnia",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5504",
+        "nombre": "Patología de las Obras de Construcción",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5531",
+        "nombre": "Diseño y Construcción de Pavimentos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5532",
+        "nombre": "Diseño y Construcción de Estructuras Prefabricadas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5533",
+        "nombre": "Diseño y Construcción de Puentes",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5534",
+        "nombre": "Construcción de Túneles",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5535",
+        "nombre": "Seminario de Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5605",
+        "nombre": "Ingeniería Civil Aplicada a la Operación Minera",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5803",
+        "nombre": "Trabajo Dirigido en Ingeniería Civil",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI6202",
+        "nombre": "Estructuras de Acero II",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6203",
+        "nombre": "Sistemas Pasivos de Protección Sísmica de Estructuras",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6211",
+        "nombre": "Análisis Robusto de Sistemas Dinámicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6401",
+        "nombre": "Proyecto de Geotecnia",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6402",
+        "nombre": "Comportamiento de Medios Particulados",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6502",
+        "nombre": "Proyecto de Construcción de Obras Civiles",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7210",
+        "nombre": "Ingeniería Sísmica Basada en el Desempeño",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7211",
+        "nombre": "Introducción al Análisis no Lineal de Estructuras",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7212",
+        "nombre": "Elementos Finitos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7213",
+        "nombre": "Dinámica Avanzada de Estructuras",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7214",
+        "nombre": "Ingeniería Sísmica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7411",
+        "nombre": "Dinámica de Suelos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7412",
+        "nombre": "Leyes Constitutivas de Suelos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7413",
+        "nombre": "Comportamiento de Suelos",
+        "creditos": 5
+      },
+      {
+        "codigo": "CI7414",
+        "nombre": "Ingeniería Geotécnica en Suelos Residuales",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI7415",
+        "nombre": "Seminario en Suelos Residuales",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI7418",
+        "nombre": "Ingeniería Geotécnica de Depósitos de Relaves",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7419",
+        "nombre": "Geotecnia computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7601",
+        "nombre": "Cuantificación de Incertidumbres: Aplicaciones en Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7602",
+        "nombre": "Riesgo en Infraestructura Crítica",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL4106",
+        "nombre": "Inteligencia Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "EP7003",
+        "nombre": "Laboratorio de Escritura y Comunicación Científica: El Trabajo de Tesis",
+        "creditos": 3
+      },
+      {
+        "codigo": "GF757",
+        "nombre": "Seminario Peligro Sísmico I",
+        "creditos": 5
+      },
+      {
+        "codigo": "GF4001",
+        "nombre": "Sismología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF4006",
+        "nombre": "Métodos de Exploración Geofísica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF4029",
+        "nombre": "Análisis de Señales",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5012",
+        "nombre": "Terremotos en Chile",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5013",
+        "nombre": "Métodos Inversos Aplicados a la Geofísica",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI6061",
+        "nombre": "Modelamiento Numérico en Mecánica de Rocas",
+        "creditos": 6
+      }
+    ]
+  }
+}

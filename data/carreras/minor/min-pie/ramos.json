@@ -1,0 +1,44 @@
+{
+  "IE3100": {
+    "codigo": "IE3100",
+    "nombre": "Proyectos de Innovación y Emprendimiento I",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=170934",
+    "semestre": "-1",
+    "requisitos": "CD2201",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "EI3001/MIE7104",
+    "ultimo_anio": 2026
+  },
+  "IE3200": {
+    "codigo": "IE3200",
+    "nombre": "Proyectos de Innovación y Emprendimiento II",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=170938",
+    "semestre": "-1",
+    "requisitos": "IE3100",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "EI4001/MIE7204",
+    "ultimo_anio": 2026
+  },
+  "IE4100": {
+    "codigo": "IE4100",
+    "nombre": "Proyectos de Innovación y Emprendimiento III",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=170942",
+    "semestre": "-1",
+    "requisitos": "IE3200",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "EI4002/MIE7201",
+    "ultimo_anio": 2026
+  }
+}

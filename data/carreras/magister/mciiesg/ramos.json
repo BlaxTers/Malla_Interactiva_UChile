@@ -1,0 +1,58 @@
+{
+  "CI7411": {
+    "codigo": "CI7411",
+    "nombre": "Dinámica de Suelos",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=5054",
+    "semestre": "0",
+    "requisitos": "CI5121,CI4111",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "CI5212": {
+    "codigo": "CI5212",
+    "nombre": "Mecánica de Sólidos II",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=31742",
+    "semestre": "0",
+    "requisitos": "CI42A/CI4202/CI3211",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "CI42F",
+    "ultimo_anio": 2026
+  },
+  "CI7201": {
+    "codigo": "CI7201",
+    "nombre": "Trabajo de Tesis I",
+    "creditos": 30,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=29466",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "CI7202": {
+    "codigo": "CI7202",
+    "nombre": "Trabajo de Tesis II",
+    "creditos": 30,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=29470",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

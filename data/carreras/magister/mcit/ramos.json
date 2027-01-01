@@ -1,0 +1,84 @@
+{
+  "CI7401": {
+    "codigo": "CI7401",
+    "nombre": "Tesis I",
+    "creditos": 30,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "CI7402": {
+    "codigo": "CI7402",
+    "nombre": "Tesis II",
+    "creditos": 30,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "CI4144": {
+    "codigo": "CI4144",
+    "nombre": "Teoría de Flujos Vehiculares",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=243210",
+    "semestre": "0",
+    "requisitos": "(CI3242/IN3272/MA3401/EL3104),(CI3141/CR210)",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "CI4146": {
+    "codigo": "CI4146",
+    "nombre": "Economía de Transporte",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=193302",
+    "semestre": "0",
+    "requisitos": "(MA3701/IN3171/MA3711/EL4114),(CI3141/CR210)",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "CI5304,CI5303",
+    "ultimo_anio": 2026
+  },
+  "CI5144": {
+    "codigo": "CI5144",
+    "nombre": "Demanda de Transporte",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=243238",
+    "semestre": "0",
+    "requisitos": "CI3242/IN3242/MA3402",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "CI5308",
+    "ultimo_anio": 2026
+  },
+  "CI5146": {
+    "codigo": "CI5146",
+    "nombre": "Redes de Transporte",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=257946",
+    "semestre": "0",
+    "requisitos": "MA3701/IN3171/MA3711/EL4114",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "CI5305",
+    "ultimo_anio": 2026
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "MVAC01": {
+    "bloque_id": "bac301f425390fb356697f39f35f8fac",
+    "nombre": "Electivos MTI_V4",
+    "nombre_alt": "Electivos MTI",
+    "semestre": 1,
+    "creditos": 6
+  },
+  "MVAC02": {
+    "bloque_id": "bac301f425390fb356697f39f35f8fac",
+    "nombre": "Electivos MTI_V4",
+    "nombre_alt": "Electivos MTI",
+    "semestre": 1,
+    "creditos": 6
+  },
+  "MVAC03": {
+    "bloque_id": "bac301f425390fb356697f39f35f8fac",
+    "nombre": "Electivos MTI_V4",
+    "nombre_alt": "Electivos MTI",
+    "semestre": 1,
+    "creditos": 6
+  },
+  "MVAC04": {
+    "bloque_id": "bac301f425390fb356697f39f35f8fac",
+    "nombre": "Electivos MTI_V4",
+    "nombre_alt": "Electivos MTI",
+    "semestre": 2,
+    "creditos": 6
+  },
+  "MVAC05": {
+    "bloque_id": "bac301f425390fb356697f39f35f8fac",
+    "nombre": "Electivos MTI_V4",
+    "nombre_alt": "Electivos MTI",
+    "semestre": 2,
+    "creditos": 6
+  },
+  "MVAC06": {
+    "bloque_id": "bac301f425390fb356697f39f35f8fac",
+    "nombre": "Electivos MTI_V4",
+    "nombre_alt": "Electivos MTI",
+    "semestre": 2,
+    "creditos": 6
+  }
+}

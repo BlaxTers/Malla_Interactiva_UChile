@@ -1,0 +1,425 @@
+{
+  "4a357fcec6d70c9bb0521c22ffdcc937": {
+    "id": "4a357fcec6d70c9bb0521c22ffdcc937",
+    "nombre": "Cursos Electivos Mag Ing Química",
+    "creditos": 30,
+    "ramos_validos": [
+      {
+        "codigo": "BT4104",
+        "nombre": "Biología Molecular II",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT4551",
+        "nombre": "Energía Renovable a Partir de Biomasas",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT5301",
+        "nombre": "Ingeniería Metabólica y Fermentación",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT5302",
+        "nombre": "Enzimología y Estructuras de Proteínas",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT5304",
+        "nombre": "Separación y Procesos Biotecnológicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT5316",
+        "nombre": "Procesos de Separación en Biotecnología",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT5422",
+        "nombre": "Tecnologías Microbianas",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT5423",
+        "nombre": "Biología Sintética",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT5501",
+        "nombre": "Inmunología Básica",
+        "creditos": 3
+      },
+      {
+        "codigo": "BT5801",
+        "nombre": "Laboratorio Avanzado de Procesos Biotecnológicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT7401",
+        "nombre": "Trabajo Guiado en Biotecnología",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT7412",
+        "nombre": "Bioinformática",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT7431",
+        "nombre": "Biología Molecular e Ingeniería Genética",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT7432",
+        "nombre": "Biologia de Sistemas y Genómica Funcional",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT7434",
+        "nombre": "Ingeniería Metabólica y Fermentación",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT7435",
+        "nombre": "Enzimología y Estructura de Proteínas",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT7481",
+        "nombre": "Laboratorio de Técnicas Modernas en Biotecnología",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT7511",
+        "nombre": "Como Escribir una Publicación Científica",
+        "creditos": 3
+      },
+      {
+        "codigo": "BT7751",
+        "nombre": "Seminario de Innovación y Emprendimiento Científico y Tecnológico",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC3201",
+        "nombre": "Bases de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5205",
+        "nombre": "Minería de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI71Y",
+        "nombre": "Seminario: Introducción a la Hidrogeoquímica",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI71Z",
+        "nombre": "Dinámica de Mezclas Hiperconcentradas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5102",
+        "nombre": "Calidad del Agua",
+        "creditos": 6
+      },
+      {
+        "codigo": "CM4202",
+        "nombre": "Caracterización de Materiales",
+        "creditos": 6
+      },
+      {
+        "codigo": "CM5101",
+        "nombre": "Laboratorio de Materiales",
+        "creditos": 6
+      },
+      {
+        "codigo": "CM5205",
+        "nombre": "Nuevos Materiales de Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI3104",
+        "nombre": "Métodos Numéricos para la Ciencia e Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI4104",
+        "nombre": "Mecánica Estadística",
+        "creditos": 9
+      },
+      {
+        "codigo": "FI6019",
+        "nombre": "Introduccion a la Física de Superficies Sólidas:Estructura, Cinéti",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN70L",
+        "nombre": "Logística y Producción",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN72K",
+        "nombre": "Tecnologías de Información y Rediseño de Procesos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ3202",
+        "nombre": "Fenómenos de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ4001",
+        "nombre": "Caracterización de Materiales",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ4421",
+        "nombre": "Polímeros",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ5422",
+        "nombre": "Introducción a los Bio y Nanomateriales",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ5431",
+        "nombre": "Biohidrometalurgia",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ5432",
+        "nombre": "Tecnología de Materiales Plásticos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ5434",
+        "nombre": "Celdas Combustibles: Fundamentos y Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ7401",
+        "nombre": "Trabajo Guiado en Ingeniería Química",
+        "creditos": 3
+      },
+      {
+        "codigo": "IQ7402",
+        "nombre": "Trabajo Guiado en Ingeniería Química",
+        "creditos": 3
+      },
+      {
+        "codigo": "IQ7403",
+        "nombre": "Seminario Avanzado de Ingeniería Química",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ7405",
+        "nombre": "Seminario Avanzado en Ingeniería Química III",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ7411",
+        "nombre": "Modelación de Procesos Químicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ7412",
+        "nombre": "Métodos Matemáticos de Ingeniería Química",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ7421",
+        "nombre": "Termodinámica Avanzada",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ7423",
+        "nombre": "Cinética Electroquímica",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ7425",
+        "nombre": "Ingeniería de Procesos Electroquímicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ7432",
+        "nombre": "Procesos de Polimerización",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ7433",
+        "nombre": "Diseño de Reactores Químicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ7434",
+        "nombre": "Catálisis Aplicada",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ7436",
+        "nombre": "Tópicos Avanzados en Materiales Poliméricos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ7481",
+        "nombre": "Laboratorio Avanzado de Procesos Biotecnológicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ7501",
+        "nombre": "Seminario de Ingeniería Química",
+        "creditos": 3
+      },
+      {
+        "codigo": "IQ7502",
+        "nombre": "Seminario Avanzado en Ingeniería Química",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ7503",
+        "nombre": "Seminario de Ingeniería Química",
+        "creditos": 3
+      },
+      {
+        "codigo": "IQ7504",
+        "nombre": "Seminario de Ingeniería Química",
+        "creditos": 3
+      },
+      {
+        "codigo": "IQ7505",
+        "nombre": "Seminario de Ingeniería Química",
+        "creditos": 3
+      },
+      {
+        "codigo": "IQ7506",
+        "nombre": "Seminario de Ingeniería Química",
+        "creditos": 3
+      },
+      {
+        "codigo": "MDS7103",
+        "nombre": "Bases de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MDS7104",
+        "nombre": "Aprendizaje de Máquinas",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME4302",
+        "nombre": "Transferencia de Calor",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME4705",
+        "nombre": "Fabricación Digital",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME7250",
+        "nombre": "Materiales Avanzados para Celdas Solidas en Conversión de Energía",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI4110",
+        "nombre": "Fisicoquímica Metalúrgica",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI5031",
+        "nombre": "Procesos Hidro Metalúrgicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI5101",
+        "nombre": "Ingeniería de Procesos Metalúrgicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MT78G",
+        "nombre": "Microscopía Electrónica de Transmisión Avanzada",
+        "creditos": 6
+      },
+      {
+        "codigo": "MT772",
+        "nombre": "Química de Materiales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MT774",
+        "nombre": "Caracterización de Materiales",
+        "creditos": 6
+      }
+    ]
+  },
+  "6ed8f00b3343cea8758fa135bea6c7f8": {
+    "id": "6ed8f00b3343cea8758fa135bea6c7f8",
+    "nombre": "Dinámica y Control de Procesos",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "IQ5113",
+        "nombre": "Dinámica y Control de Procesos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ5307",
+        "nombre": "Dinámica y Control de Procesos",
+        "creditos": 6
+      }
+    ]
+  },
+  "931671b157c279cb8da09011bec78a53": {
+    "id": "931671b157c279cb8da09011bec78a53",
+    "nombre": "Opciones Curso Reactores",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "IQ4305",
+        "nombre": "Reactores Químicos y Bioquímicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ4314",
+        "nombre": "Diseño de Reactores",
+        "creditos": 6
+      }
+    ]
+  },
+  "9b3be7d0c778e0a10757725f10fdd628": {
+    "id": "9b3be7d0c778e0a10757725f10fdd628",
+    "nombre": "Operaciones de Transferencia",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "BT4315",
+        "nombre": "Operaciones de Transferencia de Masa y Separación",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ4302",
+        "nombre": "Operaciones de Transferencia I",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ4303",
+        "nombre": "Operaciones Unitarias y Procesos de Separación",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ4313",
+        "nombre": "Operaciones de Transferencia de Calor",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ4315",
+        "nombre": "Operaciones de Transferencia de Masa y Separación",
+        "creditos": 6
+      }
+    ]
+  }
+}

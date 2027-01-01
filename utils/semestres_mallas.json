@@ -1,0 +1,85 @@
+{
+  "MCF": {
+    "fuente": "Presentación del programa de postgrado en Física",
+    "ramos": {"Mecánica Cuántica II": 1, "Subplan Mecánica Estadística": 1, "FI797": 3, "FI798": 4},
+    "electivos": [[1, 9], [2, 24]]
+  },
+  "MEA": {
+    "fuente": "https://ingenieria.uchile.cl/postgrados/5531",
+    "ramos": {"Microeconomía I": 1, "Macroeconomía I": 1, "Econometría": 1, "Taller de Economía Aplicada": 3, "Taller de Tesis I": 3, "Taller de Tesis II": 4},
+    "electivos": [[2, 18], [3, 6]]
+  },
+  "MGO": {
+    "fuente": "https://ingenieria.uchile.cl/postgrados/72949",
+    "ramos": {"Modelos y Algoritmos de Optimización": 1, "Modelos Estocásticos en Sistemas de Ingeniería": 2, "Seminario de Taller de Tesis I": 3, "Seminario de Taller de Tesis II": 4},
+    "electivos": [[1, 12], [2, 12]]
+  },
+  "MM": {
+    "fuente": "https://ingenieria.uchile.cl/postgrados/5524",
+    "ramos": {
+      "Trabajo Dirigido en Minería": 1, "Fundamentos de la Ingeniería de Minas": 1, "Minería, Medio Ambiente y Comunidades": 1,
+      "Análisis de Datos en Sistemas y Procesos Mineros": 1, "Taller de Liderazgo en el Negocio Minero": 2,
+      "Emprendimiento e Innovación en Minería": 2, "Seminario de Proyecto de Tesis I": 2,
+      "Seminario de Proyecto de Tesis II": 3, "Seminario de Proyecto de Tesis III": 4
+    },
+    "electivos": [[2, 12], [3, 12]]
+  },
+  "MTI": {
+    "fuente": "https://ingenieria.uchile.cl/postgrados/50703 (los electivos van en rangos: se reparten en los dos primeros semestres)",
+    "ramos": {"Seminario de Proyectos de TI I": 1, "Seminario de Proyectos de TI II": 2, "Proyecto de Grado I": 3, "Proyecto de Grado II": 4},
+    "electivos": [[1, 18], [2, 18]]
+  },
+  "MCIM": {
+    "fuente": "Decreto del programa, enlazado en https://ingenieria.uchile.cl/postgrados/5534",
+    "ramos": {"Cursos Obligatorios": 1, "ME790": 2, "ME791": 3},
+    "electivos": [[1, 6], [2, 6], [3, 6]],
+    "malla": {
+      "ramos": ["ME790", "ME791"],
+      "bloques": [
+        {"nombre": "Cursos Obligatorios", "creditos": 24, "ramos": ["ME701", "ME711", "ME721", "ME750", "ME7810"]},
+        {
+          "nombre": "Cursos Electivos", "creditos": 18,
+          "ramos": [
+            "ME67A", "ME6710", "ME701", "ME702", "ME708", "ME709", "ME711", "ME714", "ME719", "ME720", "ME721", "ME7250",
+            "ME733", "ME767", "ME777"
+          ]
+        }
+      ]
+    }
+  },
+  "MIECT": {
+    "fuente": "Decreto del programa, enlazado en https://ingenieria.uchile.cl/postgrados/172711",
+    "ramos": {
+      "Dimensión social de la innovación y el emprendimiento": 1, "Apropiabilidad y gestión de la innovación": 1,
+      "Estrategia para la innovación y el emprendimiento de base tecnológica": 1,
+      "Seminario de innovación y emprendimiento científico-tecnológico I": 1,
+      "Formulación y gestión de proyectos de innovación y emprendimiento tecnológicos": 2,
+      "Seminario de innovación y emprendimiento científico-tecnológico II": 2,
+      "Financiamiento y sustentabilidad económica de los proyectos": 3,
+      "Seminario de innovación y emprendimiento científico-tecnológico III": 3,
+      "Seminario de preparación AFE": 3, "Actividad Formativa Equivalente": 4
+    },
+    "electivos": [[2, 12], [3, 6]]
+  },
+  "MCIMA": {
+    "fuente": "https://ingenieria.uchile.cl/postgrados/106722 (solo dice que la tesis va en los últimos dos de cuatro semestres)",
+    "ramos": {"MA799": 3, "MA8961": 4},
+    "malla": {
+      "ramos": ["MA799", "MA8961"],
+      "bloques": [
+        {
+          "nombre": "Cursos Obligatorios", "creditos": 18,
+          "ramos": [
+            "MA5201", "MA5306", "MA5402", "MA5505", "MA5602", "MA5603", "MA5701", "MA5801", "MA5802",
+            "MA6911", "MA6913", "MA6915", "MA6917", "MA6920", "MA6921", "MA6923", "MA6951", "MA6981"
+          ]
+        },
+        {"nombre": "Cursos Electivos", "creditos": 24, "ramos": []}
+      ]
+    }
+  },
+  "MCGF": {
+    "fuente": "https://ingenieria.uchile.cl/postgrados/5503 (60 créditos de electivos; UCampus dice 0)",
+    "creditos_bloques": {"Electivos Magíster en Ciencias Mención Geofísica V5": 60}
+  }
+}

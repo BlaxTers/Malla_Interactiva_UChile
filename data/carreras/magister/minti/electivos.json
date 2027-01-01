@@ -1,0 +1,730 @@
+{
+  "515b66b0072cfb671df7580b6a17147a": {
+    "id": "515b66b0072cfb671df7580b6a17147a",
+    "nombre": "Electivos Area Gestión (MBE)",
+    "creditos": 12,
+    "ramos_validos": [
+      {
+        "codigo": "IN7J5",
+        "nombre": "Arquitectura Empresarial y Diseño de Negocios de Servicios",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7J7",
+        "nombre": "Gestión de Proyectos de Tecnologías de la Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7J8",
+        "nombre": "Gestión de Outsourcing TI",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN58B",
+        "nombre": "Ingeniería de Marketing",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN70L",
+        "nombre": "Logística y Producción",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN70U",
+        "nombre": "Negociación",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN71K",
+        "nombre": "Gestión de Operaciones en la Industria de Servicios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN73G",
+        "nombre": "Evaluación de Proyectos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75B",
+        "nombre": "Negociación",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75S",
+        "nombre": "Gestión de Operaciones II",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75T",
+        "nombre": "Dirección de Operaciones",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77P",
+        "nombre": "Dirección de Marketing",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77U",
+        "nombre": "Control de Gestión",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN79P",
+        "nombre": "Política de Negocios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN4704",
+        "nombre": "Gestión de Operaciones II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5303",
+        "nombre": "Finanzas II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5602",
+        "nombre": "Marketing II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7586",
+        "nombre": "Introducción a la Gestión de Datos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7590",
+        "nombre": "Gestión de Producción y Servicios",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7592",
+        "nombre": "Gestión del Desempeño Empresarial",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7594",
+        "nombre": "Gestión de Proyectos TI",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7595",
+        "nombre": "Evaluación de Proyectos Basados en TIC's",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7596",
+        "nombre": "Gestión de Outsourcing TI",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7597",
+        "nombre": "Customer Experience Management",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7598",
+        "nombre": "Estrategia Digital",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7791",
+        "nombre": "Gestión de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7798",
+        "nombre": "Estrategia Digital en Entornos Virtuales",
+        "creditos": 6
+      }
+    ]
+  },
+  "0288f8bc33f26cc7489dd46f0b4aa89b": {
+    "id": "0288f8bc33f26cc7489dd46f0b4aa89b",
+    "nombre": "Electivos Area Tecnología de la Información (Mbe) V5",
+    "creditos": 12,
+    "ramos_validos": [
+      {
+        "codigo": "CC30A",
+        "nombre": "Algoritmos y Estructuras de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC31B",
+        "nombre": "Desarrollo de Software de Aplicación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC40B",
+        "nombre": "Análisis y Diseño Orientado a Objetos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC42A",
+        "nombre": "Bases de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51A",
+        "nombre": "Ingeniería de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51C",
+        "nombre": "Comunicación de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51H",
+        "nombre": "Programación Orientada al Objeto",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61H",
+        "nombre": "Seminario Arquitectura de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC63D",
+        "nombre": "Seminario de Actualización Tecnológica I",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN72K",
+        "nombre": "Tecnologías de Información y Rediseño de Procesos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN78J",
+        "nombre": "Business Intelligence",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN4532",
+        "nombre": "Introducción al Aprendizaje Profundo para los Negocios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5152",
+        "nombre": "Diseño de Procesos de Negocios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5244",
+        "nombre": "Ciencia de los Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5523",
+        "nombre": "Data Warehousing",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5526",
+        "nombre": "Web Intelligence",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5527",
+        "nombre": "Tecnologías Emergentes para Procesos de Negocios Ubicuos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5528",
+        "nombre": "Introducción a Big Data",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5533",
+        "nombre": "Deep Learning para la Gestión",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN5633",
+        "nombre": "Neurociencia del consumidor",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN6531",
+        "nombre": "Introducción a la Minería de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN6534",
+        "nombre": "Introducción al Deep Learning",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7580",
+        "nombre": "Introducción a la Ciencia de los Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7581",
+        "nombre": "Taller de Advanced Analytics",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7582",
+        "nombre": "Agilidad de Negocio",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7583",
+        "nombre": "Arquitectura Tecnológica",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7584",
+        "nombre": "Taller de Implementación de Prototipos Digitales",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7585",
+        "nombre": "Seminario de Innovación Tecnológica y Transformación Digital",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7587",
+        "nombre": "Taller de Modelamiento de Procesos en BPMN",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7594",
+        "nombre": "Gestión de Proyectos TI",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7781",
+        "nombre": "Taller de Análisis de Datos y Aprendizaje de Máquinas",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7782",
+        "nombre": "Analítica de Clientes con Apoyo de Tecnologías de Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7783",
+        "nombre": "Arquitectura Tecnológica de Aplicaciones Web",
+        "creditos": 6
+      }
+    ]
+  },
+  "ed2f0bb5880cf61f8092cbcdfe91f571": {
+    "id": "ed2f0bb5880cf61f8092cbcdfe91f571",
+    "nombre": "Electivos Area de Innovación y Cambio (Mbe) V5",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "IN7H4",
+        "nombre": "Taller de Habilidades Directivas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7I9",
+        "nombre": "Liderazgo y Emprendimiento",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7J9",
+        "nombre": "Innovación Aplicada a un Entorno de Negocios",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN74V",
+        "nombre": "Habilidades Directivas I",
+        "creditos": 9
+      },
+      {
+        "codigo": "IN77W",
+        "nombre": "Innovación y Capacidad Emprendedora",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN78U",
+        "nombre": "Gestión de Tecnología e Innovación",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN5101",
+        "nombre": "Comportamiento Organizacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7571",
+        "nombre": "Gestión, Negociación y Estrategias de Innovación",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7572",
+        "nombre": "Innovación y Sociedad",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7573",
+        "nombre": "Transformación Digital y Sustentabilidad",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7574",
+        "nombre": "Taller de Habilidades Directivas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7771",
+        "nombre": "Gestión de la Innovación Tecnológica",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7773",
+        "nombre": "Transformación Digital y Cultura Digital",
+        "creditos": 6
+      },
+      {
+        "codigo": "MIE7101",
+        "nombre": "Dimensión Social de la Innovación y el Emprendimiento",
+        "creditos": 6
+      },
+      {
+        "codigo": "MIE7102",
+        "nombre": "Estrategia para la Innovación y el Emprendimiento de base Tecnológica",
+        "creditos": 6
+      },
+      {
+        "codigo": "MIE7103",
+        "nombre": "Apropiabilidad y Gestión de la Innovación",
+        "creditos": 3
+      },
+      {
+        "codigo": "MIE7104",
+        "nombre": "Seminario de Innovación y Emprendimiento Científico-Tecnológico I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MIE7201",
+        "nombre": "Formulación y Gestión de Proyectos de Innovación y Emprendimiento Tecnológicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MIE7304",
+        "nombre": "Seminario de Innovación y Emprendimiento Científico-Tecnológico III",
+        "creditos": 6
+      }
+    ]
+  },
+  "359f4a928294e9076eb415e00ef9e7c7": {
+    "id": "359f4a928294e9076eb415e00ef9e7c7",
+    "nombre": "Electivos de Formación Complementaria (Mbe) V5",
+    "creditos": 12,
+    "ramos_validos": [
+      {
+        "codigo": "CC30A",
+        "nombre": "Algoritmos y Estructuras de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC31B",
+        "nombre": "Desarrollo de Software de Aplicación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC40B",
+        "nombre": "Análisis y Diseño Orientado a Objetos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC42A",
+        "nombre": "Bases de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51A",
+        "nombre": "Ingeniería de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51C",
+        "nombre": "Comunicación de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51H",
+        "nombre": "Programación Orientada al Objeto",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61H",
+        "nombre": "Seminario Arquitectura de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC63D",
+        "nombre": "Seminario de Actualización Tecnológica I",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7H4",
+        "nombre": "Taller de Habilidades Directivas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7I9",
+        "nombre": "Liderazgo y Emprendimiento",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7J5",
+        "nombre": "Arquitectura Empresarial y Diseño de Negocios de Servicios",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7J7",
+        "nombre": "Gestión de Proyectos de Tecnologías de la Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7J8",
+        "nombre": "Gestión de Outsourcing TI",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7J9",
+        "nombre": "Innovación Aplicada a un Entorno de Negocios",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN58B",
+        "nombre": "Ingeniería de Marketing",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN70L",
+        "nombre": "Logística y Producción",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN70U",
+        "nombre": "Negociación",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN71K",
+        "nombre": "Gestión de Operaciones en la Industria de Servicios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN72K",
+        "nombre": "Tecnologías de Información y Rediseño de Procesos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN73G",
+        "nombre": "Evaluación de Proyectos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75B",
+        "nombre": "Negociación",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75S",
+        "nombre": "Gestión de Operaciones II",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75T",
+        "nombre": "Dirección de Operaciones",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77P",
+        "nombre": "Dirección de Marketing",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77U",
+        "nombre": "Control de Gestión",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77W",
+        "nombre": "Innovación y Capacidad Emprendedora",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN78U",
+        "nombre": "Gestión de Tecnología e Innovación",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN79P",
+        "nombre": "Política de Negocios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN4704",
+        "nombre": "Gestión de Operaciones II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5101",
+        "nombre": "Comportamiento Organizacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5103",
+        "nombre": "Gestión Integral de Negocios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5125",
+        "nombre": "Organización Industrial",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5212",
+        "nombre": "Liderazgo y Gestión de Cambios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5303",
+        "nombre": "Finanzas II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5523",
+        "nombre": "Data Warehousing",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5527",
+        "nombre": "Tecnologías Emergentes para Procesos de Negocios Ubicuos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5528",
+        "nombre": "Introducción a Big Data",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5533",
+        "nombre": "Deep Learning para la Gestión",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN5602",
+        "nombre": "Marketing II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN6534",
+        "nombre": "Introducción al Deep Learning",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN6833",
+        "nombre": "Sistemas de Control de Gestión",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN6838",
+        "nombre": "Tópicos Avanzados en Estrategia",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7565",
+        "nombre": "Estudio de Casos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7571",
+        "nombre": "Gestión, Negociación y Estrategias de Innovación",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7572",
+        "nombre": "Innovación y Sociedad",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7573",
+        "nombre": "Transformación Digital y Sustentabilidad",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7574",
+        "nombre": "Taller de Habilidades Directivas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7580",
+        "nombre": "Introducción a la Ciencia de los Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7581",
+        "nombre": "Taller de Advanced Analytics",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7582",
+        "nombre": "Agilidad de Negocio",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7583",
+        "nombre": "Arquitectura Tecnológica",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7584",
+        "nombre": "Taller de Implementación de Prototipos Digitales",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7588",
+        "nombre": "Introducción Teórico-Práctica al Aprendizaje Profundo",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7590",
+        "nombre": "Gestión de Producción y Servicios",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7592",
+        "nombre": "Gestión del Desempeño Empresarial",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7594",
+        "nombre": "Gestión de Proyectos TI",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7595",
+        "nombre": "Evaluación de Proyectos Basados en TIC's",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7596",
+        "nombre": "Gestión de Outsourcing TI",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7597",
+        "nombre": "Customer Experience Management",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7598",
+        "nombre": "Estrategia Digital",
+        "creditos": 3
+      }
+    ]
+  }
+}

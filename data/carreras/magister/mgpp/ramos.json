@@ -1,0 +1,151 @@
+{
+  "IN7F1": {
+    "codigo": "IN7F1",
+    "nombre": "Enfoques y Modelos de Análisis en Políticas Públicas",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "IN3202,IN3401,AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN73F": {
+    "codigo": "IN73F",
+    "nombre": "Métodos Cuantitativos",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "IN42A/IN4301/AUTOR",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN72A": {
+    "codigo": "IN72A",
+    "nombre": "Análisis Político y Gobernabilidad",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "CR150",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "IN75A",
+    "ultimo_anio": 2026
+  },
+  "IN71A": {
+    "codigo": "IN71A",
+    "nombre": "Economía y Políticas Públicas I",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "CR150",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN70C": {
+    "codigo": "IN70C",
+    "nombre": "Ética y Gobierno",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "CR150",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN73G": {
+    "codigo": "IN73G",
+    "nombre": "Evaluación de Proyectos",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "CR150",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN74A": {
+    "codigo": "IN74A",
+    "nombre": "Gestión Pública",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "CR150",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN7T5": {
+    "codigo": "IN7T5",
+    "nombre": "Políticas Públicas",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "CR150",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "IN7F5",
+    "ultimo_anio": 2026
+  },
+  "IN70A": {
+    "codigo": "IN70A",
+    "nombre": "Rol del Estado: Aspectos Socio-Políticos",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "CR150",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN7G8": {
+    "codigo": "IN7G8",
+    "nombre": "Tópicos y Herramientas de Gestión Pública",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "CR150",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN70B": {
+    "codigo": "IN70B",
+    "nombre": "Rol del Estado: Aspectos Económicos",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "IN42A/IN70A/AUTOR",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

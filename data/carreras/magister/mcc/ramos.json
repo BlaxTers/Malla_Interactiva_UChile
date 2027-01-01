@@ -1,0 +1,44 @@
+{
+  "CC7970": {
+    "codigo": "CC7970",
+    "nombre": "Trabajo de Tesis I",
+    "creditos": 18,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=207298",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "CC797",
+    "ultimo_anio": 2026
+  },
+  "CC7980": {
+    "codigo": "CC7980",
+    "nombre": "Trabajo de Tesis II",
+    "creditos": 18,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=243758",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "CC798",
+    "ultimo_anio": 2026
+  },
+  "CC7910": {
+    "codigo": "CC7910",
+    "nombre": "Investigación en Ciencias de la Computación (Métodos, Técnicas, Perspectivas)",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=152910",
+    "semestre": "0",
+    "requisitos": "CC4102/AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "CC71T/CC6201",
+    "ultimo_anio": 2026
+  }
+}

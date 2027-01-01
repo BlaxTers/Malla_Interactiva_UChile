@@ -1,0 +1,275 @@
+{
+  "ENGIN629": {
+    "codigo": "ENGIN629",
+    "nombre": "Administración de Base de Datos",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN675": {
+    "codigo": "ENGIN675",
+    "nombre": "Análisis de Redes Sociales",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN657": {
+    "codigo": "ENGIN657",
+    "nombre": "Analítica Financiera",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN634": {
+    "codigo": "ENGIN634",
+    "nombre": "Aprendizaje de Máquinas",
+    "creditos": 5,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=259182",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN633": {
+    "codigo": "ENGIN633",
+    "nombre": "Casos aplicados a la analítica de datos (Analytics)",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN655": {
+    "codigo": "ENGIN655",
+    "nombre": "Curso de Profundización y Amplitud I - Aprendizaje Profundo",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=226373",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN653": {
+    "codigo": "ENGIN653",
+    "nombre": "Curso de Profundización y Amplitud II - Visualización y Comunicación de Datos",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=226377",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "ENGIN656": {
+    "codigo": "ENGIN656",
+    "nombre": "Curso de Profundización y Amplitud III - Ciencia de Datos Conductual",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=226381",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2025
+  },
+  "ENGIN658": {
+    "codigo": "ENGIN658",
+    "nombre": "Curso de profundización y amplitud IV - Inteligencia Artificial Generativa",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN636": {
+    "codigo": "ENGIN636",
+    "nombre": "Estrategia de Negocios y Analítica de Datos",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=226361",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENNEG700": {
+    "codigo": "ENNEG700",
+    "nombre": "Ética y Privacidad en el Manejo de Datos CFA",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=226357",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN631": {
+    "codigo": "ENGIN631",
+    "nombre": "Introducción a la Analítica de Negocios y Datos Masivos",
+    "creditos": 5,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENSTA654": {
+    "codigo": "ENSTA654",
+    "nombre": "Métodos Estadísticos y Probabilidades",
+    "creditos": 5,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN637": {
+    "codigo": "ENGIN637",
+    "nombre": "Métodos Experimentales y Analítica de Datos",
+    "creditos": 5,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=226365",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN664": {
+    "codigo": "ENGIN664",
+    "nombre": "Optimización",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN635": {
+    "codigo": "ENGIN635",
+    "nombre": "TI para la Gestión y la Toma de Decisiones",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=260094",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN621": {
+    "codigo": "ENGIN621",
+    "nombre": "Taller AFE",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=226385",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN630": {
+    "codigo": "ENGIN630",
+    "nombre": "Taller de Aplicaciones en R/Python",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN659": {
+    "codigo": "ENGIN659",
+    "nombre": "Time Series",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN632": {
+    "codigo": "ENGIN632",
+    "nombre": "Toma de Decisiones Basadas en Datos",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "ENGIN676": {
+    "codigo": "ENGIN676",
+    "nombre": "Visualización y Comunicación de Datos II",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

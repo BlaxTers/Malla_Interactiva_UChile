@@ -1,0 +1,429 @@
+{
+  "2007594db684c7bf55d583bfd777e1f7": {
+    "id": "2007594db684c7bf55d583bfd777e1f7",
+    "nombre": "Cursos Electivos Magíster en Minería v5",
+    "creditos": 24,
+    "ramos_validos": [
+      {
+        "codigo": "EP7003",
+        "nombre": "Laboratorio de Escritura y Comunicación Científica: El Trabajo de Tesis",
+        "creditos": 3
+      },
+      {
+        "codigo": "GL5101",
+        "nombre": "Geología Estructural",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5114",
+        "nombre": "Geología de Chile",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5201",
+        "nombre": "Geología Aplicada",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL7508",
+        "nombre": "La Mecánica de Fallas Geológicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "MI70D",
+        "nombre": "Creatividad y Clima Innovador",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI73A",
+        "nombre": "Trabajo Dirigido",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI73C",
+        "nombre": "Seminario de Integración",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI73D",
+        "nombre": "Temas Especiales en Economía de Minerales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI74A",
+        "nombre": "Caracterización e Identificación de Minerales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI74C",
+        "nombre": "Diseño Geotécnico en Excavaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI74D",
+        "nombre": "Fundamentos Geomecánicos de Métodos de Explotación por Hundimiento",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI74E",
+        "nombre": "Tópicos Avanzados en Preparación Minera Subterránea",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI74F",
+        "nombre": "Diseño Experimental y Análisis de Datos Industriales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI74G",
+        "nombre": "Tópicos Avanz. de Diseño y Planif. de Minas Expl. por Hundimiento",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI74H",
+        "nombre": "Fundamentos Geomecánicos para el Diseño Minero",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI74J",
+        "nombre": "Geomecánica Aplicada al Diseño Minero",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI74K",
+        "nombre": "Proyecto Geomecánico",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI75C",
+        "nombre": "Tópicos Avanzados en Geotecnia",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI75D",
+        "nombre": "Tópicos Avanzados en Evaluación de Yacimientos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI75E",
+        "nombre": "Tópicos Avanzados en Planificación Minera",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI75F",
+        "nombre": "Geoestadística Multivariable",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI75G",
+        "nombre": "Proyecto Geoestadístico",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI75H",
+        "nombre": "Laboratorio de Planificación Minera",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI76B",
+        "nombre": "Economía de Recursos Naturales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI76C",
+        "nombre": "Minería y Desarrollo Económico",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI76D",
+        "nombre": "Riesgo y Decisiones en Proyectos Mineros",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI76E",
+        "nombre": "Métodos Predictivos y Comercio Internacional de Minerales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI76F",
+        "nombre": "Competividad en Minería y Análisis de Mercados de Minerales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI77B",
+        "nombre": "Riesgo en la Planificación Minera y Simulación de Operaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI77C",
+        "nombre": "Valorización de Planes de Producción Mineros",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI77D",
+        "nombre": "Evaluación de Recursos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI77E",
+        "nombre": "Introducción a la Planificación",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI77F",
+        "nombre": "Tecnología de la Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI77G",
+        "nombre": "Diseño Minero",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI4040",
+        "nombre": "Análisis Estadístico y Geoestadístico de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI5022",
+        "nombre": "Análisis y Simulación de Procesos Mineralurgicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI5041",
+        "nombre": "Evaluación de Yacimientos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI5051",
+        "nombre": "Sustentabilidad en Minería",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI5052",
+        "nombre": "Manejo y caracterización de aguas superficiales en minería",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI5072",
+        "nombre": "Simulación de Procesos Mineros",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI5073",
+        "nombre": "Planificación Minera",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI5081",
+        "nombre": "Economía de Minerales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI5082",
+        "nombre": "Gestión y Evaluación de Proyectos Mineros",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI5101",
+        "nombre": "Ingeniería de Procesos Metalúrgicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI5141",
+        "nombre": "Desarrollo Sostenible y Recursos minerales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI5260",
+        "nombre": "Seguridad Minera",
+        "creditos": 3
+      },
+      {
+        "codigo": "MI6041",
+        "nombre": "Simulación Geoestadística",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI6061",
+        "nombre": "Modelamiento Numérico en Mecánica de Rocas",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI6071",
+        "nombre": "Tronadura y Excavación",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI6072",
+        "nombre": "Diseño Minero",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI6081",
+        "nombre": "Gestión de Operaciones Mineras",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI6114",
+        "nombre": "Seminario de Sustentabilidad en Minería",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI6121",
+        "nombre": "Taller de Proyecto Minero",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI6132",
+        "nombre": "Métodos Experimentales en Minería",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI6143",
+        "nombre": "Innovación y Emprendimiento",
+        "creditos": 3
+      },
+      {
+        "codigo": "MI6144",
+        "nombre": "Liderazgo en Minería",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI6147",
+        "nombre": "Estrategia de Negocios en la Industria Minera",
+        "creditos": 3
+      },
+      {
+        "codigo": "MI6150",
+        "nombre": "Fallas Geológicas y Sismicidad Inducida en Minería",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7007",
+        "nombre": "Tópicos de Optimización en Planificación Minera",
+        "creditos": 3
+      },
+      {
+        "codigo": "MI7008",
+        "nombre": "Procesamiento de Minerales Avanzado",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7009",
+        "nombre": "Minería del Litio",
+        "creditos": 3
+      },
+      {
+        "codigo": "MI7010",
+        "nombre": "Manejo y Separación Física de Pulpas y Relaves Mineros",
+        "creditos": 3
+      },
+      {
+        "codigo": "MI7011",
+        "nombre": "Modelamiento de procesos geometalúrgicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7012",
+        "nombre": "Evaluación Proyectos Mineros",
+        "creditos": 3
+      },
+      {
+        "codigo": "MI7013",
+        "nombre": "Seminario de Caso de Estudio",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7014",
+        "nombre": "Fisicoquímica de Superficies e Interfaces y Aplicaciones Industriales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7015",
+        "nombre": "Fundamentos de Modelación y Certificación de Reservas para Yacimientos Minerales Cupríferos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7016",
+        "nombre": "Gestión Avanzada en Seguridad Minera: Enfoques Normativos y Aplicaciones Prácticas",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7017",
+        "nombre": "Técnicas de Geología Estructural Aplicadas a Minería",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7018",
+        "nombre": "Evaluación Avanzada de Proyectos Mineros",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7019",
+        "nombre": "Mineria y Metalurgia del Litio",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7020",
+        "nombre": "Taller de Investigación",
+        "creditos": 3
+      },
+      {
+        "codigo": "MI7021",
+        "nombre": "Tópicos de Modelamiento y Optimización para Minería",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7022",
+        "nombre": "Metalurgia Extractiva Polimetálica",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7023",
+        "nombre": "Taller de Liderazgo II",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7024",
+        "nombre": "Tecnologías Emergentes en el Procesamiento y Extracción de Litio, Hierro y Cobre",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7025",
+        "nombre": "Análisis de Mercados de Minerales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7026",
+        "nombre": "Técnicas de Modelamiento Bayesiano para Problemas de Minería",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7027",
+        "nombre": "Tópicos Aplicados en Mecánica de Rocas para Minería",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI7028",
+        "nombre": "Procesos Mineralúrgicos y Metalúrgicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI8130",
+        "nombre": "Análisis de Datos en Ingeniería de Minas",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI8133",
+        "nombre": "Tópicos Especiales en Mineria",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI8140",
+        "nombre": "Academic Writing and Presentation in Mining Research",
+        "creditos": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "IN79O": {
+    "codigo": "IN79O",
+    "nombre": "Modelos Estocásticos en Sistemas de Ingeniería",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=1075",
+    "semestre": "2",
+    "requisitos": "(IN3171/IN3701/MA3711),(MA34B/MA34A/MA3403/MA3402/IN3141)",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN77O": {
+    "codigo": "IN77O",
+    "nombre": "Modelos y Algoritmos de Optimización",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=1080",
+    "semestre": "1",
+    "requisitos": "(IN34A/IN3171/IN3701/MA3701/EL4114),(IN3141/IN3242/IN3401/MA3401/MA3402/MA3403/EL3104),(IN41A/IN2201)",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN7602": {
+    "codigo": "IN7602",
+    "nombre": "Seminario de Taller de Tesis I",
+    "creditos": 24,
+    "url_programa": "",
+    "semestre": "3",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN7603": {
+    "codigo": "IN7603",
+    "nombre": "Seminario de Taller de Tesis II",
+    "creditos": 30,
+    "url_programa": "",
+    "semestre": "4",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

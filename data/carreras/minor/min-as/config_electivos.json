@@ -1,0 +1,30 @@
+{
+  "AS2001/AS3000": {
+    "bloque_id": "87a2653bcce0a17c98cd4d998d8bd821",
+    "nombre": "AS2001/AS3000",
+    "nombre_alt": "Astronomía General/ Astronomía y Astrofísica",
+    "semestre": -2,
+    "creditos": 6
+  },
+  "MA5F01": {
+    "bloque_id": "fd616db60e433cc8c324a43fc9cce75f",
+    "nombre": "Electivos Minor en Astronomía",
+    "nombre_alt": "Electivos Minor en Astronomía",
+    "semestre": -2,
+    "creditos": 6
+  },
+  "MA5F02": {
+    "bloque_id": "fd616db60e433cc8c324a43fc9cce75f",
+    "nombre": "Electivos Minor en Astronomía",
+    "nombre_alt": "Electivos Minor en Astronomía",
+    "semestre": -2,
+    "creditos": 6
+  },
+  "MA5F03": {
+    "bloque_id": "fd616db60e433cc8c324a43fc9cce75f",
+    "nombre": "Electivos Minor en Astronomía",
+    "nombre_alt": "Electivos Minor en Astronomía",
+    "semestre": -2,
+    "creditos": 6
+  }
+}

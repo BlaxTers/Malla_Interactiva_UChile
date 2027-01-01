@@ -1,0 +1,429 @@
+{
+  "eb16c1447822a08c3ac8cb930432c721": {
+    "id": "eb16c1447822a08c3ac8cb930432c721",
+    "nombre": "Electivos Magíster en Ciencias Mención Geofísica V5",
+    "creditos": 60,
+    "ramos_validos": [
+      {
+        "codigo": "GF41E",
+        "nombre": "Geodinámica del Margen Chileno",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF75A",
+        "nombre": "Seminario",
+        "creditos": 5
+      },
+      {
+        "codigo": "GF76A",
+        "nombre": "Seminario de Sismología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF520",
+        "nombre": "Seminario",
+        "creditos": 5
+      },
+      {
+        "codigo": "GF700",
+        "nombre": "Prospección Geofísica I",
+        "creditos": 8
+      },
+      {
+        "codigo": "GF701",
+        "nombre": "Prospección Geofísica II",
+        "creditos": 8
+      },
+      {
+        "codigo": "GF711",
+        "nombre": "Series de Tiempo",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF731",
+        "nombre": "Sismología Teórica I",
+        "creditos": 8
+      },
+      {
+        "codigo": "GF732",
+        "nombre": "Sismología Teórica II",
+        "creditos": 8
+      },
+      {
+        "codigo": "GF735",
+        "nombre": "Instrumental Sismológico",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF754",
+        "nombre": "Seminario",
+        "creditos": 5
+      },
+      {
+        "codigo": "GF755",
+        "nombre": "Seminario",
+        "creditos": 5
+      },
+      {
+        "codigo": "GF757",
+        "nombre": "Seminario Peligro Sísmico I",
+        "creditos": 5
+      },
+      {
+        "codigo": "GF758",
+        "nombre": "Seminario de Geofísica Aplicada",
+        "creditos": 5
+      },
+      {
+        "codigo": "GF760",
+        "nombre": "Seminario de Geofísica Aplicada",
+        "creditos": 5
+      },
+      {
+        "codigo": "GF762",
+        "nombre": "Seminario de Geofísica Aplicada",
+        "creditos": 4
+      },
+      {
+        "codigo": "GF764",
+        "nombre": "Seminario de Sismología",
+        "creditos": 4
+      },
+      {
+        "codigo": "GF765",
+        "nombre": "Seminario",
+        "creditos": 5
+      },
+      {
+        "codigo": "GF771",
+        "nombre": "Seminario",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF772",
+        "nombre": "Modelamiento de Tsunamis",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF4001",
+        "nombre": "Sismología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF4002",
+        "nombre": "Física de la Tierra",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF4004",
+        "nombre": "Geodinámica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF4005",
+        "nombre": "Matemáticas Aplicadas a la Geociencia",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF4006",
+        "nombre": "Métodos de Exploración Geofísica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF4022",
+        "nombre": "Mecánica de Fluidos Aplicada a la Geociencia",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF4029",
+        "nombre": "Análisis de Señales",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF4030",
+        "nombre": "Taller de Desarrollo Instrumental I",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF4101",
+        "nombre": "Sismología Aplicada",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF4102",
+        "nombre": "Prospección Sismica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5001",
+        "nombre": "Sismología Aplicada a la Ingeniería Civil",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5009",
+        "nombre": "Exploración por métodos sísmicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5011",
+        "nombre": "Exploración Sísmica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5012",
+        "nombre": "Terremotos en Chile",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5013",
+        "nombre": "Métodos Inversos Aplicados a la Geofísica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5015",
+        "nombre": "Exploración por métodos de potencial",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5016",
+        "nombre": "Exploración por Métodos Electromagnéticos",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5017",
+        "nombre": "Geodesia de Tectónica Activa",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5018",
+        "nombre": "GNSS y su Aplicación al Estudio de Terremotos",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5021",
+        "nombre": "Geofísica de Campo",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5070",
+        "nombre": "Seminario de Exploración Geofísica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5071",
+        "nombre": "Formulación de Proyectos Geofísicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5072",
+        "nombre": "Seminario de Geofísica en Ambientes Volcánicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF7000",
+        "nombre": "Ciencia de Datos para Geociencias",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF7001",
+        "nombre": "Jornada de Postgrado en Geofísica",
+        "creditos": 3
+      },
+      {
+        "codigo": "GF7003",
+        "nombre": "Métodos Electromagnéticos de Exploración Geofísica",
+        "creditos": 9
+      },
+      {
+        "codigo": "GF7004",
+        "nombre": "Sismología de Volcanes",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF7005",
+        "nombre": "Trabajo Dirigido de Postgrado",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF7010",
+        "nombre": "Interferometría de Radar (INSAR) Aplicada a Geociencias: Volcanes, Fallas y Acuíferos",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF7013",
+        "nombre": "Métodos Inversos Avanzados",
+        "creditos": 9
+      },
+      {
+        "codigo": "GF7015",
+        "nombre": "Procesos sismogénicos y tsunamigénicos en zonas de subducción: una revisión de artículos clásicos",
+        "creditos": 3
+      },
+      {
+        "codigo": "GF7665",
+        "nombre": "Seminario de Sismos de Profundidad Intermedia",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF7666",
+        "nombre": "Modelamiento de Terremotos",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6006",
+        "nombre": "Teledetección: Fundamentos y Aplicaciones en Geología",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5603",
+        "nombre": "Gestión y Gobernanza de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI71T",
+        "nombre": "Modelación de Aguas Subterráneas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI4102",
+        "nombre": "Ingeniería Ambiental",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI4161",
+        "nombre": "Hidrología Ambiental",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI4402",
+        "nombre": "Geomecánica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7212",
+        "nombre": "Elementos Finitos",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL55C",
+        "nombre": "Geología Estructural Avanzada",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL71C",
+        "nombre": "Procesos Geodinámicos en Ambiente de Subducción",
+        "creditos": 8
+      },
+      {
+        "codigo": "GL4009",
+        "nombre": "Principios de Geotermia",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL4102",
+        "nombre": "Fundamentos de Geología Estructural",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL4212",
+        "nombre": "Volcanología Física",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL4401",
+        "nombre": "Introducción a Yacimientos Minerales",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL4402",
+        "nombre": "Geología de Campo I",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL4503",
+        "nombre": "Fundamentos de Geoquímica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5002",
+        "nombre": "Seguridad en Montaña",
+        "creditos": 3
+      },
+      {
+        "codigo": "GL5004",
+        "nombre": "Geotermia",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5006",
+        "nombre": "Petrología y Tectónica de Prismas de Acreción",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5023",
+        "nombre": "Interferometría de Radar (INSAR) aplicada a Ciencias de la Tierra: Volcanología, Fallas e Hidrogeología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5101",
+        "nombre": "Geología Estructural",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5114",
+        "nombre": "Geología de Chile",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5212",
+        "nombre": "Volcanología Física",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5213",
+        "nombre": "Hidrogeología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6302",
+        "nombre": "Geología Ambiental",
+        "creditos": 3
+      },
+      {
+        "codigo": "MA5303",
+        "nombre": "Laboratorio de Análisis Numérico en Ecuaciones en Derivadas Parciales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5307",
+        "nombre": "Análisis Numérico de Ecuaciones en Derivadas Parciales:Teoría y Laboratorio",
+        "creditos": 9
+      },
+      {
+        "codigo": "MI66B",
+        "nombre": "Complemento de Geotecnia",
+        "creditos": 4
+      },
+      {
+        "codigo": "MI68A",
+        "nombre": "Geoestadística",
+        "creditos": 4
+      },
+      {
+        "codigo": "MI4060",
+        "nombre": "Mecánica de Rocas",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI5041",
+        "nombre": "Evaluación de Yacimientos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI6061",
+        "nombre": "Modelamiento Numérico en Mecánica de Rocas",
+        "creditos": 6
+      }
+    ]
+  }
+}

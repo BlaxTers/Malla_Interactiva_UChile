@@ -1,0 +1,534 @@
+{
+  "9d710d097e026562df75f09e6c70f93c": {
+    "id": "9d710d097e026562df75f09e6c70f93c",
+    "nombre": "Electivos Magíster en Ciencias Mención Geología",
+    "creditos": 23,
+    "ramos_validos": [
+      {
+        "codigo": "CI71F",
+        "nombre": "Modelación Hidrológica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI71Y",
+        "nombre": "Seminario: Introducción a la Hidrogeoquímica",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5101",
+        "nombre": "Hidrología",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7112",
+        "nombre": "Hidrología de Nieve",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL4106",
+        "nombre": "Inteligencia Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI3104",
+        "nombre": "Métodos Numéricos para la Ciencia e Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF41E",
+        "nombre": "Geodinámica del Margen Chileno",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF601",
+        "nombre": "Métodos Climatológicos",
+        "creditos": 8
+      },
+      {
+        "codigo": "GF4001",
+        "nombre": "Sismología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF4006",
+        "nombre": "Métodos de Exploración Geofísica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5012",
+        "nombre": "Terremotos en Chile",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5013",
+        "nombre": "Métodos Inversos Aplicados a la Geofísica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF6021",
+        "nombre": "Sistema Climático",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF7000",
+        "nombre": "Ciencia de Datos para Geociencias",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF7010",
+        "nombre": "Interferometría de Radar (INSAR) Aplicada a Geociencias: Volcanes, Fallas y Acuíferos",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL51B",
+        "nombre": "Geología de Chile",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL54A",
+        "nombre": "Metalogénesis",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL54B",
+        "nombre": "Sedimentología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL54D",
+        "nombre": "Petrología Metamórfica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL54E",
+        "nombre": "Petrología Ígnea",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL55B",
+        "nombre": "Geología Aplicada",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL55C",
+        "nombre": "Geología Estructural Avanzada",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL60D",
+        "nombre": "Seminario I",
+        "creditos": 4
+      },
+      {
+        "codigo": "GL60K",
+        "nombre": "Seminario I",
+        "creditos": 4
+      },
+      {
+        "codigo": "GL61E",
+        "nombre": "Geología de Campo II",
+        "creditos": 12
+      },
+      {
+        "codigo": "GL61F",
+        "nombre": "Geología Económica",
+        "creditos": 12
+      },
+      {
+        "codigo": "GL62A",
+        "nombre": "Modelos Geológicos de Yacimientos",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL65B",
+        "nombre": "Seminario II",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL71D",
+        "nombre": "Seminario: Tópicos Avanzados en las Ciencias de la Tierra",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL71F",
+        "nombre": "Geodinámica en Ambientes de Subducción y sus Aplicaciones",
+        "creditos": 12
+      },
+      {
+        "codigo": "GL74C",
+        "nombre": "Proyecto de Tesis de Magíster",
+        "creditos": 12
+      },
+      {
+        "codigo": "GL79E",
+        "nombre": "Tesis I",
+        "creditos": 30
+      },
+      {
+        "codigo": "GL79F",
+        "nombre": "Tesis II",
+        "creditos": 30
+      },
+      {
+        "codigo": "GL514",
+        "nombre": "Prospección Geoquímica",
+        "creditos": 4
+      },
+      {
+        "codigo": "GL611",
+        "nombre": "Volcanología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL614",
+        "nombre": "Principios de Geotermia",
+        "creditos": 4
+      },
+      {
+        "codigo": "GL618",
+        "nombre": "Geocronometría",
+        "creditos": 4
+      },
+      {
+        "codigo": "GL3004",
+        "nombre": "Estratigrafía y Paleontología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL3301",
+        "nombre": "Fundamentos de Cristalografía y Mineralogía",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL3402",
+        "nombre": "Geomorfología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL4009",
+        "nombre": "Principios de Geotermia",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL4014",
+        "nombre": "Técnicas Instrumentales de Análisis Mineral",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL4017",
+        "nombre": "Fluidos en Sistemas Planetarios",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL4102",
+        "nombre": "Fundamentos de Geología Estructural",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL4401",
+        "nombre": "Introducción a Yacimientos Minerales",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL4403",
+        "nombre": "Petrología Metamórfica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL4502",
+        "nombre": "Mineralogía de Silicatos",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL4503",
+        "nombre": "Fundamentos de Geoquímica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5003",
+        "nombre": "Evaluación Geológica y Económica de Proyectos de Exploración de Hi",
+        "creditos": 3
+      },
+      {
+        "codigo": "GL5004",
+        "nombre": "Geotermia",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5005",
+        "nombre": "Geocronología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5006",
+        "nombre": "Petrología y Tectónica de Prismas de Acreción",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5008",
+        "nombre": "Procesos de Alteración en Rocas Ígneas Básicas",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5013",
+        "nombre": "Procesos de Alteración en Sistemas Geotermales",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5014",
+        "nombre": "Tópicos de Frontera en Geofluidos",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5020",
+        "nombre": "Volátiles en Sistemas de Arco",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5022",
+        "nombre": "Métodos de perforación y muestreo",
+        "creditos": 3
+      },
+      {
+        "codigo": "GL5023",
+        "nombre": "Interferometría de Radar (INSAR) aplicada a Ciencias de la Tierra: Volcanología, Fallas e Hidrogeología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5025",
+        "nombre": "Principios de Biogeoquímica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5101",
+        "nombre": "Geología Estructural",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5102",
+        "nombre": "Sedimentología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5103",
+        "nombre": "Petrología Ignea y Metamórfica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5114",
+        "nombre": "Geología de Chile",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5201",
+        "nombre": "Geología Aplicada",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5212",
+        "nombre": "Volcanología Física",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5213",
+        "nombre": "Hidrogeología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5301",
+        "nombre": "Geotectónica",
+        "creditos": 3
+      },
+      {
+        "codigo": "GL5311",
+        "nombre": "Metalogénesis",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5314",
+        "nombre": "Geología Andina",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5321",
+        "nombre": "Geología Aplicada a la Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5502",
+        "nombre": "Seminario I: Taller de Introducción a la Estratigrafía de Secuencias",
+        "creditos": 3
+      },
+      {
+        "codigo": "GL5515",
+        "nombre": "Seminario I: Tópico Avanzado de Volcanología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6001",
+        "nombre": "Remociones en Masa",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6002",
+        "nombre": "Métodos de Exp. de Depósitos de Cu y Au en Zonas Cubiertas, Chile",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6003",
+        "nombre": "Petrología Ígnea Avanzada",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6004",
+        "nombre": "Aguas Ácidas: Formación, Control y Prevención",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6005",
+        "nombre": "Geoquímica Ambiental",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6006",
+        "nombre": "Teledetección: Fundamentos y Aplicaciones en Geología",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6007",
+        "nombre": "Hidrogeoquímica y simulaciones geoquímicas",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6008",
+        "nombre": "Magnetismo de Roca y Paleomagnetismo: aplicaciones en Ciencias de la Tierra",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6009",
+        "nombre": "Hidrogeología en medios fracturados",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6010",
+        "nombre": "Suelos: Descripción, Génesis y Aplicaciones",
+        "creditos": 1
+      },
+      {
+        "codigo": "GL6101",
+        "nombre": "Geología de Campo II",
+        "creditos": 9
+      },
+      {
+        "codigo": "GL6301",
+        "nombre": "Geología Económica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6302",
+        "nombre": "Geología Ambiental",
+        "creditos": 3
+      },
+      {
+        "codigo": "GL6502",
+        "nombre": "Seminario de Volcanología Avanzada:Volcanismo Interplaca (Islas Oceánicas)",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6503",
+        "nombre": "Seminario de Taller de Modelamiento 3D de Recursos Geológicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6504",
+        "nombre": "Introducción a la Geología Isotópica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6505",
+        "nombre": "Análisis 2D-3D de Estilos Estructurales en Cinturones Deformados.",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6508",
+        "nombre": "Fundamentos de exploración y modelamiento geológico de yacimientos",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6509",
+        "nombre": "Seminario: Geología y Geofisica Glacial Marina (G3M)",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL6510",
+        "nombre": "Los Minerales de Arcilla en las Geociencias y sus Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL7000",
+        "nombre": "Geoquímica Isotópica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL7010",
+        "nombre": "Technical writing draft",
+        "creditos": 3
+      },
+      {
+        "codigo": "GL7501",
+        "nombre": "Seminario: Geocronología Cuaternaria",
+        "creditos": 3
+      },
+      {
+        "codigo": "GL7502",
+        "nombre": "Seminario: Herramientas Prácticas para el Análisis Geomorfológico y Sismotectónico",
+        "creditos": 3
+      },
+      {
+        "codigo": "GL7504",
+        "nombre": "Taller de Herramientas Geológicas Computacionales para la Minería",
+        "creditos": 2
+      },
+      {
+        "codigo": "GL7505",
+        "nombre": "Seminario: Herramientas Informáticas para el Análisis Geomorfológico y Sismotectónico",
+        "creditos": 3
+      },
+      {
+        "codigo": "GL7506",
+        "nombre": "Modelamiento Geométrico de Estilos Estructurales presentes en Cinturones Deformados",
+        "creditos": 3
+      },
+      {
+        "codigo": "GL7508",
+        "nombre": "La Mecánica de Fallas Geológicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "MI54A",
+        "nombre": "Evaluación de Yacimientos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI68A",
+        "nombre": "Geoestadística",
+        "creditos": 4
+      },
+      {
+        "codigo": "MI75D",
+        "nombre": "Tópicos Avanzados en Evaluación de Yacimientos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI75F",
+        "nombre": "Geoestadística Multivariable",
+        "creditos": 6
+      },
+      {
+        "codigo": "MI5082",
+        "nombre": "Gestión y Evaluación de Proyectos Mineros",
+        "creditos": 6
+      }
+    ]
+  }
+}

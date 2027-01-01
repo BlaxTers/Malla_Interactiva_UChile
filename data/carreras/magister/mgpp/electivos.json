@@ -1,0 +1,748 @@
+{
+  "26073ac1cbaa6a3002c9d17d23ce2d40": {
+    "id": "26073ac1cbaa6a3002c9d17d23ce2d40",
+    "nombre": "Taller de Tesis Mgpp",
+    "creditos": 30,
+    "ramos_validos": [
+      {
+        "codigo": "IN7U1",
+        "nombre": "Taller de Tesis I",
+        "creditos": 15
+      },
+      {
+        "codigo": "IN7U2",
+        "nombre": "Taller de Tesis II",
+        "creditos": 15
+      },
+      {
+        "codigo": "IN7U3",
+        "nombre": "Tesis I",
+        "creditos": 15
+      },
+      {
+        "codigo": "IN7U4",
+        "nombre": "Tesis II",
+        "creditos": 15
+      }
+    ]
+  },
+  "b2ffbd4ee947d30566b3f4723d600bcd": {
+    "id": "b2ffbd4ee947d30566b3f4723d600bcd",
+    "nombre": "Opciones Economía y Políticas Públicas",
+    "creditos": 3,
+    "ramos_validos": [
+      {
+        "codigo": "IN7T4",
+        "nombre": "Economía y Políticas Públicas II",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN71B",
+        "nombre": "Economía y Políticas Públicas II",
+        "creditos": 6
+      }
+    ]
+  },
+  "68319233c302139dbbbfc490ba7fc0a7": {
+    "id": "68319233c302139dbbbfc490ba7fc0a7",
+    "nombre": "Cursos Electivos MGPP_V5",
+    "creditos": 24,
+    "ramos_validos": [
+      {
+        "codigo": "CEFE05",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 3
+      },
+      {
+        "codigo": "CEFE051",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 3
+      },
+      {
+        "codigo": "CEFE052",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 3
+      },
+      {
+        "codigo": "CEFE08",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 5
+      },
+      {
+        "codigo": "CEFE10",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CEFE13",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 8
+      },
+      {
+        "codigo": "CEFE15",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 9
+      },
+      {
+        "codigo": "CEFE101",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CEFE102",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI3141",
+        "nombre": "Análisis de Sistemas de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI3242",
+        "nombre": "Análisis de Datos para Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI4144",
+        "nombre": "Teoría de Flujos Vehiculares",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI4146",
+        "nombre": "Economía de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI4242",
+        "nombre": "Diseño de Sistemas de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI4246",
+        "nombre": "Ingeniería de Transito",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5142",
+        "nombre": "Diseño Vial",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5143",
+        "nombre": "Logística y Producción",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5144",
+        "nombre": "Demanda de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5146",
+        "nombre": "Redes de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5147",
+        "nombre": "Transporte Aéreo",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5310",
+        "nombre": "Competencia y Regulación en Mercados de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6303",
+        "nombre": "Políticas de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6304",
+        "nombre": "Seminario de Ingeniería de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6306",
+        "nombre": "Economía de Transporte Avanzada",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6309",
+        "nombre": "Transporte Público",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6312",
+        "nombre": "Modelos Avanzados de Demanda por Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6314",
+        "nombre": "Modelamiento y Simulación de Sistemas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6315",
+        "nombre": "Planificación Urbana y Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6316",
+        "nombre": "Modelación y Diseño Experimental de Comportamiento Humano",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6317",
+        "nombre": "Mercado y Operaciones Portuarias",
+        "creditos": 3
+      },
+      {
+        "codigo": "EP6001",
+        "nombre": "Exploración de Oportunidades para Innovar en Ciencia y Tecnología",
+        "creditos": 3
+      },
+      {
+        "codigo": "EP7000",
+        "nombre": "Laboratorio de Escritura para la Elaboración de Tesis",
+        "creditos": 3
+      },
+      {
+        "codigo": "EP7003",
+        "nombre": "Laboratorio de Escritura y Comunicación Científica: El Trabajo de Tesis",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7D4",
+        "nombre": "Economía Política",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7E9",
+        "nombre": "Métodos Empíricos en Economía y Finanzas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7F4",
+        "nombre": "Entendiendo la Implementación de Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7F6",
+        "nombre": "La Universidad Pública del Siglo XXI",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7F8",
+        "nombre": "Entendiendo y Mejorando la Implementación de Políticas",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7G0",
+        "nombre": "Gestión de Proyectos Tecnológicos de Información",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7G1",
+        "nombre": "Energía, Medio Ambiente y Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7G2",
+        "nombre": "Tópicos de Economía Internacional",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7G3",
+        "nombre": "La Perspectiva de Género: Un Desafío de las Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7G4",
+        "nombre": "Ciencia de Datos para Mejores Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7G5",
+        "nombre": "Taller Aplicado de Innovación Pública",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7G6",
+        "nombre": "Gobierno Abierto",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7G7",
+        "nombre": "Hacia un Nuevo Paradigma de Gestión Pública: Prospectiva y Experimentación",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7G9",
+        "nombre": "Gestión Estratégica del Presupuesto Público",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7H0",
+        "nombre": "Especialización en Gestión y Políticas Públicas",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7H1",
+        "nombre": "Cambio Tecnológico, Innovación y Capacidades Productivas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7H2",
+        "nombre": "Políticas de Innovación y Desarrollo Productivo",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7H3",
+        "nombre": "Seminario de Innovación Pública y Gobierno Abierto",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7H4",
+        "nombre": "Taller de Habilidades Directivas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7H5",
+        "nombre": "Taller de Gestión de Personas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7H6",
+        "nombre": "Especialización en Gestión y Políticas Públicas II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7H7",
+        "nombre": "Especialización en Gestión y Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7H8",
+        "nombre": "Seminario Internacional II",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7H9",
+        "nombre": "Seminario Internacional",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7K0",
+        "nombre": "Administración y Políticas Públicas Comparadas en América Latina. Tendencias, Métodos y Problemas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7K9",
+        "nombre": "Implementación de Políticas y Burocracias en América Latina",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7L0",
+        "nombre": "Políticas Públicas con Enfoque de Derechos Humanos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7L1",
+        "nombre": "Inferencia Causal de Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7L2",
+        "nombre": "La Máquina de la Desigualdad: Burocracias Débiles en América Latina",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7L3",
+        "nombre": "Gestión Pública para Tiempos Difíciles: Desafíos Actuales que Cuestionan el Rol de los Gestores Públicos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7L4",
+        "nombre": "Municipalismo, Gobernanza Urbana y Participación Ciudadana",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7L5",
+        "nombre": "Análisis y Visualización de Datos para el Sector Público",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7L6",
+        "nombre": "Capacidades Estatales: La Dimensión Organizacional de la Gestión Pública",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7L7",
+        "nombre": "Comunicación Política",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7L8",
+        "nombre": "Políticas Comparadas: Su Aporte a las Decisiones Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7L9",
+        "nombre": "Inteligencia Artificial para la Gestión Pública",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7R7",
+        "nombre": "Aplicaciones de la Economía Conductual en Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7S7",
+        "nombre": "Economía Ambiental",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7S8",
+        "nombre": "Desarrollo Económico",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7T0",
+        "nombre": "Tópicos de Política Educativa",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7T1",
+        "nombre": "Visualización de Datos y Comunicación Efectiva de Evidencia para Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7T2",
+        "nombre": "Liderazgo y Administración de Conflictos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7T3",
+        "nombre": "Políticas Públicas, Resiliencia y Cambio Climático",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7T6",
+        "nombre": "Política de Descentralización: Riesgos y Oportunidades",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7T7",
+        "nombre": "Protección Social y Nueva Constitución",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7T8",
+        "nombre": "El Estudio de las Políticas Públicas: Debates Contemporáneos y Latinoamericanos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7T9",
+        "nombre": "Las políticas de ciudad y el nivel local",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7U0",
+        "nombre": "Las Políticas Públicas en la Era de la Incertidumbre",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7U5",
+        "nombre": "Evaluación de Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7U6",
+        "nombre": "Retos Críticos de la Protección Social Latinoamericana: Integralidad e Implementación",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7U7",
+        "nombre": "Alternativas Post Pandemia en América Latina desde el Enfoque de Capacidades",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7U8",
+        "nombre": "Productividad: Desde la Macro a la Micro",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7U9",
+        "nombre": "Globalización, Identidad y Migraciones: El Rol del Estado-Nación en la Cohesión Social",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN70F",
+        "nombre": "Seminario Sobre Política y Políticas Públicas",
+        "creditos": 2
+      },
+      {
+        "codigo": "IN70U",
+        "nombre": "Negociación",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN70Z",
+        "nombre": "Tópicos de Economía Internacional",
+        "creditos": 5
+      },
+      {
+        "codigo": "IN71C",
+        "nombre": "Evaluación Social de Proyectos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN71D",
+        "nombre": "Economía Internacional",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN71F",
+        "nombre": "Evaluación Ex Post e Impacto de Programas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN71G",
+        "nombre": "Métodos Empíricos para la Evaluación de Impacto",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN71I",
+        "nombre": "Las propuestas teóricas de la calidad de vida y de las capacidades humanas para la definición de las políticas públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN72C",
+        "nombre": "Sistema Público de Servicios Sociales: Estructura y Gestión de Recursos y Prestaciones Sociales",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN72I",
+        "nombre": "El proceso constituyente chileno en perspectiva comparada",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN72X",
+        "nombre": "Introducción a la Historia del Pensamiento Económico",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN73B",
+        "nombre": "Metodologías Cualitativas Aplicadas a las Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN73C",
+        "nombre": "Estadística Aplicada y Econometría",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN73H",
+        "nombre": "Participación y Ciudadanía y Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN73I",
+        "nombre": "Descentralización, Equidad y Desarrollo Territorial",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN74C",
+        "nombre": "Gobierno Digital",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN74H",
+        "nombre": "Políticas Públicas: Implementación y Viabilidad Política",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75B",
+        "nombre": "Negociación",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75E",
+        "nombre": "Seminario de Gestión y Políticas Públicas I",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75F",
+        "nombre": "Seminario de Gestión y Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN76F",
+        "nombre": "Habilidades Directivas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN76H",
+        "nombre": "Implementación de Políticas Públ.:Enfoque Gerencial y Herramientas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77C",
+        "nombre": "Economía de la Educación",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77I",
+        "nombre": "Economía Laboral",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN78C",
+        "nombre": "Monitoreo y Evaluación de Programas Sociales",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN78E",
+        "nombre": "Política Tributaria",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN78F",
+        "nombre": "Políticas Públicas y Mercado del Trabajo",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN78M",
+        "nombre": "Seminario de Innovación y Sociotecnología",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN78N",
+        "nombre": "Comportamiento Organizacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN79F",
+        "nombre": "Formulación y Análisis de Políticas Públicas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN79H",
+        "nombre": "Gestión Pública No Convencional",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN79P",
+        "nombre": "Política de Negocios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN539",
+        "nombre": "Economía Ambiental y de Recursos Naturales",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN700",
+        "nombre": "Matemáticas para Economistas",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN703",
+        "nombre": "Macroeconomía I",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN709",
+        "nombre": "Econometría",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN3862",
+        "nombre": "Políticas Públicas, Innovación e Ingeniería",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN4821",
+        "nombre": "Introducción a los Sistemas Públicos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN4847",
+        "nombre": "Seminario de Educación",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN4852",
+        "nombre": "La Universidad Pública del Siglo XXI",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN4864",
+        "nombre": "Seminario de Educación Superior y Formación Contínua",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN5152",
+        "nombre": "Diseño de Procesos de Negocios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5212",
+        "nombre": "Liderazgo y Gestión de Cambios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5224",
+        "nombre": "Economía Ambiental",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5244",
+        "nombre": "Ciencia de los Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5322",
+        "nombre": "Evaluación Social de Proyectos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN6853",
+        "nombre": "Seminario de Gestión y Políticas Públicas I",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN6854",
+        "nombre": "Seminario de Gestión y Políticas Públicas II",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7400",
+        "nombre": "Transformación Digital en el Estado: Estrategias e Innovación",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7401",
+        "nombre": "Desarrollo Digital del Estado",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7402",
+        "nombre": "Coordinación e integración de políticas",
+        "creditos": 3
+      },
+      {
+        "codigo": "MURB2003",
+        "nombre": "Economía urbana y regional",
+        "creditos": 3
+      },
+      {
+        "codigo": "MURB2004",
+        "nombre": "Planificación territorial sustentable",
+        "creditos": 3
+      }
+    ]
+  }
+}

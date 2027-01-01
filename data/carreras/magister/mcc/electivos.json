@@ -1,0 +1,2146 @@
+{
+  "c278fdff329c0041801fa68d1febb216": {
+    "id": "c278fdff329c0041801fa68d1febb216",
+    "nombre": "Cursos Area de Fundamentos",
+    "creditos": 24,
+    "ramos_validos": [
+      {
+        "codigo": "CC50A",
+        "nombre": "Compiladores",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50B",
+        "nombre": "Modelación y Simulación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50C",
+        "nombre": "Estructuras de Datos Avanzadas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50N",
+        "nombre": "Análisis Avanzado de Algoritmos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50Q",
+        "nombre": "Teoría de la Información y Redes Neurales",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51A",
+        "nombre": "Ingeniería de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51B",
+        "nombre": "Arquitectura de Computadores",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51C",
+        "nombre": "Comunicación de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51E",
+        "nombre": "Evaluación de Desempeño",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51H",
+        "nombre": "Programación Orientada al Objeto",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51I",
+        "nombre": "Seminario",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC53A",
+        "nombre": "Algoritmos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC54A",
+        "nombre": "Lenguajes de Programación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC54B",
+        "nombre": "Tópicos en Sistemas Operativos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC55B",
+        "nombre": "Introducción al Hardware",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC55C",
+        "nombre": "Ingeniería de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC65A",
+        "nombre": "Modelamiento de Sistemas Computacionales",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71Q",
+        "nombre": "Introducción a la Mineria de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71Y",
+        "nombre": "Lenguajes de Programación II",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC4101",
+        "nombre": "Lenguajes de Programación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC4102",
+        "nombre": "Diseño y Análisis de Algoritmos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC4301",
+        "nombre": "Arquitectura de Computadores",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC4302",
+        "nombre": "Sistemas Operativos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC4303",
+        "nombre": "Redes",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5101",
+        "nombre": "Análisis Avanzado de Algoritmos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5102",
+        "nombre": "Métodos Lógicos en Ciencias de la Computación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5103",
+        "nombre": "Compiladores",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5104",
+        "nombre": "Lenguajes de Programación II",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5112",
+        "nombre": "Aprendizaje Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5114",
+        "nombre": "Redes Neuronales y Programación Genética",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5205",
+        "nombre": "Minería de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5212",
+        "nombre": "Procesamiento Masivo de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5301",
+        "nombre": "Introducción a la Criptografía Moderna",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5306",
+        "nombre": "Computación para el Trabajo Grupal",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5310",
+        "nombre": "Fundamentos de la Criptografía",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5312",
+        "nombre": "Seguridad de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5401",
+        "nombre": "Ingeniería de Software II",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5501",
+        "nombre": "Mallas Geométricas y Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5502",
+        "nombre": "Geometría Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5508",
+        "nombre": "Procesamiento y Análisis de Imágenes",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5510",
+        "nombre": "Diseño de Sistemas Interactivos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5513",
+        "nombre": "Procesamiento geométrico y análisis de formas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6104",
+        "nombre": "Pensamiento Estadístico",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6202",
+        "nombre": "La Web de Datos (Linked Data)",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6204",
+        "nombre": "Deep Learning",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6205",
+        "nombre": "Procesamiento de Lenguaje Natural",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6401",
+        "nombre": "Taller de Metodologías Ágiles de Desarrollo de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL4102",
+        "nombre": "Arquitectura de Computadores",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7006",
+        "nombre": "Redes Neuronales y Teoría de Información para el Aprendizaje",
+        "creditos": 6
+      }
+    ]
+  },
+  "0c3a6b2c6f0e1eb4bc217ec4f8781f4c": {
+    "id": "0c3a6b2c6f0e1eb4bc217ec4f8781f4c",
+    "nombre": "Cursos Electivos Magíster en Ciencias Mención Computación",
+    "creditos": 24,
+    "ramos_validos": [
+      {
+        "codigo": "CC50A",
+        "nombre": "Compiladores",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50B",
+        "nombre": "Modelación y Simulación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50C",
+        "nombre": "Estructuras de Datos Avanzadas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50D",
+        "nombre": "Taller de Algoritmos Geométricos Paralelos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50E",
+        "nombre": "Mallas Geométricas y Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50F",
+        "nombre": "Taller de Comunicación Humana: Personas y Comunidades",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50G",
+        "nombre": "Taller de Desarrollo de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50H",
+        "nombre": "Programación de Aplicaciones en Redes",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50I",
+        "nombre": "Taller de Programación para la Web",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50M",
+        "nombre": "Informática Médica",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC50N",
+        "nombre": "Análisis Avanzado de Algoritmos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50O",
+        "nombre": "Lenguajes de Programación II (Oop Avanzado)",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50P",
+        "nombre": "Taller de Redes de Datos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC50Q",
+        "nombre": "Teoría de la Información y Redes Neurales",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50R",
+        "nombre": "Taller de Implementación de Estructuras de Datos y Algoritmos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC50S",
+        "nombre": "Seguridad en el Documento Electrónico",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC50T",
+        "nombre": "Simulación Numérica: Modelos, Análisis y Cálculo",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51A",
+        "nombre": "Ingeniería de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51B",
+        "nombre": "Arquitectura de Computadores",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51C",
+        "nombre": "Comunicación de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51D",
+        "nombre": "Seguridad de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51E",
+        "nombre": "Evaluación de Desempeño",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51F",
+        "nombre": "Computación Paralela",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51G",
+        "nombre": "Diseño con Microprocesador",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51H",
+        "nombre": "Programación Orientada al Objeto",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51I",
+        "nombre": "Seminario",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51J",
+        "nombre": "Métodos Formales de la Ingeniería de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51K",
+        "nombre": "Seguridad de Datos y Firmas Digitales",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51M",
+        "nombre": "Estadística para la Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51N",
+        "nombre": "Métodos Lógicos en Ciencia de la Computación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51P",
+        "nombre": "Desarrollo de Software Dirigido",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC51Q",
+        "nombre": "Introducción a la Criptografía Moderna",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51S",
+        "nombre": "Sistemas Distribuidos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC51T",
+        "nombre": "Desarrollo de Aplicaciones Web",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC52A",
+        "nombre": "Inteligencia Artificial",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC52B",
+        "nombre": "Computación Gráfica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC52C",
+        "nombre": "Sistemas Expertos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC52D",
+        "nombre": "Recuperación de la Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC52E",
+        "nombre": "Interfaces Humano-Computador",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC52F",
+        "nombre": "Seminario: Gestión Informática",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC52G",
+        "nombre": "Relaciones Personales en Ingeniería de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC52H",
+        "nombre": "Seminario: Relaciones Personales en Ing. de Software",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC52K",
+        "nombre": "Bases de Datos II",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC52L",
+        "nombre": "Seminario: Análisis de Imágenes",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC52M",
+        "nombre": "Procesamiento de Transacciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC52N",
+        "nombre": "Computación para el Trabajo Grupal",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC52O",
+        "nombre": "Seminario: Gestión de Proyectos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC52P",
+        "nombre": "Auditoría Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC52R",
+        "nombre": "Seminario: Desarrollo de Aplicaciones en la Web",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC52S",
+        "nombre": "Seminario de Gestión de Proyectos de Software",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC52T",
+        "nombre": "Tecnologías Avanzadas en Orientación a Objetos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC52U",
+        "nombre": "Semántica e Información en la Web",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC52V",
+        "nombre": "Bases de Datos Multimedia",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC52X",
+        "nombre": "Modelamiento e Implementación de Procesos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC53A",
+        "nombre": "Algoritmos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC53B",
+        "nombre": "Diseño de Ambientes de Sof.Interac.y Colab.para Niños No Videntes",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC54A",
+        "nombre": "Lenguajes de Programación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC54B",
+        "nombre": "Tópicos en Sistemas Operativos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC55B",
+        "nombre": "Introducción al Hardware",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC55C",
+        "nombre": "Ingeniería de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60A",
+        "nombre": "Taller de Compiladores",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60B",
+        "nombre": "Seminario de Estructuras de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60C",
+        "nombre": "Seminario: Diseño e Implementación de Lenguajes de Programación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60D",
+        "nombre": "Seminario de Lenguajes de Programación",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC60E",
+        "nombre": "Seminario Resolución de Problemas",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC60F",
+        "nombre": "Seminario Computación Paralela",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60G",
+        "nombre": "Seminario de Visualización",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60H",
+        "nombre": "Seminario: Nuevos Lenguajes de Programación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60I",
+        "nombre": "Seminario: Calidad de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60J",
+        "nombre": "Seminario de Administración y Control de Proyectos Informáticos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60K",
+        "nombre": "Seminario de Bases de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60L",
+        "nombre": "Seminario de Comunicaciones Avanzadas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60M",
+        "nombre": "Seminario de Sistemas Expertos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60N",
+        "nombre": "Seminario de Redes de Banda Ancha",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60O",
+        "nombre": "Seminario de Sistemas Distribuidos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60P",
+        "nombre": "Seminario Bases de Datos de Texto",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60Q",
+        "nombre": "Geometría Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60R",
+        "nombre": "Seminario: Preparación y Evaluación de Proyectos Informáticos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60S",
+        "nombre": "Seminario Comercio Electrónico en Internet",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60T",
+        "nombre": "Seminario de Software de Clase Mundial",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60U",
+        "nombre": "Taller de Modelos de Acceso Comunitario a Internet",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60V",
+        "nombre": "Seminario de Software Libre (Open Source)",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60W",
+        "nombre": "Seminario Tópicos Avanzados en Bases de Datos:Integración de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60X",
+        "nombre": "Simulación Numérica de Ecuac. Dife.Parc.(Edp) sobre Dominios Com.",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC60Y",
+        "nombre": "Seminario: Tópicos Avanzados en Base de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61B",
+        "nombre": "Taller de Sistemas Operativos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61C",
+        "nombre": "Taller de Comunicación de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61D",
+        "nombre": "Taller de Hardware",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61E",
+        "nombre": "Taller de Usabilidad de Interfaces de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61F",
+        "nombre": "Taller de Comercio Electrónico",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61G",
+        "nombre": "Seminario: Programación Concurrente",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61H",
+        "nombre": "Seminario Arquitectura de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61I",
+        "nombre": "Seminario de Ingeniería de Software Avanzado",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC61J",
+        "nombre": "Taller de UML",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61K",
+        "nombre": "Taller de Reconocimiento de Patrones",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61L",
+        "nombre": "Seminario de Aplicaciones Punto a Punto en Internet",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61M",
+        "nombre": "Sistemas Embebidos de Tiempo Real",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61N",
+        "nombre": "Fundamentos de Bases de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61O",
+        "nombre": "Tecnología de Middleware",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC61Q",
+        "nombre": "Taller Administración de Bases de Datos Oracle",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC61R",
+        "nombre": "Taller de Enterprise Computing",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61S",
+        "nombre": "Arquitectura de Sistemas de Alta Disponibilidad",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61U",
+        "nombre": "Diseño y Análisis de Experimentos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61V",
+        "nombre": "Taller de E-Learning",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61W",
+        "nombre": "Análisis Multivariable y Diseño de Experimentos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61X",
+        "nombre": "Diseño de Análisis de Algoritmos Adaptativos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC61Y",
+        "nombre": "Desarrollo de Aplicaciones para \"Mobile Internet Devices\" (MID)",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62A",
+        "nombre": "Taller de Visualización Científica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62B",
+        "nombre": "Taller de Computación Gráfica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62C",
+        "nombre": "Taller de Bases de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62D",
+        "nombre": "Taller de Desarrollo de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62E",
+        "nombre": "Taller de Seguridad de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62F",
+        "nombre": "Taller de Interfaces",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62G",
+        "nombre": "Taller de Ingeniería de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62H",
+        "nombre": "Taller de Programación Orientada al Objeto",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62I",
+        "nombre": "Taller de Administración de Sistemas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62J",
+        "nombre": "Taller de Aplicación de Computación Científica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62K",
+        "nombre": "Taller de Mecanismos no Tradicionales de Proc. de la Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62L",
+        "nombre": "Taller de Multimedios",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62M",
+        "nombre": "Taller de Desarrollo de Software Multimedial/Hipermedial",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62N",
+        "nombre": "Taller Multimedia y Tratamiento de Imágenes",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62O",
+        "nombre": "Taller de Sistemas Colaborativos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62P",
+        "nombre": "Seminario de Arquitectura Cliente-Servidor",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62Q",
+        "nombre": "Taller de Seguridad en Internet",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62R",
+        "nombre": "Taller de Modelamiento de Superficies",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62S",
+        "nombre": "Taller de Desarrollo de Sistemas Colaborativos para la Educación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62T",
+        "nombre": "Taller de Interacción Humano-Computador",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62U",
+        "nombre": "Taller de Administración de Servidores Unix",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC62V",
+        "nombre": "Taller de Metodologías Ágiles de Desarrollo de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62W",
+        "nombre": "Introducción a Fundamentos de Criptografía",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC62Y",
+        "nombre": "Mathematics For Computer Aided Designer",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC65A",
+        "nombre": "Modelamiento de Sistemas Computacionales",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC65B",
+        "nombre": "Tecnología y Aplicaciones del WWW",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC65C",
+        "nombre": "Psicología Cognitiva",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC65D",
+        "nombre": "Tópicos Avanzados en Sistemas Distribuidos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC65E",
+        "nombre": "Visión por Computador",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC68A",
+        "nombre": "Modelación Operativa de Sistemas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC68D",
+        "nombre": "Seminario: Sistemas Distribuidos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC68F",
+        "nombre": "Tópicos Avanzados en Sistemas Colaborativos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC68G",
+        "nombre": "Gestión de la Innovación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC68J",
+        "nombre": "Aplicaciones Empresariales sobre Plataforma Java",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC68K",
+        "nombre": "Bases de Datos Xml",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC68M",
+        "nombre": "Computación Paralela y Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC68N",
+        "nombre": "Taller de Minería de Datos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC68O",
+        "nombre": "Taller de Juegos Multiusuario",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC68P",
+        "nombre": "Seminario: Índices para Bases de Datos Multimedia",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC68Q",
+        "nombre": "Ética y Tecnologías de Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC68R",
+        "nombre": "Diseño y Desarrollo de Videojuegos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC68S",
+        "nombre": "Seminario Calidad y Evaluación de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC68T",
+        "nombre": "Computación Paralela y Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC68U",
+        "nombre": "Seminario on Mining Software Repositories (MSR)",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC68V",
+        "nombre": "Computación Social",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70A",
+        "nombre": "Resolución de Problemas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70B",
+        "nombre": "Seminario de Análisis y Uso de Algoritmos Geométricos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70C",
+        "nombre": "Seminario",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70D",
+        "nombre": "Seminario de Tópicos en Análisis de Algoritmos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70E",
+        "nombre": "Seminario",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70F",
+        "nombre": "Seminario: Aspectos Computac. de Métodos de Elementos Finitos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70G",
+        "nombre": "Seminario: Comprensión de Imágenes",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70H",
+        "nombre": "Especificaciones Formales de Arquitecturas de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70J",
+        "nombre": "Seminario de Usabilidad de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70K",
+        "nombre": "Seminario de Redes",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70L",
+        "nombre": "Seminario: Búsqueda por Similaridad en Espacios Métricos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC70M",
+        "nombre": "Seminario: Búsqueda Flexible y Eficiente en Texto",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70N",
+        "nombre": "Seminario de Objetos Distribuidos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70O",
+        "nombre": "Seminario: Bases de Datos de Video",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70P",
+        "nombre": "Seminario Video Ip",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70Q",
+        "nombre": "Seminario Solución Computacional y Mallas para Ecu. Dif. Parciales",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC70R",
+        "nombre": "Seminario: Conceptos Avanzados de Orientación a Objetos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC70S",
+        "nombre": "Sistemas Multi-Agente en Apoyo de Aprendizaje Colaborativ",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC70T",
+        "nombre": "Seminario de Algoritmos y Estructura de Datos Avanzadas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70U",
+        "nombre": "Tópicos en Criptografía Moderna",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC70V",
+        "nombre": "Seminario de Estructuras de Datos Compactas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70W",
+        "nombre": "Web Semántica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC70X",
+        "nombre": "Seminario de Criptografía: Comp.Multipartita Segura y Aplicaciones",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC70Y",
+        "nombre": "Arquitectura de Cómputo de Alto Rendimiento",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71A",
+        "nombre": "Seminario",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71B",
+        "nombre": "Seminario de Bases de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71C",
+        "nombre": "Seminario Tópicos Avanzados en Base de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71D",
+        "nombre": "Introducción a la Complejidad Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71E",
+        "nombre": "Seminario Interacción Humano-Computador y las Artes",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC71F",
+        "nombre": "Seminario de Recuperación de la Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71G",
+        "nombre": "Taller de Aprendizaje Colaborativo Apoyado por Computador",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71H",
+        "nombre": "Seminario: Tópicos Avanzados en Sistemas de Inf. Geográficas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71I",
+        "nombre": "Tópicos Avanzados en Ingeniería de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71J",
+        "nombre": "Seminario: Tópicos Avanzados en Sociología",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71K",
+        "nombre": "Seminario Técnicas de Bases de Datos para la Web",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC71L",
+        "nombre": "Seminario Técnicas de Agrup. (Clustering) y Visualización de Datos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC71M",
+        "nombre": "Taller Tópicos Avanzados en Interacción Humano-Computador",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71N",
+        "nombre": "Información y Conocimiento",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71O",
+        "nombre": "Anal. y Diseño de Protocolos para Comp. Inf. en Amb. Peer-To-Peer",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71P",
+        "nombre": "Objetos y Aspectos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71Q",
+        "nombre": "Introducción a la Mineria de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71R",
+        "nombre": "Formalización de Rdf",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71S",
+        "nombre": "Modelamiento de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71U",
+        "nombre": "Sistemas de Reputación en Ambientes Peer-To-Peer",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71V",
+        "nombre": "Tópicos Avanzados en Lenguajes de Programación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71W",
+        "nombre": "Tópicos Avanzados en Análisis de Programas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71X",
+        "nombre": "La WEB de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71Y",
+        "nombre": "Lenguajes de Programación II",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC71Z",
+        "nombre": "Seminario de Minería de Repositorios de Software (MSR)",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72A",
+        "nombre": "Seminario: Análisis de Imágenes",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72B",
+        "nombre": "Seminario de Percepción Háptica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72C",
+        "nombre": "Seminario de Diseño Experimental de Investigación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72D",
+        "nombre": "Seminario: Características de la Web",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72E",
+        "nombre": "Seminario: Búsqueda en la Web",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72F",
+        "nombre": "Bioinformática",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72G",
+        "nombre": "Seminario: Aprendizaje Colaborativo Apoyado por Computador",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72H",
+        "nombre": "Seminario: Aplicaciones Avanzadas para Educación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72I",
+        "nombre": "Sistemas de Integración de Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72J",
+        "nombre": "Olap y Minería de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72K",
+        "nombre": "Interacción Humano-Computador en Contexto",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72L",
+        "nombre": "Tópicos Avanzados en Manejo de Datos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC72M",
+        "nombre": "Diseño de Sistemas Socio-Técnicos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC72N",
+        "nombre": "Estructuras de Datos Comprimidas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72O",
+        "nombre": "Tecnología Multimedia",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC72P",
+        "nombre": "Algoritmos de Aproximación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72Q",
+        "nombre": "Tópicos Avanzados en Lenguajes de Computación",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC72R",
+        "nombre": "Tópicos Avanzados en Ingeniería de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72S",
+        "nombre": "Seminario: Fundamentos de Data Warehousing",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72T",
+        "nombre": "Minería de la Web",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC72U",
+        "nombre": "Búsqueda en Espacios Métricos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC72V",
+        "nombre": "Verificación Formal de Sistemas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72W",
+        "nombre": "Compresión de Texto",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72X",
+        "nombre": "Simulación y Evalu. de Desempeño de Sist. Computacionales y Redes",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC72Y",
+        "nombre": "Mallas Geométricas, Fundamentos y Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC74A",
+        "nombre": "Programación Avanzada en Scala",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC74B",
+        "nombre": "Investigación Empírica en Ingeniería de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC74C",
+        "nombre": "Informática Forense y Respuesta a Incidentes",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC74D",
+        "nombre": "Análisis Fino de Algoritmos y Estructura de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC74E",
+        "nombre": "Visualización de Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC74F",
+        "nombre": "Minería de Repositorios de Software (MSR)",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC79A",
+        "nombre": "Investigación Dirigida I",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC4101",
+        "nombre": "Lenguajes de Programación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5002",
+        "nombre": "Desarrollo de Aplicaciones Web",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5003",
+        "nombre": "Aplicaciones Web Reactivas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5101",
+        "nombre": "Análisis Avanzado de Algoritmos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5102",
+        "nombre": "Métodos Lógicos en Ciencias de la Computación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5103",
+        "nombre": "Compiladores",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5104",
+        "nombre": "Lenguajes de Programación II",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5106",
+        "nombre": "Diseño y Análisis de Algoritmos Adaptativos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5107",
+        "nombre": "Programación Basada en Eventos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5108",
+        "nombre": "Estructuras de Datos Comprimidas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5109",
+        "nombre": "Análisis Fino de Algoritmos y Estructuras de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5113",
+        "nombre": "Aprendizaje Automático Bayesiano",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5114",
+        "nombre": "Redes Neuronales y Programación Genética",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5115",
+        "nombre": "Programación Funcional",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5116",
+        "nombre": "Diseño e Implementación de Compiladores",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5117",
+        "nombre": "Algoritmos, Redes y Equidad: Análisis de Sistemas Sociotécnicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5118",
+        "nombre": "Redes complejas: Fundamentos y aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5201",
+        "nombre": "Bases de Datos Multimedia",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5202",
+        "nombre": "Seminario Índices para Bases de Datos Multimedia",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC5203",
+        "nombre": "Recuperación de la Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5204",
+        "nombre": "Búsqueda por Contenido de Imágenes y Videos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5205",
+        "nombre": "Minería de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5206",
+        "nombre": "Introducción a la Minería de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5207",
+        "nombre": "Teoría de Bases de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5208",
+        "nombre": "Visualización de Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5209",
+        "nombre": "Visión Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5211",
+        "nombre": "SPARQL: Lenguaje Consulta para la Web Semántica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5212",
+        "nombre": "Procesamiento Masivo de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5213",
+        "nombre": "Recuperación de Información Multimedia",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5214",
+        "nombre": "Proyecto de Ciencia de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5215",
+        "nombre": "Privacidad de datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5216",
+        "nombre": "Ciencia de datos geográficos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5217",
+        "nombre": "Ingeniería en Privacidad",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5218",
+        "nombre": "Perspectivas y paradigmas en Inteligencia Artificial",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5301",
+        "nombre": "Introducción a la Criptografía Moderna",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5303",
+        "nombre": "Sistemas Distribuidos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5304",
+        "nombre": "Arquitectura de Sistemas de Alta Disponibilidad",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5305",
+        "nombre": "Programación de Aplicaciones en Redes",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5306",
+        "nombre": "Computación para el Trabajo Grupal",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5307",
+        "nombre": "Computación Paralela y Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5308",
+        "nombre": "Administración de Sistemas Linux",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5310",
+        "nombre": "Fundamentos de la Criptografía",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5311",
+        "nombre": "Seminario de Comunicaciones Avanzadas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5312",
+        "nombre": "Seguridad de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5313",
+        "nombre": "Redes II",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5315",
+        "nombre": "Seguridad de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5316",
+        "nombre": "Robótica Móvil",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5317",
+        "nombre": "Seminario de Votación Electrónica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5320",
+        "nombre": "Programación Consciente de la Arquitectura",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5321",
+        "nombre": "Taller de Data Center",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5322",
+        "nombre": "Taller de Redes De Datos",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC5324",
+        "nombre": "Bitcoin y Criptomonedas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5325",
+        "nombre": "Taller de Hacking Competitivo",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5326",
+        "nombre": "Diseño de Sistemas de Internet de las Cosas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5327",
+        "nombre": "Introducción a la Seguridad Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5328",
+        "nombre": "Sistemas embebidos y sensores",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5330",
+        "nombre": "Ciberseguridad",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5401",
+        "nombre": "Ingeniería de Software II",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5404",
+        "nombre": "Taller de UML",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5406",
+        "nombre": "Modelamiento de Procesos de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5407",
+        "nombre": "Taller de Ingeniería de Software para Robots",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5408",
+        "nombre": "Taller de Diseño y Desarrollo de Videojuegos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5409",
+        "nombre": "Taller de Videojuegos Multijugador",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5501",
+        "nombre": "Mallas Geométricas y Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5502",
+        "nombre": "Geometría Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5503",
+        "nombre": "Inteligencia Artificial",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5504",
+        "nombre": "Interface Humano Computador",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5507",
+        "nombre": "Seminario de Software Multimedial",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5508",
+        "nombre": "Procesamiento y Análisis de Imágenes",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5509",
+        "nombre": "Reconocimiento de Patrones",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5510",
+        "nombre": "Diseño de Sistemas Interactivos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5511",
+        "nombre": "Fundamentos e Ingeniería de Interacciones Humano-Computador",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5512",
+        "nombre": "Arquitectura de Motores de Juegos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5513",
+        "nombre": "Procesamiento geométrico y análisis de formas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5514",
+        "nombre": "Análisis Topológico de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5601",
+        "nombre": "Preparación y Evaluación de Proyectos TI",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5602",
+        "nombre": "Gestión Informática",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5603",
+        "nombre": "Gestión y Gobernanza de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5604",
+        "nombre": "Aplicaciones Empresariales sobre la Plataforma Java J2EE",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5606",
+        "nombre": "Modelamiento e Implementación de Procesos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5608",
+        "nombre": "Inteligencia de Negocios",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5609",
+        "nombre": "Taller de Desarrollo Comercial",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC5610",
+        "nombre": "Liderazgo",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC5612",
+        "nombre": "PNL (Programación Neuro Lingüistica) y Comunicación Efectiva",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC5613",
+        "nombre": "Taller de Comunicación Efectiva: Caso Práctico de Lanzamiento de Producto",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC5615",
+        "nombre": "Business Analytics",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC5618",
+        "nombre": "Taller de Transformación Digital, una Visión Empresarial",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC5619",
+        "nombre": "Diseño e Implementación de Prototipos Digitales",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC5620",
+        "nombre": "Introducción al Derecho Informático",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5701",
+        "nombre": "Informática Médica",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC5703",
+        "nombre": "Computación Social",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5704",
+        "nombre": "Introducción a los Estudios Sociales en la Tecnología",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC6104",
+        "nombre": "Pensamiento Estadístico",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6203",
+        "nombre": "Sistemas Recomendadores",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6204",
+        "nombre": "Deep Learning",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6205",
+        "nombre": "Procesamiento de Lenguaje Natural",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6301",
+        "nombre": "Tópicos de Criptografía Moderna",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC6401",
+        "nombre": "Taller de Metodologías Ágiles de Desarrollo de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6402",
+        "nombre": "Taller Avanzado de Desarrollo Agil y Lean",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6403",
+        "nombre": "Seminario Calidad y Evolución de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6404",
+        "nombre": "Seminario de Mineria de Repositorios de Software (MSR)",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6405",
+        "nombre": "Seminario: Arquitectura de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6408",
+        "nombre": "Taller de Mantenibilidad de Software",
+        "creditos": 3
+      },
+      {
+        "codigo": "CC6409",
+        "nombre": "Taller de Desarrollo de Proyectos de IA",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6501",
+        "nombre": "Taller de Interacción Humano-Computador",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6502",
+        "nombre": "Taller de Usabilidad de Interfaces de Software",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6601",
+        "nombre": "Gestión de la Innovación y Emprendimiento",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6602",
+        "nombre": "Taller de Emprendimiento e Innovación Ágil-Lean",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6603",
+        "nombre": "Innovación y Emprendimiento",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7020",
+        "nombre": "Investigación Dirigida",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7125",
+        "nombre": "Introducción a Coq: Lógica, Tipos y Verificación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7126",
+        "nombre": "Análisis y Verificación de Programas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7220",
+        "nombre": "La Web de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7221",
+        "nombre": "Reconocimiento Visual con Deep Learning",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7310",
+        "nombre": "Análisis Fino de Algoritmos y Estructuras de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7315",
+        "nombre": "Programación Multicore",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7320",
+        "nombre": "Estructuras de Datos Comprimidas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7325",
+        "nombre": "Compresión de Texto",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7330",
+        "nombre": "Seminario de Redes",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7513",
+        "nombre": "Análisis y Uso de Algoritmos Geométricos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7515",
+        "nombre": "Computación en GPU",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7610",
+        "nombre": "Mallas Geométricas, Fundamentos y Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7615",
+        "nombre": "Algoritmos Avanzados de Rendering 3D",
+        "creditos": 6
+      },
+      {
+        "codigo": "CEFE10",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CEFE11",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CEFE21",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 21
+      },
+      {
+        "codigo": "CEFE30",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 18
+      },
+      {
+        "codigo": "EL54B",
+        "nombre": "Sistemas para el Procesamiento de la Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL63G",
+        "nombre": "Introducción a la Robótica",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL65G",
+        "nombre": "Sistemas de Comunicaciones Móviles",
+        "creditos": 5
+      },
+      {
+        "codigo": "EL708",
+        "nombre": "Procesamiento Avanzado de Imágenes",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL4106",
+        "nombre": "Inteligencia Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7006",
+        "nombre": "Redes Neuronales y Teoría de Información para el Aprendizaje",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7037",
+        "nombre": "Computación Evolutiva",
+        "creditos": 6
+      },
+      {
+        "codigo": "EM752",
+        "nombre": "Introducción al Procesamiento Digital de Imágenes",
+        "creditos": 6
+      },
+      {
+        "codigo": "EM756",
+        "nombre": "Procesamiento de la Voz",
+        "creditos": 5
+      },
+      {
+        "codigo": "MA53G",
+        "nombre": "Introducción a la Criptografia",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5306",
+        "nombre": "Problemas Inversos y de Control de EDP",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5307",
+        "nombre": "Análisis Numérico de Ecuaciones en Derivadas Parciales:Teoría y Laboratorio",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA5311",
+        "nombre": "Tópicos de Matemáticas Discretas II",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5501",
+        "nombre": "Estadística Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5505",
+        "nombre": "Teoría de Grafos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5701",
+        "nombre": "Optimización no Lineal",
+        "creditos": 6
+      },
+      {
+        "codigo": "MDS7104",
+        "nombre": "Aprendizaje de Máquinas",
+        "creditos": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "FI3104": {
+    "codigo": "FI3104",
+    "nombre": "Métodos Numéricos para la Ciencia e Ingeniería",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=244822",
+    "semestre": "-1",
+    "requisitos": "MA2002,FI2002,CC1002",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "MA33A/FI46A/MA367",
+    "ultimo_anio": 2026
+  },
+  "CC3501": {
+    "codigo": "CC3501",
+    "nombre": "Modelación y Computación Gráfica para Ingenieros",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=174806",
+    "semestre": "-1",
+    "requisitos": "CC1002,MA2001,MA2601,FI2001",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "CC3001": {
+    "codigo": "CC3001",
+    "nombre": "Algoritmos y Estructuras de Datos",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=192166",
+    "semestre": "-1",
+    "requisitos": "(CC1001/CC1002),CR90",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "CC30A/CC253/CC211",
+    "ultimo_anio": 2026
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "MV0C01": {
+    "bloque_id": "004a1e54bb6c8fbd5291453a5559190c",
+    "nombre": "Electivos Minor en Computación Científica (BT-CI-EL-IN-MI-IQ-GL-ME) V5",
+    "nombre_alt": "Electivos Minor en Computación Científica (BT-CI-EL-IN-MI-IQ-GL-ME)",
+    "semestre": -2,
+    "creditos": 6
+  },
+  "MV0C02": {
+    "bloque_id": "004a1e54bb6c8fbd5291453a5559190c",
+    "nombre": "Electivos Minor en Computación Científica (BT-CI-EL-IN-MI-IQ-GL-ME) V5",
+    "nombre_alt": "Electivos Minor en Computación Científica (BT-CI-EL-IN-MI-IQ-GL-ME)",
+    "semestre": -2,
+    "creditos": 6
+  }
+}

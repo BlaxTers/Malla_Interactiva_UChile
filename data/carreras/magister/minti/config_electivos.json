@@ -1,0 +1,51 @@
+{
+  "GM7A01": {
+    "bloque_id": "515b66b0072cfb671df7580b6a17147a",
+    "nombre": "Electivos Area Gestión (MBE)",
+    "nombre_alt": "Electivos Area Gestión (MBE)",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "GM7A02": {
+    "bloque_id": "515b66b0072cfb671df7580b6a17147a",
+    "nombre": "Electivos Area Gestión (MBE)",
+    "nombre_alt": "Electivos Area Gestión (MBE)",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "MV9B01": {
+    "bloque_id": "0288f8bc33f26cc7489dd46f0b4aa89b",
+    "nombre": "Electivos Area Tecnología de la Información (Mbe) V5",
+    "nombre_alt": "Electivos Area Tecnología de la Información (Mbe)",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "MV9B02": {
+    "bloque_id": "0288f8bc33f26cc7489dd46f0b4aa89b",
+    "nombre": "Electivos Area Tecnología de la Información (Mbe) V5",
+    "nombre_alt": "Electivos Area Tecnología de la Información (Mbe)",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "MV7101": {
+    "bloque_id": "ed2f0bb5880cf61f8092cbcdfe91f571",
+    "nombre": "Electivos Area de Innovación y Cambio (Mbe) V5",
+    "nombre_alt": "Electivos Area de Innovación y Cambio (Mbe)",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "MVC701": {
+    "bloque_id": "359f4a928294e9076eb415e00ef9e7c7",
+    "nombre": "Electivos de Formación Complementaria (Mbe) V5",
+    "nombre_alt": "Electivos de Formación Complementaria (Mbe)",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "MVC702": {
+    "bloque_id": "359f4a928294e9076eb415e00ef9e7c7",
+    "nombre": "Electivos de Formación Complementaria (Mbe) V5",
+    "nombre_alt": "Electivos de Formación Complementaria (Mbe)",
+    "semestre": 0,
+    "creditos": 6
+  }
+}

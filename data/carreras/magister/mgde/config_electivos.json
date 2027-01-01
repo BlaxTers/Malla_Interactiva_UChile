@@ -1,0 +1,114 @@
+{
+  "FGDF01": {
+    "bloque_id": "bdc07716bc2b157bf49ea10a349aaddf",
+    "nombre": "Fase de Gestión",
+    "nombre_alt": "Fase de Gestión",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "FGDF02": {
+    "bloque_id": "bdc07716bc2b157bf49ea10a349aaddf",
+    "nombre": "Fase de Gestión",
+    "nombre_alt": "Fase de Gestión",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "FGDF03": {
+    "bloque_id": "bdc07716bc2b157bf49ea10a349aaddf",
+    "nombre": "Fase de Gestión",
+    "nombre_alt": "Fase de Gestión",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "FGDF04": {
+    "bloque_id": "bdc07716bc2b157bf49ea10a349aaddf",
+    "nombre": "Fase de Gestión",
+    "nombre_alt": "Fase de Gestión",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "FGDF05": {
+    "bloque_id": "bdc07716bc2b157bf49ea10a349aaddf",
+    "nombre": "Fase de Gestión",
+    "nombre_alt": "Fase de Gestión",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "FGDF06": {
+    "bloque_id": "bdc07716bc2b157bf49ea10a349aaddf",
+    "nombre": "Fase de Gestión",
+    "nombre_alt": "Fase de Gestión",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "FHC101": {
+    "bloque_id": "1563d25524b891323c2725a00bef13c1",
+    "nombre": "Fase de Homogeneización",
+    "nombre_alt": "Fase de Homogeneización",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "FHC102": {
+    "bloque_id": "1563d25524b891323c2725a00bef13c1",
+    "nombre": "Fase de Homogeneización",
+    "nombre_alt": "Fase de Homogeneización",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "FHC103": {
+    "bloque_id": "1563d25524b891323c2725a00bef13c1",
+    "nombre": "Fase de Homogeneización",
+    "nombre_alt": "Fase de Homogeneización",
+    "semestre": 0,
+    "creditos": 3
+  },
+  "IE3001": {
+    "bloque_id": "95ebbf85c879f45004c78918f5533230",
+    "nombre": "Fase de Intensificación (Electivos)",
+    "nombre_alt": "Fase de Intensificación (Electivos)",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "IE3002": {
+    "bloque_id": "95ebbf85c879f45004c78918f5533230",
+    "nombre": "Fase de Intensificación (Electivos)",
+    "nombre_alt": "Fase de Intensificación (Electivos)",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "IE3003": {
+    "bloque_id": "95ebbf85c879f45004c78918f5533230",
+    "nombre": "Fase de Intensificación (Electivos)",
+    "nombre_alt": "Fase de Intensificación (Electivos)",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "IE3004": {
+    "bloque_id": "95ebbf85c879f45004c78918f5533230",
+    "nombre": "Fase de Intensificación (Electivos)",
+    "nombre_alt": "Fase de Intensificación (Electivos)",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "IE3005": {
+    "bloque_id": "95ebbf85c879f45004c78918f5533230",
+    "nombre": "Fase de Intensificación (Electivos)",
+    "nombre_alt": "Fase de Intensificación (Electivos)",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "IE3006": {
+    "bloque_id": "95ebbf85c879f45004c78918f5533230",
+    "nombre": "Fase de Intensificación (Electivos)",
+    "nombre_alt": "Fase de Intensificación (Electivos)",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "RH5101": {
+    "bloque_id": "ec3e66e54a9bd66dee7064ae539e0c51",
+    "nombre": "RR. HH.",
+    "nombre_alt": "RR. HH.",
+    "semestre": 0,
+    "creditos": 6
+  }
+}

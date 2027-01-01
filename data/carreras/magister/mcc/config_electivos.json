@@ -1,0 +1,58 @@
+{
+  "AF1601": {
+    "bloque_id": "c278fdff329c0041801fa68d1febb216",
+    "nombre": "Cursos Area de Fundamentos",
+    "nombre_alt": "Cursos Area de Fundamentos",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "AF1602": {
+    "bloque_id": "c278fdff329c0041801fa68d1febb216",
+    "nombre": "Cursos Area de Fundamentos",
+    "nombre_alt": "Cursos Area de Fundamentos",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "AF1603": {
+    "bloque_id": "c278fdff329c0041801fa68d1febb216",
+    "nombre": "Cursos Area de Fundamentos",
+    "nombre_alt": "Cursos Area de Fundamentos",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "AF1604": {
+    "bloque_id": "c278fdff329c0041801fa68d1febb216",
+    "nombre": "Cursos Area de Fundamentos",
+    "nombre_alt": "Cursos Area de Fundamentos",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "CC4C01": {
+    "bloque_id": "0c3a6b2c6f0e1eb4bc217ec4f8781f4c",
+    "nombre": "Cursos Electivos Magíster en Ciencias Mención Computación",
+    "nombre_alt": "Cursos Electivos Magíster en Ciencias Mención Computación",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "CC4C02": {
+    "bloque_id": "0c3a6b2c6f0e1eb4bc217ec4f8781f4c",
+    "nombre": "Cursos Electivos Magíster en Ciencias Mención Computación",
+    "nombre_alt": "Cursos Electivos Magíster en Ciencias Mención Computación",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "CC4C03": {
+    "bloque_id": "0c3a6b2c6f0e1eb4bc217ec4f8781f4c",
+    "nombre": "Cursos Electivos Magíster en Ciencias Mención Computación",
+    "nombre_alt": "Cursos Electivos Magíster en Ciencias Mención Computación",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "CC4C04": {
+    "bloque_id": "0c3a6b2c6f0e1eb4bc217ec4f8781f4c",
+    "nombre": "Cursos Electivos Magíster en Ciencias Mención Computación",
+    "nombre_alt": "Cursos Electivos Magíster en Ciencias Mención Computación",
+    "semestre": 0,
+    "creditos": 6
+  }
+}

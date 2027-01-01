@@ -1,0 +1,30 @@
+{
+  "EAA001": {
+    "bloque_id": "1981fb8a5274fb1a663a5fa28d638ea0",
+    "nombre": "Cursos Electivos Magíster en Economía Aplicada",
+    "nombre_alt": "Cursos Electivos Magíster en Economía Aplicada",
+    "semestre": 2,
+    "creditos": 6
+  },
+  "EAA002": {
+    "bloque_id": "1981fb8a5274fb1a663a5fa28d638ea0",
+    "nombre": "Cursos Electivos Magíster en Economía Aplicada",
+    "nombre_alt": "Cursos Electivos Magíster en Economía Aplicada",
+    "semestre": 2,
+    "creditos": 6
+  },
+  "EAA003": {
+    "bloque_id": "1981fb8a5274fb1a663a5fa28d638ea0",
+    "nombre": "Cursos Electivos Magíster en Economía Aplicada",
+    "nombre_alt": "Cursos Electivos Magíster en Economía Aplicada",
+    "semestre": 2,
+    "creditos": 6
+  },
+  "EAA004": {
+    "bloque_id": "1981fb8a5274fb1a663a5fa28d638ea0",
+    "nombre": "Cursos Electivos Magíster en Economía Aplicada",
+    "nombre_alt": "Cursos Electivos Magíster en Economía Aplicada",
+    "semestre": 3,
+    "creditos": 6
+  }
+}

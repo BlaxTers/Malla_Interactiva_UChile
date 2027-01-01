@@ -1,0 +1,51 @@
+{
+  "CO1D01": {
+    "bloque_id": "fb00efe0bb5d299116378611c5df8e1d",
+    "nombre": "Cursos Obligatorios",
+    "nombre_alt": "Cursos Obligatorios",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "CO1D02": {
+    "bloque_id": "fb00efe0bb5d299116378611c5df8e1d",
+    "nombre": "Cursos Obligatorios",
+    "nombre_alt": "Cursos Obligatorios",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "CO1D03": {
+    "bloque_id": "fb00efe0bb5d299116378611c5df8e1d",
+    "nombre": "Cursos Obligatorios",
+    "nombre_alt": "Cursos Obligatorios",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "CE7601": {
+    "bloque_id": "20e2498057265ac0f62eeaa52bd43976",
+    "nombre": "Cursos Electivos",
+    "nombre_alt": "Cursos Electivos",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "CE7602": {
+    "bloque_id": "20e2498057265ac0f62eeaa52bd43976",
+    "nombre": "Cursos Electivos",
+    "nombre_alt": "Cursos Electivos",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "CE7603": {
+    "bloque_id": "20e2498057265ac0f62eeaa52bd43976",
+    "nombre": "Cursos Electivos",
+    "nombre_alt": "Cursos Electivos",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "CE7604": {
+    "bloque_id": "20e2498057265ac0f62eeaa52bd43976",
+    "nombre": "Cursos Electivos",
+    "nombre_alt": "Cursos Electivos",
+    "semestre": 0,
+    "creditos": 6
+  }
+}

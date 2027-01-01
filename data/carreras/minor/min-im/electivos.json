@@ -1,0 +1,34 @@
+{
+  "5a015e7e6f84eae2a6d6a7e742f2f492": {
+    "id": "5a015e7e6f84eae2a6d6a7e742f2f492",
+    "nombre": "Electivos Minor Materiales",
+    "creditos": 18,
+    "ramos_validos": [
+      {
+        "codigo": "CM4201",
+        "nombre": "Materiales de Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "CM5101",
+        "nombre": "Laboratorio de Materiales",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ4002",
+        "nombre": "Investigación Científica de Materiales Avanzados para la Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ4421",
+        "nombre": "Polímeros",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ5422",
+        "nombre": "Introducción a los Bio y Nanomateriales",
+        "creditos": 6
+      }
+    ]
+  }
+}

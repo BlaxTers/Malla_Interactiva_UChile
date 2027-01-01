@@ -1,0 +1,136 @@
+{
+  "daa8480da2ff34bbfb2b4e20d9f9f580": {
+    "id": "daa8480da2ff34bbfb2b4e20d9f9f580",
+    "nombre": "Electivos Magíster en Recursos y Medio Ambiente Hídrico",
+    "creditos": 30,
+    "ramos_validos": [
+      {
+        "codigo": "CEFE10",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CEFE101",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI71A",
+        "nombre": "Análisis de Sistemas de Recursos Hídricos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI71B",
+        "nombre": "Mecánica de Fluidos Avanzada",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI71C",
+        "nombre": "Análisis Hidrológico y Evaluación de Recursos Hídricos Avanzados",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI71D",
+        "nombre": "Modelación Numérica con Aplic. en Ing. Hidráulica y Ambiental",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI71F",
+        "nombre": "Modelación Hidrológica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI71J",
+        "nombre": "Transporte Hidráulico de Sólidos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI71K",
+        "nombre": "Hidráulica Marítima",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI71Q",
+        "nombre": "Hidrodinámica Ambiental",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI71S",
+        "nombre": "Seminario de Investigación Recursos y Medio Ambiente Hídrico",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI71T",
+        "nombre": "Modelación de Aguas Subterráneas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI71Y",
+        "nombre": "Seminario: Introducción a la Hidrogeoquímica",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI71Z",
+        "nombre": "Dinámica de Mezclas Hiperconcentradas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5164",
+        "nombre": "Procesos de Transporte en Sistemas Acuáticos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7110",
+        "nombre": "Análisis Geo-Espacial de Recursos Hídricos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7111",
+        "nombre": "Sistemas de tratamientos naturales",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7112",
+        "nombre": "Hidrología de Nieve",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7115",
+        "nombre": "Biotecnología Ambiental",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI7418",
+        "nombre": "Ingeniería Geotécnica de Depósitos de Relaves",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF5023",
+        "nombre": "Termodinámica Atmosférica",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL5213",
+        "nombre": "Hidrogeología",
+        "creditos": 6
+      }
+    ]
+  },
+  "f929394921f4f559931b50622ddbdba7": {
+    "id": "f929394921f4f559931b50622ddbdba7",
+    "nombre": "Análisis de Sist. Ambientales/Rec. Hídricos",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "CI5163",
+        "nombre": "Análisis de Sistemas Ambientales",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6112",
+        "nombre": "Análisis de Sistemas de Recursos Hídricos",
+        "creditos": 6
+      }
+    ]
+  }
+}

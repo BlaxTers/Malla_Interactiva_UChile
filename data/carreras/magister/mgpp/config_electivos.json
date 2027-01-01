@@ -1,0 +1,51 @@
+{
+  "TM4001": {
+    "bloque_id": "26073ac1cbaa6a3002c9d17d23ce2d40",
+    "nombre": "Taller de Tesis Mgpp",
+    "nombre_alt": "Taller de Tesis Mgpp",
+    "semestre": 0,
+    "creditos": 15
+  },
+  "TM4002": {
+    "bloque_id": "26073ac1cbaa6a3002c9d17d23ce2d40",
+    "nombre": "Taller de Tesis Mgpp",
+    "nombre_alt": "Taller de Tesis Mgpp",
+    "semestre": 0,
+    "creditos": 15
+  },
+  "PPCD01": {
+    "bloque_id": "b2ffbd4ee947d30566b3f4723d600bcd",
+    "nombre": "Opciones Economía y Políticas Públicas",
+    "nombre_alt": "Economía y Políticas Públicas",
+    "semestre": 0,
+    "creditos": 3
+  },
+  "MVA701": {
+    "bloque_id": "68319233c302139dbbbfc490ba7fc0a7",
+    "nombre": "Cursos Electivos MGPP_V5",
+    "nombre_alt": "Cursos Electivos MGPP",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "MVA702": {
+    "bloque_id": "68319233c302139dbbbfc490ba7fc0a7",
+    "nombre": "Cursos Electivos MGPP_V5",
+    "nombre_alt": "Cursos Electivos MGPP",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "MVA703": {
+    "bloque_id": "68319233c302139dbbbfc490ba7fc0a7",
+    "nombre": "Cursos Electivos MGPP_V5",
+    "nombre_alt": "Cursos Electivos MGPP",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "MVA704": {
+    "bloque_id": "68319233c302139dbbbfc490ba7fc0a7",
+    "nombre": "Cursos Electivos MGPP_V5",
+    "nombre_alt": "Cursos Electivos MGPP",
+    "semestre": 0,
+    "creditos": 6
+  }
+}

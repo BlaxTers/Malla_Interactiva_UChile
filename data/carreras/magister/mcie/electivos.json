@@ -1,0 +1,484 @@
+{
+  "a9348421ccc1dd08f6149e36499263a7": {
+    "id": "a9348421ccc1dd08f6149e36499263a7",
+    "nombre": "Cursos Electivos Magíster Ingeniería Eléctrica",
+    "creditos": 60,
+    "ramos_validos": [
+      {
+        "codigo": "CEFE10",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CEFE101",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 6
+      },
+      {
+        "codigo": "CEFE102",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6000",
+        "nombre": "Generación de Energía Eléctrica con Fuentes Renovables",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6001",
+        "nombre": "Física de Dispositivos Semi-Conductores y de Estado Sólido",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6003",
+        "nombre": "Diseño de Circuitos Integrados",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6007",
+        "nombre": "Máquinas Electricas para la Industria y la Minería",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6008",
+        "nombre": "Aplicaciones Industriales de la Energía Eléctrica",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6009",
+        "nombre": "Electrónica de Potencia",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6010",
+        "nombre": "Ingeniería de Alta Tensión",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6011",
+        "nombre": "Tracción Eléctrica",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6012",
+        "nombre": "Protecciones de Instalaciones Eléctricas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6013",
+        "nombre": "Puesta a Tierra de Instalaciones Eléctricas y Electrónicas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6015",
+        "nombre": "Sistemas de Energía y Equipos Eléctricos II",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6016",
+        "nombre": "Análisis Técnico Económico del Sector Eléctrico",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6017",
+        "nombre": "Gestión de la Distribución de la Energía Eléctrica",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6018",
+        "nombre": "Seminario de Proyecto",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6019",
+        "nombre": "Redes de Comunicaciones Usadas por el Servicio Telefónico",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6020",
+        "nombre": "Taller de Innovación Tecnológica y Emprendimiento",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6022",
+        "nombre": "Diseño de Sistemas Basados en Tecnología de la Información y Comun",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6023",
+        "nombre": "Modelación y Análisis de Redes de Telecomunicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6024",
+        "nombre": "Regulación y Competencia del Sector de Telecomunicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6025",
+        "nombre": "Planificación de Sistemas Eléctricos de Potencia",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6026",
+        "nombre": "Sistemas de Generación y Acumulación de la Energía Eléctrica",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6027",
+        "nombre": "Sistemas de Acceso Móvil Inalámbrico",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6028",
+        "nombre": "Ingeniería de Control",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6029",
+        "nombre": "Propagación y Comunicaciones Inalámbricas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6030",
+        "nombre": "Seminario de Diseño e Innovación Tecnológica III",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6033",
+        "nombre": "Introducción a la Teoría de la Relatividad General",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6045",
+        "nombre": "Seminario de Tecnologías Emergentes",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6046",
+        "nombre": "Impacto Ambiental y Social de Proyectos Eléctricos",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6048",
+        "nombre": "Laboratorio de Desarrollo de Productos con Internet de las Cosas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6050",
+        "nombre": "Análisis y Diseño de Sistemas basados en Internet de las Cosas (IoT)",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6051",
+        "nombre": "Ciberseguridad aplicada a Redes Eléctricas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6052",
+        "nombre": "Comunicaciones Ópticas y Aplicaciones Tecnológicas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6101",
+        "nombre": "Taller de Proyectos Tecnológicos",
+        "creditos": 12
+      },
+      {
+        "codigo": "EL6201",
+        "nombre": "Taller de Emprendimiento e Innovación",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6301",
+        "nombre": "Taller de Desempeño Profesional",
+        "creditos": 3
+      },
+      {
+        "codigo": "EL6801",
+        "nombre": "Trabajo Dirigido I",
+        "creditos": 3
+      },
+      {
+        "codigo": "EL6802",
+        "nombre": "Trabajo Dirigido II",
+        "creditos": 3
+      },
+      {
+        "codigo": "EL6803",
+        "nombre": "Trabajo Dirigido III",
+        "creditos": 3
+      },
+      {
+        "codigo": "EL7002",
+        "nombre": "Estimación y Detección",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7006",
+        "nombre": "Redes Neuronales y Teoría de Información para el Aprendizaje",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7007",
+        "nombre": "Introducción al Procesamiento Digital de Imágenes",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7008",
+        "nombre": "Procesamiento Avanzado de Imágenes",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7009",
+        "nombre": "Robótica Móvil",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7011",
+        "nombre": "Aislación de Equipos de Alta Tensión",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7012",
+        "nombre": "Control Inteligente de Sistemas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7014",
+        "nombre": "Diagnóstico Y Pronóstico de Fallas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7016",
+        "nombre": "Optimización para el Control de Sistemas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7017",
+        "nombre": "Control Adaptativo de Sistemas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7018",
+        "nombre": "Mercados Internacionales de la Energia",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7019",
+        "nombre": "Fenómenos Dinámicos en Redes Eléctricas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7020",
+        "nombre": "Análisis y Operación de Sistemas Eléctricos",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7021",
+        "nombre": "Seminario de Robótica y Sistemas Autónomos",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7022",
+        "nombre": "Procesamiento de Voz en Telecomunicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7023",
+        "nombre": "Control de Sistemas no Lineales",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7024",
+        "nombre": "Teoría de Información: Fundamentos y Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7025",
+        "nombre": "Control Inteligente para Problemas Dinámicos de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7026",
+        "nombre": "Sistemas de Instrumentación Astronómica",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7027",
+        "nombre": "Seminario de Control Automático",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7029",
+        "nombre": "Microondas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7030",
+        "nombre": "Antenas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7031",
+        "nombre": "Robotics, Sensing and Autonomous Systems",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7032",
+        "nombre": "Electrónica de Potencia y Accionamiento",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7033",
+        "nombre": "Control e Integración a la Red de Sistemas Eólicos de Generación",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7036",
+        "nombre": "Análisis y Diseño de Circuitos Integrados",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7037",
+        "nombre": "Computación Evolutiva",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7038",
+        "nombre": "Introducción a la Teoría de Conjuntos Difusos y Sistemas Inteligentes",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7039",
+        "nombre": "Seminario de Sistemas Digitales",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7041",
+        "nombre": "Comunicaciones Digitales Avanzadas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7042",
+        "nombre": "Seminario de Control Automático",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7043",
+        "nombre": "Redes de Acceso de Banda Ancha",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7044",
+        "nombre": "Conceptos Avanzados en Redes Inalámbricas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7045",
+        "nombre": "Micro-redes y generación distribuida",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7047",
+        "nombre": "Riesgo y Confiabilidad en Sistemas Eléctricos",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7049",
+        "nombre": "Ingeniería de Satélites",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7050",
+        "nombre": "Writing for Engineers",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7051",
+        "nombre": "Control Predictivo",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7052",
+        "nombre": "Modelamiento y Control de Sistemas de Potencia",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7053",
+        "nombre": "Radioastronomía: aplicaciones, herramientas e impacto",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7055",
+        "nombre": "Modelos Avanzados de Sistemas Distribución y Redes Inteligentes",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7056",
+        "nombre": "Modelamiento y control de sistemas con interacciones electromecánicas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7058",
+        "nombre": "Control Avanzado de Micro-redes",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7060",
+        "nombre": "“Deep learning” para procesamiento de señales",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7061",
+        "nombre": "Toma de Decisiones bajo Incertidumbre en Sistemas de Energía",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7062",
+        "nombre": "Aprendizaje Automático para Comunicaciones Inalámbricas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7806",
+        "nombre": "Introducción a la Tesis",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7850",
+        "nombre": "Trabajo de Investigación Dirigido",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL7950",
+        "nombre": "Trabajo Dirigido Colaborativo",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6018",
+        "nombre": "Introducción a la Nanociencia en Dispositivos Electrónicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI6030",
+        "nombre": "Introducción a Técnicas de Microfabricación",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5203",
+        "nombre": "Aprendizaje de Máquinas Probabilístico",
+        "creditos": 6
+      },
+      {
+        "codigo": "MDS7201",
+        "nombre": "Proyecto de Ciencia de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MDS7203",
+        "nombre": "Modelos Generativos Profundos",
+        "creditos": 6
+      }
+    ]
+  }
+}

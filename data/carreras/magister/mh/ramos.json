@@ -1,0 +1,89 @@
+{
+  "MHG8410": {
+    "codigo": "MHG8410",
+    "nombre": "Actividad Formativa Equivalente a Tesis (AFE)",
+    "creditos": 27,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [],
+    "equivalencias": "",
+    "ultimo_anio": 0
+  },
+  "MHG7305": {
+    "codigo": "MHG7305",
+    "nombre": "Gestión y Evaluación de Proyectos de Recursos Hídricos y Medio Ambiente",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MHG7302": {
+    "codigo": "MHG7302",
+    "nombre": "Métodos de Campo en Hidrogeología",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MHG7303": {
+    "codigo": "MHG7303",
+    "nombre": "Modelación Hidrogeológica Avanzada",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [],
+    "equivalencias": "",
+    "ultimo_anio": 0
+  },
+  "MHG7304": {
+    "codigo": "MHG7304",
+    "nombre": "Remediación de Recursos Hídricos en Entornos Mineros",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MHG7310": {
+    "codigo": "MHG7310",
+    "nombre": "Seminario Actividad Formativa Equivalente (AFE)",
+    "creditos": 9,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MHG7301": {
+    "codigo": "MHG7301",
+    "nombre": "Sistemas Hidrogeológicos y Variabilidad Ambiental",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

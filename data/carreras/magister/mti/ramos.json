@@ -1,0 +1,58 @@
+{
+  "CC79E": {
+    "codigo": "CC79E",
+    "nombre": "Seminario de Proyectos de TI I",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=27886",
+    "semestre": "1",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "CC79F": {
+    "codigo": "CC79F",
+    "nombre": "Seminario de Proyectos de TI II",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=27890",
+    "semestre": "2",
+    "requisitos": "CC79E",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "CC79G": {
+    "codigo": "CC79G",
+    "nombre": "Proyecto de Grado I",
+    "creditos": 21,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=32142",
+    "semestre": "3",
+    "requisitos": "CC79F",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "CC79H": {
+    "codigo": "CC79H",
+    "nombre": "Proyecto de Grado II",
+    "creditos": 21,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=33973",
+    "semestre": "4",
+    "requisitos": "CC79G",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

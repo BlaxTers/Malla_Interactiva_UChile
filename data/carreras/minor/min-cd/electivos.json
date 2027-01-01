@@ -1,0 +1,56 @@
+{
+  "1ec067ea7991b7e581c8aa7ee33243d9": {
+    "id": "1ec067ea7991b7e581c8aa7ee33243d9",
+    "nombre": "CC5205/CC5206",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "CC5205",
+        "nombre": "Minería de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5206",
+        "nombre": "Introducción a la Minería de Datos",
+        "creditos": 6
+      }
+    ]
+  },
+  "797c8f42870ff62f0d870f66820cfdeb": {
+    "id": "797c8f42870ff62f0d870f66820cfdeb",
+    "nombre": "Electivos Minor Ciencia de los Datos V5",
+    "creditos": 18,
+    "ramos_validos": [
+      {
+        "codigo": "CC5208",
+        "nombre": "Visualización de Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5212",
+        "nombre": "Procesamiento Masivo de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5213",
+        "nombre": "Recuperación de Información Multimedia",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6204",
+        "nombre": "Deep Learning",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6205",
+        "nombre": "Procesamiento de Lenguaje Natural",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7220",
+        "nombre": "La Web de Datos",
+        "creditos": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "CC5205/CC5206": {
+    "bloque_id": "1ec067ea7991b7e581c8aa7ee33243d9",
+    "nombre": "CC5205/CC5206",
+    "nombre_alt": "Minería de Datos/ Introducción a la Minería de Datos",
+    "semestre": -2,
+    "creditos": 6
+  },
+  "DVEB01": {
+    "bloque_id": "797c8f42870ff62f0d870f66820cfdeb",
+    "nombre": "Electivos Minor Ciencia de los Datos V5",
+    "nombre_alt": "Electivos Minor Ciencia de los Datos",
+    "semestre": -2,
+    "creditos": 6
+  },
+  "DVEB02": {
+    "bloque_id": "797c8f42870ff62f0d870f66820cfdeb",
+    "nombre": "Electivos Minor Ciencia de los Datos V5",
+    "nombre_alt": "Electivos Minor Ciencia de los Datos",
+    "semestre": -2,
+    "creditos": 6
+  },
+  "DVEB03": {
+    "bloque_id": "797c8f42870ff62f0d870f66820cfdeb",
+    "nombre": "Electivos Minor Ciencia de los Datos V5",
+    "nombre_alt": "Electivos Minor Ciencia de los Datos",
+    "semestre": -2,
+    "creditos": 6
+  }
+}

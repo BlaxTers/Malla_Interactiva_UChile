@@ -1,0 +1,449 @@
+{
+  "b836f1cfd43a5b9d1413dc95220e571e": {
+    "id": "b836f1cfd43a5b9d1413dc95220e571e",
+    "nombre": "Electivos Magíster Transporte",
+    "creditos": 36,
+    "ramos_validos": [
+      {
+        "codigo": "CC3201",
+        "nombre": "Bases de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5205",
+        "nombre": "Minería de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC6204",
+        "nombre": "Deep Learning",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI53D",
+        "nombre": "Diseño Vial",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI53G",
+        "nombre": "Ingeniería de Tránsito",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI55D",
+        "nombre": "Diseño Asistido por Computador",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI63B",
+        "nombre": "Seminario de Ingeniería de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI63C",
+        "nombre": "Seminario de Transporte II",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI63D",
+        "nombre": "Simulación Estratégica de Sistemas de Tte. Urbano",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI63F",
+        "nombre": "Control Inteligente para Problemas Dinámicos de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI63G",
+        "nombre": "Transporte Público",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI63H",
+        "nombre": "Seguridad de Tránsito",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI63L",
+        "nombre": "Competencia y Regulación en Mercados de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI65A",
+        "nombre": "Trabajo Dirigido en Ingeniería Civil",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI68A",
+        "nombre": "Proyecto de Diseño Tecnológico",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI73C",
+        "nombre": "Políticas de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI73E",
+        "nombre": "Economía Urbana y Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI73G",
+        "nombre": "Economía de Transporte Avanzada",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI73J",
+        "nombre": "Modelos Avanzados en Sistemas Urbanos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI73L",
+        "nombre": "Competencia y Regulación en Mercados de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI3141",
+        "nombre": "Análisis de Sistemas de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI3242",
+        "nombre": "Análisis de Datos para Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI4242",
+        "nombre": "Diseño de Sistemas de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI4246",
+        "nombre": "Ingeniería de Transito",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI4301",
+        "nombre": "Análisis de Sistemas de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5142",
+        "nombre": "Diseño Vial",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5143",
+        "nombre": "Logística y Producción",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5147",
+        "nombre": "Transporte Aéreo",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5243",
+        "nombre": "Proyecto de Diseño Tecnológico",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5244",
+        "nombre": "Competencia y Regulación en Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5247",
+        "nombre": "Economía Urbana",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5306",
+        "nombre": "Economía de Localización",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5307",
+        "nombre": "Modelos de Localización",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5309",
+        "nombre": "Diseño Vial",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5310",
+        "nombre": "Competencia y Regulación en Mercados de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5311",
+        "nombre": "Logística y Producción",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5312",
+        "nombre": "Transporte Sustentable",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI5313",
+        "nombre": "Transporte Sustentable y Tecnologías Disruptivas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6301",
+        "nombre": "Ingeniería de Tránsito",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6302",
+        "nombre": "Proyecto de Diseño Tecnológico",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6303",
+        "nombre": "Políticas de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6304",
+        "nombre": "Seminario de Ingeniería de Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6306",
+        "nombre": "Economía de Transporte Avanzada",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6309",
+        "nombre": "Transporte Público",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6310",
+        "nombre": "Seguridad de Tránsito",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6311",
+        "nombre": "Modelos Avanzados en Sistemas Urbanos",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6312",
+        "nombre": "Modelos Avanzados de Demanda por Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6314",
+        "nombre": "Modelamiento y Simulación de Sistemas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6315",
+        "nombre": "Planificación Urbana y Transporte",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6316",
+        "nombre": "Modelación y Diseño Experimental de Comportamiento Humano",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI6317",
+        "nombre": "Mercado y Operaciones Portuarias",
+        "creditos": 3
+      },
+      {
+        "codigo": "CI6318",
+        "nombre": "Proyecto de Gestión de Metros y Ferrocarriles",
+        "creditos": 3
+      },
+      {
+        "codigo": "EL4113",
+        "nombre": "Fundamentos de Control de Sistemas",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6011",
+        "nombre": "Tracción Eléctrica",
+        "creditos": 6
+      },
+      {
+        "codigo": "EP7003",
+        "nombre": "Laboratorio de Escritura y Comunicación Científica: El Trabajo de Tesis",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7K1",
+        "nombre": "Teoría de Juegos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN47A",
+        "nombre": "Gestión de Operaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN47B",
+        "nombre": "Ingeniería de Operaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN51A",
+        "nombre": "Economía Industrial",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN58B",
+        "nombre": "Ingeniería de Marketing",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN70L",
+        "nombre": "Logística y Producción",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN71A",
+        "nombre": "Economía y Políticas Públicas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN71C",
+        "nombre": "Evaluación Social de Proyectos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN71K",
+        "nombre": "Gestión de Operaciones en la Industria de Servicios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN77O",
+        "nombre": "Modelos y Algoritmos de Optimización",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN79O",
+        "nombre": "Modelos Estocásticos en Sistemas de Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN567",
+        "nombre": "Seminario de Ingeniería Industrial",
+        "creditos": 4
+      },
+      {
+        "codigo": "IN701",
+        "nombre": "Microeconomía I",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN702",
+        "nombre": "Microeconomía II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN709",
+        "nombre": "Econometría",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN4143",
+        "nombre": "Análisis de Datos e Inferencia Causal",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN4273",
+        "nombre": "Gestión de Operaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN4521",
+        "nombre": "Introducción a la Minería de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5125",
+        "nombre": "Organización Industrial",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5162",
+        "nombre": "Ingeniería de Marketing",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5174",
+        "nombre": "Estrategia de Operaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5244",
+        "nombre": "Ciencia de los Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5502",
+        "nombre": "Diseño de Procesos de Negocios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5846",
+        "nombre": "Taller de Implementación de Proyectos e Iniciativas en el Sector Público",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA44C",
+        "nombre": "Procesos de Markov",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA57B",
+        "nombre": "Optimización No Lineal",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA57C",
+        "nombre": "Control Óptimo",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA674",
+        "nombre": "Análisis Convexo y Dualidad",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA3705",
+        "nombre": "Algoritmos Combinatoriales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA4402",
+        "nombre": "Simulación Estocástica: Teoría y Laboratorio",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA4702",
+        "nombre": "Programación Lineal Mixta: Teoría y Laboratorio",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA4801",
+        "nombre": "Análisis Funcional",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA4802",
+        "nombre": "Ecuaciones en Derivadas Parciales",
+        "creditos": 9
+      }
+    ]
+  }
+}

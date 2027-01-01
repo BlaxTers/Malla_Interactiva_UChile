@@ -1,0 +1,58 @@
+{
+  "EP700": {
+    "codigo": "EP700",
+    "nombre": "Taller de Tesis",
+    "creditos": 1,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IQ7001": {
+    "codigo": "IQ7001",
+    "nombre": "Trabajo de Tesis I",
+    "creditos": 18,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=154198",
+    "semestre": "0",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "IQ797",
+    "ultimo_anio": 2026
+  },
+  "IQ7422": {
+    "codigo": "IQ7422",
+    "nombre": "Transferencia de Masa Avanzada",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=138270",
+    "semestre": "0",
+    "requisitos": "IQ4302/IQ4313/AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "IQ763",
+    "ultimo_anio": 2026
+  },
+  "IQ7002": {
+    "codigo": "IQ7002",
+    "nombre": "Trabajo de Tesis II",
+    "creditos": 18,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=154202",
+    "semestre": "0",
+    "requisitos": "IQ7001",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "IQ798",
+    "ultimo_anio": 2026
+  }
+}

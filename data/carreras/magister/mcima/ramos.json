@@ -1,0 +1,30 @@
+{
+  "MA799": {
+    "codigo": "MA799",
+    "nombre": "Introducción a la Tesis",
+    "creditos": 18,
+    "url_programa": "",
+    "semestre": "3",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MA8961": {
+    "codigo": "MA8961",
+    "nombre": "Taller de Tesis",
+    "creditos": 30,
+    "url_programa": "",
+    "semestre": "4",
+    "requisitos": "",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

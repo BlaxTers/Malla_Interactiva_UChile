@@ -1,0 +1,51 @@
+{
+  "MCA501": {
+    "bloque_id": "ba96aec7c5d2a95dce74661add527ca5",
+    "nombre": "Subplan Mecánica Cuántica",
+    "nombre_alt": "Mecánica Cuántica",
+    "semestre": 1,
+    "creditos": 9
+  },
+  "MEBE01": {
+    "bloque_id": "ed6d9fd86ffb8ffc3cdde2c704dcc9be",
+    "nombre": "Subplan Mecánica Estadística",
+    "nombre_alt": "Mecánica Estadística",
+    "semestre": 1,
+    "creditos": 9
+  },
+  "CF6401": {
+    "bloque_id": "b8a7e2b2f3cd3f292b3617e103d85264",
+    "nombre": "Electivos Magíster en Ciencias mención Física",
+    "nombre_alt": "Electivos Magíster en Ciencias mención Física",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "CF6402": {
+    "bloque_id": "b8a7e2b2f3cd3f292b3617e103d85264",
+    "nombre": "Electivos Magíster en Ciencias mención Física",
+    "nombre_alt": "Electivos Magíster en Ciencias mención Física",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "CF6403": {
+    "bloque_id": "b8a7e2b2f3cd3f292b3617e103d85264",
+    "nombre": "Electivos Magíster en Ciencias mención Física",
+    "nombre_alt": "Electivos Magíster en Ciencias mención Física",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "MFFD01": {
+    "bloque_id": "8f5bc323721a99176aa503504823dffd",
+    "nombre": "Cursos Electivos Avanzados Mg Física",
+    "nombre_alt": "Cursos Electivos Avanzados Mg Física",
+    "semestre": 0,
+    "creditos": 9
+  },
+  "MFB901": {
+    "bloque_id": "bd49281c952006bd7217410c7ac37eb9",
+    "nombre": "Cursos Electivos Introductorios Mg Física",
+    "nombre_alt": "Cursos Electivos Introductorios Mg Física",
+    "semestre": 0,
+    "creditos": 6
+  }
+}

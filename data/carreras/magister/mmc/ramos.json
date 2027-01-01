@@ -1,0 +1,16 @@
+{
+  "GF791": {
+    "codigo": "GF791",
+    "nombre": "Proyecto de Grado",
+    "creditos": 30,
+    "url_programa": "",
+    "semestre": "0",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "AS3101": {
+    "codigo": "AS3101",
+    "nombre": "Astrofísica de Estrellas",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=152806",
+    "semestre": "-1",
+    "requisitos": "(FI2004/CM2004/IQ2212)",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "AS31B/AS3101",
+    "ultimo_anio": 2027
+  }
+}

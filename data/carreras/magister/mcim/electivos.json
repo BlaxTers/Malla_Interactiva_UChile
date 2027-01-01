@@ -1,0 +1,116 @@
+{
+  "60e808dc6aac04232e489ac4b4a7ab6c": {
+    "id": "60e808dc6aac04232e489ac4b4a7ab6c",
+    "nombre": "Cursos Obligatorios",
+    "creditos": 24,
+    "ramos_validos": [
+      {
+        "codigo": "ME701",
+        "nombre": "Mecánica de Medios Continuos",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME711",
+        "nombre": "Transferencia de Calor y Masa",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME721",
+        "nombre": "Comportamiento Mecánico de los Materiales",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME750",
+        "nombre": "Métodos Matemáticos en Ingeniería",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME7810",
+        "nombre": "Métodos Numéricos en Sistemas Mecánicos",
+        "creditos": 6
+      }
+    ]
+  },
+  "d2a1f049ef6165ea4fbd617fe068900d": {
+    "id": "d2a1f049ef6165ea4fbd617fe068900d",
+    "nombre": "Cursos Electivos",
+    "creditos": 18,
+    "ramos_validos": [
+      {
+        "codigo": "ME67A",
+        "nombre": "Mecánica de Fluidos Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME6710",
+        "nombre": "Mecánica de Fluidos Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME701",
+        "nombre": "Mecánica de Medios Continuos",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME702",
+        "nombre": "Elasticidad Aplicada",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME708",
+        "nombre": "Métodos de Elemento Finito en Mecánica Aplicada",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME709",
+        "nombre": "Gestión de Activos Físicos Aplicada",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME711",
+        "nombre": "Transferencia de Calor y Masa",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME714",
+        "nombre": "Análisis Exergético",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME719",
+        "nombre": "Radiación Térmica",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME720",
+        "nombre": "Tópicos Avanzados en Elasticidad",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME721",
+        "nombre": "Comportamiento Mecánico de los Materiales",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME7250",
+        "nombre": "Materiales Avanzados para Celdas Solidas en Conversión de Energía",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME733",
+        "nombre": "Pulvimetalurgia",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME767",
+        "nombre": "Aerodinámica",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME777",
+        "nombre": "Disp. Electro Mecánicos para la Conv. y Transporte de la Energía",
+        "creditos": 6
+      }
+    ]
+  }
+}

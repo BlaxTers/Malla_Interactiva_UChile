@@ -1,0 +1,44 @@
+{
+  "6a63a2912bae02128c3cfc98efef3b95": {
+    "id": "6a63a2912bae02128c3cfc98efef3b95",
+    "nombre": "Electivos Minor en Computación Científica (MA) V5",
+    "creditos": 12,
+    "ramos_validos": [
+      {
+        "codigo": "AS4501",
+        "nombre": "Astroinformática",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC3002",
+        "nombre": "Metodologías de Diseño y Programación",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC3301",
+        "nombre": "Programación de Software de Sistemas",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC5502",
+        "nombre": "Geometría Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "CC7515",
+        "nombre": "Computación en GPU",
+        "creditos": 6
+      },
+      {
+        "codigo": "FI4005",
+        "nombre": "Métodos Numéricos para la Física",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF3022",
+        "nombre": "Contaminación Atmosférica",
+        "creditos": 6
+      }
+    ]
+  }
+}

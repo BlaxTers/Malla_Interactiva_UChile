@@ -1,0 +1,69 @@
+{
+  "5bcab00fef99a67213c12211ebe169b3": {
+    "id": "5bcab00fef99a67213c12211ebe169b3",
+    "nombre": "Electivos Minor en Ingeniería para la Sustentabilidad (Mi) V5",
+    "creditos": 18,
+    "ramos_validos": [
+      {
+        "codigo": "BT4451",
+        "nombre": "Introducción a la Sostenibilidad Ecológica",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT5461",
+        "nombre": "Ecosistemas Nativos de Chile y Cambio Climático",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5606",
+        "nombre": "Fundamentos de Sustentabilidad",
+        "creditos": 6
+      },
+      {
+        "codigo": "CI5807",
+        "nombre": "Derecho y Regulación Ambiental",
+        "creditos": 3
+      },
+      {
+        "codigo": "EH2309",
+        "nombre": "Introducción a las Políticas Públicas en Medio Ambiente y Desarrollo Sustentable",
+        "creditos": 3
+      },
+      {
+        "codigo": "EH2310",
+        "nombre": "¿Camino a la extinción?",
+        "creditos": 3
+      },
+      {
+        "codigo": "EH4002",
+        "nombre": "Introducción a la Evaluación Ambiental Estratégica (EAE) de políticas y planes",
+        "creditos": 1
+      },
+      {
+        "codigo": "GF3004",
+        "nombre": "Sistema Climático",
+        "creditos": 6
+      },
+      {
+        "codigo": "IE4000",
+        "nombre": "Proyectos de Ingeniería y Ciencias al Servicio de la Comunidad",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN4401",
+        "nombre": "Economía de las energías renovables y el hidrógeno verde",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5226",
+        "nombre": "Mercados Energéticos y Medio Ambiente",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME5609",
+        "nombre": "Materiales y Medio Ambiente",
+        "creditos": 6
+      }
+    ]
+  }
+}

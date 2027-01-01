@@ -1,0 +1,16 @@
+{
+  "CC3201": {
+    "codigo": "CC3201",
+    "nombre": "Bases de Datos",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=174822",
+    "semestre": "-1",
+    "requisitos": "CC3001",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "CC42A/CC432/CC705",
+    "ultimo_anio": 2026
+  }
+}

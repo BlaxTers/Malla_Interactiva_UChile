@@ -1,0 +1,58 @@
+{
+  "IQ3701": {
+    "bloque_id": "4a357fcec6d70c9bb0521c22ffdcc937",
+    "nombre": "Cursos Electivos Mag Ing Química",
+    "nombre_alt": "Cursos Electivos Mag Ing Química",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "IQ3702": {
+    "bloque_id": "4a357fcec6d70c9bb0521c22ffdcc937",
+    "nombre": "Cursos Electivos Mag Ing Química",
+    "nombre_alt": "Cursos Electivos Mag Ing Química",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "IQ3703": {
+    "bloque_id": "4a357fcec6d70c9bb0521c22ffdcc937",
+    "nombre": "Cursos Electivos Mag Ing Química",
+    "nombre_alt": "Cursos Electivos Mag Ing Química",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "IQ3704": {
+    "bloque_id": "4a357fcec6d70c9bb0521c22ffdcc937",
+    "nombre": "Cursos Electivos Mag Ing Química",
+    "nombre_alt": "Cursos Electivos Mag Ing Química",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "IQ3705": {
+    "bloque_id": "4a357fcec6d70c9bb0521c22ffdcc937",
+    "nombre": "Cursos Electivos Mag Ing Química",
+    "nombre_alt": "Cursos Electivos Mag Ing Química",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "CPF801": {
+    "bloque_id": "6ed8f00b3343cea8758fa135bea6c7f8",
+    "nombre": "Dinámica y Control de Procesos",
+    "nombre_alt": "Dinámica y Control de Procesos",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "CR5301": {
+    "bloque_id": "931671b157c279cb8da09011bec78a53",
+    "nombre": "Opciones Curso Reactores",
+    "nombre_alt": "Curso Reactores",
+    "semestre": 0,
+    "creditos": 6
+  },
+  "OT2801": {
+    "bloque_id": "9b3be7d0c778e0a10757725f10fdd628",
+    "nombre": "Operaciones de Transferencia",
+    "nombre_alt": "Operaciones de Transferencia",
+    "semestre": 0,
+    "creditos": 6
+  }
+}

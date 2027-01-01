@@ -1,0 +1,83 @@
+{
+  "IN709": {
+    "codigo": "IN709",
+    "nombre": "Econometría",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "1",
+    "requisitos": "(MA3403/MA3401/MA3402/IN3141),IN2201",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "IN514",
+    "ultimo_anio": 2026
+  },
+  "IN703": {
+    "codigo": "IN703",
+    "nombre": "Macroeconomía I",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "1",
+    "requisitos": "IN2201",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "IN511",
+    "ultimo_anio": 2026
+  },
+  "IN701": {
+    "codigo": "IN701",
+    "nombre": "Microeconomía I",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "1",
+    "requisitos": "IN41A/IN2201",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "IN510",
+    "ultimo_anio": 2026
+  },
+  "IN7500": {
+    "codigo": "IN7500",
+    "nombre": "Taller de Tesis I",
+    "creditos": 15,
+    "url_programa": "",
+    "semestre": "3",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN7501": {
+    "codigo": "IN7501",
+    "nombre": "Taller de Tesis II",
+    "creditos": 30,
+    "url_programa": "",
+    "semestre": "4",
+    "requisitos": "AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "IN793": {
+    "codigo": "IN793",
+    "nombre": "Taller de Economía Aplicada",
+    "creditos": 3,
+    "url_programa": "",
+    "semestre": "3",
+    "requisitos": "IN701/IN702/IN703/IN759/(IN51A,AUTOR)",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

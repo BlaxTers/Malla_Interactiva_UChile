@@ -1,0 +1,139 @@
+{
+  "MIE7103": {
+    "codigo": "MIE7103",
+    "nombre": "Apropiabilidad y Gestión de la Innovación",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=129598",
+    "semestre": "1",
+    "requisitos": "CR150",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MIE7101": {
+    "codigo": "MIE7101",
+    "nombre": "Dimensión Social de la Innovación y el Emprendimiento",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=129590",
+    "semestre": "1",
+    "requisitos": "CR150/AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "EP5001",
+    "ultimo_anio": 2026
+  },
+  "MIE7102": {
+    "codigo": "MIE7102",
+    "nombre": "Estrategia para la Innovación y el Emprendimiento de base Tecnológica",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=129594",
+    "semestre": "1",
+    "requisitos": "CR150/AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "EP5002",
+    "ultimo_anio": 2026
+  },
+  "MIE7301": {
+    "codigo": "MIE7301",
+    "nombre": "Financiamiento y Sustentabilidad Económica de los Proyectos",
+    "creditos": 3,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=129602",
+    "semestre": "3",
+    "requisitos": "CR150",
+    "estaciones": [
+      "Otoño"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MIE7201": {
+    "codigo": "MIE7201",
+    "nombre": "Formulación y Gestión de Proyectos de Innovación y Emprendimiento Tecnológicos",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=119810",
+    "semestre": "2",
+    "requisitos": "CR150",
+    "estaciones": [
+      "Primavera"
+    ],
+    "equivalencias": "EI4001",
+    "ultimo_anio": 2026
+  },
+  "MIE7104": {
+    "codigo": "MIE7104",
+    "nombre": "Seminario de Innovación y Emprendimiento Científico-Tecnológico I",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=129606",
+    "semestre": "1",
+    "requisitos": "CR150",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MIE7204": {
+    "codigo": "MIE7204",
+    "nombre": "Seminario de Innovación y Emprendimiento Científico-Tecnológico II",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=83369",
+    "semestre": "2",
+    "requisitos": "MIE7104/AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MIE7304": {
+    "codigo": "MIE7304",
+    "nombre": "Seminario de Innovación y Emprendimiento Científico-Tecnológico III",
+    "creditos": 6,
+    "url_programa": "https://ucampus.uchile.cl/m/fcfm_catalogo/programa?bajar=1&id=129586",
+    "semestre": "3",
+    "requisitos": "MIE7204/AUTOR",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MIE7305": {
+    "codigo": "MIE7305",
+    "nombre": "Seminario de Preparación AFE",
+    "creditos": 6,
+    "url_programa": "",
+    "semestre": "3",
+    "requisitos": "MIE7204,MIE7101,MIE7102,MIE7103,MIE7201",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  },
+  "MIE8405": {
+    "codigo": "MIE8405",
+    "nombre": "Actividad Formativa Equivalente",
+    "creditos": 30,
+    "url_programa": "",
+    "semestre": "4",
+    "requisitos": "MIE7305,MIE7304,MIE7301",
+    "estaciones": [
+      "Otoño",
+      "Primavera"
+    ],
+    "equivalencias": "",
+    "ultimo_anio": 2026
+  }
+}

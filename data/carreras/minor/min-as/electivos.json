@@ -1,0 +1,81 @@
+{
+  "87a2653bcce0a17c98cd4d998d8bd821": {
+    "id": "87a2653bcce0a17c98cd4d998d8bd821",
+    "nombre": "AS2001/AS3000",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "AS2001",
+        "nombre": "Astronomía General",
+        "creditos": 6
+      },
+      {
+        "codigo": "AS3000",
+        "nombre": "Astronomía y Astrofísica",
+        "creditos": 6
+      }
+    ]
+  },
+  "fd616db60e433cc8c324a43fc9cce75f": {
+    "id": "fd616db60e433cc8c324a43fc9cce75f",
+    "nombre": "Electivos Minor en Astronomía",
+    "creditos": 18,
+    "ramos_validos": [
+      {
+        "codigo": "AS3001",
+        "nombre": "Ciencias Planetarias",
+        "creditos": 6
+      },
+      {
+        "codigo": "AS3003",
+        "nombre": "Introducción a la Cosmología",
+        "creditos": 6
+      },
+      {
+        "codigo": "AS3004",
+        "nombre": "Medio Intergaláctico",
+        "creditos": 6
+      },
+      {
+        "codigo": "AS3010",
+        "nombre": "Introducción a la Astrobiología",
+        "creditos": 6
+      },
+      {
+        "codigo": "AS3103",
+        "nombre": "Óptica para Científicos/as e Ingenieros/as",
+        "creditos": 6
+      },
+      {
+        "codigo": "AS3201",
+        "nombre": "Astronomía Experimental",
+        "creditos": 6
+      },
+      {
+        "codigo": "AS4101",
+        "nombre": "Astrofísica de Galaxias",
+        "creditos": 6
+      },
+      {
+        "codigo": "AS4109",
+        "nombre": "Teoría de Galaxias",
+        "creditos": 6
+      },
+      {
+        "codigo": "AS4501",
+        "nombre": "Astroinformática",
+        "creditos": 6
+      },
+      {
+        "codigo": "GF3001",
+        "nombre": "Geofísica General",
+        "creditos": 6
+      },
+      {
+        "codigo": "GL3101",
+        "nombre": "Geología General",
+        "creditos": 6
+      }
+    ]
+  }
+}

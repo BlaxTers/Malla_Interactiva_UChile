@@ -1,0 +1,555 @@
+{
+  "bdc07716bc2b157bf49ea10a349aaddf": {
+    "id": "bdc07716bc2b157bf49ea10a349aaddf",
+    "nombre": "Fase de Gestión",
+    "creditos": 36,
+    "ramos_validos": [
+      {
+        "codigo": "IN7M1",
+        "nombre": "Estrategia",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7M3",
+        "nombre": "Formulación y Evaluación de Proyectos Mineros",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7M4",
+        "nombre": "Logística Minera",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7M5",
+        "nombre": "Cadena de Abastecimiento",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7M6",
+        "nombre": "Comercialización",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7M7",
+        "nombre": "Marketing Estratégico",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7M8",
+        "nombre": "Metódos Cuantitativos para el Análisis de los Mercados de Commodit",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN74P",
+        "nombre": "Dirección de Finanzas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN74R",
+        "nombre": "Gestión Financiera I",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN74S",
+        "nombre": "Gestión Financiera II",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75R",
+        "nombre": "Gestión de Operaciones I",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75S",
+        "nombre": "Gestión de Operaciones II",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77P",
+        "nombre": "Dirección de Marketing",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77Q",
+        "nombre": "Gestión Comercial I",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77R",
+        "nombre": "Gestión Comercial II",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN79P",
+        "nombre": "Política de Negocios",
+        "creditos": 6
+      },
+      {
+        "codigo": "MBAESCP05",
+        "nombre": "ESCP: Generación de Ideas y Plan de Negocio",
+        "creditos": 3
+      },
+      {
+        "codigo": "MBAESCP06",
+        "nombre": "ESCP: Gestión Internacional de Proyectos",
+        "creditos": 3
+      },
+      {
+        "codigo": "MBAESCP07",
+        "nombre": "ESCP: Management en Contextos Multiculturales",
+        "creditos": 3
+      }
+    ]
+  },
+  "1563d25524b891323c2725a00bef13c1": {
+    "id": "1563d25524b891323c2725a00bef13c1",
+    "nombre": "Fase de Homogeneización",
+    "creditos": 15,
+    "ramos_validos": [
+      {
+        "codigo": "IN7M2",
+        "nombre": "Entorno Normativo y Regulatorio Aplicable a la Actividad Minera",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7N1",
+        "nombre": "Economía para la Gestión",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7N2",
+        "nombre": "Tecnología de la Información",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN70M",
+        "nombre": "Derecho Empresarial",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN74M",
+        "nombre": "Sistemas de Control Empresarial",
+        "creditos": 6
+      }
+    ]
+  },
+  "95ebbf85c879f45004c78918f5533230": {
+    "id": "95ebbf85c879f45004c78918f5533230",
+    "nombre": "Fase de Intensificación (Electivos)",
+    "creditos": 36,
+    "ramos_validos": [
+      {
+        "codigo": "IN7A0",
+        "nombre": "Gestión Empresarial",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7A1",
+        "nombre": "Economía Aplicada a la Gestión",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7A2",
+        "nombre": "Métodos Cuantitativos Aplicados a la Gestión",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7A6",
+        "nombre": "Gestión de Operaciones",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7C1",
+        "nombre": "Gestión Empresas Globales",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7C5",
+        "nombre": "Desarrollo de Producto y Gestión de Marca",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7N0",
+        "nombre": "Formulación y Control de Proyectos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7N3",
+        "nombre": "Habilidades Directivas",
+        "creditos": 9
+      },
+      {
+        "codigo": "IN7N4",
+        "nombre": "Fundamentos del Negocio Minero",
+        "creditos": 5
+      },
+      {
+        "codigo": "IN7N5",
+        "nombre": "Gestión de Proyectos Mineros e Innovación: Análisis de Casos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7N6",
+        "nombre": "Gestión Ambiental y Sustentabilidad",
+        "creditos": 5
+      },
+      {
+        "codigo": "IN7N7",
+        "nombre": "Economía Industrial",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7N8",
+        "nombre": "Análisis de los Mercados de Commodities",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7N9",
+        "nombre": "Análisis de la Economía Global",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7P1",
+        "nombre": "Gestión y Estrategia de Operaciones",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7P2",
+        "nombre": "Gestión de Activos y Competitividad",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7P3",
+        "nombre": "Desarrollo de Terceros: Sistemas de Producción",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7P4",
+        "nombre": "Gestión de Ventas Consultivas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7P6",
+        "nombre": "Data Mining y Aplicaciones en Marketing Digital",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7P7",
+        "nombre": "Toma de Decisiones Directivas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7P8",
+        "nombre": "Preparación y Evaluación de Proyectos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7P9",
+        "nombre": "Global Experience Trip",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7Q2",
+        "nombre": "Diseño y Gestión de Carrera",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7Q3",
+        "nombre": "Taller Desarrollo de Carrera Profesional",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7Q4",
+        "nombre": "Innovación Estratégica",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7Q5",
+        "nombre": "Investigación de Mercado",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7Q6",
+        "nombre": "Retail Analytics",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7Q7",
+        "nombre": "Ética en el Mercado, en la Empresa y los Negocios",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7Q8",
+        "nombre": "Data Mining y Aplicaciones en Riesgo de Crédito",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7Q9",
+        "nombre": "Reestructuración Empresarial",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN70U",
+        "nombre": "Negociación",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN70W",
+        "nombre": "Gobierno Corporativo y Directorio de Empresas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN70Z",
+        "nombre": "Tópicos de Economía Internacional",
+        "creditos": 5
+      },
+      {
+        "codigo": "IN74N",
+        "nombre": "Gestión Financiera",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN74V",
+        "nombre": "Habilidades Directivas I",
+        "creditos": 9
+      },
+      {
+        "codigo": "IN74W",
+        "nombre": "Habilidades Directivas II",
+        "creditos": 9
+      },
+      {
+        "codigo": "IN74Y",
+        "nombre": "Corporalidad y Técnicas de Acción para el Rol Laboral",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN75N",
+        "nombre": "Gestión de Operaciones y de la Innovación",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN75T",
+        "nombre": "Dirección de Operaciones",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77M",
+        "nombre": "Empresa y Sociedad",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77N",
+        "nombre": "Marketing",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN77U",
+        "nombre": "Control de Gestión",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77X",
+        "nombre": "Ética y Responsabilidad Social de la Empresa",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN77Z",
+        "nombre": "Buscando Sentido: La Emergencia de un Nuevo Paradigma",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN78M",
+        "nombre": "Seminario de Innovación y Sociotecnología",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7100",
+        "nombre": "Administración de Contratos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7101",
+        "nombre": "Lean Management",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7102",
+        "nombre": "Riesgo de Crédito",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7103",
+        "nombre": "Plan Estratégico con Balance Scorecard",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7104",
+        "nombre": "Dirección y Gestión de Proyectos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7105",
+        "nombre": "Globalización en la Empresa",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7106",
+        "nombre": "Gestión de Personas",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7107",
+        "nombre": "Gestión de Riesgo con Derivados Financieros",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7108",
+        "nombre": "Lean Healthcare",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7109",
+        "nombre": "Toma de Decisiones para la Gestión",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7110",
+        "nombre": "Gestión y control de proyectos",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7111",
+        "nombre": "Introducción a Data Analytics",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7112",
+        "nombre": "Transformación Digital y Machine Learning",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7113",
+        "nombre": "Innovación: Teoría, Gestión e Implementación",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7114",
+        "nombre": "Strategic Pricing",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7115",
+        "nombre": "Gestión de Inversiones Personales",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7116",
+        "nombre": "Marketing Digital",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7117",
+        "nombre": "Innovación: Sobrevivencia y Competitividad de la Empresa",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7118",
+        "nombre": "Transformación Digital",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7119",
+        "nombre": "Identificando la Oportunidad de Emprender",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7120",
+        "nombre": "Estrategia Digital",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7121",
+        "nombre": "Data Analytics Aplicado a la Gestión",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7122",
+        "nombre": "Estrategias de Precios",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7123",
+        "nombre": "Experiencia de Clientes",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7124",
+        "nombre": "Experiencias de Alta Dirección",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7125",
+        "nombre": "Marketing B2B",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7126",
+        "nombre": "Neurociencia para la Empresa",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7127",
+        "nombre": "Inteligencia Artificial para los Negocios",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7128",
+        "nombre": "Tópicos de Finanzas: Gestión de Riesgo",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7300",
+        "nombre": "Gestión del Cambio",
+        "creditos": 3
+      },
+      {
+        "codigo": "MBAESCP08",
+        "nombre": "ESCP: Operaciones de Comercio Internacional",
+        "creditos": 3
+      },
+      {
+        "codigo": "MBAESCP09",
+        "nombre": "ESCP: Internacionalización de Empresas",
+        "creditos": 3
+      },
+      {
+        "codigo": "MBAESCP10",
+        "nombre": "ESCP: Negociación en Entornos Globales",
+        "creditos": 6
+      }
+    ]
+  },
+  "ec3e66e54a9bd66dee7064ae539e0c51": {
+    "id": "ec3e66e54a9bd66dee7064ae539e0c51",
+    "nombre": "RR. HH.",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "IN7M0",
+        "nombre": "Gestión de Competencias, del Conocimiento y del Talento",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7M9",
+        "nombre": "Gestión de Capital Humano y Relaciones Laborales",
+        "creditos": 5
+      },
+      {
+        "codigo": "IN78N",
+        "nombre": "Comportamiento Organizacional",
+        "creditos": 6
+      }
+    ]
+  }
+}

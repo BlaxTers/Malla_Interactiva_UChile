@@ -1,0 +1,269 @@
+{
+  "f8387e93961a8f2fe6bcc06951c3211a": {
+    "id": "f8387e93961a8f2fe6bcc06951c3211a",
+    "nombre": "Cursos de Ciencia y Tecnología Aplicada I, II, III",
+    "creditos": 18,
+    "ramos_validos": [
+      {
+        "codigo": "BT5311",
+        "nombre": "Ingeniería de Enzimas y Proteínas",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT5316",
+        "nombre": "Procesos de Separación en Biotecnología",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT5714",
+        "nombre": "Taller de Implementación de Proyectos",
+        "creditos": 6
+      },
+      {
+        "codigo": "BT5715",
+        "nombre": "Taller de Proyectos en Ingeniería o Ciencias",
+        "creditos": 9
+      },
+      {
+        "codigo": "CYT7001",
+        "nombre": "Curso Ciencia y Tecnología Aplicada I (MIE)",
+        "creditos": 6
+      },
+      {
+        "codigo": "CYT7002",
+        "nombre": "Curso Ciencia y Tecnología Aplicada II (MIE)",
+        "creditos": 6
+      },
+      {
+        "codigo": "CYT7003",
+        "nombre": "Curso Ciencia y Tecnología Aplicada III (MIE)",
+        "creditos": 6
+      },
+      {
+        "codigo": "EL6101",
+        "nombre": "Taller de Proyectos Tecnológicos",
+        "creditos": 12
+      },
+      {
+        "codigo": "EL6201",
+        "nombre": "Taller de Emprendimiento e Innovación",
+        "creditos": 6
+      },
+      {
+        "codigo": "EP5206",
+        "nombre": "Academic Writing 1",
+        "creditos": 3
+      },
+      {
+        "codigo": "EP7000",
+        "nombre": "Laboratorio de Escritura para la Elaboración de Tesis",
+        "creditos": 3
+      },
+      {
+        "codigo": "EP7011",
+        "nombre": "Herramientas y Metodologías de Innovación y Emprendimiento",
+        "creditos": 3
+      },
+      {
+        "codigo": "EP7012",
+        "nombre": "Innovación Aplicada: Customer Discovery y Modelo de Negocio",
+        "creditos": 3
+      },
+      {
+        "codigo": "IE4200",
+        "nombre": "Técnicas de Venta y Escalamiento de Proyectos de Innovación y Emprendimiento",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5003",
+        "nombre": "Dirección Estratégica",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5103",
+        "nombre": "Gestión Integral de Negocios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5111",
+        "nombre": "Comportamiento Organizacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5129",
+        "nombre": "Innovación para la Sostenibilidad",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN5152",
+        "nombre": "Diseño de Procesos de Negocios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5162",
+        "nombre": "Ingeniería de Marketing",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5174",
+        "nombre": "Estrategia de Operaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5212",
+        "nombre": "Liderazgo y Gestión de Cambios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5233",
+        "nombre": "Ingeniería Financiera",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5234",
+        "nombre": "Modelamiento de Riesgo Financiero",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN5244",
+        "nombre": "Ciencia de los Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5303",
+        "nombre": "Finanzas II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5502",
+        "nombre": "Diseño de Procesos de Negocios",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5523",
+        "nombre": "Data Warehousing",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5530",
+        "nombre": "Taller de Visualización de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN5602",
+        "nombre": "Marketing II",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN6531",
+        "nombre": "Introducción a la Minería de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN6534",
+        "nombre": "Introducción al Deep Learning",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7560",
+        "nombre": "Diseño Colaborativo y Modelamiento de Procesos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7561",
+        "nombre": "Análisis Estratégico y Diseño de Procesos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7563",
+        "nombre": "Gestión del Cambio",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7571",
+        "nombre": "Gestión, Negociación y Estrategias de Innovación",
+        "creditos": 6
+      },
+      {
+        "codigo": "IN7572",
+        "nombre": "Innovación y Sociedad",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7573",
+        "nombre": "Transformación Digital y Sustentabilidad",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7582",
+        "nombre": "Agilidad de Negocio",
+        "creditos": 3
+      },
+      {
+        "codigo": "IN7588",
+        "nombre": "Introducción Teórico-Práctica al Aprendizaje Profundo",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ5113",
+        "nombre": "Dinámica y Control de Procesos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ5714",
+        "nombre": "Taller de Implementación de Proyectos",
+        "creditos": 6
+      },
+      {
+        "codigo": "IQ5715",
+        "nombre": "Taller de Proyectos en Ingeniería o Ciencias",
+        "creditos": 9
+      },
+      {
+        "codigo": "IQ5811",
+        "nombre": "Laboratorio de Ingeniería de Procesos",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME5110",
+        "nombre": "Proyecto en Materiales y Manufactura",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME5120",
+        "nombre": "Diseño de Sistemas Mecánicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME5140",
+        "nombre": "Ingeniería en Termofluidos",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME5150",
+        "nombre": "Robótica",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME5210",
+        "nombre": "Manufactura Avanzada",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME5220",
+        "nombre": "Proyecto en Ingeniería Mecánica",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME5240",
+        "nombre": "Laboratorio de Energía",
+        "creditos": 3
+      },
+      {
+        "codigo": "ME5805",
+        "nombre": "Emprendimiento y Comunicación",
+        "creditos": 3
+      }
+    ]
+  }
+}
