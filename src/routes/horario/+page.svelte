@@ -43,7 +43,7 @@
             <div id="horario-ramos" class="horario-ramos"></div>
             <p id="horario-resumen" class="horario-resumen"></p>
             <div id="horario-traer" class="horario-traer"></div>
-            <div id="horario-borrar" class="horario-traer"></div>
+            <div id="horario-borrar" class="horario-borrar"></div>
         </section>
 
         <section class="horario-panel horario-semana" aria-label="Horario de la semana">
