@@ -71,9 +71,12 @@ pip install -r requirements.txt
 | `python utils/extraer_carreras.py` | Actualiza la lista de mallas |
 | `python utils/extraer_mallas.py` | Agrega las mallas de la lista que todavía no tienen datos |
 
-U-Campus no dice en qué semestre va cada ramo. Los semestres que se conocen de los magísteres están en `utils/semestres_mallas.json`, con su fuente.
+U-Campus no dice en qué semestre va cada ramo. Los semestres que se conocen de los magísteres están en `utils/apoyo/semestres_mallas.json`, con su fuente.
 
-También están los scripts con los que se hicieron las primeras mallas, que van preguntando los datos uno por uno: `extraccion_ramos.py`, `extraer_electivos.py` y `generar_config_electivos.py`. Los dos primeros necesitan Firefox.
+`utils/` tiene además dos carpetas:
+
+- `apoyo/`: lo que usan los otros scripts. No se corre.
+- `antiguos/`: los scripts con los que se hicieron las primeras mallas, que van preguntando los datos uno por uno: `extraccion_ramos.py`, `extraer_electivos.py` y `generar_config_electivos.py`. Los dos primeros necesitan Firefox.
 
 ## Ideas pendientes
 

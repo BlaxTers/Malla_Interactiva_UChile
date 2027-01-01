@@ -3,18 +3,22 @@ from selenium import webdriver
 from selenium.webdriver.firefox.service import Service as FirefoxService
 from selenium.webdriver.firefox.options import Options
 from bs4 import BeautifulSoup
-from utils import quitar_tildes
 import time
 import json
 import os
 import re
+import sys
 
+# Para encontrar lo que está en utils/apoyo
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from apoyo.utils import quitar_tildes
 from extraer_semestres_web import get_semestres_desde_web
 
 
 # Cargar carreras y armar un diccionario extendido para búsqueda por código y por número
 try:
-    from carreras import Carreras
+    from apoyo.carreras import Carreras
 except ImportError:
     Carreras = []
 

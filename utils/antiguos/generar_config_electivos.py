@@ -2,10 +2,15 @@
 Script para generar configuración de electivos del die que mapea plantillas a bloques reales.
 Lee los bloques extraídos y crea el archivo de configuración.
 """
-from utils import quitar_tildes
-from carreras import Carreras
 import json
 import os
+import sys
+
+# Para encontrar lo que está en utils/apoyo
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from apoyo.utils import quitar_tildes
+from apoyo.carreras import Carreras
 
 # Ramos obligatorios
 carreras = Carreras if Carreras else []

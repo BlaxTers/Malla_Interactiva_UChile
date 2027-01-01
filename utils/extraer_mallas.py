@@ -7,7 +7,7 @@ Uso, desde la carpeta del proyecto:
     python utils/extraer_mallas.py --rehacer MCC MTI    vuelve a hacer esas (borra lo que tengan)
     python utils/extraer_mallas.py --paginas carpeta    guarda ahí cada página, y si ya está no la descarga
 
-UCampus no dice en qué semestre va cada ramo. Los que se conocen están en utils/semestres_mallas.json.
+UCampus no dice en qué semestre va cada ramo. Los que se conocen están en utils/apoyo/semestres_mallas.json.
 Los demás quedan con semestre 0 ("Sin semestre"). En los minors, los obligatorios llevan -1 y los electivos -2.
 Las mallas que UCampus no deja ver también se escriben ahí, en "malla".
 """
@@ -23,11 +23,11 @@ import time
 from bs4 import BeautifulSoup
 import requests
 
-from utils import quitar_tildes
+from apoyo.utils import quitar_tildes
 
 PAUSA_SEGUNDOS = 1  # entre páginas, para no cargar a UCampus
 SIN_SEMESTRE, OBLIGATORIOS, ELECTIVOS = 0, -1, -2
-RUTA_SEMESTRES = "utils/semestres_mallas.json"
+RUTA_SEMESTRES = "utils/apoyo/semestres_mallas.json"
 CREDITOS_ELECTIVO = 6
 CODIGO_RAMO = r"[A-Z]{2,}\d[A-Z0-9-]*"
 

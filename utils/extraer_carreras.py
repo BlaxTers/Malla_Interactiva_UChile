@@ -1,6 +1,6 @@
 """
 Script para extraer las carreras disponibles desde UCampus.
-Genera carreras.py (para scripts de extracción) y data/carreras.json (para la app web).
+Genera utils/apoyo/carreras.py (para scripts de extracción) y data/carreras.json (para la app web).
 """
 
 import requests
@@ -13,7 +13,7 @@ URL_CARRERAS = "https://ucampus.uchile.cl/m/fcfm_catalogo/cursos_por_carreras"
 BASE_URL = "https://ucampus.uchile.cl/m/fcfm_catalogo/"
 
 
-def cargar_carreras_existentes(ruta="utils/carreras.py"):
+def cargar_carreras_existentes(ruta="utils/apoyo/carreras.py"):
     """Carga las carreras existentes desde carreras.py si existe."""
     if not os.path.exists(ruta):
         return {}
@@ -163,7 +163,7 @@ def solicitar_codigos(carreras_por_categoria, categorias_filtro, carreras_existe
     return resultado
 
 
-def guardar_carreras_py(carreras, ruta="utils/carreras.py"):
+def guardar_carreras_py(carreras, ruta="utils/apoyo/carreras.py"):
     """Guarda las carreras en formato Python."""
     os.makedirs(os.path.dirname(ruta) or ".", exist_ok=True)
     

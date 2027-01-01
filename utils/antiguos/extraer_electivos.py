@@ -7,11 +7,16 @@ from selenium import webdriver
 from selenium.webdriver.firefox.service import Service as FirefoxService
 from selenium.webdriver.firefox.options import Options
 from bs4 import BeautifulSoup
-from extraccion_ramos import guardar_ramos_json, solicitar_carrera
-from utils import quitar_tildes
 import time
 import re
 import os
+import sys
+
+# Para encontrar lo que está en utils/apoyo
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from apoyo.utils import quitar_tildes
+from extraccion_ramos import guardar_ramos_json, solicitar_carrera
 
 
 def extraer_electivos_desde_url(url):
