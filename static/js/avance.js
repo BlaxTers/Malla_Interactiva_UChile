@@ -38,8 +38,8 @@ function crearBoton(texto, alPresionar, clase = '') {
     return boton;
 }
 
-function crearLink(texto, ruta) {
-    const link = crear('a', '', texto);
+function crearLink(texto, ruta, clase = '') {
+    const link = crear('a', clase, texto);
     link.href = new URL(ruta, import.meta.url).href;
     link.dataset.sveltekitReload = '';
     return link;
@@ -126,7 +126,7 @@ function quitarArchivo({ clave, titulo }) {
 function dibujarLista(planes) {
     $('avance-titulo').textContent = '';
     $('avance-resumen').textContent = '';
-    $('avance-acciones').replaceChildren(crearBoton('Cargar plan', cargarArchivo));
+    $('avance-acciones').replaceChildren(crearBoton('Cargar plan', cargarArchivo, 'avance-cargar'));
     $('avance-ayuda').textContent = planes.length
         ? 'Elige el plan que quieres ver.'
         : 'Todavía no tienes planes guardados. Arma uno en Malla o Multimalla, o carga uno que hayas descargado.';
@@ -141,7 +141,7 @@ function dibujarLista(planes) {
         );
         fila.append(link);
         if (plan.deArchivo) {
-            const quitar = crearBoton('×', () => quitarArchivo(plan));
+            const quitar = crearBoton('×', () => quitarArchivo(plan), 'avance-quitar');
             quitar.setAttribute('aria-label', `Quitar ${plan.titulo}`);
             fila.append(quitar);
         }
@@ -263,10 +263,10 @@ function dibujarPlan(plan) {
     $('avance-titulo').textContent = plan.titulo;
     $('avance-acciones').replaceChildren(
         crearBotonRequisitos(plan),
-        ...(plan.editar ? [crearLink('Editar plan', plan.editar)] : []),
-        crearBoton('Descargar plan', () => descargarPlan({ ...plan, aprobados: leerAprobados(plan.clave) })),
-        crearBoton('Cargar plan', cargarArchivo),
-        crearLink('Ver mis planes', '../avance')
+        ...(plan.editar ? [crearLink('Editar plan', plan.editar, 'avance-editar')] : []),
+        crearBoton('Descargar plan', () => descargarPlan({ ...plan, aprobados: leerAprobados(plan.clave) }), 'avance-descargar'),
+        crearBoton('Cargar plan', cargarArchivo, 'avance-cargar'),
+        crearLink('Ver mis planes', '../avance', 'avance-volver')
     );
 
     const malla = crear('div', 'avance-malla');

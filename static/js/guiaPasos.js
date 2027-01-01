@@ -451,7 +451,12 @@ const pasosAvance = [
     {
         titulo: 'Tus planes',
         zona: () => uno('.avance-planes'),
-        texto: '<p>Aquí están los planes que armaste en Malla y los que guardaste en Multimalla. Elige uno para ver tu avance.</p>'
+        texto: '<p>Aquí están los planes que armaste en Malla, los que guardaste en Multimalla y los que cargaste desde un archivo. Elige uno para ver tu avance.</p>'
+    },
+    {
+        titulo: 'Quitar un plan',
+        zona: () => uno('.avance-quitar'),
+        texto: '<p>La <b>×</b> saca de esta lista un plan que cargaste desde un archivo. Los de Malla y Multimalla no la tienen, porque se manejan en su propia sección.</p>'
     },
     {
         titulo: 'Tachar ramos',
@@ -460,7 +465,7 @@ const pasosAvance = [
             <p>Esto no cambia tu plan, y se guarda solo en este navegador.</p>`
     },
     {
-        titulo: 'Cuánto llevas',
+        titulo: 'Tu progreso',
         zona: () => uno('#avance-resumen'),
         texto: '<p>Los créditos y ramos tachados, sobre el total de <b>tu plan</b>. Si aún no lo terminas de armar, el total será menor que el de la malla.</p>'
     },
@@ -470,9 +475,24 @@ const pasosAvance = [
         texto: `<p>Con este botón activo, ${segun('al pasar el mouse por un ramo', 'al tocar un ramo')} se ven con flechas sus requisitos, en naranjo, y lo que abre, en celeste.${segun('', ' Tócalo otra vez para tacharlo.')}</p>`
     },
     {
-        titulo: 'Tu plan en un archivo',
-        zona: () => uno('#avance-acciones'),
-        texto: '<p><b>Cargar plan</b> abre un archivo de Malla o Multimalla sin reemplazar lo que tienes guardado. Cuando estás viendo un plan, <b>Descargar plan</b> incluye lo que tachaste.</p>'
+        titulo: 'Editar plan',
+        zona: () => uno('.avance-editar'),
+        texto: '<p>Te lleva a Malla o Multimalla para agregar, quitar o mover ramos. Lo que tachaste se mantiene.</p>'
+    },
+    {
+        titulo: 'Descargar plan',
+        zona: () => uno('.avance-descargar'),
+        texto: '<p>Guarda en un archivo tu plan y lo que tachaste. Sirve de respaldo o para llevarlo a otro equipo.</p>'
+    },
+    {
+        titulo: 'Cargar plan',
+        zona: () => uno('.avance-cargar'),
+        texto: '<p>Abre un archivo que hayas descargado de Malla, Multimalla o Avance. Se agrega a tu lista de planes, sin reemplazar los que ya tienes.</p>'
+    },
+    {
+        titulo: 'Ver mis planes',
+        zona: () => uno('.avance-volver'),
+        texto: '<p>Vuelve a la lista para elegir otro plan.</p>'
     },
     pasoMenu
 ];

@@ -69,7 +69,7 @@
                 aria-labelledby="home-info-modal-title"
             >
                 <div class="home-info-modal-header">
-                    <h2 id="home-info-modal-title">Cómo funciona</h2>
+                    <h2 id="home-info-modal-title">¿Cómo funciona?</h2>
                     <button
                         class="home-info-close"
                         type="button"
@@ -85,7 +85,7 @@
                         Esta página te ayuda a planificar tu carrera semestre a semestre: eliges los ramos que vas a tomar y ves cuáles se van abriendo.
                     </p>
 
-                    <h3>¿Qué modo uso?</h3>
+                    <h3>Secciones</h3>
                     <ul>
                         <li><strong>Malla:</strong> para planificar con una sola malla.</li>
                         <li><strong>Multimalla:</strong> para llevar dos planes a la vez, por ejemplo una doble titulación o un magíster. Te muestra qué ramos y electivos sirven para ambos.</li>
@@ -93,7 +93,7 @@
                         <li><strong>Avance:</strong> para ver completo un plan que ya armaste e ir tachando los ramos que apruebas.</li>
                     </ul>
 
-                    <h3>Cómo se usa</h3>
+                    <h3>Primeros pasos</h3>
                     <ol>
                         <li>Elige tu malla.</li>
                         <li>Agrega los ramos que ya hiciste o vas a tomar este semestre: haz clic en cada uno o, en el celular, tócalo y presiona <strong>Agregar</strong>.</li>
@@ -105,12 +105,12 @@
                         En todas las secciones, el botón <strong>? Guía</strong> te muestra zona por zona qué hace cada cosa y para qué sirve.
                     </p>
 
-                    <h3>Dónde se guarda tu plan</h3>
+                    <h3>Guardado y respaldo</h3>
                     <p>
                         Solo en este navegador. En Malla se guarda solo; en Multimalla, cuando presionas <strong>Guardar configuración</strong>. Si vas a cambiar de equipo o quieres un respaldo, usa <strong>Descargar plan</strong> y después <strong>Cargar plan</strong>.
                     </p>
 
-                    <h3>Sobre los datos</h3>
+                    <h3>Origen de los datos</h3>
                     <p>
                         Los semestres en que se dicta cada ramo salen de los últimos dos años en que se impartió. Son referenciales: confírmalos antes de inscribir.
                     </p>
