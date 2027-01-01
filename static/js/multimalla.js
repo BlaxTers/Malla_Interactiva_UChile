@@ -1568,11 +1568,13 @@ async function continuarAPaso2() {
         esPrimera ? datos1 : datos2,
         esPrimera ? datos2 : datos1
     );
-    return irPaso2(agregarConfigGuardada(`${primera.nombre} + ${segunda.nombre}`, {
+    const id = agregarConfigGuardada(`${primera.nombre} + ${segunda.nombre}`, {
         carrera1: primera.carr_codigo,
         carrera2: segunda.carr_codigo,
         ...plan
-    }));
+    });
+    guardarAprobados(`multimalla:${id}`, leerAprobados(`malla:${traida.carr_codigo}`));
+    return irPaso2(id);
 }
 
 function seleccionarCarrera(carrera) {
