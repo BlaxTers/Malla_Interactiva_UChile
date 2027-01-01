@@ -31,9 +31,9 @@ La primera versión la hice con Flask, que armaba las páginas con plantillas de
 
 ### Uso de IA
 
-- **Al comienzo** trabajé prácticamente sin IA. De esa etapa viene el núcleo del proyecto: la lógica que evalúa los requisitos, la configuración de los electivos y la forma en que se relacionan los ramos. En los requisitos, GitHub Copilot me ayudó a entender un error con los paréntesis.
-- **Después** usé GitHub Copilot para el diseño, para avanzar más rápido en algunas funciones, varias de ellas extensiones de lo que ya tenía, y para pasar el proyecto de una versión a otra.
-- **En la última etapa** usé Claude para agregar funciones sobre lo que ya estaba construido, como Horario, Avance y los magísteres y minors que faltaban.
+- Al comienzo trabajé prácticamente sin IA. De esa etapa viene el núcleo del proyecto: la lógica que evalúa los requisitos, la configuración de los electivos y la forma en que se relacionan los ramos. En los requisitos, GitHub Copilot me ayudó a entender un error con los paréntesis.
+- Después usé GitHub Copilot para el diseño, para avanzar más rápido en algunas funciones, varias de ellas extensiones de lo que ya tenía, y para pasar el proyecto de una versión a otra.
+- En la última etapa usé Claude para agregar funciones sobre lo que ya estaba construido, como Horario, Avance y los magísteres y minors que faltaban.
 
 Gran parte de lo que se ve hoy en la página se hizo con ayuda de IA. Sin ella me habría demorado mucho más, y hay errores que quizás no habría sabido resolver.
 
