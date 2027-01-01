@@ -30,6 +30,8 @@ DIAS = ("Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Doming
 BLOQUE = re.compile(rf"(?:({'|'.join(DIAS)}) )?(\d{{1,2}}:\d{{2}}) - (\d{{1,2}}:\d{{2}})")
 SEMANAS = re.compile(r",?\s*Semanas?:\s*([\d,\s-]+)$")
 NO_SE_DICTA = re.compile(r"\bno se dicta", re.IGNORECASE)
+# Algunas notas nombran a un estudiante con su RUT: esas no se guardan
+RUT = re.compile(r"\brut\b\W*\d|(?<!\d)\d{1,2}\.?\d{3}\.?\d{3}\s?[-‐–]\s?[\dk](?!\w)", re.IGNORECASE)
 
 
 def _texto(elemento):
@@ -103,8 +105,9 @@ def parsear_pagina(soup):
             modalidad = _texto(curso.find("em"))
             if modalidad:
                 seccion["modalidad"] = modalidad.removeprefix("Modalidad ")
-            if any(notas):
-                seccion["nota"] = ". ".join(nota for nota in notas if nota)
+            nota = ". ".join(nota for nota in notas if nota)
+            if nota and not RUT.search(nota):
+                seccion["nota"] = nota
             ramos.setdefault(codigo, []).append(seccion)
     return ramos, sin_leer
 

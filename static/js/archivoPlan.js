@@ -17,8 +17,13 @@ const esSemestre = (x) => typeof x === 'number' && x >= 1 && x <= 60 && Number.i
 
 const limpiarTexto = (texto) => {
     const limpio = texto.slice(0, 2000).replace(/[<>]/g, '').replace(/["`\\]/g, "'");
-    return /^\s*(javascript|data|vbscript):/i.test(limpio) ? '' : limpio;
+    // El navegador ignora los espacios y saltos de línea en un link: "java\nscript:" también cuenta
+    return /^(javascript|data|vbscript):/i.test(limpio.replace(/[\u0000-\u0020]/g, '')) ? '' : limpio;
 };
+
+// Los únicos links de un plan son los programas de los ramos, y todos están en UCampus
+const esLink = (clave) => /^url/i.test(clave);
+const limpiarLink = (link) => (typeof link === 'string' && /^https:\/\/ucampus\.uchile\.cl\/[^\s<>"'`\\]*$/.test(link) ? link : '');
 
 function limpiar(valor) {
     if (typeof valor === 'string') return limpiarTexto(valor);
@@ -26,7 +31,7 @@ function limpiar(valor) {
     if (esObjeto(valor)) {
         return Object.fromEntries(Object.entries(valor)
             .filter(([clave]) => clave !== '__proto__')
-            .map(([clave, v]) => [limpiarTexto(clave), limpiar(v)]));
+            .map(([clave, v]) => [limpiarTexto(clave), esLink(clave) ? limpiarLink(v) : limpiar(v)]));
     }
     return valor;
 }
