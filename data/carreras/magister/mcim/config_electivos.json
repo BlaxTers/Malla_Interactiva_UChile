@@ -1,50 +1,50 @@
 {
-  "CO6C01": {
-    "bloque_id": "60e808dc6aac04232e489ac4b4a7ab6c",
-    "nombre": "Cursos Obligatorios",
-    "nombre_alt": "Cursos Obligatorios",
+  "IM7301": {
+    "bloque_id": "c7deae1560fbd24cb47d6adf4f591673",
+    "nombre": "Cursos Obligatorios Mag Ing Mecánica",
+    "nombre_alt": "Cursos Obligatorios Mag Ing Mecánica",
     "semestre": 1,
     "creditos": 6
   },
-  "CO6C02": {
-    "bloque_id": "60e808dc6aac04232e489ac4b4a7ab6c",
-    "nombre": "Cursos Obligatorios",
-    "nombre_alt": "Cursos Obligatorios",
+  "IM7302": {
+    "bloque_id": "c7deae1560fbd24cb47d6adf4f591673",
+    "nombre": "Cursos Obligatorios Mag Ing Mecánica",
+    "nombre_alt": "Cursos Obligatorios Mag Ing Mecánica",
     "semestre": 1,
     "creditos": 6
   },
-  "CO6C03": {
-    "bloque_id": "60e808dc6aac04232e489ac4b4a7ab6c",
-    "nombre": "Cursos Obligatorios",
-    "nombre_alt": "Cursos Obligatorios",
+  "IM7303": {
+    "bloque_id": "c7deae1560fbd24cb47d6adf4f591673",
+    "nombre": "Cursos Obligatorios Mag Ing Mecánica",
+    "nombre_alt": "Cursos Obligatorios Mag Ing Mecánica",
     "semestre": 1,
     "creditos": 6
   },
-  "CO6C04": {
-    "bloque_id": "60e808dc6aac04232e489ac4b4a7ab6c",
-    "nombre": "Cursos Obligatorios",
-    "nombre_alt": "Cursos Obligatorios",
+  "IM7304": {
+    "bloque_id": "c7deae1560fbd24cb47d6adf4f591673",
+    "nombre": "Cursos Obligatorios Mag Ing Mecánica",
+    "nombre_alt": "Cursos Obligatorios Mag Ing Mecánica",
     "semestre": 1,
     "creditos": 6
   },
-  "CE0D01": {
-    "bloque_id": "d2a1f049ef6165ea4fbd617fe068900d",
-    "nombre": "Cursos Electivos",
-    "nombre_alt": "Cursos Electivos",
+  "IM4C01": {
+    "bloque_id": "268da5d45285804703744f51d223ac4c",
+    "nombre": "Cursos Electivos Mag Ing Mecánica",
+    "nombre_alt": "Cursos Electivos Mag Ing Mecánica",
     "semestre": 1,
     "creditos": 6
   },
-  "CE0D02": {
-    "bloque_id": "d2a1f049ef6165ea4fbd617fe068900d",
-    "nombre": "Cursos Electivos",
-    "nombre_alt": "Cursos Electivos",
+  "IM4C02": {
+    "bloque_id": "268da5d45285804703744f51d223ac4c",
+    "nombre": "Cursos Electivos Mag Ing Mecánica",
+    "nombre_alt": "Cursos Electivos Mag Ing Mecánica",
     "semestre": 2,
     "creditos": 6
   },
-  "CE0D03": {
-    "bloque_id": "d2a1f049ef6165ea4fbd617fe068900d",
-    "nombre": "Cursos Electivos",
-    "nombre_alt": "Cursos Electivos",
+  "IM4C03": {
+    "bloque_id": "268da5d45285804703744f51d223ac4c",
+    "nombre": "Cursos Electivos Mag Ing Mecánica",
+    "nombre_alt": "Cursos Electivos Mag Ing Mecánica",
     "semestre": 3,
     "creditos": 6
   }

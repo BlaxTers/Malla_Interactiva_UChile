@@ -1,7 +1,7 @@
 {
-  "60e808dc6aac04232e489ac4b4a7ab6c": {
-    "id": "60e808dc6aac04232e489ac4b4a7ab6c",
-    "nombre": "Cursos Obligatorios",
+  "c7deae1560fbd24cb47d6adf4f591673": {
+    "id": "c7deae1560fbd24cb47d6adf4f591673",
+    "nombre": "Cursos Obligatorios Mag Ing Mecánica",
     "creditos": 24,
     "ramos_validos": [
       {
@@ -28,17 +28,47 @@
         "codigo": "ME7810",
         "nombre": "Métodos Numéricos en Sistemas Mecánicos",
         "creditos": 6
+      },
+      {
+        "codigo": "ME78B",
+        "nombre": "Métodos Numéricos en Sistemas Mecánicos",
+        "creditos": 6
       }
     ]
   },
-  "d2a1f049ef6165ea4fbd617fe068900d": {
-    "id": "d2a1f049ef6165ea4fbd617fe068900d",
-    "nombre": "Cursos Electivos",
+  "268da5d45285804703744f51d223ac4c": {
+    "id": "268da5d45285804703744f51d223ac4c",
+    "nombre": "Cursos Electivos Mag Ing Mecánica",
     "creditos": 18,
     "ramos_validos": [
       {
-        "codigo": "ME67A",
-        "nombre": "Mecánica de Fluidos Computacional",
+        "codigo": "CEFE05",
+        "nombre": "Curso Electivo de Formación Específica",
+        "creditos": 3
+      },
+      {
+        "codigo": "FI6669",
+        "nombre": "Turbulencia de Ondas",
+        "creditos": 3
+      },
+      {
+        "codigo": "ME5302",
+        "nombre": "Combustión de Sistemas Gaseosos Reactivos",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME5501",
+        "nombre": "Fundamentos de Instrumentación",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME6010",
+        "nombre": "Introducción a la Turbulencia",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME6020",
+        "nombre": "Introducción a la Dinámica No Lineal",
         "creditos": 6
       },
       {
@@ -47,13 +77,53 @@
         "creditos": 6
       },
       {
-        "codigo": "ME701",
-        "nombre": "Mecánica de Medios Continuos",
+        "codigo": "ME67A",
+        "nombre": "Mecánica de Fluidos Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME700",
+        "nombre": "Seminario de Investigación I",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME7000",
+        "nombre": "Tratamientos Superficiales",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME7001",
+        "nombre": "Detección y Caracterización de Objetos en Nubes de Puntos 3D",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME7002",
+        "nombre": "Nanomateriales funcionales para recolectores de energía mecánica y sensores",
         "creditos": 6
       },
       {
         "codigo": "ME702",
         "nombre": "Elasticidad Aplicada",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME703",
+        "nombre": "Resistencia Probabilística de Materiales",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME704",
+        "nombre": "Robótica y Automatización del Diseño",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME705",
+        "nombre": "Métodos de Elemento Finito Generalizado",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME706",
+        "nombre": "Dinámica Estructural",
         "creditos": 6
       },
       {
@@ -67,13 +137,23 @@
         "creditos": 6
       },
       {
-        "codigo": "ME711",
-        "nombre": "Transferencia de Calor y Masa",
+        "codigo": "ME710",
+        "nombre": "Seminario de Investigación II",
         "creditos": 6
       },
       {
         "codigo": "ME714",
         "nombre": "Análisis Exergético",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME7140",
+        "nombre": "Análisis Exergético",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME7160",
+        "nombre": "Diseño y Análisis de Sistemas Solares Térmicos",
         "creditos": 6
       },
       {
@@ -87,8 +167,23 @@
         "creditos": 6
       },
       {
-        "codigo": "ME721",
-        "nombre": "Comportamiento Mecánico de los Materiales",
+        "codigo": "ME7200",
+        "nombre": "Procesamiento de señales y aprendizaje de máquinas en mantenimiento predictivo",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME7201",
+        "nombre": "Analítica Avanzada para Activos Físicos",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME7202",
+        "nombre": "Prácticas de la Investigación Académica",
+        "creditos": 3
+      },
+      {
+        "codigo": "ME7203",
+        "nombre": "Sistemas de Refrigeración por Absorción: Diseño y Aplicaciones",
         "creditos": 6
       },
       {
@@ -97,9 +192,19 @@
         "creditos": 6
       },
       {
+        "codigo": "ME7260",
+        "nombre": "Aprendizaje Profundo en Diagnóstico y Pronóstico de Fallas",
+        "creditos": 6
+      },
+      {
         "codigo": "ME733",
         "nombre": "Pulvimetalurgia",
         "creditos": 6
+      },
+      {
+        "codigo": "ME736",
+        "nombre": "Diseño Mecánico y Selección de Materiales",
+        "creditos": 3
       },
       {
         "codigo": "ME767",
@@ -107,8 +212,18 @@
         "creditos": 6
       },
       {
+        "codigo": "ME768",
+        "nombre": "Mecatrónica y Sensores utilizando MATLAB y Simulink",
+        "creditos": 6
+      },
+      {
         "codigo": "ME777",
         "nombre": "Disp. Electro Mecánicos para la Conv. y Transporte de la Energía",
+        "creditos": 6
+      },
+      {
+        "codigo": "ME7800",
+        "nombre": "Métodos Avanzados en Mecánica de Sólidos Computacional",
         "creditos": 6
       }
     ]

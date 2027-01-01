@@ -1,9 +1,53 @@
 {
-  "fb00efe0bb5d299116378611c5df8e1d": {
-    "id": "fb00efe0bb5d299116378611c5df8e1d",
-    "nombre": "Cursos Obligatorios",
+  "f4d959aee34fa65fe0fa74d16e3c52e4": {
+    "id": "f4d959aee34fa65fe0fa74d16e3c52e4",
+    "nombre": "Introducción Trabajo de Tesis",
     "creditos": 18,
     "ramos_validos": [
+      {
+        "codigo": "MA796",
+        "nombre": "Introducción a la Tesis",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA797",
+        "nombre": "Trabajo de Tesis I",
+        "creditos": 12
+      },
+      {
+        "codigo": "MA799",
+        "nombre": "Introducción a la Tesis",
+        "creditos": 18
+      }
+    ]
+  },
+  "951afbd18955cc9b6193aa26a048bb7e": {
+    "id": "951afbd18955cc9b6193aa26a048bb7e",
+    "nombre": "Trabajos de Tesis Mag Mat Aplicadas",
+    "creditos": 30,
+    "ramos_validos": [
+      {
+        "codigo": "MA8961",
+        "nombre": "Taller de Tesis",
+        "creditos": 30
+      },
+      {
+        "codigo": "MA896",
+        "nombre": "Trabajo de Tesis I",
+        "creditos": 30
+      }
+    ]
+  },
+  "67d7d0c058c03c88daef43b97270f007": {
+    "id": "67d7d0c058c03c88daef43b97270f007",
+    "nombre": "Seminario Avanzado de Matemáticas",
+    "creditos": 6,
+    "ramos_validos": [
+      {
+        "codigo": "MA4230",
+        "nombre": "Análisis Real I",
+        "creditos": 6
+      },
       {
         "codigo": "MA5201",
         "nombre": "Calculabilidad y Complejidad Computacional",
@@ -20,8 +64,23 @@
         "creditos": 6
       },
       {
+        "codigo": "MA5406",
+        "nombre": "Probabilidad y Estadística en el Análisis de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5500",
+        "nombre": "Laboratorio de Modelamiento Matemático I",
+        "creditos": 6
+      },
+      {
         "codigo": "MA5505",
         "nombre": "Teoría de Grafos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5506",
+        "nombre": "Seminario de Recurrencia en Teoría Ergódica",
         "creditos": 6
       },
       {
@@ -55,17 +114,22 @@
         "creditos": 6
       },
       {
+        "codigo": "MA6912",
+        "nombre": "Seminario Avanzado de Matemáticas II",
+        "creditos": 6
+      },
+      {
         "codigo": "MA6913",
         "nombre": "Seminario Avanzado de Matemáticas I",
         "creditos": 6
       },
       {
-        "codigo": "MA6915",
+        "codigo": "MA6914",
         "nombre": "Seminario Avanzado de Matemáticas I",
         "creditos": 6
       },
       {
-        "codigo": "MA6917",
+        "codigo": "MA6915",
         "nombre": "Seminario Avanzado de Matemáticas I",
         "creditos": 6
       },
@@ -80,14 +144,54 @@
         "creditos": 6
       },
       {
+        "codigo": "MA6922",
+        "nombre": "Seminario Avanzado de Matemáticas II",
+        "creditos": 6
+      },
+      {
         "codigo": "MA6923",
         "nombre": "Seminario Avanzado de Matemáticas I",
         "creditos": 6
       },
       {
+        "codigo": "MA6924",
+        "nombre": "Seminario Avanzado de Matemáticas II \"Lectures on Weak dependence and Modelling nonlinear Time Series\"",
+        "creditos": 3
+      },
+      {
+        "codigo": "MA693",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA6931",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6941",
+        "nombre": "Seminario Avanzado de Matemáticas II",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA695",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 9
+      },
+      {
         "codigo": "MA6951",
         "nombre": "Seminario Avanzado de Matemáticas I",
         "creditos": 6
+      },
+      {
+        "codigo": "MA6961",
+        "nombre": "Seminario Avanzado de Matemáticas II",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6971",
+        "nombre": "Seminario Avanzado Matemáticas II Optimización Convexa con aplicaciones a Aprendizaje de Máquinas y Grandes Datos",
+        "creditos": 3
       },
       {
         "codigo": "MA6981",
@@ -96,10 +200,683 @@
       }
     ]
   },
-  "20e2498057265ac0f62eeaa52bd43976": {
-    "id": "20e2498057265ac0f62eeaa52bd43976",
-    "nombre": "Cursos Electivos",
+  "2c2479ba0ede4bd26d4a0d1469369f3a": {
+    "id": "2c2479ba0ede4bd26d4a0d1469369f3a",
+    "nombre": "Obligatorios Mag Matemáticas Aplicadas",
+    "creditos": 12,
+    "ramos_validos": [
+      {
+        "codigo": "MA4230",
+        "nombre": "Análisis Real I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5201",
+        "nombre": "Calculabilidad y Complejidad Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5306",
+        "nombre": "Problemas Inversos y de Control de EDP",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5402",
+        "nombre": "Cálculo Estocástico",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5406",
+        "nombre": "Probabilidad y Estadística en el Análisis de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5505",
+        "nombre": "Teoría de Grafos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5602",
+        "nombre": "Modelos de Evolución",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5603",
+        "nombre": "Análisis no Lineal",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5701",
+        "nombre": "Optimización no Lineal",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5801",
+        "nombre": "Análisis Convexo y Dualidad",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5802",
+        "nombre": "Introducción a los Sistemas Dinámicos y la Teoria Ergódica",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA691",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 9
+      }
+    ]
+  },
+  "35809b87548972cf9049ca862dc4218b": {
+    "id": "35809b87548972cf9049ca862dc4218b",
+    "nombre": "Electivos Mag Matemáticas Aplicadas",
     "creditos": 24,
-    "ramos_validos": []
+    "ramos_validos": [
+      {
+        "codigo": "AS4501",
+        "nombre": "Astroinformática",
+        "creditos": 6
+      },
+      {
+        "codigo": "FD701",
+        "nombre": "Mecánica de Medios Continuos: Bases Matem.de la Mec. de Fluidos",
+        "creditos": 9
+      },
+      {
+        "codigo": "IN6228",
+        "nombre": "Teoría de Juegos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA3802",
+        "nombre": "Teoría de la Medida",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA4003",
+        "nombre": "Cálculo Subdiferencial y Variacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA4006",
+        "nombre": "Combinatoria",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA4101",
+        "nombre": "Juegos Dinámicos y Aplicaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA4230",
+        "nombre": "Análisis Real I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA43C",
+        "nombre": "Cálculo de Alto Desempeño",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA4402",
+        "nombre": "Simulación Estocástica: Teoría y Laboratorio",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA4501",
+        "nombre": "Ecología Matemática",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA4703",
+        "nombre": "Control Óptimo: Teoría y Laboratorio",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA4705",
+        "nombre": "Tópicos en Control Optimo",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA4801",
+        "nombre": "Análisis Funcional",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA4802",
+        "nombre": "Ecuaciones en Derivadas Parciales",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA50C",
+        "nombre": "Teoría de Grafos II",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5112",
+        "nombre": "Geometría Diferencial y Riemmanniana",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5201",
+        "nombre": "Calculabilidad y Complejidad Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5203",
+        "nombre": "Aprendizaje de Máquinas Probabilístico",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5204",
+        "nombre": "Aprendizaje de Máquinas",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5303",
+        "nombre": "Laboratorio de Análisis Numérico en Ecuaciones en Derivadas Parciales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5304",
+        "nombre": "Enseñanza y Aprendizaje de la Matemática Escolar",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5305",
+        "nombre": "Enseñanza y Aprendizaje de la Matemática Escolar II",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5307",
+        "nombre": "Análisis Numérico de Ecuaciones en Derivadas Parciales:Teoría y Laboratorio",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA5308",
+        "nombre": "Teoría KAM débil: Análisis de dinámica Hamiltoniana",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5309",
+        "nombre": "Aprendizaje de Máquinas Avanzado",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5311",
+        "nombre": "Tópicos de Matemáticas Discretas II",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5312",
+        "nombre": "Tópicos en Matemáticas Discretas III",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5401",
+        "nombre": "Teoría de la Información",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5403",
+        "nombre": "Laboratorio de Dinámica Simbólica con SAGE",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5404",
+        "nombre": "Sistemas de Partículas y Percolación",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5405",
+        "nombre": "Modelamiento y Análisis de Redes Biológicas",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5406",
+        "nombre": "Probabilidad y Estadística en el Análisis de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5408",
+        "nombre": "Tópicos en Probabilidades",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5409",
+        "nombre": "Tópicos en Probabilidades II",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA54A",
+        "nombre": "Estadística de Procesos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA54K",
+        "nombre": "Modelos Estocásticos en Finanzas",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA54L",
+        "nombre": "Tópicos en Inferencia Bayesiana",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5500",
+        "nombre": "Laboratorio de Modelamiento Matemático I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5501",
+        "nombre": "Estadística Computacional",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5502",
+        "nombre": "Tópicos Avanzados en Inferencia Estadística",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5503",
+        "nombre": "Introducción a la Dinámica Simbólica",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5504",
+        "nombre": "Dinámica Topológica",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5507",
+        "nombre": "Modelamiento Matemático Multiescala en Ingeniería, Biología y Medicina",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5509",
+        "nombre": "Ecología Matemática",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5510",
+        "nombre": "Introducción al Análisis Proximal y Aplicaciones",
+        "creditos": 3
+      },
+      {
+        "codigo": "MA5520",
+        "nombre": "Tópicos en Optimización",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA55D",
+        "nombre": "Seminario de Recurrencia en Teoría Ergódica",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA55G",
+        "nombre": "Laboratorio de Modelamiento Matemático I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5602",
+        "nombre": "Modelos de Evolución",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5606",
+        "nombre": "Tópicos Matemáticos en Aprendizaje de Máquinas, Redes Neuronales y Aprendizaje Profundo",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5608",
+        "nombre": "Optimización estocástica y aprendizaje de máquinas",
+        "creditos": 3
+      },
+      {
+        "codigo": "MA5610",
+        "nombre": "Seminario de Matemáticas",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA5611",
+        "nombre": "Tópicos en Ecuaciones en Derivadas Parciales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5612",
+        "nombre": "Tópicos en Derivadas Parciales II",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA56E",
+        "nombre": "Tópicos en Ecuaciones en Derivadas Parciales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA56K",
+        "nombre": "Seminario de Matemáticas",
+        "creditos": 8
+      },
+      {
+        "codigo": "MA5701",
+        "nombre": "Optimización no Lineal",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5703",
+        "nombre": "Laboratorio de Control Óptimo",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5704",
+        "nombre": "Análisis Variacional y Estabilidad en Optimización",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA57C",
+        "nombre": "Control Óptimo",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA57G",
+        "nombre": "Cálculo de Variaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA57H",
+        "nombre": "Tópicos en Análisis Convexo",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA57I",
+        "nombre": "Tópicos en Análisis Convexo II",
+        "creditos": 5
+      },
+      {
+        "codigo": "MA5802",
+        "nombre": "Introducción a los Sistemas Dinámicos y la Teoria Ergódica",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5803",
+        "nombre": "Grupos, Geometría y Dinámica",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5810",
+        "nombre": "Experimentación y Modelación para el Estudio de la Cognición y Edu",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA5811",
+        "nombre": "Experimentación y Modelación para el Estudio de la Cognición y Edu",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5812",
+        "nombre": "Causalidad y Estadística en Ciencias Sociales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA5830",
+        "nombre": "Elementos de formalismo termodinámico en teoría ergódica",
+        "creditos": 3
+      },
+      {
+        "codigo": "MA600A",
+        "nombre": "Seminario Especializado en Ingeniería I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA600B",
+        "nombre": "Seminario Especializado en Ingeniería II",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA6013",
+        "nombre": "Tópicos en Análisis Funcional y Variaciones",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA608",
+        "nombre": "Análisis I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA609",
+        "nombre": "Análisis II",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6095",
+        "nombre": "Introducción a la Teoría Matemática de las Imágenes",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA612",
+        "nombre": "Aleatoreidad y Computación",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA614",
+        "nombre": "Computación Distribuida",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA6140",
+        "nombre": "Computación Distribuida",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6150",
+        "nombre": "Algoritmos de Aproximación",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6201",
+        "nombre": "Computación Científica",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6202",
+        "nombre": "Laboratorio de Ciencia de Datos",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6505",
+        "nombre": "Teoría de Grafos II",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA651",
+        "nombre": "Dinámica de Autómatas",
+        "creditos": 8
+      },
+      {
+        "codigo": "MA6510",
+        "nombre": "Grafos y Poliedros",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA661",
+        "nombre": "Complementos de Ecuaciones en Derivadas Parciales",
+        "creditos": 8
+      },
+      {
+        "codigo": "MA691",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA6911",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6912",
+        "nombre": "Seminario Avanzado de Matemáticas II",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6913",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6914",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6916",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6917",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6918",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA692",
+        "nombre": "Seminario Avanzado de Matemáticas II",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA6920",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6921",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6922",
+        "nombre": "Seminario Avanzado de Matemáticas II",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6923",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6924",
+        "nombre": "Seminario Avanzado de Matemáticas II \"Lectures on Weak dependence and Modelling nonlinear Time Series\"",
+        "creditos": 3
+      },
+      {
+        "codigo": "MA693",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA6931",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6935",
+        "nombre": "Métodos matemáticos para mecánica cuántica",
+        "creditos": 3
+      },
+      {
+        "codigo": "MA694",
+        "nombre": "Seminario Avanzado de Matemáticas II",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA6941",
+        "nombre": "Seminario Avanzado de Matemáticas II",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA695",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA6951",
+        "nombre": "Seminario Avanzado de Matemáticas I",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA696",
+        "nombre": "Seminario Avanzado de Matemáticas II",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA6961",
+        "nombre": "Seminario Avanzado de Matemáticas II",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA6971",
+        "nombre": "Seminario Avanzado Matemáticas II Optimización Convexa con aplicaciones a Aprendizaje de Máquinas y Grandes Datos",
+        "creditos": 3
+      },
+      {
+        "codigo": "MA6981",
+        "nombre": "Seminario Avanzado de Matemáticas I Desigualdades Funcionales Optímales",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA712",
+        "nombre": "Geometría Diferencial y Riemmanniana",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA7125",
+        "nombre": "Introducción a COQ: Lógica, Tipos y Verificación",
+        "creditos": 6
+      },
+      {
+        "codigo": "MA725",
+        "nombre": "Métodos en Análisis No Lineal",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA740",
+        "nombre": "Procesos Estocásticos",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA761",
+        "nombre": "Problemas de Evolución",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA780",
+        "nombre": "Seminario de Matemáticas Aplicadas Avanzadas para Ingeniería",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA781",
+        "nombre": "Seminario de Matemáticas Aplicadas Avanzadas para Ingenieros II",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA790",
+        "nombre": "Seminario de Investigación I",
+        "creditos": 9
+      },
+      {
+        "codigo": "MA791",
+        "nombre": "Trabajo Dirigido en Docencia I",
+        "creditos": 4
+      },
+      {
+        "codigo": "ME67A",
+        "nombre": "Mecánica de Fluidos Computacional",
+        "creditos": 6
+      }
+    ]
   }
 }

@@ -1,0 +1,201 @@
+{
+  "6d3ff7c6a9b4409784a2533b9cc524c6": {
+    "id": "6d3ff7c6a9b4409784a2533b9cc524c6",
+    "nombre": "Formación General Mag Astronomía",
+    "creditos": 64,
+    "ramos_validos": [
+      {
+        "codigo": "AS600",
+        "nombre": "Seminario de Astrofísica",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS705",
+        "nombre": "El Universo Físico",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS710",
+        "nombre": "Procesos Radiativos en Astrofísica",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS715",
+        "nombre": "Astrofísica Estelar",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS720",
+        "nombre": "Poblaciones Estelares",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS725",
+        "nombre": "Astronomía Galáctica",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS730",
+        "nombre": "Galaxias",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS735",
+        "nombre": "Medio Interestelar y Formación Estelar",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS740",
+        "nombre": "Dinámica Estelar",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS744",
+        "nombre": "Radioastronomía",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS750",
+        "nombre": "Astronomía Observacional",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS752",
+        "nombre": "Introducción a las Ciencias Planetarias",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS755",
+        "nombre": "Astrofísica de Altas Energías",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS758",
+        "nombre": "El Medio Intergaláctico",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS765",
+        "nombre": "Astrometría",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS770",
+        "nombre": "Astrofísica Atómica y Molecular",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS780",
+        "nombre": "Relatividad General y Cosmología",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS785",
+        "nombre": "Tópicos en Astrofísica Teórica",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS786",
+        "nombre": "Tópicos en Astrofísica Teórica II",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS787",
+        "nombre": "Tópicos en Astrofísica Observacional I",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS788",
+        "nombre": "Tópicos en Astrofísica Observacional II",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS794",
+        "nombre": "Taller de Investigación I",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS795",
+        "nombre": "Taller de Investigación II",
+        "creditos": 8
+      },
+      {
+        "codigo": "AS801",
+        "nombre": "Taller de Investigación III",
+        "creditos": 15
+      },
+      {
+        "codigo": "AS802",
+        "nombre": "Taller de Investigación IV",
+        "creditos": 15
+      },
+      {
+        "codigo": "AS803",
+        "nombre": "Taller de Investigación V",
+        "creditos": 15
+      },
+      {
+        "codigo": "AS804",
+        "nombre": "Taller de Investigación VI",
+        "creditos": 9
+      },
+      {
+        "codigo": "AS850",
+        "nombre": "Seminario I",
+        "creditos": 2
+      },
+      {
+        "codigo": "AS851",
+        "nombre": "Seminario II",
+        "creditos": 2
+      }
+    ]
+  },
+  "f04d235e2c9c3b0a1978876ea1f953fc": {
+    "id": "f04d235e2c9c3b0a1978876ea1f953fc",
+    "nombre": "Trabajos de Tesis Mg Astronomía",
+    "creditos": 30,
+    "ramos_validos": [
+      {
+        "codigo": "AS895",
+        "nombre": "Trabajo de Tesis I",
+        "creditos": 30
+      },
+      {
+        "codigo": "AS896",
+        "nombre": "Trabajo de Tesis II",
+        "creditos": 30
+      },
+      {
+        "codigo": "AS897",
+        "nombre": "Tesis III",
+        "creditos": 30
+      },
+      {
+        "codigo": "AS898",
+        "nombre": "Trabajo de Tesis IV",
+        "creditos": 30
+      },
+      {
+        "codigo": "AS899",
+        "nombre": "Trabajo de Tesis V",
+        "creditos": 30
+      },
+      {
+        "codigo": "AS900",
+        "nombre": "Trabajo de Tesis VI",
+        "creditos": 30
+      },
+      {
+        "codigo": "AS901",
+        "nombre": "Trabajo de Tesis VII",
+        "creditos": 30
+      },
+      {
+        "codigo": "AS902",
+        "nombre": "Trabajo de Tesis VIII",
+        "creditos": 30
+      }
+    ]
+  }
+}

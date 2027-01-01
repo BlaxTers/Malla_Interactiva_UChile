@@ -9,12 +9,10 @@ Uso, desde la carpeta del proyecto:
 
 UCampus no dice en qué semestre va cada ramo. Los que se conocen están en utils/semestres_mallas.json.
 Los demás quedan con semestre 0 ("Sin semestre"). En los minors, los obligatorios llevan -1 y los electivos -2.
-Las mallas que UCampus no publica también se escriben ahí, en "malla".
+Las mallas que UCampus no deja ver también se escriben ahí, en "malla".
 """
 
 import argparse
-import glob
-import hashlib
 from collections import Counter
 import json
 import os
@@ -188,6 +186,8 @@ def ordenar_bloques(bloques, creditos_oficiales):
 
 def repartir_bloque(bloque):
     """Separa un bloque en cuadros. Retorna los créditos de cada uno: 15 créditos son [6, 6, 3]."""
+    if "cuadros" in bloque:
+        return bloque["cuadros"]
     frecuencias = Counter(r["creditos"] for r in bloque["ramos_validos"] if r["creditos"] > 0)
     comun = frecuencias.most_common(1)[0][0] if frecuencias else CREDITOS_ELECTIVO
     if bloque["unidad"] == "cursos":
@@ -304,37 +304,33 @@ def revisar_orden(ramos):
     ]
 
 
-def malla_oficial(carrera, plan, catalogo):
+def malla_escrita(plan, catalogo):
     """
-    Para las mallas que UCampus no publica: las arma con el plan oficial, en el mismo formato de `parsear_malla`.
-    El id de los bloques no viene de UCampus, así que se inventa uno con la misma forma.
+    Para las mallas que UCampus no deja ver en su página: usa lo escrito en semestres_mallas.json,
+    en el mismo formato de `parsear_malla`. "cuadros" son los créditos de cada cuadro del bloque.
     """
-    conocidos = dict(catalogo)
-    for ruta in glob.glob("data/carreras/*/*/electivos.json"):
-        for bloque in leer_json(ruta).values():
-            for ramo in bloque["ramos_validos"]:
-                conocidos.setdefault(ramo["codigo"], ramo)  # los que ya no se dictan no están en el catálogo
-
-    def ramo(codigo):
-        return {"codigo": codigo, "nombre": conocidos[codigo]["nombre"], "creditos": conocidos[codigo]["creditos"]}
+    def ramo(codigo, nombre, creditos):
+        ficha = catalogo.get(codigo, {})
+        return {"codigo": codigo, "nombre": ficha.get("nombre", nombre), "creditos": ficha.get("creditos", creditos)}
 
     bloques = [
         {
-            "id": hashlib.md5(f"{carrera['codigo']} {bloque['nombre']}".encode()).hexdigest(),
+            "id": bloque["id"],
             "nombre": bloque["nombre"],
             "nivel": 3,
-            "cantidad": bloque["creditos"],
+            "cantidad": sum(bloque["cuadros"]),
             "unidad": "creditos",
-            "ramos_validos": [ramo(codigo) for codigo in bloque["ramos"]],
+            "cuadros": bloque["cuadros"],
+            "ramos_validos": [ramo(codigo, *datos) for codigo, datos in bloque["ramos"].items()],
         }
         for bloque in plan["malla"]["bloques"]
     ]
-    return [ramo(codigo) for codigo in plan["malla"]["ramos"]], bloques, ["UCampus no la publica: se usa el plan oficial"]
+    return [ramo(codigo, codigo, 0) for codigo in plan["malla"]["ramos"]], bloques, []
 
 
 def armar_malla(carrera, soup, catalogo, plan, ocupados):
     """Retorna (ramos, electivos, config, avisos), con el mismo formato de las otras mallas."""
-    dibujados, bloques, avisos = parsear_malla(soup) if soup else malla_oficial(carrera, plan, catalogo)
+    dibujados, bloques, avisos = parsear_malla(soup) if soup else malla_escrita(plan, catalogo)
     creditos_oficiales = {clave(nombre): creditos for nombre, creditos in plan.get("creditos_bloques", {}).items()}
     bloques, obligatorios, mas_avisos = ordenar_bloques(bloques, creditos_oficiales)
     dibujados += [r for r in obligatorios if r["codigo"] not in {d["codigo"] for d in dibujados}]

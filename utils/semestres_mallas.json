@@ -30,19 +30,64 @@
     "electivos": [[1, 18], [2, 18]]
   },
   "MCIM": {
-    "fuente": "Decreto del programa, enlazado en https://ingenieria.uchile.cl/postgrados/5534",
-    "ramos": {"Cursos Obligatorios": 1, "ME790": 2, "ME791": 3},
+    "fuente": "Decreto del programa, enlazado en https://ingenieria.uchile.cl/postgrados/5534; los ramos salen del recuento de créditos de UCampus (v4)",
+    "ramos": {"Cursos Obligatorios Mag Ing Mecánica": 1, "ME790": 2, "ME791": 3},
     "electivos": [[1, 6], [2, 6], [3, 6]],
     "malla": {
       "ramos": ["ME790", "ME791"],
       "bloques": [
-        {"nombre": "Cursos Obligatorios", "creditos": 24, "ramos": ["ME701", "ME711", "ME721", "ME750", "ME7810"]},
         {
-          "nombre": "Cursos Electivos", "creditos": 18,
-          "ramos": [
-            "ME67A", "ME6710", "ME701", "ME702", "ME708", "ME709", "ME711", "ME714", "ME719", "ME720", "ME721", "ME7250",
-            "ME733", "ME767", "ME777"
-          ]
+          "id": "c7deae1560fbd24cb47d6adf4f591673", "nombre": "Cursos Obligatorios Mag Ing Mecánica", "cuadros": [6, 6, 6, 6],
+          "ramos": {
+            "ME701": ["Mecánica de Medios Continuos", 6],
+            "ME711": ["Transferencia de Calor y Masa", 6],
+            "ME721": ["Comportamiento Mecánico de los Materiales", 6],
+            "ME750": ["Métodos Matemáticos en Ingeniería", 6],
+            "ME7810": ["Métodos Numéricos en Sistemas Mecánicos", 6],
+            "ME78B": ["Métodos Numéricos en Sistemas Mecánicos", 6]
+          }
+        },
+        {
+          "id": "268da5d45285804703744f51d223ac4c", "nombre": "Cursos Electivos Mag Ing Mecánica", "cuadros": [6, 6, 6],
+          "ramos": {
+            "CEFE05": ["Curso Electivo de Formación Específica", 3],
+            "FI6669": ["Turbulencia de Ondas", 3],
+            "ME5302": ["Combustión de Sistemas Gaseosos Reactivos", 6],
+            "ME5501": ["Fundamentos de Instrumentación", 6],
+            "ME6010": ["Introducción a la Turbulencia", 6],
+            "ME6020": ["Introducción a la Dinámica No Lineal", 6],
+            "ME6710": ["Mecánica de Fluidos Computacional", 6],
+            "ME67A": ["Mecánica de Fluidos Computacional", 6],
+            "ME700": ["Seminario de Investigación I", 6],
+            "ME7000": ["Tratamientos Superficiales", 6],
+            "ME7001": ["Detección y Caracterización de Objetos en Nubes de Puntos 3D", 6],
+            "ME7002": ["Nanomateriales funcionales para recolectores de energía mecánica y sensores", 6],
+            "ME702": ["Elasticidad Aplicada", 6],
+            "ME703": ["Resistencia Probabilística de Materiales", 6],
+            "ME704": ["Robótica y Automatización del Diseño", 6],
+            "ME705": ["Métodos de Elemento Finito Generalizado", 6],
+            "ME706": ["Dinámica Estructural", 6],
+            "ME708": ["Métodos de Elemento Finito en Mecánica Aplicada", 6],
+            "ME709": ["Gestión de Activos Físicos Aplicada", 6],
+            "ME710": ["Seminario de Investigación II", 6],
+            "ME714": ["Análisis Exergético", 6],
+            "ME7140": ["Análisis Exergético", 6],
+            "ME7160": ["Diseño y Análisis de Sistemas Solares Térmicos", 6],
+            "ME719": ["Radiación Térmica", 6],
+            "ME720": ["Tópicos Avanzados en Elasticidad", 6],
+            "ME7200": ["Procesamiento de señales y aprendizaje de máquinas en mantenimiento predictivo", 6],
+            "ME7201": ["Analítica Avanzada para Activos Físicos", 6],
+            "ME7202": ["Prácticas de la Investigación Académica", 3],
+            "ME7203": ["Sistemas de Refrigeración por Absorción: Diseño y Aplicaciones", 6],
+            "ME7250": ["Materiales Avanzados para Celdas Solidas en Conversión de Energía", 6],
+            "ME7260": ["Aprendizaje Profundo en Diagnóstico y Pronóstico de Fallas", 6],
+            "ME733": ["Pulvimetalurgia", 6],
+            "ME736": ["Diseño Mecánico y Selección de Materiales", 3],
+            "ME767": ["Aerodinámica", 6],
+            "ME768": ["Mecatrónica y Sensores utilizando MATLAB y Simulink", 6],
+            "ME777": ["Disp. Electro Mecánicos para la Conv. y Transporte de la Energía", 6],
+            "ME7800": ["Métodos Avanzados en Mecánica de Sólidos Computacional", 6]
+          }
         }
       ]
     }
@@ -62,24 +107,265 @@
     "electivos": [[2, 12], [3, 6]]
   },
   "MCIMA": {
-    "fuente": "https://ingenieria.uchile.cl/postgrados/106722 (solo dice que la tesis va en los últimos dos de cuatro semestres)",
-    "ramos": {"MA799": 3, "MA8961": 4},
+    "fuente": "https://ingenieria.uchile.cl/postgrados/106722 (la tesis va en los últimos dos de cuatro semestres; lo demás no lo dice); los ramos salen del recuento de créditos de UCampus (v3)",
+    "ramos": {"Introducción Trabajo de Tesis": 3, "Trabajos de Tesis Mag Mat Aplicadas": 4},
     "malla": {
-      "ramos": ["MA799", "MA8961"],
+      "ramos": [],
       "bloques": [
         {
-          "nombre": "Cursos Obligatorios", "creditos": 18,
-          "ramos": [
-            "MA5201", "MA5306", "MA5402", "MA5505", "MA5602", "MA5603", "MA5701", "MA5801", "MA5802",
-            "MA6911", "MA6913", "MA6915", "MA6917", "MA6920", "MA6921", "MA6923", "MA6951", "MA6981"
-          ]
+          "id": "f4d959aee34fa65fe0fa74d16e3c52e4", "nombre": "Introducción Trabajo de Tesis", "cuadros": [18],
+          "ramos": {
+            "MA796": ["Introducción a la Tesis", 6],
+            "MA797": ["Trabajo de Tesis I", 12],
+            "MA799": ["Introducción a la Tesis", 18]
+          }
         },
-        {"nombre": "Cursos Electivos", "creditos": 24, "ramos": []}
+        {
+          "id": "951afbd18955cc9b6193aa26a048bb7e", "nombre": "Trabajos de Tesis Mag Mat Aplicadas", "cuadros": [30],
+          "ramos": {
+            "MA8961": ["Taller de Tesis", 30],
+            "MA896": ["Trabajo de Tesis I", 30]
+          }
+        },
+        {
+          "id": "67d7d0c058c03c88daef43b97270f007", "nombre": "Seminario Avanzado de Matemáticas", "cuadros": [6],
+          "ramos": {
+            "MA4230": ["Análisis Real I", 6],
+            "MA5201": ["Calculabilidad y Complejidad Computacional", 6],
+            "MA5306": ["Problemas Inversos y de Control de EDP", 6],
+            "MA5402": ["Cálculo Estocástico", 6],
+            "MA5406": ["Probabilidad y Estadística en el Análisis de Datos", 6],
+            "MA5500": ["Laboratorio de Modelamiento Matemático I", 6],
+            "MA5505": ["Teoría de Grafos", 6],
+            "MA5506": ["Seminario de Recurrencia en Teoría Ergódica", 6],
+            "MA5602": ["Modelos de Evolución", 6],
+            "MA5603": ["Análisis no Lineal", 6],
+            "MA5701": ["Optimización no Lineal", 6],
+            "MA5801": ["Análisis Convexo y Dualidad", 6],
+            "MA5802": ["Introducción a los Sistemas Dinámicos y la Teoria Ergódica", 6],
+            "MA6911": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6912": ["Seminario Avanzado de Matemáticas II", 6],
+            "MA6913": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6914": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6915": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6920": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6921": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6922": ["Seminario Avanzado de Matemáticas II", 6],
+            "MA6923": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6924": ["Seminario Avanzado de Matemáticas II \"Lectures on Weak dependence and Modelling nonlinear Time Series\"", 3],
+            "MA693": ["Seminario Avanzado de Matemáticas I", 9],
+            "MA6931": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6941": ["Seminario Avanzado de Matemáticas II", 6],
+            "MA695": ["Seminario Avanzado de Matemáticas I", 9],
+            "MA6951": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6961": ["Seminario Avanzado de Matemáticas II", 6],
+            "MA6971": ["Seminario Avanzado Matemáticas II Optimización Convexa con aplicaciones a Aprendizaje de Máquinas y Grandes Datos", 3],
+            "MA6981": ["Seminario Avanzado de Matemáticas I Desigualdades Funcionales Optímales", 6]
+          }
+        },
+        {
+          "id": "2c2479ba0ede4bd26d4a0d1469369f3a", "nombre": "Obligatorios Mag Matemáticas Aplicadas", "cuadros": [6, 6],
+          "ramos": {
+            "MA4230": ["Análisis Real I", 6],
+            "MA5201": ["Calculabilidad y Complejidad Computacional", 6],
+            "MA5306": ["Problemas Inversos y de Control de EDP", 6],
+            "MA5402": ["Cálculo Estocástico", 6],
+            "MA5406": ["Probabilidad y Estadística en el Análisis de Datos", 6],
+            "MA5505": ["Teoría de Grafos", 6],
+            "MA5602": ["Modelos de Evolución", 6],
+            "MA5603": ["Análisis no Lineal", 6],
+            "MA5701": ["Optimización no Lineal", 6],
+            "MA5801": ["Análisis Convexo y Dualidad", 6],
+            "MA5802": ["Introducción a los Sistemas Dinámicos y la Teoria Ergódica", 6],
+            "MA691": ["Seminario Avanzado de Matemáticas I", 9]
+          }
+        },
+        {
+          "id": "35809b87548972cf9049ca862dc4218b", "nombre": "Electivos Mag Matemáticas Aplicadas", "cuadros": [6, 6, 6, 6],
+          "ramos": {
+            "AS4501": ["Astroinformática", 6],
+            "FD701": ["Mecánica de Medios Continuos: Bases Matem.de la Mec. de Fluidos", 9],
+            "IN6228": ["Teoría de Juegos", 6],
+            "MA3802": ["Teoría de la Medida", 9],
+            "MA4003": ["Cálculo Subdiferencial y Variacional", 6],
+            "MA4006": ["Combinatoria", 6],
+            "MA4101": ["Juegos Dinámicos y Aplicaciones", 6],
+            "MA4230": ["Análisis Real I", 6],
+            "MA43C": ["Cálculo de Alto Desempeño", 6],
+            "MA4402": ["Simulación Estocástica: Teoría y Laboratorio", 6],
+            "MA4501": ["Ecología Matemática", 6],
+            "MA4703": ["Control Óptimo: Teoría y Laboratorio", 9],
+            "MA4705": ["Tópicos en Control Optimo", 6],
+            "MA4801": ["Análisis Funcional", 6],
+            "MA4802": ["Ecuaciones en Derivadas Parciales", 9],
+            "MA50C": ["Teoría de Grafos II", 6],
+            "MA5112": ["Geometría Diferencial y Riemmanniana", 6],
+            "MA5201": ["Calculabilidad y Complejidad Computacional", 6],
+            "MA5203": ["Aprendizaje de Máquinas Probabilístico", 6],
+            "MA5204": ["Aprendizaje de Máquinas", 6],
+            "MA5303": ["Laboratorio de Análisis Numérico en Ecuaciones en Derivadas Parciales", 6],
+            "MA5304": ["Enseñanza y Aprendizaje de la Matemática Escolar", 6],
+            "MA5305": ["Enseñanza y Aprendizaje de la Matemática Escolar II", 6],
+            "MA5307": ["Análisis Numérico de Ecuaciones en Derivadas Parciales:Teoría y Laboratorio", 9],
+            "MA5308": ["Teoría KAM débil: Análisis de dinámica Hamiltoniana", 6],
+            "MA5309": ["Aprendizaje de Máquinas Avanzado", 6],
+            "MA5311": ["Tópicos de Matemáticas Discretas II", 6],
+            "MA5312": ["Tópicos en Matemáticas Discretas III", 6],
+            "MA5401": ["Teoría de la Información", 6],
+            "MA5403": ["Laboratorio de Dinámica Simbólica con SAGE", 6],
+            "MA5404": ["Sistemas de Partículas y Percolación", 6],
+            "MA5405": ["Modelamiento y Análisis de Redes Biológicas", 6],
+            "MA5406": ["Probabilidad y Estadística en el Análisis de Datos", 6],
+            "MA5408": ["Tópicos en Probabilidades", 6],
+            "MA5409": ["Tópicos en Probabilidades II", 6],
+            "MA54A": ["Estadística de Procesos", 6],
+            "MA54K": ["Modelos Estocásticos en Finanzas", 6],
+            "MA54L": ["Tópicos en Inferencia Bayesiana", 6],
+            "MA5500": ["Laboratorio de Modelamiento Matemático I", 6],
+            "MA5501": ["Estadística Computacional", 6],
+            "MA5502": ["Tópicos Avanzados en Inferencia Estadística", 6],
+            "MA5503": ["Introducción a la Dinámica Simbólica", 6],
+            "MA5504": ["Dinámica Topológica", 6],
+            "MA5507": ["Modelamiento Matemático Multiescala en Ingeniería, Biología y Medicina", 6],
+            "MA5509": ["Ecología Matemática", 6],
+            "MA5510": ["Introducción al Análisis Proximal y Aplicaciones", 3],
+            "MA5520": ["Tópicos en Optimización", 6],
+            "MA55D": ["Seminario de Recurrencia en Teoría Ergódica", 6],
+            "MA55G": ["Laboratorio de Modelamiento Matemático I", 6],
+            "MA5602": ["Modelos de Evolución", 6],
+            "MA5606": ["Tópicos Matemáticos en Aprendizaje de Máquinas, Redes Neuronales y Aprendizaje Profundo", 6],
+            "MA5608": ["Optimización estocástica y aprendizaje de máquinas", 3],
+            "MA5610": ["Seminario de Matemáticas", 9],
+            "MA5611": ["Tópicos en Ecuaciones en Derivadas Parciales", 6],
+            "MA5612": ["Tópicos en Derivadas Parciales II", 6],
+            "MA56E": ["Tópicos en Ecuaciones en Derivadas Parciales", 6],
+            "MA56K": ["Seminario de Matemáticas", 8],
+            "MA5701": ["Optimización no Lineal", 6],
+            "MA5703": ["Laboratorio de Control Óptimo", 6],
+            "MA5704": ["Análisis Variacional y Estabilidad en Optimización", 9],
+            "MA57C": ["Control Óptimo", 6],
+            "MA57G": ["Cálculo de Variaciones", 6],
+            "MA57H": ["Tópicos en Análisis Convexo", 6],
+            "MA57I": ["Tópicos en Análisis Convexo II", 5],
+            "MA5802": ["Introducción a los Sistemas Dinámicos y la Teoria Ergódica", 6],
+            "MA5803": ["Grupos, Geometría y Dinámica", 6],
+            "MA5810": ["Experimentación y Modelación para el Estudio de la Cognición y Edu", 9],
+            "MA5811": ["Experimentación y Modelación para el Estudio de la Cognición y Edu", 6],
+            "MA5812": ["Causalidad y Estadística en Ciencias Sociales", 6],
+            "MA5830": ["Elementos de formalismo termodinámico en teoría ergódica", 3],
+            "MA600A": ["Seminario Especializado en Ingeniería I", 6],
+            "MA600B": ["Seminario Especializado en Ingeniería II", 9],
+            "MA6013": ["Tópicos en Análisis Funcional y Variaciones", 6],
+            "MA608": ["Análisis I", 6],
+            "MA609": ["Análisis II", 6],
+            "MA6095": ["Introducción a la Teoría Matemática de las Imágenes", 9],
+            "MA612": ["Aleatoreidad y Computación", 9],
+            "MA614": ["Computación Distribuida", 9],
+            "MA6140": ["Computación Distribuida", 6],
+            "MA6150": ["Algoritmos de Aproximación", 6],
+            "MA6201": ["Computación Científica", 6],
+            "MA6202": ["Laboratorio de Ciencia de Datos", 6],
+            "MA6505": ["Teoría de Grafos II", 6],
+            "MA651": ["Dinámica de Autómatas", 8],
+            "MA6510": ["Grafos y Poliedros", 6],
+            "MA661": ["Complementos de Ecuaciones en Derivadas Parciales", 8],
+            "MA691": ["Seminario Avanzado de Matemáticas I", 9],
+            "MA6911": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6912": ["Seminario Avanzado de Matemáticas II", 6],
+            "MA6913": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6914": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6916": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6917": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6918": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA692": ["Seminario Avanzado de Matemáticas II", 9],
+            "MA6920": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6921": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6922": ["Seminario Avanzado de Matemáticas II", 6],
+            "MA6923": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6924": ["Seminario Avanzado de Matemáticas II \"Lectures on Weak dependence and Modelling nonlinear Time Series\"", 3],
+            "MA693": ["Seminario Avanzado de Matemáticas I", 9],
+            "MA6931": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA6935": ["Métodos matemáticos para mecánica cuántica", 3],
+            "MA694": ["Seminario Avanzado de Matemáticas II", 9],
+            "MA6941": ["Seminario Avanzado de Matemáticas II", 6],
+            "MA695": ["Seminario Avanzado de Matemáticas I", 9],
+            "MA6951": ["Seminario Avanzado de Matemáticas I", 6],
+            "MA696": ["Seminario Avanzado de Matemáticas II", 9],
+            "MA6961": ["Seminario Avanzado de Matemáticas II", 6],
+            "MA6971": ["Seminario Avanzado Matemáticas II Optimización Convexa con aplicaciones a Aprendizaje de Máquinas y Grandes Datos", 3],
+            "MA6981": ["Seminario Avanzado de Matemáticas I Desigualdades Funcionales Optímales", 6],
+            "MA712": ["Geometría Diferencial y Riemmanniana", 9],
+            "MA7125": ["Introducción a COQ: Lógica, Tipos y Verificación", 6],
+            "MA725": ["Métodos en Análisis No Lineal", 9],
+            "MA740": ["Procesos Estocásticos", 9],
+            "MA761": ["Problemas de Evolución", 9],
+            "MA780": ["Seminario de Matemáticas Aplicadas Avanzadas para Ingeniería", 9],
+            "MA781": ["Seminario de Matemáticas Aplicadas Avanzadas para Ingenieros II", 9],
+            "MA790": ["Seminario de Investigación I", 9],
+            "MA791": ["Trabajo Dirigido en Docencia I", 4],
+            "ME67A": ["Mecánica de Fluidos Computacional", 6]
+          }
+        }
       ]
     }
   },
   "MCGF": {
     "fuente": "https://ingenieria.uchile.cl/postgrados/5503 (60 créditos de electivos; UCampus dice 0)",
     "creditos_bloques": {"Electivos Magíster en Ciencias Mención Geofísica V5": 60}
+  },
+  "PCA": {
+    "fuente": "El recuento de créditos de UCampus (v4)",
+    "malla": {
+      "ramos": [],
+      "bloques": [
+        {
+          "id": "6d3ff7c6a9b4409784a2533b9cc524c6", "nombre": "Formación General Mag Astronomía", "cuadros": [8, 8, 8, 8, 8, 8, 8, 8],
+          "ramos": {
+            "AS600": ["Seminario de Astrofísica", 8],
+            "AS705": ["El Universo Físico", 8],
+            "AS710": ["Procesos Radiativos en Astrofísica", 8],
+            "AS715": ["Astrofísica Estelar", 8],
+            "AS720": ["Poblaciones Estelares", 8],
+            "AS725": ["Astronomía Galáctica", 8],
+            "AS730": ["Galaxias", 8],
+            "AS735": ["Medio Interestelar y Formación Estelar", 8],
+            "AS740": ["Dinámica Estelar", 8],
+            "AS744": ["Radioastronomía", 8],
+            "AS750": ["Astronomía Observacional", 8],
+            "AS752": ["Introducción a las Ciencias Planetarias", 8],
+            "AS755": ["Astrofísica de Altas Energías", 8],
+            "AS758": ["El Medio Intergaláctico", 8],
+            "AS765": ["Astrometría", 8],
+            "AS770": ["Astrofísica Atómica y Molecular", 8],
+            "AS780": ["Relatividad General y Cosmología", 8],
+            "AS785": ["Tópicos en Astrofísica Teórica", 8],
+            "AS786": ["Tópicos en Astrofísica Teórica II", 8],
+            "AS787": ["Tópicos en Astrofísica Observacional I", 8],
+            "AS788": ["Tópicos en Astrofísica Observacional II", 8],
+            "AS794": ["Taller de Investigación I", 8],
+            "AS795": ["Taller de Investigación II", 8],
+            "AS801": ["Taller de Investigación III", 15],
+            "AS802": ["Taller de Investigación IV", 15],
+            "AS803": ["Taller de Investigación V", 15],
+            "AS804": ["Taller de Investigación VI", 9],
+            "AS850": ["Seminario I", 2],
+            "AS851": ["Seminario II", 2]
+          }
+        },
+        {
+          "id": "f04d235e2c9c3b0a1978876ea1f953fc", "nombre": "Trabajos de Tesis Mg Astronomía", "cuadros": [30],
+          "ramos": {
+            "AS895": ["Trabajo de Tesis I", 30],
+            "AS896": ["Trabajo de Tesis II", 30],
+            "AS897": ["Tesis III", 30],
+            "AS898": ["Trabajo de Tesis IV", 30],
+            "AS899": ["Trabajo de Tesis V", 30],
+            "AS900": ["Trabajo de Tesis VI", 30],
+            "AS901": ["Trabajo de Tesis VII", 30],
+            "AS902": ["Trabajo de Tesis VIII", 30]
+          }
+        }
+      ]
+    }
   }
 }
