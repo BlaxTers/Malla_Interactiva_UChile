@@ -1,16 +1,24 @@
 # Malla Interactiva UChile
 
-Proyecto personal universitario para mostrar la información de los ramos de cada carrera con mayor facilidad, así como también los electivos que se deben dar.
+Proyecto personal universitario para planificar los ramos de las mallas de la FCFM (Universidad de Chile).
 
-Actualmente se encuentra en desarrollo, pero la malla es funcional y permite armar tu propia malla dependiendo de la situación en la que el usuario se encuentre.
+**Página:** https://blaxters.github.io/Malla_Interactiva_UChile/
 
-En un futuro, se planea implementar una "Multi-malla", que facilitaría también poder hacer la doble titulación con carrera + magíster o carrera + carrera. Se podría ver fácilmente electivos que sirvan para ambos planes y covalidaciones entre ramos.
+No es una página oficial. Los datos salen del catálogo público de U-Campus y los horarios son de años anteriores, así que siempre hay que confirmar en U-Campus antes de inscribir ramos.
 
-Solo se encuentra disponible las licenciaturas, el MDS y los títulos profesionales, los demás magísters se agregarán más adelante.
+## Qué se puede hacer
 
-# ¿Cómo correr la página localmente?
+- **Malla:** ver una malla completa, armar cada semestre, elegir electivos y revisar los requisitos de cada ramo.
+- **Multimalla:** combinar dos mallas en un solo plan, por ejemplo un título con un magíster o con un minor.
+- **Horario:** armar un horario tentativo con las secciones que ha tenido cada ramo desde 2023.
 
-Se debe correr en la terminal:
+Incluye licenciaturas, títulos profesionales, magísteres y minors. En algunos magísteres hay ramos en "Sin semestre", porque no se encontró un plan oficial que diga en cuál van.
+
+Los planes se guardan solo en el navegador de cada persona. Se pueden descargar y volver a cargar como archivo.
+
+## Cómo correr la página localmente
+
+Se necesita [Node.js](https://nodejs.org/) 20 o superior.
 
 ```powershell
 npm install
@@ -19,28 +27,54 @@ npm run dev
 
 Luego ingresar a http://localhost:5173
 
-# ¿Cómo construir para GitHub Pages?
+Para verla desde el celular en la misma red: `npm run dev -- --host`
+
+## Cómo se publica
+
+Al hacer push a `sveltekit`, GitHub Actions construye la página y la publica en GitHub Pages.
+
+Para construirla a mano:
 
 ```powershell
 $env:BASE_PATH=''
 npm run build
 ```
 
-El build genera el sitio estático en la carpeta `docs/`.
-La carpeta `data/` se copia automáticamente a `docs/data/`, excluyendo `data_bundle.json`.
+El sitio queda en `docs/`, con una copia de `data/`. Conviene cerrar antes `npm run dev`.
 
-# ¿Cómo actualizar estilos ahora?
+## Estructura
 
-Los estilos fuente viven en `static/css/`.
+| Carpeta | Qué tiene |
+|---|---|
+| `src/routes/` | Las páginas (SvelteKit) |
+| `static/js/` | La lógica de cada sección |
+| `static/css/` | Los estilos |
+| `data/` | Las mallas, el catálogo y los horarios, en JSON |
+| `utils/` | Los scripts de Python que sacan los datos |
+| `.github/workflows/` | La publicación y la actualización automática |
 
-- En desarrollo (`npm run dev`): los cambios en `static/css/*.css` se reflejan al recargar.
-- En producción (`npm run build`): SvelteKit copia `static/` a `docs/`, así que `docs/css/*.css` queda actualizado automáticamente.
+## Cómo se actualizan los datos
 
-# Lista de cosas que revisar o corregir
+El catálogo y los horarios se actualizan solos todos los lunes con la acción **Actualizar catálogo**, que también se puede correr a mano desde GitHub. Solo guarda cambios si algo es distinto.
 
-- Dejar de mostrar el código de los ramos plantilla al querer ver la info de esos ramos (puede ser que lo deje así)
-- Agregar las descripciones de los ramos que estén en cada malla para lectura (aún decidiendo si hacerlo)
-- Agregar una leyenda que indique que significa cada simbolo y color
-- Agregar un botón de multimalla en la malla interactiva en el caso de que la persona quiera que con esa configuración de semestres y ramos vaya a multimalla con otro plan
+Para correr los scripts en el computador se necesita Python 3.11:
 
-# ERRRORES A CORREGIR
+```powershell
+pip install -r requirements.txt
+```
+
+| Script | Para qué sirve |
+|---|---|
+| `python utils/extraer_catalogo.py` | Actualiza el catálogo y los ramos de cada malla |
+| `python utils/extraer_horarios.py` | Actualiza los horarios |
+| `python utils/extraer_carreras.py` | Actualiza la lista de mallas |
+| `python utils/extraer_mallas.py` | Agrega las mallas de la lista que todavía no tienen datos |
+
+U-Campus no dice en qué semestre va cada ramo. Los semestres que se conocen de los magísteres están en `utils/semestres_mallas.json`, con su fuente.
+
+También están los scripts con los que se hicieron las primeras mallas, que van preguntando los datos uno por uno: `extraccion_ramos.py`, `extraer_electivos.py` y `generar_config_electivos.py`. Los dos primeros necesitan Firefox.
+
+## Ideas pendientes
+
+- Dejar de mostrar el código de los ramos plantilla al ver su información (puede que quede así).
+- Agregar la descripción de los ramos de cada malla (aún por decidir).
