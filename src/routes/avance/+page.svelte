@@ -1,6 +1,7 @@
 <svelte:head>
     <title>Mi avance | Malla Interactiva UChile</title>
     <link rel="stylesheet" href={`${base}/css/listado.css`} />
+    <link rel="stylesheet" href={`${base}/css/guia.css`} />
     <link rel="stylesheet" href={`${base}/css/avisos.css`} />
     <link rel="stylesheet" href={`${base}/css/avance.css`} />
 </svelte:head>
@@ -18,6 +19,8 @@
             });
     });
 </script>
+
+<div class="top-controls"></div>
 
 <main id="avance" class="page-wrap avance-pagina">
     <h1>Mi avance</h1>

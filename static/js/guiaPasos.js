@@ -446,11 +446,43 @@ const pasosHorario = [
     pasoMenu
 ];
 
+// La página muestra la lista de planes o un plan: los pasos de la otra vista se saltan solos
+const pasosAvance = [
+    {
+        titulo: 'Tus planes',
+        zona: () => uno('.avance-planes'),
+        texto: '<p>Aquí están los planes que armaste en Malla y los que guardaste en Multimalla. Elige uno para ver tu avance.</p>'
+    },
+    {
+        titulo: 'Tachar ramos',
+        zona: () => uno('.avance-columna'),
+        texto: `<p>${HAZ_CLIC} un ramo para tacharlo como aprobado, o el número del semestre para tachar todos los suyos. Si lo haces de nuevo, se destachan.</p>
+            <p>Esto no cambia tu plan, y se guarda solo en este navegador.</p>`
+    },
+    {
+        titulo: 'Cuánto llevas',
+        zona: () => uno('#avance-resumen'),
+        texto: '<p>Los créditos y ramos tachados, sobre el total de <b>tu plan</b>. Si aún no lo terminas de armar, el total será menor que el de la malla.</p>'
+    },
+    {
+        titulo: 'Ver requisitos',
+        zona: () => uno('#avance-requisitos'),
+        texto: `<p>Con este botón activo, ${segun('al pasar el mouse por un ramo', 'al tocar un ramo')} se ven con flechas sus requisitos, en naranjo, y lo que abre, en celeste.${segun('', ' Tócalo otra vez para tacharlo.')}</p>`
+    },
+    {
+        titulo: 'Tu plan en un archivo',
+        zona: () => uno('#avance-acciones'),
+        texto: '<p><b>Cargar plan</b> abre un archivo de Malla o Multimalla sin reemplazar lo que tienes guardado. Cuando estás viendo un plan, <b>Descargar plan</b> incluye lo que tachaste.</p>'
+    },
+    pasoMenu
+];
+
 export const GUIAS = {
     malla: { id: 'malla', pasos: pasosMalla },
     multimallaInicio: { id: 'multimalla_inicio', pasos: pasosMultimallaInicio },
     multimalla: { id: 'multimalla', pasos: pasosMultimalla },
     horario: { id: 'horario', pasos: pasosHorario },
+    avance: { id: 'avance', pasos: pasosAvance },
     electivos: { id: 'electivos', pasos: pasosElectivos },
     electivosMultimalla: { id: 'electivos_multimalla', pasos: pasosElectivosMultimalla }
 };

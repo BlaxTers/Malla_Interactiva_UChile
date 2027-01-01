@@ -8,11 +8,17 @@
 import { APROBADOS_KEY, guardarAprobados, leerAprobados } from './aprobados.js';
 import { descargarPlan, elegirPlan } from './archivoPlan.js';
 import { mostrarAviso } from './avisos.js';
-import { cargarCarreras, cargarCatalogo, cargarConfigElectivosCarrera } from './dataLoader.js';
+import { fueConElDedo } from './celular.js';
+import { cargarCarreras, cargarCatalogo, cargarConfigElectivosCarrera, cargarDatosCarrera } from './dataLoader.js';
 import { leerPlanGuardado } from './estado.js';
-import { aRomano } from './utils.js';
+import { borrarFlechas, dibujarFlechasDeAvance } from './flechas.js';
+import { initGuia } from './guia.js';
+import { GUIAS } from './guiaPasos.js';
+import { getOpciones } from './opciones.js';
+import { aRomano, encontrarPlantillasConRamo } from './utils.js';
 
 const ARCHIVOS_KEY = 'avance_archivos_v1';
+const VER_REQUISITOS_KEY = 'avance_ver_requisitos_v1';
 const CONFIGS_KEY = 'multimalla_configs_v1';
 const NOMBRE_TIPO = { malla: 'Malla', multimalla: 'Multimalla' };
 
@@ -158,6 +164,82 @@ function agruparPorSemestre(ramos) {
     return [...grupos].sort(([a], [b]) => a - b);
 }
 
+const codigosDeMallas = ({ carrera, carrera1, carrera2 }) => [carrera, carrera1, carrera2].filter(Boolean).map(String);
+
+/** Por cada ramo del plan, los códigos que pide. Con los mismos criterios que Malla y Multimalla. */
+async function buscarRequisitos({ plan, ramos }) {
+    const mallas = await Promise.all(codigosDeMallas(plan).map((codigo) => cargarDatosCarrera(codigo)));
+    const fuera = new Map((plan.ramosFueraMalla || []).map((ramo) => [ramo.codigo, ramo]));
+    const { catalogo, catalogoEquivalentes } = mallas[0];
+    const equivalentes = getOpciones().considerarEquivalentesAprobados ? catalogoEquivalentes : {};
+
+    return new Map(ramos.map(({ codigo }) => {
+        const datos = mallas.map((malla) => malla.ramos?.[codigo]).find(Boolean) || catalogo[codigo] || fuera.get(codigo);
+        const directos = (datos?.requisitos || '').replace(/[()]/g, '').split(/[,/]/).map((c) => c.trim())
+            .filter((c) => c && c !== 'AUTOR' && !c.startsWith('CR'));
+        const conEquivalentes = directos.flatMap((c) => [c, ...(equivalentes[c] || [])]);
+        const plantillas = conEquivalentes.flatMap((c) =>
+            mallas.flatMap((malla) => encontrarPlantillasConRamo(c, plan.ramosElectivos || {}, malla)));
+        return [codigo, { directos, todos: new Set([...conEquivalentes, ...plantillas]) }];
+    }));
+}
+
+function limpiarRelaciones() {
+    document.querySelectorAll('.avance-ramo').forEach((ramo) => ramo.classList.remove('requerido', 'abre', 'mirado'));
+    borrarFlechas();
+}
+
+function mostrarRelaciones(tarjeta, requisitos) {
+    limpiarRelaciones();
+    const { codigo } = tarjeta.dataset;
+    tarjeta.classList.add('mirado');
+    document.querySelectorAll('.avance-ramo').forEach((otra) => {
+        if (otra === tarjeta) {
+            return;
+        }
+        otra.classList.toggle('requerido', Boolean(requisitos.get(codigo)?.todos.has(otra.dataset.codigo)));
+        otra.classList.toggle('abre', Boolean(requisitos.get(otra.dataset.codigo)?.directos.includes(codigo)));
+    });
+    dibujarFlechasDeAvance(codigo);
+}
+
+/** Botón "Ver requisitos": apagado al principio, y después recuerda lo último que se eligió. */
+function crearBotonRequisitos(plan) {
+    const conDedo = window.matchMedia('(hover: none)').matches;
+    const ayudaNormal = 'Toca un ramo para tacharlo como aprobado, o el número del semestre para tachar todos los suyos.';
+    const ayudaRequisitos = conDedo
+        ? 'Toca un ramo para ver sus requisitos en naranjo y lo que abre en celeste. Tócalo de nuevo para tacharlo.'
+        : 'Pasa el mouse por un ramo para ver sus requisitos en naranjo y lo que abre en celeste. Haz clic para tacharlo.';
+
+    const aplicar = async (activo) => {
+        boton.setAttribute('aria-pressed', activo);
+        $('avance-ayuda').textContent = activo ? ayudaRequisitos : ayudaNormal;
+        plan.requisitos = null;
+        limpiarRelaciones();
+        if (!activo) {
+            return;
+        }
+        try {
+            const requisitos = await buscarRequisitos(plan);
+            if (boton.getAttribute('aria-pressed') === 'true') {
+                plan.requisitos = requisitos;
+            }
+        } catch (error) {
+            console.error(error);
+            aplicar(false);
+            mostrarAviso({ texto: 'No se pudieron cargar los requisitos. Inténtalo de nuevo.' });
+        }
+    };
+    const boton = crearBoton('Ver requisitos', () => {
+        const activo = boton.getAttribute('aria-pressed') !== 'true';
+        localStorage.setItem(VER_REQUISITOS_KEY, JSON.stringify(activo));
+        aplicar(activo);
+    });
+    boton.id = 'avance-requisitos';
+    aplicar(localStorage.getItem(VER_REQUISITOS_KEY) === 'true');
+    return boton;
+}
+
 function dibujarPlan(plan) {
     const actualizar = () => {
         const aprobados = new Set(leerAprobados(plan.clave));
@@ -179,8 +261,8 @@ function dibujarPlan(plan) {
     };
 
     $('avance-titulo').textContent = plan.titulo;
-    $('avance-ayuda').textContent = 'Toca un ramo para tacharlo como aprobado, o el número del semestre para tachar todos los suyos.';
     $('avance-acciones').replaceChildren(
+        crearBotonRequisitos(plan),
         ...(plan.editar ? [crearLink('Editar plan', plan.editar)] : []),
         crearBoton('Descargar plan', () => descargarPlan({ ...plan, aprobados: leerAprobados(plan.clave) })),
         crearBoton('Cargar plan', cargarArchivo),
@@ -196,7 +278,19 @@ function dibujarPlan(plan) {
         titulo.setAttribute('aria-label', `Aprobar todo el ${nombre}`);
         titulo.disabled = !ramos.length;
         columna.append(titulo, ...ramos.map((ramo) => {
-            const tarjeta = crearBoton('', () => alternar([ramo.codigo]), 'avance-ramo');
+            const ver = () => plan.requisitos && mostrarRelaciones(tarjeta, plan.requisitos);
+            const tarjeta = crearBoton('', () => {
+                // Con el dedo no se puede "pasar por encima": el primer toque muestra y el segundo tacha
+                if (plan.requisitos && fueConElDedo() && !tarjeta.classList.contains('mirado')) {
+                    ver();
+                    return;
+                }
+                alternar([ramo.codigo]);
+            }, 'avance-ramo');
+            tarjeta.addEventListener('pointerenter', ({ pointerType }) => pointerType !== 'touch' && ver());
+            tarjeta.addEventListener('pointerleave', ({ pointerType }) => pointerType !== 'touch' && limpiarRelaciones());
+            tarjeta.addEventListener('focus', () => tarjeta.matches(':focus-visible') && !fueConElDedo() && ver());
+            tarjeta.addEventListener('blur', () => !fueConElDedo() && limpiarRelaciones());
             tarjeta.dataset.codigo = ramo.codigo;
             tarjeta.append(
                 crear('span', 'avance-codigo', plan.sinElegir.has(ramo.codigo) ? '' : ramo.codigo),
@@ -218,7 +312,7 @@ function dibujarPlan(plan) {
 
 /** Códigos de los electivos sin elegir. Son internos de la página, así que no se muestran. */
 async function buscarSinElegir({ plan }) {
-    const codigos = [plan.carrera, plan.carrera1, plan.carrera2].filter(Boolean).map(String);
+    const codigos = codigosDeMallas(plan);
     const mallas = (await cargarCarreras()).filter((malla) => codigos.includes(String(malla.carr_codigo)));
     const configs = await Promise.all(mallas.map((malla) =>
         cargarConfigElectivosCarrera(malla.carr_codigo, malla.codigo, malla.categoria).catch(() => ({}))));
@@ -257,6 +351,7 @@ window.addEventListener('storage', ({ key }) => {
     }
 });
 
-export function initAvance() {
-    return dibujar();
+export async function initAvance() {
+    await dibujar();
+    initGuia(GUIAS.avance);
 }

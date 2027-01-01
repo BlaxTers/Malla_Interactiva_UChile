@@ -102,7 +102,7 @@
                         <li>En los electivos, presiona ⚙ (o <strong>Elegir electivo</strong> en el celular) y elige el ramo que quieres.</li>
                     </ol>
                     <p>
-                        En Malla, Multimalla y Horario, el botón <strong>? Guía</strong> te muestra zona por zona qué hace cada cosa y para qué sirve.
+                        En todas las secciones, el botón <strong>? Guía</strong> te muestra zona por zona qué hace cada cosa y para qué sirve.
                     </p>
 
                     <h3>Dónde se guarda tu plan</h3>

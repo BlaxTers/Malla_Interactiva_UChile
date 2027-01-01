@@ -15,6 +15,11 @@ body:has(#paso-2) .guia-invitacion {
     --guia-acento: #8c1c1c;
 }
 
+body:has(.avance-pagina) .guia,
+body:has(.avance-pagina) .guia-invitacion {
+    --guia-acento: #4f2f96;
+}
+
 body:has(.horario-pagina) .guia,
 body:has(.horario-pagina) .guia-invitacion {
     --guia-acento: #0f5c46;

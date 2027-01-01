@@ -1,7 +1,7 @@
 /**
  * flechas.js - Flechas entre un ramo, sus requisitos (naranjo) y lo que abre (celeste).
  * Usa las tarjetas que la malla ya marcó como .requerido y .abre, y van por los espacios
- * entre tarjetas para no tapar los nombres. Lo usan la malla normal y la multimalla.
+ * entre tarjetas para no tapar los nombres. Lo usan la malla normal, la multimalla y el avance.
  */
 
 import { getOpciones } from './opciones.js';
@@ -21,6 +21,12 @@ export function dibujarFlechas(codigo) {
     // En la malla normal los semestres son columnas; en la multimalla, filas (y cada carrera es un contenedor)
     document.querySelectorAll('.malla-grid').forEach((malla) => dibujarEn(malla, codigo, '.ramo-bloque', caminoEntreColumnas));
     document.querySelectorAll('.malla-rows').forEach((malla) => dibujarEn(malla, codigo, '.ramo-chip', caminoEntreFilas));
+}
+
+/** En la página de avance, su propio botón decide si hay flechas, no la opción de la malla. */
+export function dibujarFlechasDeAvance(codigo) {
+    borrarFlechas();
+    document.querySelectorAll('.avance-malla').forEach((malla) => dibujarEn(malla, codigo, '.avance-ramo', caminoEntreColumnas));
 }
 
 function dibujarEn(malla, codigo, selector, camino) {
