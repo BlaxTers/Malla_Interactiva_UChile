@@ -41,7 +41,7 @@ $env:BASE_PATH=''
 npm run build
 ```
 
-El sitio queda en `docs/`, con una copia de `data/`. Conviene cerrar antes `npm run dev`.
+El sitio queda en `docs/`, con una copia de `data/`. Esa carpeta no se sube al repositorio. Conviene cerrar antes `npm run dev`.
 
 ## Estructura
 
