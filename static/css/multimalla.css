@@ -706,6 +706,14 @@ p {
     gap: 2px;
 }
 
+/* En los electivos se corren para que el engranaje no las tape. Con el dedo no hay engranaje */
+@media (hover: hover), (pointer: fine) {
+    .ramo-chip[data-es-electivo="true"] .ramo-simbolos {
+        right: 31px;
+        flex-direction: row;
+    }
+}
+
 .ramo-simbolo {
     font-size: 10px;
     line-height: 1;
