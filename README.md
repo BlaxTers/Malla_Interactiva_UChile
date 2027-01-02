@@ -101,8 +101,3 @@ U-Campus no dice en qué semestre va cada ramo. Los semestres que se conocen de 
 
 - `apoyo/`: lo que usan los otros scripts. No se corre.
 - `antiguos/`: los scripts con los que se hicieron las primeras mallas, que van preguntando los datos uno por uno: `extraccion_ramos.py`, `extraer_electivos.py` y `generar_config_electivos.py`. Los dos primeros necesitan Firefox.
-
-## Ideas pendientes
-
-- Dejar de mostrar el código de los ramos plantilla al ver su información (puede que quede así).
-- Agregar la descripción de los ramos de cada malla (aún por decidir).
