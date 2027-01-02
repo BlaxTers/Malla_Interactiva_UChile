@@ -714,6 +714,20 @@ p {
     }
 }
 
+/* En el celular las tarjetas son angostas: apiladas pisan el nombre */
+@media (max-width: 900px) {
+    .ramo-simbolos {
+        right: 4px;
+        flex-direction: row;
+        gap: 1px;
+    }
+
+    .ramo-simbolos .ramo-simbolo-estacion {
+        min-width: 11px;
+        padding: 2px 1px;
+    }
+}
+
 .ramo-simbolo {
     font-size: 10px;
     line-height: 1;
